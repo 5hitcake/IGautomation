@@ -5,7 +5,7 @@ window.STUDIO_CONFIG = {
   // Bezahl-Link (Ko-fi-Shop-Artikel). Die Bestellnummer gibt der Kunde in der Nachricht an.
   payUrl: "https://ko-fi.com/s/c7d27236fb",
   // Erst auf true setzen, wenn Impressum + Datenschutzerklaerung vollstaendig sind.
-  ordersOpen: false,
+  ordersOpen: true,
   // Oeffentliche Adresse der Seite (fuer den Teilen-Button)
   shareUrl: "https://5hitcake.github.io/IGautomation/studio/",
 };
