@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>String Art Studio</title>
 <meta name="description" content="Turn your photo into a string art portrait made of nails and a single thread.">
+<!-- Link-Vorschau (WhatsApp, Telegram, Facebook, X ...) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://5hitcake.github.io/IGautomation/studio/">
+<meta property="og:title" content="String Art Studio – your portrait in nails &amp; thread">
+<meta property="og:description" content="Upload a photo and watch it turn into string art, thread by thread. Free preview.">
+<meta property="og:image" content="https://5hitcake.github.io/IGautomation/studio/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23f3efe8' stroke='%235b3a24' stroke-width='6'/><path d='M50 6L88 70L12 70Z M12 30L88 30L50 94Z' fill='none' stroke='%23222' stroke-width='3'/></svg>">
 <link rel="stylesheet" href="studio.css">
 </head>
@@ -17,18 +26,22 @@
 
 <header class="top">
   <a class="brand" href="./">🧵 String Art Studio</a>
+  <div class="top-right">
+  <button class="share-btn" type="button" data-share><span aria-hidden="true">↗</span> <span data-i18n="share"></span></button>
   <label class="lang"><span class="sr">Language</span>
     <select id="lang">
       <option value="en">English</option><option value="de">Deutsch</option>
       <option value="es">Español</option><option value="fr">Français</option>
     </select>
   </label>
+  </div>
 </header>
 
 <main>
   <section class="hero board">
     <h1 data-i18n="title">Your portrait in nails &amp; thread</h1>
     <p data-i18n="tagline"></p>
+    <button class="btn ghost-light" type="button" data-share>💬 <span data-i18n="share_friends"></span></button>
   </section>
 
   <ol class="steps">
@@ -88,6 +101,7 @@
       <h2><button class="toggle" type="button" aria-expanded="true"><span class="num">5</span><span data-i18n="s5"></span><span class="chev" aria-hidden="true"></span></button></h2>
       <div class="body"><div class="inner">
       <p data-i18n="s5_text"></p>
+      <p class="price"><strong data-i18n="price"></strong> <span class="muted small" data-i18n="price_note"></span></p>
       <form id="order" novalidate>
         <label class="field"><span data-i18n="email"></span>
           <input type="email" id="email" autocomplete="email" required></label>
@@ -123,6 +137,20 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<dialog id="share-dialog">
+  <h2 data-i18n="share_title"></h2>
+  <div class="share-grid">
+    <a id="sh-wa" target="_blank" rel="noopener" class="sh sh-wa">WhatsApp</a>
+    <a id="sh-tg" target="_blank" rel="noopener" class="sh sh-tg">Telegram</a>
+    <a id="sh-fb" target="_blank" rel="noopener" class="sh sh-fb">Facebook</a>
+    <a id="sh-x" target="_blank" rel="noopener" class="sh sh-x">X</a>
+    <a id="sh-mail" class="sh sh-mail">E-Mail</a>
+    <button id="sh-copy" type="button" class="sh sh-copy" data-i18n="copy_link"></button>
+  </div>
+  <p class="muted small" id="sh-done" hidden data-i18n="copied"></p>
+  <form method="dialog"><button class="ghost" data-i18n="close"></button></form>
+</dialog>
+
 <script src="config.js"></script>
 <script src="i18n.js"></script>
 <script src="app.js"></script>

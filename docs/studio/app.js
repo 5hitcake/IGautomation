@@ -374,6 +374,35 @@
     }
   });
 
+  // ------------------------------------------------------------------ Teilen (WhatsApp & Co.)
+  const shareUrl = CFG.shareUrl || location.href.split("#")[0];
+  const enc = encodeURIComponent;
+  function fillShareLinks() {
+    const text = t("share_text");
+    $("sh-wa").href = `https://wa.me/?text=${enc(text + " " + shareUrl)}`;
+    $("sh-tg").href = `https://t.me/share/url?url=${enc(shareUrl)}&text=${enc(text)}`;
+    $("sh-fb").href = `https://www.facebook.com/sharer/sharer.php?u=${enc(shareUrl)}`;
+    $("sh-x").href = `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(shareUrl)}`;
+    $("sh-mail").href = `mailto:?subject=${enc(t("share_title"))}&body=${enc(text + "\n\n" + shareUrl)}`;
+  }
+  async function share() {
+    // Handy: natives Teilen-Menue (WhatsApp, Instagram, SMS ...); sonst eigenes Auswahlfeld
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      try { await navigator.share({ title: t("share_title"), text: t("share_text"), url: shareUrl }); return; }
+      catch (e) { if (e.name === "AbortError") return; }
+    }
+    fillShareLinks();
+    $("sh-done").hidden = true;
+    $("share-dialog").showModal();
+  }
+  document.querySelectorAll("[data-share]").forEach((b) => b.addEventListener("click", share));
+  $("sh-copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(shareUrl); }
+    catch { const i = document.createElement("input"); i.value = shareUrl; document.body.append(i); i.select(); document.execCommand("copy"); i.remove(); }
+    $("sh-done").hidden = false;
+  });
+  $("share-dialog").addEventListener("click", (e) => { if (e.target.id === "share-dialog") e.target.close(); });
+
   // ------------------------------------------------------------------ Start
   applyLang();
   if (!CFG.ordersOpen) $("closed").hidden = false;

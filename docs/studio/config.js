@@ -6,4 +6,6 @@ window.STUDIO_CONFIG = {
   payUrl: "https://ko-fi.com/5hitcake",
   // Erst auf true setzen, wenn Impressum + Datenschutzerklaerung vollstaendig sind.
   ordersOpen: false,
+  // Oeffentliche Adresse der Seite (fuer den Teilen-Button)
+  shareUrl: "https://5hitcake.github.io/IGautomation/studio/",
 };
