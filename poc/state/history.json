@@ -12,9 +12,10 @@
   "Johannes 13,1-17",
   "Hesekiel 37",
   "Johannes 20,24-29",
-  "Henoch 72-75"
+  "Henoch 72-75",
+  "1. Mose 32,23-33"
  ],
- "story_count": 5,
+ "story_count": 6,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -70,6 +71,11 @@
    "time": "2026-11-28T06:54+01:00",
    "kind": "verse",
    "id": "Sprüche 16,3"
+  },
+  {
+   "time": "2026-11-28T16:27+01:00",
+   "kind": "story",
+   "id": "1. Mose 32,23-33"
   }
  ]
 }
