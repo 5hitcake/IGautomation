@@ -108,3 +108,12 @@ def test_selfie_camera_button():
     html = _read("index.html")
     assert 'id="camera" accept="image/*" capture="user"' in html and 'data-i18n="s1_cam"' in html
     assert '$("camera")' in _read("app.js")
+
+
+def test_assets_have_one_cache_version():
+    """Neue Texte/Funktionen sofort sichtbar: alle lokalen CSS/JS mit derselben ?v=-Version laden
+    (bei jeder Aenderung an css/js die Version in allen HTML-Dateien hochzaehlen)."""
+    html = "".join(_read(f) for f in ("index.html", "privacy.html", "imprint.html", "terms.html"))
+    refs = re.findall(r'(?:src|href)="((?:studio\.css|config\.js|i18n\.js|app\.js|effects\.js)[^"]*)"', html)
+    assert refs and all("?v=" in r for r in refs), refs
+    assert len({r.split("?v=")[1] for r in refs}) == 1

@@ -12,7 +12,7 @@
   // ------------------------------------------------------------------ Sprache
   let lang = I18N[store.get("lang")] ? store.get("lang") : "en";
   const t = (key, vars = {}) => {
-    let s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+    let s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || "";  // fehlender Text (z. B. alte Datei im Cache): lieber leer als Schluessel
     for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
     return s;
   };
