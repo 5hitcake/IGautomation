@@ -22,6 +22,8 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
     const link = `<a href="privacy.html" target="_blank" rel="noopener">${t("privacy")}</a>`;
     $("consent-text").innerHTML = t("consent", { privacy: link });
+    const terms = `<a href="terms.html" target="_blank" rel="noopener">${t("terms")}</a>`;
+    $("waiver-text").innerHTML = t("waiver", { terms });
     if (lastCheck) showCheck(lastCheck);
     if (orderCode) $("done-text").textContent = t("order_done", { code: orderCode });
   }
@@ -340,7 +342,9 @@
     e.preventDefault();
     const email = $("email").value;
     $("email-error").hidden = emailOk(email);
-    if (!emailOk(email) || !$("consent").checked || !photo) return;
+    const boxesOk = $("adult").checked && $("consent").checked && $("waiver").checked;
+    $("boxes-error").hidden = boxesOk;
+    if (!emailOk(email) || !boxesOk || !photo) return;
     if (!CFG.ordersOpen || !CFG.orderUrl) { $("closed").hidden = false; return; }
     const btn = $("order-btn"); btn.disabled = true; btn.textContent = t("order_busy");
     try {
@@ -351,6 +355,9 @@
       fd.append("panel", opt("panel"));
       fd.append("lang", lang);
       fd.append("check", (lastCheck || []).join(","));
+      fd.append("adult", "yes");
+      fd.append("waiver", "yes");
+      fd.append("publish", $("publish").checked ? "yes" : "no");
       fd.append("website", $("website").value);  // Honigtopf gegen Bots
       const r = await fetch(CFG.orderUrl, { method: "POST", body: fd });
       const data = await r.json();

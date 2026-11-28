@@ -99,6 +99,7 @@ export function validateOrder(f) {
   if (!photo || typeof photo === "string" || !/^image\//.test(photo.type) || photo.size > MAX_PHOTO) return "photo";
   if (!SHAPES.includes(f.get("shape")) || !PANELS.includes(f.get("panel"))) return "options";
   if (!LANGS.includes(f.get("lang"))) return "lang";
+  if (f.get("adult") !== "yes" || f.get("waiver") !== "yes") return "consent";  // 18+ und Widerrufs-Verzicht
   return null;
 }
 
@@ -118,7 +119,9 @@ async function handleOrder(request, env) {
   // Optionen zuerst: Foto einfach an den Bot weiterleiten -> er liest "circle white" usw.
   const caption =
     `${shape} ${panel}\n🛒 Bestellung #${code}\n📧 ${form.get("email").trim()}\n` +
-    `🌐 ${form.get("lang")} · Foto-Check: ${form.get("check") || "ok"}\n\n` +
+    `🌐 ${form.get("lang")} · Foto-Check: ${form.get("check") || "ok"}\n` +
+    `✅ 18+ bestätigt · Widerrufs-Verzicht bestätigt\n` +
+    (form.get("publish") === "yes" ? "📣 Veröffentlichung ERLAUBT\n\n" : "🔒 Veröffentlichung NICHT erlaubt\n\n") +
     "➡️ Foto an den Bot weiterleiten, um das Fadenbild zu erstellen.";
   const tgForm = new FormData();
   tgForm.append("chat_id", env.TELEGRAM_CHAT_ID);
