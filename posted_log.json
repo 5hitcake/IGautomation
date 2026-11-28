@@ -21,7 +21,8 @@
     53,
     94,
     76,
-    67
+    67,
+    2
   ],
   "posted_reel_ids": [
     5,
@@ -34,11 +35,11 @@
     1
   ],
   "recent_backgrounds": [
-    "bg_12_rain_window.png",
     "bg_13_cliff_sunset.png",
     "bg_10_abstract_smoke.png",
     "bg_15_night_road.png",
-    "bg_05_gym.png"
+    "bg_05_gym.png",
+    "bg_14_snow_peak.png"
   ],
   "recent_bg_videos": [
     "reel_03_city_timelapse.mp4",
