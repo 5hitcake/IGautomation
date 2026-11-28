@@ -87,3 +87,13 @@ def test_order_form_has_required_and_optional_boxes():
     for box in ("adult", "consent", "waiver"):
         assert re.search(rf'id="{box}" required', html), box
     assert 'id="publish">' in html  # freiwillig, nicht vorausgewaehlt
+
+
+def test_share_preview_and_buttons():
+    html = _read("index.html")
+    for prop in ("og:title", "og:description", "og:image", "og:url"):
+        assert f'property="{prop}"' in html, prop
+    img = re.search(r'property="og:image" content="([^"]+)"', html).group(1)
+    assert img.startswith("https://") and os.path.exists(os.path.join(STUDIO, "img", "share.jpg"))
+    assert "wa.me" in _read("app.js") and "navigator.share" in _read("app.js")
+    assert html.count("data-share") >= 2
