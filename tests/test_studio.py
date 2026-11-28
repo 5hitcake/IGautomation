@@ -97,3 +97,8 @@ def test_share_preview_and_buttons():
     assert img.startswith("https://") and os.path.exists(os.path.join(STUDIO, "img", "share.jpg"))
     assert "wa.me" in _read("app.js") and "navigator.share" in _read("app.js")
     assert html.count("data-share") >= 2
+
+
+def test_preview_has_watermark():
+    assert 'class="wm"' in _read("index.html") and ".preview .wm" in _read("studio.css")
+    assert "contextmenu" in _read("app.js")

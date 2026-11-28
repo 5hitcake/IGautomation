@@ -86,7 +86,12 @@ legend { font-weight: 600; margin-bottom: 6px; }
 .sw-natural { border-radius: 6px; background: #e8d6bc url("img/panel_natural.jpg") center / cover; }
 
 /* Schritt 4 */
-.preview { display: grid; place-items: center; margin: 6px 0 10px; }
+.preview { display: grid; place-items: center; margin: 6px 0 10px; position: relative; }
+/* Wasserzeichen ueber der Vorschau: Screenshots lassen sich im Browser nicht verhindern,
+   so ist die kostenlose Vorschau aber nicht als fertiges Bild brauchbar. */
+.preview .wm { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: min(100%, 460px); aspect-ratio: 1; border-radius: 12px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='110'%3E%3Ctext x='85' y='60' text-anchor='middle' transform='rotate(-30 85 55)' font-family='Arial,sans-serif' font-size='22' font-weight='700' fill='%23ffffff' fill-opacity='.7' stroke='%23000000' stroke-opacity='.6' stroke-width='1'%3EPREVIEW%3C/text%3E%3C/svg%3E") repeat; }
+.preview canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 #preview { width: min(100%, 460px); height: auto; border-radius: 12px; background: #4a2f1e url("img/table.jpg") center / cover; box-shadow: 4px 8px 18px rgba(0,0,0,.35); }
 
 /* Schritt 5 */
