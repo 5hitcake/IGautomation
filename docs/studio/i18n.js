@@ -66,6 +66,8 @@ window.I18N = {
     terms: "Terms & Withdrawal",
     q5: "Will my portrait be shown publicly?",
     a5: "Only if you tick the optional box when ordering. You can withdraw your permission at any time by e-mail – we then remove the post.",
+    price: "€5.00",
+    price_note: "per portrait, incl. VAT · delivered by e-mail",
     footer: "Made with nails, thread and code.",
   },
   de: {
@@ -134,6 +136,8 @@ window.I18N = {
     terms: "AGB & Widerruf",
     q5: "Wird mein Porträt öffentlich gezeigt?",
     a5: "Nur wenn du bei der Bestellung das freiwillige Häkchen setzt. Du kannst die Erlaubnis jederzeit per E-Mail widerrufen – dann entfernen wir den Beitrag.",
+    price: "5,00 €",
+    price_note: "pro Porträt, inkl. MwSt. · Lieferung per E-Mail",
     footer: "Gemacht aus Nägeln, Faden und Code.",
   },
   es: {
@@ -202,6 +206,8 @@ window.I18N = {
     terms: "Condiciones y desistimiento",
     q5: "¿Se mostrará mi retrato públicamente?",
     a5: "Solo si marcas la casilla opcional al hacer el pedido. Puedes retirar tu permiso en cualquier momento por e-mail y eliminaremos la publicación.",
+    price: "5,00 €",
+    price_note: "por retrato, IVA incluido · entrega por e-mail",
     footer: "Hecho con clavos, hilo y código.",
   },
   fr: {
@@ -270,6 +276,8 @@ window.I18N = {
     terms: "Conditions et rétractation",
     q5: "Mon portrait sera-t-il montré publiquement ?",
     a5: "Seulement si tu coches la case facultative lors de la commande. Tu peux retirer ton autorisation à tout moment par e-mail – nous supprimons alors la publication.",
+    price: "5,00 €",
+    price_note: "par portrait, TVA incluse · livraison par e-mail",
     footer: "Fait de clous, de fil et de code.",
   },
 };

@@ -163,3 +163,5 @@ html { scroll-behavior: smooth; }
 }
 
 .consent.optional { border-top: 1px dashed rgba(60,35,20,.25); padding-top: 12px; color: var(--muted); }
+.price { font-size: 1.15rem; margin: 6px 0 4px; }
+.price strong { font-family: Georgia, serif; font-size: 1.5rem; color: var(--accent); }
