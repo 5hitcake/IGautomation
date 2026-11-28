@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261128_1713_0072.mp4",
-  "caption": "Nobody has ever met this person. Nobody ever will.\n\nPerson No. 0072 · \"Mareike\", 38\n\nKnow someone who looks just like them? Tag their real-life doppelgänger 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #fakeface #digitalhuman #artificialintelligence #notreal #streetportrait #aiart",
+  "file": "reel_20261128_2343_0073.mp4",
+  "caption": "This face belongs to no one.\n\nPerson No. 0073 · \"Hannah\", 41\n\nDo they look like someone you know? Tag them below 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #faces #portraitphotography #fluxai #twinstranger #fakeface #notreal",
   "model": "@cf/black-forest-labs/flux-2-klein-9b",
-  "prompt": "Close-up headshot photo of a beautiful 38-year-old German woman with shoulder-length wavy hair, classic winged eyeliner, several small ear piercings and thick eyebrows, wearing a chunky knit sweater, a confident gaze into the camera, in a snowy street, warm evening light, shot on Canon EOS R5, 85mm f/1.4, looks exactly 38 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 72,
-  "name": "Mareike",
-  "age": 38,
-  "image": "assets/people_generated/person_20261128_1713_0072.jpg",
+  "prompt": "Waist-up portrait photo of a 41-year-old white American woman with a messy bun and rosy cheeks, wearing a colorful vintage 70s shirt, a warm genuine smile, in a sunflower field, overcast diffused daylight, shot on iPhone, candid snapshot, looks exactly 41 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 73,
+  "name": "Hannah",
+  "age": 41,
+  "image": "assets/people_generated/person_20261128_2343_0073.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }
