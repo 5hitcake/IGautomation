@@ -36,7 +36,8 @@
       "bridgewater_triangle",
       "dorothy_arnold",
       "eastern_air_lines_flug_401",
-      "winchester_house"
+      "winchester_house",
+      "melassekatastrophe_boston"
     ],
     "recent_music": [
       "theme.mp3"
@@ -128,7 +129,15 @@
       "Melassekatastrophe von Boston",
       "en:Great Molasses Flood",
       "Smog-Katastrophe in London 1952",
-      "en:Great Smog of London"
+      "en:Great Smog of London",
+      "Uruguayischer Luftwaffenflug 571",
+      "Kyschtym-Unfall",
+      "en:Kyshtym disaster",
+      "Vajont-Staudamm",
+      "Lawinenunglück von Galtür",
+      "ICE-Unfall von Eschede",
+      "Eisenbahnunfall von Eschede",
+      "en:Eschede train disaster"
     ]
   },
   "mysteries": {
@@ -167,7 +176,8 @@
       "longyou_hoehlen",
       "sphinx_von_gizeh",
       "plain_of_jars",
-      "kristallschaedel"
+      "kristallschaedel",
+      "gary_webb"
     ],
     "recent_music": [
       "theme.mp3"
@@ -246,7 +256,11 @@
       "en:Gary Webb",
       "Gary Webb (Journalist)",
       "Foo-Fighter",
-      "en:Foo fighter"
+      "en:Foo fighter",
+      "en:Karen Silkwood",
+      "Karen Silkwood",
+      "Philadelphia-Experiment",
+      "en:Philadelphia Experiment"
     ]
   }
 }

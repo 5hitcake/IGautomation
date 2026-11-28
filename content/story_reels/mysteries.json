@@ -1751,6 +1751,88 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Foo-Fighter",
       "generated": "2026-11-28"
+    },
+    {
+      "id": "karen_silkwood",
+      "hook": {
+        "text": "Eine Laborantin entdeckt *geheime Gefahren* in einer Atomfabrik.",
+        "image": "nuclear power plant at sunset with a warning sign in the foreground"
+      },
+      "scenes": [
+        {
+          "text": "Karen Silkwood arbeitete in einer Atomfabrik in Oklahoma, USA.",
+          "image": "woman in a lab coat working in a nuclear facility, blurred background"
+        },
+        {
+          "text": "Sie war die erste Frau im Verhandlungsteam der Gewerkschaft und entdeckte *Gesundheitsgefahren*.",
+          "image": "woman sitting at a conference table with men, negotiating"
+        },
+        {
+          "text": "Silkwood fand *Plutoniumkontamination* und meldete ihre Bedenken.",
+          "image": "hazardous materials sign on a door, warning of plutonium contamination"
+        },
+        {
+          "text": "Sie wurde selbst kontaminiert und musste dekontaminiert werden, ihr Haus gesichert.",
+          "image": "woman in a hazmat suit, being decontaminated"
+        },
+        {
+          "text": "Die Quelle der Kontamination blieb *unbekannt*, es gab Spekulationen.",
+          "image": "investigator in a lab coat, examining evidence"
+        },
+        {
+          "text": "Silkwoods Tod bei einem Autounfall bleibt *ein Rätsel*, die Umstände unklar.",
+          "image": "car crash on a deserted road at night, police lights in the background"
+        }
+      ],
+      "question": "Unfall oder Mord?",
+      "tags": [
+        "#KarenSilkwood",
+        "#Atomfabrik",
+        "#Gewerkschaft"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Karen_Silkwood",
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "philadelphia_experiment",
+      "hook": {
+        "text": "Ein Schiff verschwand vor den Augen von Zeugen.",
+        "image": "a naval ship in the harbor of Philadelphia, mysterious fog"
+      },
+      "scenes": [
+        {
+          "text": "Das Ereignis soll sich 1943 in Philadelphia ereignet haben.",
+          "image": "aerial view of Philadelphia harbor in the 1940s, old ships"
+        },
+        {
+          "text": "Ein Geleitzerstörer namens Eldridge wurde angeblich *unsichtbar*.",
+          "image": "a naval destroyer in the harbor, with a strange glow effect"
+        },
+        {
+          "text": "Die Legende besagt, das Schiff teleportierte nach Norfolk.",
+          "image": "a map of the US East Coast, with Philadelphia and Norfolk marked, night view"
+        },
+        {
+          "text": "Die Besatzung erlitt angeblich *schwere gesundheitliche Folgen*.",
+          "image": "a silhouette of a sailor, with a blurred and distorted effect, dark background"
+        },
+        {
+          "text": "Es gibt jedoch keine Belege für das Experiment, nur *unbestätigte Berichte*.",
+          "image": "a file cabinet with classified documents, locked and sealed, dim lighting"
+        },
+        {
+          "text": "Die Geschichte basiert auf den *umstrittenen Allende-Briefen*, die viele Fragen aufwerfen.",
+          "image": "a letter on a desk, with a magnifying glass, scrutinizing the text, warm lighting"
+        }
+      ],
+      "question": "Legende oder Wahrheit?",
+      "tags": [
+        "#philadelphia_experiment",
+        "#unsichtbares_schiff",
+        "#mysterioese_ereignisse"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Philadelphia-Experiment",
+      "generated": "2026-11-28"
     }
   ]
 }

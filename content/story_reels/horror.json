@@ -1774,6 +1774,86 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Smog-Katastrophe_in_London_1952",
       "generated": "2026-11-28"
+    },
+    {
+      "id": "kyschtym_unfall",
+      "hook": {
+        "text": "Ein Tank trocknet aus und löst eine Katastrophe aus.",
+        "image": "abandoned industrial site with a large steel tank in the background, overgrown with vegetation"
+      },
+      "scenes": [
+        {
+          "text": "1957: Ein Tank in der Kerntechnischen Anlage Majak trocknet aus.",
+          "image": "close-up of a rusty steel tank with a cracked surface, dry and barren surroundings"
+        },
+        {
+          "text": "Durch die Selbsterwärmung kommt es zu einer chemischen Explosion.",
+          "image": "mushroom cloud rising from a industrial site, with a reddish-orange glow"
+        },
+        {
+          "text": "Radioaktive Partikel werden bis zu 1000 Meter hoch in die Luft geschleudert.",
+          "image": "aerial view of a contaminated area with a plume of radioactive particles rising into the air"
+        },
+        {
+          "text": "Etwa 20.000 km² werden kontaminiert, 270.000 Menschen sind betroffen.",
+          "image": "map of the contaminated area with a red zone, showing the extent of the radiation"
+        },
+        {
+          "text": "Der Unfall wird jahrelang vertuscht, erst 1989 wird er offiziell eingestanden.",
+          "image": "newspaper headlines from the 1980s, with a story about the Kyschtym accident, dimly lit"
+        },
+        {
+          "text": "Heute sind noch große Mengen an radioaktivem Material in der Umwelt vorhanden.",
+          "image": "a person in a hazmat suit, walking through a contaminated area, with a Geiger counter in hand"
+        }
+      ],
+      "question": "Katastrophe oder Unfall?",
+      "tags": [
+        "#KyschtymUnfall",
+        "#Nuklearkatastrophe"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Kyschtym-Unfall",
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "eisenbahnunfall_eschede",
+      "hook": {
+        "text": "Ein ICE brach in zwei Teile. 101 Tote.",
+        "image": "destroyed train wreckage at a railway station with debris and emergency lights"
+      },
+      "scenes": [
+        {
+          "text": "Am 3. Juni 1998 fuhr der ICE 884 von München nach Hamburg.",
+          "image": "high speed train on a railway track in the german countryside"
+        },
+        {
+          "text": "Ein Radreifen brach durch *Materialermüdung* bei 200 km/h.",
+          "image": "close up of a train wheel with a broken tire and sparks flying"
+        },
+        {
+          "text": "Der Zug entgleiste und eine Brücke stürzte ein.",
+          "image": "collapsed bridge over a railway track with train wreckage underneath"
+        },
+        {
+          "text": "Die Rettungsarbeiten begannen um 11 Uhr mit Notrufen.",
+          "image": "emergency responders and firefighters at the scene of the train crash"
+        },
+        {
+          "text": "37 Berufsfeuerwehrleute mit notfallmedizinischer Ausbildung eilten zur Unfallstelle.",
+          "image": "firefighters in uniform with medical equipment rushing to the scene"
+        },
+        {
+          "text": "Der Unfall war einer der schwersten in der deutschen Geschichte.",
+          "image": "memorial for the victims of the train crash with flowers and candles"
+        }
+      ],
+      "question": "Könnte man den Unfall verhindern?",
+      "tags": [
+        "#EisenbahnunfallEschede",
+        "#ICE884"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Eisenbahnunfall_von_Eschede",
+      "generated": "2026-11-28"
     }
   ]
 }
