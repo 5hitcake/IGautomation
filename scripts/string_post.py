@@ -297,7 +297,7 @@ def caption_for(m, spec):
         hook = rng_choice(["Only straight threads – and your brain still sees 3D 🤯",
                            f"{n_threads} straight lines. Not a single curve. 🌀"])
     tags = ["#stringart", "#threadart", "#nailart", "#satisfying", "#oddlysatisfying", "#art", "#diy",
-            "#artwork", "#portrait", "#asmr"] + [f"#{t}" for t in m.get("tags", [])]
+            "#artwork", "#portrait", "#asmr", "#customportrait"] + [f"#{t}" for t in m.get("tags", [])]
     from common import support_line
 
     support = support_line("string_art")

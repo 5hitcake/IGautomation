@@ -29,11 +29,15 @@ prüft vor jedem Upload, dass der Zugang wirklich zu diesem Account gehört, und
 
 ```
 🧵 Portraits made from nails & a single thread
-🔨 Calculated line by line – 2 new pieces daily
-💬 Want your favorite? Drop it in the comments
+🎁 Get YOUR portrait as a reel – only €5
+📸 Upload a selfie, free preview 👇
 ```
 
-Link-Feld: `https://ko-fi.com/5hitcake` (Titel: „☕ Support the page“)
+Link-Feld: `https://5hitcake.github.io/IGautomation/studio/` (Titel: „🎁 Your portrait in thread“)
+
+Der Link führt bewusst auf die Studio-Seite und nicht direkt zu Ko-fi: Dort gibt es die kostenlose
+Vorschau und die Bestellnummer, die der Kunde danach beim Bezahlen auf Ko-fi angibt.
+Unter jedem Reel steht passend dazu der Hinweis aus `content/support.json` → `string_art`.
 
 ## Kategorie
 
