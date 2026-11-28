@@ -102,3 +102,9 @@ def test_share_preview_and_buttons():
 def test_preview_has_watermark():
     assert 'class="wm"' in _read("index.html") and ".preview .wm" in _read("studio.css")
     assert "contextmenu" in _read("app.js")
+
+
+def test_selfie_camera_button():
+    html = _read("index.html")
+    assert 'id="camera" accept="image/*" capture="user"' in html and 'data-i18n="s1_cam"' in html
+    assert '$("camera")' in _read("app.js")

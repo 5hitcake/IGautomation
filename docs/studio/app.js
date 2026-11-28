@@ -109,6 +109,8 @@
   }
 
   $("file").addEventListener("change", (e) => loadFile(e.target.files[0]));
+  // Handy: Kamera direkt oeffnen, Frontkamera (capture="user"); am Computer per CSS ausgeblendet
+  $("camera").addEventListener("change", (e) => loadFile(e.target.files[0]));
   $("again").addEventListener("click", () => $("file").click());
   const drop = $("drop");
   ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
