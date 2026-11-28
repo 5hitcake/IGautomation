@@ -92,7 +92,11 @@
         <label class="field"><span data-i18n="email"></span>
           <input type="email" id="email" autocomplete="email" required></label>
         <p class="error" id="email-error" hidden data-i18n="email_bad"></p>
+        <label class="consent"><input type="checkbox" id="adult" required> <span data-i18n="adult"></span></label>
         <label class="consent"><input type="checkbox" id="consent" required> <span id="consent-text"></span></label>
+        <label class="consent"><input type="checkbox" id="waiver" required> <span id="waiver-text"></span></label>
+        <label class="consent optional"><input type="checkbox" id="publish"> <span data-i18n="publish"></span></label>
+        <p class="error" id="boxes-error" hidden data-i18n="boxes_bad"></p>
         <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <button class="btn" id="order-btn" type="submit" data-i18n="order_btn"></button>
         <p class="muted small" id="closed" hidden data-i18n="closed"></p>
@@ -108,12 +112,13 @@
     <details><summary data-i18n="q2"></summary><div class="ans"><p data-i18n="a2"></p></div></details>
     <details><summary data-i18n="q3"></summary><div class="ans"><p data-i18n="a3"></p></div></details>
     <details><summary data-i18n="q4"></summary><div class="ans"><p data-i18n="a4"></p></div></details>
+    <details><summary data-i18n="q5"></summary><div class="ans"><p data-i18n="a5"></p></div></details>
   </section>
 </main>
 
 <footer>
   <p data-i18n="footer"></p>
-  <p><a href="privacy.html" data-i18n="privacy"></a> · <a href="imprint.html" data-i18n="imprint"></a> ·
+  <p><a href="privacy.html" data-i18n="privacy"></a> · <a href="imprint.html" data-i18n="imprint"></a> · <a href="terms.html" data-i18n="terms"></a> ·
      <a href="https://instagram.com/stringart.daily" target="_blank" rel="noopener">@stringart.daily</a></p>
 </footer>
 

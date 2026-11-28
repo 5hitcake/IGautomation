@@ -36,7 +36,8 @@ def test_every_i18n_key_used_in_html_exists():
 def test_orders_stay_closed_until_legal_pages_are_complete():
     cfg = _read("config.js")
     open_ = re.search(r"ordersOpen:\s*(true|false)", cfg).group(1) == "true"
-    legal = re.sub(r"<!--.*?-->", "", _read("privacy.html") + _read("imprint.html"), flags=re.S)
+    legal = re.sub(r"<!--.*?-->", "", _read("privacy.html") + _read("imprint.html") + _read("terms.html"),
+                   flags=re.S)
     placeholders = re.findall(r"\[[^\]<]{3,}\]", legal)
     if open_:
         assert not placeholders, f"Impressum/Datenschutz noch unvollstaendig: {placeholders[:3]}"
@@ -52,14 +53,17 @@ const env = { SELFIE_TELEGRAM_BOT_TOKEN: "x", TELEGRAM_CHAT_ID: "42" };
 const photo = new File([new Uint8Array(10)], "p.jpg", { type: "image/jpeg" });
 async function post(extra) {
   const f = new FormData();
-  const base = { photo, email: "a@b.de", shape: "circle", panel: "white", lang: "de", ...extra };
+  const base = { photo, email: "a@b.de", shape: "circle", panel: "white", lang: "de",
+                 adult: "yes", waiver: "yes", publish: "no", ...extra };
   for (const [k, v] of Object.entries(base)) f.append(k, v);
   const r = await m.default.fetch(new Request("https://w.dev/order", { method: "POST", body: f }), env);
   return r.status;
 }
 const out = {
   ok: await post({}), bad_mail: await post({ email: "x" }), bad_shape: await post({ shape: "star" }),
-  spam: await post({ website: "x" }), sent: sent.length, caption: sent[0],
+  no_adult: await post({ adult: "no" }), no_waiver: await post({ waiver: "" }),
+  publish_ok: await post({ publish: "yes" }),
+  spam: await post({ website: "x" }), sent: sent.length, caption: sent[0], caption2: sent[1],
 };
 console.log(JSON.stringify(out));
 """
@@ -67,5 +71,19 @@ console.log(JSON.stringify(out));
                          capture_output=True, text=True, check=True)
     out = json.loads(res.stdout)
     assert out["ok"] == 200 and out["bad_mail"] == 400 and out["bad_shape"] == 400
-    assert out["spam"] == 200 and out["sent"] == 1  # Spam wird still verworfen
+    assert out["no_adult"] == 400 and out["no_waiver"] == 400  # 18+ und Widerrufs-Verzicht Pflicht
+    assert out["spam"] == 200 and out["sent"] == 2  # Spam wird still verworfen
+    assert "NICHT erlaubt" in out["caption"] and "ERLAUBT" in out["caption2"]
     assert out["caption"].startswith("circle white")  # Weiterleiten an den Bot -> Optionen erkannt
+
+
+def test_publication_flag_reaches_telegram():
+    js = open(os.path.join(ROOT, "cloudflare", "selfie_bot", "src", "index.js"), encoding="utf-8").read()
+    assert "Veröffentlichung ERLAUBT" in js and "Veröffentlichung NICHT erlaubt" in js
+
+
+def test_order_form_has_required_and_optional_boxes():
+    html = _read("index.html")
+    for box in ("adult", "consent", "waiver"):
+        assert re.search(rf'id="{box}" required', html), box
+    assert 'id="publish">' in html  # freiwillig, nicht vorausgewaehlt

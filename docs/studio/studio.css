@@ -161,3 +161,5 @@ html { scroll-behavior: smooth; }
   .board, .body, .chev, .btn { transition: none; }
   html { scroll-behavior: auto; }
 }
+
+.consent.optional { border-top: 1px dashed rgba(60,35,20,.25); padding-top: 12px; color: var(--muted); }
