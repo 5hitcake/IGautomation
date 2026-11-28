@@ -1669,6 +1669,88 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Kristallsch%C3%A4del",
       "generated": "2026-11-26"
+    },
+    {
+      "id": "gary_webb",
+      "hook": {
+        "text": "Ein Journalist entdeckt *geheime Verbindungen* zwischen CIA und Drogenhandel.",
+        "image": "investigative journalist working at desk with papers and files scattered around, dim lighting"
+      },
+      "scenes": [
+        {
+          "text": "Gary Webb war ein amerikanischer Investigativjournalist, der für die San Jose Mercury News arbeitete.",
+          "image": "newspaper office with journalists typing on computers, busy atmosphere"
+        },
+        {
+          "text": "Seine Serie 'Dark Alliance' enthüllte Verbindungen zwischen der CIA und dem Drogenhandel in Los Angeles.",
+          "image": "map of Los Angeles with red pins marking locations of drug activity, nighttime"
+        },
+        {
+          "text": "Die Serie behauptete, dass Mitglieder der Contra-Rebellen in Nicaragua *Cocain* nach Los Angeles schmuggelten.",
+          "image": "silhouette of a person smoking a crack pipe with CIA seal in the background, dark and gritty"
+        },
+        {
+          "text": "Die Ermittlungen wurden von der CIA und anderen Behörden *behindert*.",
+          "image": "investigative journalist being questioned by authorities, tense atmosphere"
+        },
+        {
+          "text": "Webb wurde nach der Veröffentlichung der Serie *heftig kritisiert* und musste seine Stelle verlassen.",
+          "image": "newspaper headlines criticizing Gary Webb, crowded newsstand"
+        },
+        {
+          "text": "Trotzdem bleibt die 'Dark Alliance'-Serie ein *wichtiges Kapitel* in der Geschichte des investigativen Journalismus.",
+          "image": "Gary Webb's book 'Dark Alliance' on a shelf with other investigative journalism books, quiet library"
+        }
+      ],
+      "question": "Wahrheit oder Verschwörung?",
+      "tags": [
+        "#GaryWebb",
+        "#DarkAlliance",
+        "#InvestigativerJournalismus"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Gary_Webb",
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "foo_fighter",
+      "hook": {
+        "text": "Alliierte Piloten beobachteten *geheimnisvolle Leuchterscheinungen*.",
+        "image": "vintage aircraft flying in formation at sunset, mysterious lights in the distance"
+      },
+      "scenes": [
+        {
+          "text": "Während des Zweiten Weltkrieges überflogen alliierte Flugzeuge feindliches Gebiet.",
+          "image": "bomber planes flying over enemy territory at dawn"
+        },
+        {
+          "text": "Piloten berichteten von *faustgroßen, leuchtenden Kugeln* in der Luft.",
+          "image": "small, glowing orbs floating in the air near aircraft, cloudy sky"
+        },
+        {
+          "text": "Die Objekte verschwanden plötzlich, ohne Spuren zu hinterlassen.",
+          "image": "empty sky with no signs of the mysterious objects, afternoon"
+        },
+        {
+          "text": "Deutsche und japanische Piloten berichteten von ähnlichen Sichtungen.",
+          "image": "enemy planes flying in the distance, with glowing objects nearby, dusk"
+        },
+        {
+          "text": "Theorien reichen von *Kugelblitzen* bis hin zu außerirdischem Leben.",
+          "image": "scientists discussing theories in a room, blackboard with equations"
+        },
+        {
+          "text": "Die wahre Natur der Foo Fighter bleibt bis heute unklar, viele Fragen offen.",
+          "image": "vintage aircraft flying into the distance, with a hint of mystery, sunset"
+        }
+      ],
+      "question": "Naturphänomen oder etwas anderes?",
+      "tags": [
+        "#foo_fighter",
+        "#zweiter_weltkrieg",
+        "#ufosichtungen"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Foo-Fighter",
+      "generated": "2026-11-28"
     }
   ]
 }
