@@ -330,6 +330,9 @@
   }
   $("make-preview").addEventListener("click", makePreview);
 
+  // Speichern der Vorschau erschweren (Wasserzeichen liegt per CSS darueber)
+  for (const ev of ["contextmenu", "dragstart"]) $("preview").addEventListener(ev, (e) => e.preventDefault());
+
   // ------------------------------------------------------------------ Bestellen
   const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
   async function photoBlob() {
