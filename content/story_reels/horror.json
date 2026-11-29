@@ -1894,6 +1894,46 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Bergsturz_von_Elm",
       "generated": "2026-11-29"
+    },
+    {
+      "id": "schwarzer_tod",
+      "hook": {
+        "text": "Ein kleiner Floh loeste eine der schlimmsten Pandemien aus.",
+        "image": "medieval european city with black death victims and rats in the streets"
+      },
+      "scenes": [
+        {
+          "text": "1346 trat die Pest in Zentralasien auf und verbreitete sich nach Europa.",
+          "image": "map of central asia and europe with trade routes and black death spread"
+        },
+        {
+          "text": "25 bis 50 Millionen Menschen starben, 33 bis 60 Prozent der Bevölkerung.",
+          "image": "crowded medieval cemetery with graves and mourners"
+        },
+        {
+          "text": "Der Erreger war das Bakterium *Yersinia pestis*, übertragen durch Rattenflöhe.",
+          "image": "microscopic image of yersinia pestis bacteria and rat fleas"
+        },
+        {
+          "text": "Die Pandemie führte zu Judenpogromen und sozialen Unruhen.",
+          "image": "medieval illustration of jewish persecution and social unrest"
+        },
+        {
+          "text": "Die Bezeichnung „Schwarzer Tod“ stammt von der lateinischen Metapher *atra mors*.",
+          "image": "old latin manuscript with illustration of death and darkness"
+        },
+        {
+          "text": "Die Pandemie hinterließ eine tiefe Spur in der europäischen Geschichte.",
+          "image": "medieval european city with black death memorial and mourning citizens"
+        }
+      ],
+      "question": "War es eine Naturkatastrophe?",
+      "tags": [
+        "#schwarzer_tod",
+        "#pestepidemie"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Schwarzer_Tod",
+      "generated": "2026-11-29"
     }
   ]
 }
