@@ -91,6 +91,9 @@ PORTRAIT_PRESETS = {
                    width=1.0, nails=320, lines=6000),
     "ultra":  dict(pre="sharpen", lo=0.16, gain=1.25, gamma=1.1, edge=0.5, dark=0.05, alpha=0.20,
                    width=0.5, nails=360, lines=11000, calibrate=True),
+    # Kunden-Selfies (freigestellt auf Weiss): Tonwertausgleich nur ueber die Person, etwas heller
+    "selfie": dict(pre="sharpen", lo=0.22, gain=1.25, gamma=1.25, edge=0.5, dark=0.05, alpha=0.20,
+                   width=0.5, nails=360, lines=11000, calibrate=True, fg_equalize=True, offset=0.12),
     "fine":   dict(pre="sharpen", lo=0.20, gain=1.4, gamma=1.2, edge=0.8, dark=0.07, alpha=0.24,
                    width=0.5, nails=340, lines=8000, calibrate=True),
     "dense":  dict(pre="sharpen", lo=0.18, gain=1.35, gamma=1.15, edge=0.8, dark=0.06, alpha=0.24,
@@ -103,7 +106,18 @@ def portrait_target(path, shape="circle", center=(0.5, 0.45), scale=0.92, invert
     img = _square_crop(Image.open(path).convert("L"), center, scale)
     if cfg["pre"] == "sharpen":
         img = img.filter(ImageFilter.UnsharpMask(radius=3, percent=160, threshold=2))
-    img = ImageOps.equalize(ImageOps.autocontrast(img, cutoff=1))
+    if cfg.get("fg_equalize"):
+        # Weisser Hintergrund wuerde beim Ausgleich die ganze Person ins Dunkle schieben -> nur
+        # die Pixel der Person ausgleichen, Weiss bleibt Weiss
+        a = np.asarray(img, np.uint8)
+        fg = a < 245
+        if fg.sum() > 1000:
+            hist = np.bincount(a[fg], minlength=256).astype(np.float64)
+            cdf = np.cumsum(hist) / hist.sum()
+            lut = np.clip(np.round(cdf * 245), 0, 255).astype(np.uint8)
+            img = Image.fromarray(np.where(fg, lut[a], 255).astype(np.uint8))
+    else:
+        img = ImageOps.equalize(ImageOps.autocontrast(img, cutoff=1))
     val = np.asarray(img, np.float32) / 255.0
     dark = val if invert else 1.0 - val
     edges = np.asarray(img.filter(ImageFilter.FIND_EDGES).filter(ImageFilter.GaussianBlur(1)),
@@ -134,6 +148,10 @@ def style_portrait(path, shape="circle", invert=False, center=(0.5, 0.45), scale
         white = Image.fromarray((src > 245).astype(np.uint8) * 255).filter(ImageFilter.MinFilter(9))
         white = np.asarray(white)
         target = np.where(white > 0, -bg_penalty, target) * shape_mask(shape)
+    if cfg.get("offset"):
+        # Helle Stellen von Anfang an "teuer": eine Sehne lohnt sich nur, wenn sie im Schnitt
+        # dunkel genug ist -> weniger Faeden quer uebers Gesicht, Bild insgesamt heller
+        target = np.where(target > 0, target - cfg["offset"], target)
     n = cfg["nails"] if shape == "circle" else (cfg["nails"] // 4) * 4
     pts, side = frame_nails(shape, n)
     seq = _solve(target, pts, side, max_lines=cfg["lines"], line_dark=cfg["dark"])

@@ -16,6 +16,9 @@ on:
       message_id:
         description: "Telegram-Nachricht, auf die geantwortet wird"
         default: ""
+      order:
+        description: "Bestellung (verschluesselt vom Bot) -> Ergebnis per E-Mail an den Kunden"
+        default: ""
 
 permissions:
   contents: read
@@ -51,7 +54,7 @@ jobs:
       - name: Install dependencies
         run: |
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-          pip install -q requests Pillow numpy scipy shapely "rembg[cpu]"
+          pip install -q requests Pillow numpy scipy shapely "rembg[cpu]" cryptography
           pip install -q "opencv-python-headless<5"   # Gesichtserkennung (Haar) gibt es nur bis 4.x
 
       # Eingaben nur ueber Umgebungsvariablen (nie direkt in Shell-Befehle einsetzen)
@@ -79,6 +82,26 @@ jobs:
         env:
           REPLY_TO: ${{ github.event.inputs.message_id }}
         run: python scripts/selfie_telegram.py deliver --dir "$WORK/out" --reply-to "$REPLY_TO"
+
+      # Nur bei weitergeleiteten Bestellungen. Kundendaten kommen verschluesselt und landen nie im Log.
+      - name: Ergebnis per E-Mail an den Kunden
+        id: mail
+        if: github.event.inputs.order != ''
+        continue-on-error: true
+        env:
+          ORDER: ${{ github.event.inputs.order }}
+          REPLY_TO: ${{ github.event.inputs.message_id }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
+        run: python scripts/selfie_mail.py send --dir "$WORK/out" --order "$ORDER" --reply-to "$REPLY_TO"
+
+      - name: E-Mail-Fehler melden
+        if: steps.mail.outcome == 'failure'
+        env:
+          REPLY_TO: ${{ github.event.inputs.message_id }}
+        run: |
+          python scripts/selfie_telegram.py error --reply-to "$REPLY_TO" \
+            --text "⚠️ Fadenbild ist fertig (siehe oben), aber die E-Mail an den Kunden ging nicht raus. Bitte die Dateien von Hand schicken. Details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
       - name: Fehler melden
         if: failure()

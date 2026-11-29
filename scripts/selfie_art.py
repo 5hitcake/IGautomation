@@ -4,7 +4,7 @@
      Kopf + Bart/Haare legen.
   2. Hintergrund entfernen (rembg, lokal - das Gesicht selbst wird NICHT von einer KI veraendert),
      auf weissen Grund setzen, lokalen Kontrast anheben.
-  3. Fadenbild rechnen (string_art.style_portrait, Preset "ultra") und ausgeben:
+  3. Fadenbild rechnen (string_art.style_portrait, Preset "selfie") und ausgeben:
        <name>.mp4            Reel mit Ton (Tisch, Platte, Naegel, Faden)
        <name>_tisch.jpg      fertiges Bild auf dem Holztisch (quadratisch)
        <name>_platte.png     nur die Holzplatte (rund oder eckig), transparenter Hintergrund
@@ -58,7 +58,8 @@ def find_face(img):
     return x / scale, y / scale, w / scale, h / scale
 
 
-CROP_FACTOR = 2.25
+CROP_FACTOR = 1.8  # Kopf gross im Bild: Augen werden erkennbar (2.25 war zu klein)
+EYE_WEIGHT = 0.8
 
 
 def face_weight(size, face_box):
@@ -72,6 +73,10 @@ def face_weight(size, face_box):
     cx, cy = fx + fw / 2, fy + fh * 0.5
     g = np.exp(-(((xx - cx) / (fw * 0.55)) ** 2 + ((yy - cy) / (fh * 0.6)) ** 2))
     w += 0.45 * g
+    # Augen extra wichtig: sie machen das Gesicht erkennbar (Lage aus dem Gesichtsrahmen geschaetzt)
+    for ex in (0.31, 0.69):
+        w += EYE_WEIGHT * np.exp(-(((xx - (fx + fw * ex)) / (fw * 0.11)) ** 2
+                                   + ((yy - (fy + fh * 0.42)) / (fh * 0.07)) ** 2))
     chin = fy + fh * 1.35  # unterhalb von Kinn/Bartansatz langsam ausblenden
     fade = np.clip(1 - (yy - chin) / (n * 0.35), 0.35, 1)
     return w * np.where(yy > chin, fade, 1)
@@ -228,7 +233,7 @@ def make(photo, out, shape="circle", panel="panel_white", name="fadenbild"):
     template = os.path.join(out, "vorlage.png")
     face_found = prepare(photo, template)
     weight = np.load(os.path.splitext(template)[0] + "_gewicht.npy")
-    spec = sa.style_portrait(template, shape=shape, center=(0.5, 0.5), scale=1.0, preset="ultra",
+    spec = sa.style_portrait(template, shape=shape, center=(0.5, 0.5), scale=1.0, preset="selfie",
                              bg_penalty=0.08, weight=weight)
     video = sa.render(spec, "dark_walnut", panel, shape, out, name)
     table_jpg(os.path.join(out, f"{name}.jpg"), os.path.join(out, f"{name}_tisch.jpg"))
