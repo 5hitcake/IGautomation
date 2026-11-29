@@ -1,18 +1,6 @@
 {
-  "count": 73,
+  "count": 74,
   "recent": [
-    {
-      "gender": "man",
-      "age_range": [
-        40,
-        49
-      ],
-      "heritage": [
-        "German",
-        "german"
-      ],
-      "setting": "on a mountain trail"
-    },
     {
       "gender": "woman",
       "age_range": [
@@ -720,6 +708,18 @@
         "white_american"
       ],
       "setting": "in a sunflower field"
+    },
+    {
+      "gender": "man",
+      "age_range": [
+        20,
+        29
+      ],
+      "heritage": [
+        "Japanese",
+        "japanese"
+      ],
+      "setting": "in a library"
     }
   ],
   "reserve_used": [

@@ -5,7 +5,8 @@
   "Jesaja 26,3",
   "Galater 6,2",
   "Epheser 4,26",
-  "Sprüche 16,3"
+  "Sprüche 16,3",
+  "Henoch 108,11"
  ],
  "stories": [
   "Daniel 6",
@@ -76,6 +77,11 @@
    "time": "2026-11-28T16:27+01:00",
    "kind": "story",
    "id": "1. Mose 32,23-33"
+  },
+  {
+   "time": "2026-11-29T06:55+01:00",
+   "kind": "verse",
+   "id": "Henoch 108,11"
   }
  ]
 }
