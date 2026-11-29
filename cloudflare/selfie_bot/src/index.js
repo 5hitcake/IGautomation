@@ -2,6 +2,9 @@
 // Nimmt Fotos NUR aus dem eigenen Chat (TELEGRAM_CHAT_ID) an und startet selfie_art.yml.
 // Die Bildunterschrift waehlt die Platte: "kreis" / "quadrat" und "weiss" / "natur".
 // Secrets: SELFIE_TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, GH_DISPATCH_TOKEN
+// Weitergeleitete Bestellungen (Bildunterschrift mit "Bestellung #CODE" und "📧 E-Mail"): Die
+// Kundendaten gehen NUR verschluesselt an GitHub (Workflow-Eingaben sind dort fuer alle sichtbar);
+// der Workflow entschluesselt sie und schickt das Ergebnis per E-Mail (scripts/selfie_mail.py).
 // Telegram schickt bei jedem Aufruf den Header X-Telegram-Bot-Api-Secret-Token mit; der Wert
 // wird aus dem Bot-Token abgeleitet (siehe webhookSecret) und beim setWebhook mitgegeben.
 
@@ -37,6 +40,37 @@ export async function webhookSecret(token) {
   const data = new TextEncoder().encode(`selfie-bot:${token}`);
   const hash = await crypto.subtle.digest("SHA-256", data);
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 48);
+}
+
+const OPTION_WORDS = /^(kreis|rund|circle|quadrat|eckig|viereck|square|weiss|white|natur|natural)$/;  // wie selfie_art.py
+
+// Nur die Platten-Woerter aus der Bildunterschrift (nie E-Mail oder andere Kundendaten)
+export function captionOptions(caption) {
+  return (caption || "").toLowerCase().replace(/,/g, " ").split(/\s+/)
+    .filter((w) => OPTION_WORDS.test(w)).slice(0, 4).join(" ");
+}
+
+// Bestelldaten aus der vom Worker erzeugten Bildunterschrift, sonst null
+export function parseOrder(caption) {
+  const c = caption || "";
+  const code = c.match(/Bestellung #([A-Z0-9]{6})/), email = c.match(/📧 (\S+@\S+)/);
+  if (!code || !email) return null;
+  const lang = (c.match(/🌐 (en|de|es|fr)\b/) || [, "en"])[1];
+  return { c: code[1], e: email[1], l: lang, p: /Veröffentlichung ERLAUBT/.test(c) ? 1 : 0 };
+}
+
+async function mailKey(token) {
+  const raw = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`selfie-mail:${token}`));
+  return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt"]);
+}
+
+// AES-GCM, Schluessel aus dem Bot-Token abgeleitet; Ergebnis base64url(iv + Geheimtext)
+export async function sealOrder(order, token) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await mailKey(token),
+    new TextEncoder().encode(JSON.stringify(order))));
+  const all = new Uint8Array(12 + ct.length); all.set(iv); all.set(ct, 12);
+  return btoa(String.fromCharCode(...all)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
 export function pickImage(msg) {
@@ -152,10 +186,14 @@ export default {
       await tg(env, "sendMessage", { chat_id: msg.chat.id, text });
       return new Response("ok");
     }
-    const options = (msg.caption || "").slice(0, 60);
-    const res = await dispatch(env, { file_id: image.file_id, options, message_id: String(msg.message_id) });
+    const options = captionOptions(msg.caption);
+    const order = parseOrder(msg.caption);
+    const sealed = order ? await sealOrder(order, env.SELFIE_TELEGRAM_BOT_TOKEN) : "";
+    const res = await dispatch(env, { file_id: image.file_id, options, message_id: String(msg.message_id),
+                                      order: sealed });
+    const mail = order ? `\n📧 Danach automatisch per E-Mail an ${order.e} (Bestellung #${order.c}).` : "";
     const text = res.ok
-      ? `⏳ Fadenbild wird erstellt (${options || "kreis weiss"}) – ca. 6 Minuten.`
+      ? `⏳ Fadenbild wird erstellt (${options || "kreis weiss"}) – ca. 6 Minuten.${mail}`
       : `⚠️ Konnte den Auftrag nicht starten (GitHub ${res.status}).`;
     await tg(env, "sendMessage", { chat_id: msg.chat.id, text, reply_to_message_id: msg.message_id });
     return new Response("ok");
