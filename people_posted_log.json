@@ -1,18 +1,6 @@
 {
-  "count": 75,
+  "count": 76,
   "recent": [
-    {
-      "gender": "man",
-      "age_range": [
-        20,
-        29
-      ],
-      "heritage": [
-        "mixed-race",
-        "mixed"
-      ],
-      "setting": "on a rooftop"
-    },
     {
       "gender": "man",
       "age_range": [
@@ -720,6 +708,18 @@
         "andean"
       ],
       "setting": "at an outdoor market"
+    },
+    {
+      "gender": "man",
+      "age_range": [
+        20,
+        29
+      ],
+      "heritage": [
+        "Southern European",
+        "southern_european"
+      ],
+      "setting": "in a park in autumn"
     }
   ],
   "reserve_used": [

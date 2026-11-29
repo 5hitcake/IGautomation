@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261129_1713_0075.mp4",
-  "caption": "Look closely. This person isn't real.\n\nPerson No. 0075 · \"Killa\", 22\n\nFind their real-life twin. Tag them in the comments 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #aiphotography #faces #lookalike #fakeface #generativeai #fluxai",
+  "file": "reel_20261129_2343_0076.mp4",
+  "caption": "Look closely. This person isn't real.\n\nPerson No. 0076 · \"Nikos\", 23\n\nDo they look like someone you know? Tag them below 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #portraitphotography #peopleofinstagram #fakeface #portrait #twinstranger #notreal",
   "model": "@cf/black-forest-labs/flux-2-klein-9b",
-  "prompt": "Close-up headshot photo of a 22-year-old young Indigenous Andean woman with long straight hair, a single small beauty mark near the eye and light freckles, wearing hiking gear, a confident gaze into the camera, at an outdoor market, warm evening light, shot on Fujifilm X-T4, 56mm f/1.2, looks exactly 22 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 75,
-  "name": "Killa",
-  "age": 22,
-  "image": "assets/people_generated/person_20261129_1713_0075.jpg",
+  "prompt": "Waist-up portrait photo of a strikingly attractive 23-year-old young Southern European man with a shaved head, a handlebar moustache, very heavy freckles and a faint, long-healed scar on the chin, wearing a wool coat and scarf, a slight smirk, in a park in autumn, light rain and moody sky, shot on Kodak Portra 400 film, 35mm, looks exactly 23 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 76,
+  "name": "Nikos",
+  "age": 23,
+  "image": "assets/people_generated/person_20261129_2343_0076.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }
