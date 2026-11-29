@@ -5,6 +5,12 @@
 // Weitergeleitete Bestellungen (Bildunterschrift mit "Bestellung #CODE" und "📧 E-Mail"): Die
 // Kundendaten gehen NUR verschluesselt an GitHub (Workflow-Eingaben sind dort fuer alle sichtbar);
 // der Workflow entschluesselt sie und schickt das Ergebnis per E-Mail (scripts/selfie_mail.py).
+//
+// Automatik mit Ko-fi (optional, braucht KV-Binding ORDERS und Secret KOFI_TOKEN):
+//   /order speichert die Bestellung 7 Tage (Foto-ID, Optionen, Kundendaten);
+//   /kofi bekommt von Ko-fi jede Zahlung (Webhook), sucht die Bestellnummer in der Nachricht
+//   (sonst die E-Mail-Adresse) und startet das Fadenbild sofort. Unklare Faelle -> Telegram-Hinweis,
+//   dann wie bisher von Hand weiterleiten.
 // Telegram schickt bei jedem Aufruf den Header X-Telegram-Bot-Api-Secret-Token mit; der Wert
 // wird aus dem Bot-Token abgeleitet (siehe webhookSecret) und beim setWebhook mitgegeben.
 
@@ -157,20 +163,89 @@ async function handleOrder(request, env) {
     `✅ 18+ bestätigt · Widerrufs-Verzicht bestätigt\n` +
     (form.get("publish") === "yes" ? "📣 Veröffentlichung ERLAUBT\n\n" : "🔒 Veröffentlichung NICHT erlaubt\n\n") +
     "➡️ Foto an den Bot weiterleiten, um das Fadenbild zu erstellen.";
+  const auto = Boolean(env.ORDERS && env.KOFI_TOKEN);
   const tgForm = new FormData();
   tgForm.append("chat_id", env.TELEGRAM_CHAT_ID);
-  tgForm.append("caption", caption);
+  tgForm.append("caption", auto ? caption.replace("➡️ Foto an den Bot weiterleiten, um das Fadenbild zu erstellen.",
+    "💳 Startet automatisch, sobald die Ko-fi-Zahlung eingeht (sonst Foto an den Bot weiterleiten).") : caption);
   tgForm.append("document", form.get("photo"), `bestellung_${code}.jpg`);
   const res = await fetch(`https://api.telegram.org/bot${env.SELFIE_TELEGRAM_BOT_TOKEN}/sendDocument`, {
     method: "POST", body: tgForm,
   });
   if (!res.ok) return json({ error: "deliver" }, 502);
+  if (auto) {
+    const sent = (await res.json().catch(() => ({}))).result || {};
+    if (sent.document?.file_id) {
+      const email = form.get("email").trim();
+      const rec = { f: sent.document.file_id, m: sent.message_id, s: `${shape} ${panel}`,
+                    o: { c: code, e: email, l: form.get("lang"), p: form.get("publish") === "yes" ? 1 : 0 } };
+      await env.ORDERS.put(`o:${code}`, JSON.stringify(rec), { expirationTtl: ORDER_TTL });
+      await env.ORDERS.put(`e:${await emailKey(email)}`, code, { expirationTtl: ORDER_TTL });
+    }
+  }
   return json({ code });
+}
+
+const ORDER_TTL = 7 * 24 * 3600;
+const CODE_RE = /[A-HJ-NP-Z2-9]{6}/g;   // Alphabet von orderCode()
+
+async function emailKey(email) {
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(email.trim().toLowerCase()));
+  return [...new Uint8Array(h)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Ko-fi-Webhook: application/x-www-form-urlencoded mit Feld "data" (JSON)
+async function handleKofi(request, env) {
+  if (request.method !== "POST") return new Response("ok");
+  const form = await request.formData().catch(() => null);
+  let data = null;
+  try { data = JSON.parse(form?.get("data") || ""); } catch { data = null; }
+  if (!data || !env.KOFI_TOKEN || data.verification_token !== env.KOFI_TOKEN) {
+    return new Response("forbidden", { status: 403 });
+  }
+  const say = (text, reply) => tg(env, "sendMessage", { chat_id: env.TELEGRAM_CHAT_ID, text,
+    ...(reply ? { reply_to_message_id: reply, allow_sending_without_reply: true } : {}) });
+  if (!env.ORDERS) return new Response("ok");
+  const txId = String(data.kofi_transaction_id || data.message_id || "");
+  if (txId && await env.ORDERS.get(`k:${txId}`)) return new Response("ok");   // Ko-fi wiederholt Aufrufe
+  if (txId) await env.ORDERS.put(`k:${txId}`, "1", { expirationTtl: 30 * 24 * 3600 });
+
+  const amount = Number.parseFloat(data.amount || "0");
+  const who = `${data.amount || "?"} ${data.currency || ""} von ${data.from_name || "?"}`.trim();
+  // Bestellnummer in der Nachricht, sonst ueber die E-Mail-Adresse
+  let code = null;
+  for (const c of String(data.message || "").toUpperCase().match(CODE_RE) || []) {
+    if (await env.ORDERS.get(`o:${c}`)) { code = c; break; }
+  }
+  if (!code && data.email) code = await env.ORDERS.get(`e:${await emailKey(String(data.email))}`);
+  if (!code) {
+    if (data.type === "Shop Order" || /[A-HJ-NP-Z2-9]{6}/.test(String(data.message || "").toUpperCase())) {
+      await say(`💶 Ko-fi-Zahlung (${who}), aber keine passende Bestellung gefunden.\n` +
+        `Nachricht: „${String(data.message || "–").slice(0, 200)}“\nBitte die Bestellung von Hand an den Bot weiterleiten.`);
+    }
+    return new Response("ok");
+  }
+  const rec = JSON.parse(await env.ORDERS.get(`o:${code}`) || "null");
+  if (!rec) return new Response("ok");
+  if (!(amount >= Number(env.MIN_PRICE || 5))) {
+    await say(`💶 Zahlung für #${code} (${who}) liegt unter dem Preis – nicht automatisch gestartet.`, rec.m);
+    return new Response("ok");
+  }
+  await env.ORDERS.delete(`o:${code}`);                     // nie doppelt erstellen
+  const res = await dispatch(env, { file_id: rec.f, options: rec.s, message_id: String(rec.m || ""),
+                                    order: await sealOrder(rec.o, env.SELFIE_TELEGRAM_BOT_TOKEN) });
+  await say(res.ok
+    ? `💶 Zahlung für #${code} eingegangen (${who}).\n⏳ Fadenbild wird erstellt und automatisch per E-Mail geschickt.`
+    : `⚠️ Zahlung für #${code} eingegangen (${who}), aber der Auftrag startete nicht (GitHub ${res.status}). ` +
+      "Bitte die Bestellung von Hand an den Bot weiterleiten.", rec.m);
+  return new Response("ok");
 }
 
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname === "/order") return handleOrder(request, env);
+    const path = new URL(request.url).pathname;
+    if (path === "/order") return handleOrder(request, env);
+    if (path === "/kofi") return handleKofi(request, env);
     if (request.method !== "POST") return new Response("ok");
     const secret = await webhookSecret(env.SELFIE_TELEGRAM_BOT_TOKEN || "");
     if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== secret) {
@@ -188,6 +263,7 @@ export default {
     }
     const options = captionOptions(msg.caption);
     const order = parseOrder(msg.caption);
+    if (order && env.ORDERS) await env.ORDERS.delete(`o:${order.c}`);   // von Hand gestartet: Ko-fi startet nicht nochmal
     const sealed = order ? await sealOrder(order, env.SELFIE_TELEGRAM_BOT_TOKEN) : "";
     const res = await dispatch(env, { file_id: image.file_id, options, message_id: String(msg.message_id),
                                       order: sealed });
