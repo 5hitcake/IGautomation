@@ -33,7 +33,8 @@
     6,
     7,
     10,
-    1
+    1,
+    9
   ],
   "recent_backgrounds": [
     "bg_10_abstract_smoke.png",
@@ -43,10 +44,10 @@
     "bg_03_city_night.png"
   ],
   "recent_bg_videos": [
-    "reel_03_city_timelapse.mp4",
     "reel_07_rooftop.mp4",
     "reel_04_mountain_walk.mp4",
     "reel_06_clouds_dawn.mp4",
-    "reel_08_night_road.mp4"
+    "reel_08_night_road.mp4",
+    "reel_01_mountain_drone.mp4"
   ]
 }
