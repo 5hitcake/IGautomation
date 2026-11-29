@@ -1,6 +1,9 @@
 // Texte der Studio-Seite. Standard: Englisch. Platzhalter {x} werden in app.js ersetzt.
 window.I18N = {
   en: {
+    support: "Help via WhatsApp",
+    support_msg: "Hi! I have a question about String Art Studio.",
+    support_msg_order: "Hi! I have a question about my String Art order #{code}.",
     lang: "English",
     title: "Your portrait in nails & thread",
     tagline: "Upload a photo and watch it turn into string art – one thread at a time. You get a video reel and two high-resolution images.",
@@ -79,6 +82,9 @@ window.I18N = {
     footer: "Made with nails, thread and code.",
   },
   de: {
+    support: "Hilfe per WhatsApp",
+    support_msg: "Hallo! Ich habe eine Frage zum String Art Studio.",
+    support_msg_order: "Hallo! Ich habe eine Frage zu meiner Fadenbild-Bestellung #{code}.",
     lang: "Deutsch",
     title: "Dein Porträt aus Nägeln & Faden",
     tagline: "Lade ein Foto hoch und sieh zu, wie daraus Faden für Faden ein Fadenbild entsteht. Du bekommst ein Video-Reel und zwei hochauflösende Bilder.",
@@ -157,6 +163,9 @@ window.I18N = {
     footer: "Gemacht aus Nägeln, Faden und Code.",
   },
   es: {
+    support: "Ayuda por WhatsApp",
+    support_msg: "¡Hola! Tengo una pregunta sobre String Art Studio.",
+    support_msg_order: "¡Hola! Tengo una pregunta sobre mi pedido #{code}.",
     lang: "Español",
     title: "Tu retrato con clavos e hilo",
     tagline: "Sube una foto y mira cómo se convierte en string art, hilo a hilo. Recibes un reel en vídeo y dos imágenes en alta resolución.",
@@ -235,6 +244,9 @@ window.I18N = {
     footer: "Hecho con clavos, hilo y código.",
   },
   fr: {
+    support: "Aide sur WhatsApp",
+    support_msg: "Bonjour ! J’ai une question sur String Art Studio.",
+    support_msg_order: "Bonjour ! J’ai une question sur ma commande #{code}.",
     lang: "Français",
     title: "Ton portrait en clous et fil",
     tagline: "Téléverse une photo et regarde-la devenir du string art, fil après fil. Tu reçois un reel vidéo et deux images haute résolution.",

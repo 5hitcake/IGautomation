@@ -117,3 +117,9 @@ def test_assets_have_one_cache_version():
     refs = re.findall(r'(?:src|href)="((?:studio\.css|config\.js|i18n\.js|app\.js|effects\.js)[^"]*)"', html)
     assert refs and all("?v=" in r for r in refs), refs
     assert len({r.split("?v=")[1] for r in refs}) == 1
+
+
+def test_whatsapp_support_button():
+    html, app, cfg = _read("index.html"), _read("app.js"), _read("config.js")
+    assert 'id="support"' in html and 'id="support-footer"' in html
+    assert "supportWhatsApp" in cfg and "wa.me/${num}" in app and "support_msg_order" in app
