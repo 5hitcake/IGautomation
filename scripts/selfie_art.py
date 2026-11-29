@@ -58,7 +58,7 @@ def find_face(img):
     return x / scale, y / scale, w / scale, h / scale
 
 
-CROP_FACTOR = 1.8  # Kopf gross im Bild: Augen werden erkennbar (2.25 war zu klein)
+CROP_FACTOR = 1.5  # Gesicht fuellt das Bild wie bei den Insta-Portraets: Augen klar erkennbar
 EYE_WEIGHT = 3.0   # Augen zaehlen beim Faden-Auswaehlen staerker (nur Bewertung)
 EYE_DETAIL, EYE_LIFT = 1.2, 25
 
