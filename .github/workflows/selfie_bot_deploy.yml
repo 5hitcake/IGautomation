@@ -27,6 +27,26 @@ jobs:
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
+      # Speicher fuer offene Bestellungen (Ko-fi-Automatik). Klappt das nicht (z. B. Token ohne
+      # KV-Recht), laeuft der Bot ohne Automatik weiter: Bestellungen dann von Hand weiterleiten.
+      - name: KV-Speicher fuer Bestellungen
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        working-directory: cloudflare/selfie_bot
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_WORKERS_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          find_id() { npx -y wrangler@3 kv namespace list 2>/dev/null | python3 -c '
+          import json, sys
+          txt = sys.stdin.read(); txt = txt[txt.find("["):]
+          print(next((n["id"] for n in json.loads(txt) if n["title"].endswith("selfie-orders")), ""))'; }
+          id=$(find_id || true)
+          if [ -z "$id" ]; then npx -y wrangler@3 kv namespace create selfie-orders; id=$(find_id || true); fi
+          if [ -z "$id" ]; then echo "::warning::KV-Speicher nicht verfuegbar - Ko-fi-Automatik aus"; exit 1; fi
+          printf '\n[[kv_namespaces]]\nbinding = "ORDERS"\nid = "%s"\n' "$id" >> wrangler.toml
+          echo "KV-Speicher verbunden."
+
       - uses: cloudflare/wrangler-action@v3
         id: wrangler
         if: steps.gate.outputs.run == 'true'
@@ -42,6 +62,18 @@ jobs:
           GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
           SELFIE_TELEGRAM_BOT_TOKEN: ${{ secrets.SELFIE_TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+      # Ko-fi "Verification Token" (Ko-fi -> Settings -> More -> API) prueft, dass Zahlungen echt sind
+      - name: Ko-fi-Token an den Bot
+        if: steps.gate.outputs.run == 'true'
+        working-directory: cloudflare/selfie_bot
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_WORKERS_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          KOFI: ${{ secrets.KOFI_API_TOKEN }}
+        run: |
+          if [ -z "$KOFI" ]; then echo "::warning::KOFI_API_TOKEN fehlt - Ko-fi-Automatik aus"; exit 0; fi
+          printf '%s' "$KOFI" | npx -y wrangler@3 secret put KOFI_TOKEN
       - name: Webhook bei Telegram anmelden
         if: steps.gate.outputs.run == 'true'
         env:
