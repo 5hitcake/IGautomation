@@ -196,7 +196,7 @@
   function cropBox(bmp, f) {
     const W = bmp.width, H = bmp.height;
     let side, cx, cy;
-    if (f) { side = Math.min(Math.max(W, H), f.h * 2.25); cx = f.x + f.w / 2; cy = f.y + f.h * 0.58; }
+    if (f) { side = Math.min(Math.max(W, H), f.h * 1.8); cx = f.x + f.w / 2; cy = f.y + f.h * 0.58; }
     else { side = Math.min(W, H) * 0.85; cx = W / 2; cy = H * 0.4; }  // ohne Erkennung: typischer Selfie-Ausschnitt
     side = Math.min(side, W, H);
     return { x: Math.max(0, Math.min(W - side, cx - side / 2)), y: Math.max(0, Math.min(H - side, cy - side / 2)), s: side };
