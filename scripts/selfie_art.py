@@ -59,7 +59,8 @@ def find_face(img):
 
 
 CROP_FACTOR = 1.8  # Kopf gross im Bild: Augen werden erkennbar (2.25 war zu klein)
-EYE_WEIGHT = 0.8
+EYE_WEIGHT = 3.0   # Augen zaehlen beim Faden-Auswaehlen staerker (nur Bewertung)
+EYE_DETAIL, EYE_LIFT = 1.2, 25
 
 
 def face_weight(size, face_box):
@@ -73,13 +74,34 @@ def face_weight(size, face_box):
     cx, cy = fx + fw / 2, fy + fh * 0.5
     g = np.exp(-(((xx - cx) / (fw * 0.55)) ** 2 + ((yy - cy) / (fh * 0.6)) ** 2))
     w += 0.45 * g
-    # Augen extra wichtig: sie machen das Gesicht erkennbar (Lage aus dem Gesichtsrahmen geschaetzt)
-    for ex in (0.31, 0.69):
-        w += EYE_WEIGHT * np.exp(-(((xx - (fx + fw * ex)) / (fw * 0.11)) ** 2
-                                   + ((yy - (fy + fh * 0.42)) / (fh * 0.07)) ** 2))
     chin = fy + fh * 1.35  # unterhalb von Kinn/Bartansatz langsam ausblenden
     fade = np.clip(1 - (yy - chin) / (n * 0.35), 0.35, 1)
     return w * np.where(yy > chin, fade, 1)
+
+
+def eye_mask(size, face_box):
+    """Weiche Maske (0..1) ueber beiden Augen; Lage aus dem Gesichtsrahmen geschaetzt."""
+    if face_box is None:
+        return np.zeros((size, size), np.float32)
+    fx, fy, fw, fh = face_box
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+    cy = fy + fh * 0.42
+    m = sum(np.exp(-(((xx - (fx + fw * ex)) / (fw * 0.13)) ** 2 + ((yy - cy) / (fh * 0.075)) ** 2))
+            for ex in (0.31, 0.69))
+    return np.clip(m, 0, 1).astype(np.float32)
+
+
+def eye_detail(gray, face_box):
+    """Augen klar machen: Augenweiss und Lider heller, Iris und Wimpernlinie bleiben dunkel.
+    Sonst verschmelzen Brauen, Augenhoehle und Auge zu einem dunklen Balken ("Sonnenbrille")."""
+    import cv2
+
+    if face_box is None:
+        return gray
+    g = gray.astype(np.float32)
+    m = eye_mask(g.shape[0], face_box)
+    hp = g - cv2.GaussianBlur(g, (0, 0), max(1.0, face_box[2] * 0.03))
+    return np.clip(g + m * (EYE_DETAIL * hp + EYE_LIFT), 0, 255).astype(np.uint8)
 
 
 def crop_square(img, face):
@@ -191,8 +213,11 @@ def prepare(photo_path, out_path):
         print(f"Hintergrund nicht entfernt: {e}")
     g = cv2.cvtColor(np.asarray(crop), cv2.COLOR_RGB2GRAY)
     g = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(g)
+    g = eye_detail(g, box)
     Image.fromarray(g).save(out_path)
-    np.save(os.path.splitext(out_path)[0] + "_gewicht.npy", face_weight(1024, box))
+    weight = face_weight(1024, box)
+    np.save(os.path.splitext(out_path)[0] + "_gewicht.npy", weight)
+    np.save(os.path.splitext(out_path)[0] + "_bewertung.npy", weight + EYE_WEIGHT * eye_mask(1024, box))
     return face is not None
 
 
@@ -233,8 +258,9 @@ def make(photo, out, shape="circle", panel="panel_white", name="fadenbild"):
     template = os.path.join(out, "vorlage.png")
     face_found = prepare(photo, template)
     weight = np.load(os.path.splitext(template)[0] + "_gewicht.npy")
+    score = np.load(os.path.splitext(template)[0] + "_bewertung.npy")
     spec = sa.style_portrait(template, shape=shape, center=(0.5, 0.5), scale=1.0, preset="selfie",
-                             bg_penalty=0.08, weight=weight)
+                             bg_penalty=0.08, weight=weight, score_weight=score)
     video = sa.render(spec, "dark_walnut", panel, shape, out, name)
     table_jpg(os.path.join(out, f"{name}.jpg"), os.path.join(out, f"{name}_tisch.jpg"))
     board_png(spec, panel, shape, os.path.join(out, f"{name}_platte.png"))

@@ -135,7 +135,9 @@ def shape_mask(shape):
 
 
 def style_portrait(path, shape="circle", invert=False, center=(0.5, 0.45), scale=0.92, preset="ultra",
-                   bg_penalty=0.0, weight=None):
+                   bg_penalty=0.0, weight=None, score_weight=None):
+    """score_weight: wie stark Abweichungen je Pixel beim Faden-Auswaehlen zaehlen (z. B. Augen),
+    ohne das Zielbild selbst dunkler zu machen."""
     cfg = PORTRAIT_PRESETS[preset]
     target = portrait_target(path, shape, center, scale, invert, preset)
     if weight is not None:  # Gewichtung (Gesicht wichtiger, Kleidung unwichtiger), Groesse wie Bild
@@ -154,7 +156,11 @@ def style_portrait(path, shape="circle", invert=False, center=(0.5, 0.45), scale
         target = np.where(target > 0, target - cfg["offset"], target)
     n = cfg["nails"] if shape == "circle" else (cfg["nails"] // 4) * 4
     pts, side = frame_nails(shape, n)
-    seq = _solve(target, pts, side, max_lines=cfg["lines"], line_dark=cfg["dark"])
+    sw = None
+    if score_weight is not None:
+        sw = Image.fromarray((np.clip(score_weight, 0, 4) * 63).astype(np.uint8))
+        sw = np.asarray(_square_crop(sw, center, scale), np.float32) / 63.0 * shape_mask(shape)
+    seq = _solve(target, pts, side, max_lines=cfg["lines"], line_dark=cfg["dark"], score_weight=sw)
     # Darstellung passend zur Rechnung: ein Faden deckt ein Arbeitspixel zu Anteil (Fadenbreite /
     # Pixelbreite) ab - so dunkel, wie der Algorithmus es angenommen hat.
     width = cfg.get("width", 0.5)
@@ -164,7 +170,7 @@ def style_portrait(path, shape="circle", invert=False, center=(0.5, 0.45), scale
             "colors": [None], "alpha": alpha, "width": width}
 
 
-def _solve(target, nails, side, max_lines=6500, min_skip=18, line_dark=0.13):
+def _solve(target, nails, side, max_lines=6500, min_skip=18, line_dark=0.13, score_weight=None):
     """Greedy-Fadenalgorithmus: vom aktuellen Nagel immer zur Sehne mit dem groessten mittleren
     Rest-Dunkel; die Linie wird danach vom Rest abgezogen. Beim Quadrat keine Sehnen entlang
     derselben Seite (die laegen auf dem Rand)."""
@@ -190,10 +196,14 @@ def _solve(target, nails, side, max_lines=6500, min_skip=18, line_dark=0.13):
             pos += len(line)
         per_nail.append((np.concatenate(idx), np.array(offs), np.array(lens, np.float32), np.array(js)))
     resid = target.ravel().astype(np.float32).copy()
+    sw = None if score_weight is None else score_weight.ravel().astype(np.float32)
     seq, cur, last = [], 0, -1
     for _ in range(max_lines):
         cat, offs, lens, js = per_nail[cur]
-        score = np.add.reduceat(resid[cat], offs) / lens
+        # score_weight: Fehler im Gesicht zaehlen mehr - zu viel Faden auf heller Haut ebenso
+        # wie zu wenig in den Augen
+        vals = resid[cat] if sw is None else resid[cat] * sw[cat]
+        score = np.add.reduceat(vals, offs) / lens
         score[js == last] = -1
         k = int(np.argmax(score))
         if score[k] < 0.005:

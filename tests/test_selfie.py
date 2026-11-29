@@ -86,3 +86,16 @@ def test_guide_text_in_bot_and_file():
         js = f.read()
     assert "export const GUIDE" in js and "Face the camera" in js
     assert os.path.exists(os.path.join(ROOT, "content", "string_art", "foto_anleitung.md"))
+
+
+def test_eye_detail_brightens_eye_area_but_keeps_iris_dark():
+    import numpy as np
+    g = np.full((1024, 1024), 120, np.uint8)
+    box = (312, 312, 400, 400)
+    eye_x, eye_y = int(312 + 400 * 0.31), int(312 + 400 * 0.42)
+    g[eye_y - 6:eye_y + 6, eye_x - 6:eye_x + 6] = 20  # Iris
+    out = sa.eye_detail(g, box)
+    assert out[eye_y, eye_x - 25] > g[eye_y, eye_x - 25]  # Augenweiss/Lid heller
+    assert out[eye_y, eye_x] <= 30  # Iris bleibt dunkel
+    assert out[100, 100] == g[100, 100]  # ausserhalb der Augen unveraendert
+    assert (sa.eye_detail(g, None) == g).all()
