@@ -8,7 +8,7 @@ window.STUDIO_CONFIG = {
   ordersOpen: true,
   // Support per WhatsApp: Nummer international nur mit Ziffern, z. B. "4915112345678".
   // Leer = Button ausgeblendet.
-  supportWhatsApp: "",
+  supportWhatsApp: "5491130331893",
   // Oeffentliche Adresse der Seite (fuer den Teilen-Button)
   shareUrl: "https://5hitcake.github.io/IGautomation/studio/",
 };
