@@ -47,8 +47,11 @@ WORK = 560  # Arbeitsaufloesung fuer den Algorithmus
 # =========================================================================== Naegel-Rahmen
 
 
-def frame_nails(shape, n):
-    """Naegel in Arbeitskoordinaten (0..WORK) + Seiten-Nummer je Nagel (Quadrat; Kreis: -1)."""
+def frame_nails(shape, n, jitter=0.0):
+    """Naegel in Arbeitskoordinaten (0..WORK) + Seiten-Nummer je Nagel (Quadrat; Kreis: -1).
+    jitter (nur Quadrat): Naegel um diesen Anteil des Abstands zufaellig (aber immer gleich)
+    entlang der Seite verschieben. Bei exakt gleichen Abstaenden auf gegenueberliegenden Seiten
+    treffen sich viele Faeden auf denselben Stufen -> sichtbares Moire (helle Strichellinien)."""
     if shape == "circle":
         ang = np.linspace(-math.pi / 2, 1.5 * math.pi, n, endpoint=False)
         rad = WORK / 2 * 0.985
@@ -57,10 +60,14 @@ def frame_nails(shape, n):
     per = n // 4
     lo, hi = WORK * 0.01, WORK * 0.99
     t = np.linspace(lo, hi, per, endpoint=False)
-    sides = [np.stack([t, np.full(per, lo)], 1),               # oben, links -> rechts
-             np.stack([np.full(per, hi), t], 1),               # rechts, oben -> unten
-             np.stack([hi - (t - lo), np.full(per, hi)], 1),   # unten, rechts -> links
-             np.stack([np.full(per, lo), hi - (t - lo)], 1)]   # links, unten -> oben
+    step = (hi - lo) / per
+    rng = np.random.default_rng(7)
+    ts = [np.clip(t + (rng.uniform(-jitter, jitter, per) * step if jitter else 0), lo, hi) for _ in range(4)]
+    t0, t1, t2, t3 = ts
+    sides = [np.stack([t0, np.full(per, lo)], 1),               # oben, links -> rechts
+             np.stack([np.full(per, hi), t1], 1),              # rechts, oben -> unten
+             np.stack([hi - (t2 - lo), np.full(per, hi)], 1),  # unten, rechts -> links
+             np.stack([np.full(per, lo), hi - (t3 - lo)], 1)]  # links, unten -> oben
     return np.concatenate(sides), np.repeat(np.arange(4), per)
 
 
@@ -155,7 +162,7 @@ def style_portrait(path, shape="circle", invert=False, center=(0.5, 0.45), scale
         # dunkel genug ist -> weniger Faeden quer uebers Gesicht, Bild insgesamt heller
         target = np.where(target > 0, target - cfg["offset"], target)
     n = cfg["nails"] if shape == "circle" else (cfg["nails"] // 4) * 4
-    pts, side = frame_nails(shape, n)
+    pts, side = frame_nails(shape, n, jitter=0.35)  # gegen Moire beim Quadrat
     sw = None
     if score_weight is not None:
         sw = Image.fromarray((np.clip(score_weight, 0, 4) * 63).astype(np.uint8))
