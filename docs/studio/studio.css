@@ -187,3 +187,11 @@ html { scroll-behavior: smooth; }
 .sh-x { background: #111; } .sh-mail { background: #6b5d52; } .sh-copy { background: var(--accent); }
 #share-dialog form { text-align: right; margin: 0; }
 @media (max-width: 420px) { .share-btn span[data-i18n] { display: none; } }
+
+/* WhatsApp-Support (unten rechts) */
+.support { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px; border-radius: 999px; background: #25d366; color: #0b2e17; font: 600 .95rem system-ui, sans-serif;
+  text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.support[hidden] { display: none; }
+.support svg { width: 22px; height: 22px; }
+@media (max-width: 520px) { .support span { display: none; } .support { padding: 12px; } }

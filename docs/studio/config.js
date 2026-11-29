@@ -6,6 +6,9 @@ window.STUDIO_CONFIG = {
   payUrl: "https://ko-fi.com/s/c7d27236fb",
   // Erst auf true setzen, wenn Impressum + Datenschutzerklaerung vollstaendig sind.
   ordersOpen: true,
+  // Support per WhatsApp: Nummer international nur mit Ziffern, z. B. "4915112345678".
+  // Leer = Button ausgeblendet.
+  supportWhatsApp: "5491130331893",
   // Oeffentliche Adresse der Seite (fuer den Teilen-Button)
   shareUrl: "https://5hitcake.github.io/IGautomation/studio/",
 };

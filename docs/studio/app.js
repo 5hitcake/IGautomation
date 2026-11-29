@@ -26,6 +26,20 @@
     $("waiver-text").innerHTML = t("waiver", { terms });
     if (lastCheck) showCheck(lastCheck);
     if (orderCode) $("done-text").textContent = t("order_done", { code: orderCode });
+    updateSupport();
+  }
+  // WhatsApp-Support: Nachricht vorausgefuellt, mit Bestellnummer, sobald es eine gibt
+  function updateSupport() {
+    const num = String(CFG.supportWhatsApp || "").replace(/\D/g, "");
+    for (const id of ["support", "support-footer"]) {
+      const a = $(id);
+      if (!a) continue;
+      a.hidden = !num;
+      if (num) {
+        const msg = orderCode ? t("support_msg_order", { code: orderCode }) : t("support_msg");
+        a.href = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+      }
+    }
   }
   $("lang").addEventListener("change", (e) => { lang = e.target.value; store.set("lang", lang); applyLang(); });
 
@@ -368,6 +382,7 @@
       const data = await r.json();
       if (!r.ok || !data.code) throw new Error(data.error || r.status);
       orderCode = data.code;
+      updateSupport();
       $("order").hidden = true;
       $("done").hidden = false;
       $("done-text").textContent = t("order_done", { code: orderCode });
