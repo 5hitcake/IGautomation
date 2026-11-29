@@ -79,3 +79,19 @@ def test_start_queue_comes_first_then_mix():
     now = datetime.now(timezone.utc).isoformat()
     done = {"posts": [{"id": i, "date": now} for i in q]}
     assert sp.pick_motif(cfg, done, random.Random(1), kind="animal")["id"] not in q
+
+
+def test_square_nail_jitter_breaks_regular_grid_but_stays_on_sides():
+    import numpy as np
+    import string_art as sa
+    even, side = sa.frame_nails("square", 360)
+    jit, side2 = sa.frame_nails("square", 360, jitter=0.35)
+    assert (side == side2).all()
+    step = sa.WORK * 0.98 / 90
+    diff = np.abs(even - jit)
+    assert 0 < diff.max() <= 0.35 * step + 1e-6        # nur leicht verschoben
+    assert (np.minimum(diff[:, 0], diff[:, 1]) == 0).all()  # nur entlang der Seite
+    assert (jit == sa.frame_nails("square", 360, jitter=0.35)[0]).all()  # immer gleich
+    c1, _ = sa.frame_nails("circle", 360)
+    c2, _ = sa.frame_nails("circle", 360, jitter=0.35)
+    assert (c1 == c2).all()
