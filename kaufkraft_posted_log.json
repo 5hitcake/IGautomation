@@ -15,7 +15,8 @@
     "zucker",
     "diesel",
     "schnitzel",
-    "kartoffeln"
+    "kartoffeln",
+    "kaffee"
   ],
   "inflation_index": 3,
   "history": [
@@ -113,6 +114,11 @@
       "date": "2026-11-29",
       "kind": "inflation",
       "what": "movers"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "product",
+      "what": "kaffee"
     }
   ]
 }
