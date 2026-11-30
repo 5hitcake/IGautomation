@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261129_2343_0076.mp4",
-  "caption": "Look closely. This person isn't real.\n\nPerson No. 0076 · \"Nikos\", 23\n\nDo they look like someone you know? Tag them below 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #portraitphotography #peopleofinstagram #fakeface #portrait #twinstranger #notreal",
+  "file": "reel_20261130_1113_0077.mp4",
+  "caption": "This face belongs to no one.\n\nPerson No. 0077 · \"Ha-eun\", 20\n\nKnow someone who looks just like them? Tag their real-life doppelgänger 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #aiart #faces #portrait #portraitphotography #digitalhuman #streetportrait",
   "model": "@cf/black-forest-labs/flux-2-klein-9b",
-  "prompt": "Waist-up portrait photo of a strikingly attractive 23-year-old young Southern European man with a shaved head, a handlebar moustache, very heavy freckles and a faint, long-healed scar on the chin, wearing a wool coat and scarf, a slight smirk, in a park in autumn, light rain and moody sky, shot on Kodak Portra 400 film, 35mm, looks exactly 23 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 76,
-  "name": "Nikos",
-  "age": 23,
-  "image": "assets/people_generated/person_20261129_2343_0076.jpg",
+  "prompt": "Close-up headshot photo of a beautiful 20-year-old young Korean woman with a voluminous afro, thick black-rimmed glasses and a faint, long-healed scar on the chin, wearing a bright patterned shirt, a calm neutral expression, looking directly into the camera, in a cozy living room, cool fluorescent light, shot on Leica M6, 35mm, Ilford HP5 black and white film, looks exactly 20 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 77,
+  "name": "Ha-eun",
+  "age": 20,
+  "image": "assets/people_generated/person_20261130_1113_0077.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }
