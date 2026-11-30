@@ -230,11 +230,12 @@ Regeln fuer den Text:
 - "id": 3-40 Zeichen, nur a-z, 0-9 und Unterstrich."""
 
 
-SERIES_EVERY = 4  # etwa jede 4. neue Geschichte als Zweiteiler (mehr Grund zu folgen)
+SERIES_MIN_DAYS = 4  # hoechstens alle 4 Tage ein Zweiteiler -> 1-2 pro Woche und Seite
 SERIES_PROMPT = """
 
-DIESES MAL ALS ZWEITEILER (falls der Artikel genug Stoff fuer 12 Szenen hat):
-Antworte dann in diesem Format (nur JSON):
+ZWEITEILER MOEGLICH: Waehle dieses Format NUR, wenn die Geschichte wirklich NICHT in ein
+45-Sekunden-Reel passt (mehrere Phasen, viele Wendungen, genug belegter Stoff fuer 12 Szenen).
+Passt sie in ein Reel, nimm das normale Format. Zweiteiler-Format (nur JSON):
 {{"suitable": true, "series": true, "reason": "kurz", "id": "kurzer_slug",
  "parts": [
    {{"hook": {{"text": "...", "image": "..."}}, "scenes": [... genau 6 Szenen ...],
@@ -249,10 +250,19 @@ Theorien. Beide Teile folgen allen Regeln oben (Hook, 6 Szenen, 65-95 Woerter, B
 Reicht der Stoff nicht fuer zwei Teile, antworte im normalen Format mit "series": false."""
 
 
-def want_series(stories):
-    """Zweiteiler, wenn unter den letzten SERIES_EVERY-1 Geschichten keiner war."""
-    recent = stories[-(SERIES_EVERY - 1) :]
-    return len(stories) >= SERIES_EVERY - 1 and not any(s.get("series") for s in recent)
+def want_series(stories, today=None):
+    """Zweiteiler anbieten, wenn in den letzten SERIES_MIN_DAYS Tagen keiner geschrieben wurde.
+    Ob die Geschichte wirklich zwei Teile braucht, entscheidet das Modell anhand des Stoffs."""
+    today = today or datetime.now(timezone.utc).date()
+    for s in stories:
+        if s.get("series") and s.get("generated"):
+            try:
+                age = (today - datetime.strptime(s["generated"], "%Y-%m-%d").date()).days
+            except ValueError:
+                continue
+            if age < SERIES_MIN_DAYS:
+                return False
+    return True
 
 
 def split_series(raw):

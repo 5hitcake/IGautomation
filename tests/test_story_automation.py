@@ -322,6 +322,12 @@ def test_write_story_series_gives_two_linked_parts(monkeypatch):
     assert stories[1]["series"] == {"id": "zwei_teile", "part": 2, "of": 2}
 
 
-def test_want_series_every_fourth():
-    assert sw.want_series([{"id": "a"}, {"id": "b"}, {"id": "c"}])
-    assert not sw.want_series([{"id": "a"}, {"id": "b", "series": {"id": "b"}}, {"id": "c"}])
+def test_want_series_at_most_every_four_days():
+    from datetime import date
+
+    today = date(2026, 12, 10)
+    recent = {"id": "x_teil1", "series": {"id": "x", "part": 1, "of": 2}, "generated": "2026-12-08"}
+    old = dict(recent, generated="2026-12-05")
+    assert sw.want_series([{"id": "a"}], today)
+    assert not sw.want_series([recent], today)
+    assert sw.want_series([old], today)
