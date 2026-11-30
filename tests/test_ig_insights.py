@@ -45,3 +45,33 @@ def test_report_shows_week_trend_and_best_hours():
     hist = {"posts": posts, "followers": fol}
     text = "\n".join(ii.account_report("@x", hist, NOW))
     assert "Aufrufe" in text and "9 Follower (+4)" in text and "18–19 Uhr" in text
+
+
+def test_paging_follows_full_next_url():
+    calls = []
+
+    class R:
+        def __init__(self, d):
+            self.d = d
+
+        def json(self):
+            return self.d
+
+    def get(url, params=None, headers=None, timeout=None):
+        calls.append(url)
+        if url.endswith("/me"):
+            return R({"followers_count": 3})
+        if url.endswith("/insights"):
+            return R({"data": [{"name": "views", "values": [{"value": 5}]}]})
+        if "page2" in url:
+            return R({"data": [{"id": "2", "timestamp": "2026-12-20T10:00:00+0000"}]})
+        return R({"data": [{"id": "1", "timestamp": "2026-12-21T10:00:00+0000"}],
+                  "paging": {"next": "https://graph.instagram.com/v25.0/123/media?page2"}})
+
+    class Http:
+        pass
+
+    Http.get = staticmethod(get)
+    posts, followers = ii.collect("t", NOW - timedelta(days=30), Http)
+    assert [p["id"] for p in posts] == ["1", "2"] and followers == 3
+    assert "https://graph.instagram.com/v25.0/123/media?page2" in calls

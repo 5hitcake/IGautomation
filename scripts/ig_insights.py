@@ -52,8 +52,8 @@ ACCOUNTS = [
 
 
 def graph_get(path, token, http=requests, **params):
-    resp = http.get(f"{GRAPH}/{path}", params=params, headers={"Authorization": f"Bearer {token}"},
-                    timeout=30)
+    url = path if path.startswith("https://") else f"{GRAPH}/{path}"  # Blaettern liefert volle URLs
+    resp = http.get(url, params=params, headers={"Authorization": f"Bearer {token}"}, timeout=30)
     data = resp.json()
     if "error" in data:
         raise RuntimeError(f"{data['error'].get('message', '?')} (code {data['error'].get('code')})")
@@ -103,7 +103,7 @@ def collect(token, since, http=requests):
         nxt = data.get("paging", {}).get("next")
         if stop or not nxt:
             break
-        path, params = nxt.replace(f"{GRAPH}/", ""), {}
+        path, params = nxt, {}
     return posts, me.get("followers_count")
 
 
@@ -235,6 +235,7 @@ def main():
     for slug, label, secret in ACCOUNTS:
         token = os.environ.get(secret, "").strip()
         if not token:
+            print(f"{label}: kein Token ({secret}) - uebersprungen")
             continue
         try:
             posts, followers = collect(token, since)
