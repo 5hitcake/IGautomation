@@ -4,6 +4,9 @@ name: Instagram-Wochenbericht (alle Accounts)
 # bester Post, beste Uhrzeiten) und Auswertung des Posting-Zeit-Tests (content/post_times.json).
 # Daten werden in data/insights/ gesammelt. Postet nichts.
 on:
+  push:  # TEMP-TEST
+    branches: [ccr-caec29c9-ehfio9]
+    paths: [".github/workflows/ig_insights.yml"]
   schedule:
     - cron: "41 8 * * 1"  # Montag ~09:41 deutscher Zeit (GitHub startet oft spaeter, egal)
   workflow_dispatch:
