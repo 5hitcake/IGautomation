@@ -109,3 +109,21 @@ def test_poc_slots_reachable_by_cron_in_summer_and_winter():
     # Die Story-Reel-Slots (UTC) duerfen von den neuen Stunden nicht getroffen werden
     for hh, mm, *_ in _story_slots():
         assert f"{hh}:{mm}" not in {f"{h}:{m}" for h, m, _ in slots}
+
+
+def test_post_time_test_slots_reachable_by_cron():
+    """Kandidaten-Uhrzeiten aus content/post_times.json muessen im STORY_CRON liegen (Winter + Sommer)."""
+    import json
+
+    minutes, hours = _story_cron().split()[:2]
+    with open(os.path.join(ROOT, "content", "post_times.json"), encoding="utf-8") as f:
+        times = json.load(f)
+    for acc, cfg in times.items():
+        if acc.startswith("_"):
+            continue
+        for group in cfg.values():
+            for slot in group["candidates"]:
+                h, m = slot.split(":")
+                assert m in minutes.split(",")
+                for offset in (1, 2):  # MEZ / MESZ
+                    assert str(int(h) - offset) in hours.split(","), (acc, slot, offset)
