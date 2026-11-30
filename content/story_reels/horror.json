@@ -1974,6 +1974,46 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Rattenf%C3%A4nger_von_Hameln",
       "generated": "2026-11-30"
+    },
+    {
+      "id": "jack_unterweger",
+      "hook": {
+        "text": "Ein Serienmörder schreibt Romane im Knast.",
+        "image": "prison cell with a typewriter and papers on a desk, dim light"
+      },
+      "scenes": [
+        {
+          "text": "Jack Unterweger wird 1976 wegen Mordes zu lebenslanger Haft verurteilt.",
+          "image": "courtroom with a judge and a defendant, serious atmosphere"
+        },
+        {
+          "text": "In der Haft beginnt er zu schreiben und wird zum „Häfenliterat“.",
+          "image": "prison library with books and a writing desk, soft light"
+        },
+        {
+          "text": "1990 wird er auf Bewährung freigelassen und beginnt eine Mordserie.",
+          "image": "city street at night with a dark figure, ominous lighting"
+        },
+        {
+          "text": "Elf Prostituierte werden getötet, alle auf die gleiche Weise.",
+          "image": "police crime scene with a body, forensic investigators"
+        },
+        {
+          "text": "Unterweger wird verhaftet und bestritt die Taten bis zuletzt.",
+          "image": "police interrogation room with a suspect, intense atmosphere"
+        },
+        {
+          "text": "Er wird wegen neunfachen Mordes verurteilt und begeht Suizid.",
+          "image": "prison cell with a noose, dark and somber"
+        }
+      ],
+      "question": "War er schuldig?",
+      "tags": [
+        "#jackunterweger",
+        "#serienmoerder"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Jack_Unterweger",
+      "generated": "2026-11-30"
     }
   ]
 }
