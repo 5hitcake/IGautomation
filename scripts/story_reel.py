@@ -161,12 +161,38 @@ def pick_story(stories, account_state, rng=random, story_id=None):
                 return s
         raise SystemExit(f"Story '{story_id}' nicht gefunden")
     posted = account_state.get("posted", [])
-    blocked = set(posted) | set(account_state.get("skipped", []))
-    unused = [s for s in stories if s["id"] not in blocked]
+    unused = available_stories(stories, account_state)
     if unused:
         return unused[0]
     order = {sid: i for i, sid in enumerate(posted)}
-    return min(stories, key=lambda s: order.get(s["id"], -1))
+    singles = [s for s in stories if not s.get("series")] or stories
+    return min(singles, key=lambda s: order.get(s["id"], -1))
+
+
+def series_part_ids(story):
+    """IDs aller Teile einer Mehrteiler-Geschichte in Reihenfolge (z.B. x_teil1, x_teil2)."""
+    series = story.get("series") or {}
+    return [f"{series['id']}_teil{i}" for i in range(1, int(series.get("of", 0)) + 1)] if series else []
+
+
+def available_stories(stories, account_state):
+    """Ungenutzte Geschichten in Dateireihenfolge. Teil 2 eines Mehrteilers ist erst dran, wenn
+    Teil 1 gepostet ist - wurde Teil 1 verworfen, faellt der ganze Mehrteiler weg."""
+    posted = set(account_state.get("posted", []))
+    blocked = posted | set(account_state.get("skipped", []))
+    result = []
+    for s in stories:
+        if s["id"] in blocked:
+            continue
+        part = (s.get("series") or {}).get("part", 1)
+        if part > 1:
+            earlier = series_part_ids(s)[: part - 1]
+            if any(e not in posted for e in earlier):
+                if any(e in blocked - posted for e in earlier):
+                    continue  # vorheriger Teil verworfen -> diesen Teil nie posten
+                continue  # vorheriger Teil noch nicht gepostet -> spaeter
+        result.append(s)
+    return result
 
 
 def strip_marks(text):
@@ -185,6 +211,11 @@ def tidy_story(story):
         part["text"] = text
         part["image"] = re.sub(r"\s+", " ", str(part.get("image", "")).replace("*", "")).strip()
     story["tags"] = [t if t.startswith("#") else f"#{t}" for t in story.get("tags", [])][:3]
+    cliff = re.sub(r"\s+", " ", str(story.get("cliffhanger", "")).replace("*", "")).strip()
+    if cliff:
+        story["cliffhanger"] = cliff if cliff[-1] in ".!?…" else cliff + "."
+    else:
+        story.pop("cliffhanger", None)
     question = re.sub(r"\s+", " ", str(story.get("question", "")).replace("*", "")).strip()
     if question:
         story["question"] = question if question.endswith("?") else question.rstrip(".!") + "?"
@@ -220,6 +251,16 @@ def validate_story(story):
         question = story.get("question")
         if question is not None and (not str(question).endswith("?") or len(str(question).split()) > 12):
             problems.append("question: kurze Frage mit ? am Ende (max. 12 Woerter)")
+        cliff = story.get("cliffhanger")
+        if cliff is not None and not 3 <= len(str(cliff).split()) <= 22:
+            problems.append("cliffhanger: ein spannender Satz mit 3-22 Woertern")
+        series = story.get("series")
+        if series is not None and not (
+            isinstance(series, dict)
+            and series.get("id")
+            and 1 <= int(series.get("part", 0)) <= int(series.get("of", 0))
+        ):
+            problems.append("series: braucht id, part und of")
         images = [hook.get("image", "")] + [sc.get("image", "") for sc in scenes]
         for img in images:
             if "*" in img:
@@ -241,15 +282,39 @@ def validate_story(story):
 
 
 def unused_count(stories, account_state):
-    used = set(account_state.get("posted", [])) | set(account_state.get("skipped", []))
-    return sum(1 for s in stories if s["id"] not in used)
+    posted = set(account_state.get("posted", []))
+    skipped = set(account_state.get("skipped", []))
+    count = 0
+    for s in stories:
+        if s["id"] in posted | skipped:
+            continue
+        part = (s.get("series") or {}).get("part", 1)
+        if part > 1 and any(e in skipped for e in series_part_ids(s)[: part - 1]):
+            continue  # Teil 1 verworfen -> dieser Teil kommt nie
+        count += 1
+    return count
+
+
+def series_info(story):
+    """(teil, von) bei Mehrteilern, sonst (0, 0)."""
+    series = story.get("series") or {}
+    return int(series.get("part", 0)), int(series.get("of", 0))
+
+
+def is_cliffhanger_part(story):
+    part, total = series_info(story)
+    return 0 < part < total
 
 
 def comment_cta(account_cfg, story, rng=random):
     """Konkrete Entweder-oder-Frage zur Geschichte bringt mehr Kommentare als ein allgemeiner Aufruf."""
+    part, _ = series_info(story)
+    if is_cliffhanger_part(story):
+        return f"👉 Teil {part + 1} folgt – folge {account_cfg['handle']}, damit du ihn nicht verpasst!"
+    prefix = f"Teil {part - 1} findest du im Profil. " if part > 1 else ""
     if story.get("question"):
-        return f"{story['question']} Schreib's in die Kommentare 👇"
-    return rng.choice(account_cfg["caption_cta"])
+        return f"{prefix}{story['question']} Schreib's in die Kommentare 👇"
+    return prefix + rng.choice(account_cfg["caption_cta"])
 
 
 def build_caption(account_cfg, story, rng=random):
@@ -259,7 +324,8 @@ def build_caption(account_cfg, story, rng=random):
         f"{strip_marks(story['hook']['text'])}\n\n"
         f"{teaser} …\n\n"
         f"{comment_cta(account_cfg, story, rng)}\n"
-        f"Folge {account_cfg['handle']} für mehr.\n\n"
+        + ("" if is_cliffhanger_part(story) else f"Folge {account_cfg['handle']} für mehr.\n")
+        + "\n"
         + (f"{account_cfg['support_line']}\n\n" if account_cfg.get("support_line") else "")
         + f"{' '.join(tags)}"
     )
@@ -289,13 +355,21 @@ def image_prompts(story):
 
 def build_segments(account_cfg, story, rng=random):
     """Hook (Bild 0) -> eine Szene pro Bild -> Folge-Aufruf (zurueck zu Bild 0 = Loop)."""
-    kicker = story.get("kicker") or rng.choice(account_cfg["kickers"])
+    part, total = series_info(story)
+    kicker = story.get("kicker") or (f"Teil {part}" if part else rng.choice(account_cfg["kickers"]))
     segs = [{"kind": "hook", "text": story["hook"]["text"], "kicker": kicker, "image": 0}]
     for i, scene in enumerate(story["scenes"]):
         segs.append({"kind": "scene", "text": scene["text"], "image": i + 1})
     cta_lines = [line.format(handle=account_cfg["handle"]) for line in account_cfg["cta"]]
     speech = account_cfg.get("cta_voice", "")
-    if story.get("question"):
+    if is_cliffhanger_part(story):
+        # Aufhaenger: offene Frage/Wendung, dann "Teil 2 folgt" - der Grund zu folgen.
+        cta_lines = [f"Teil {part + 1} folgt", f"Folge {account_cfg['handle']}"]
+        speech = (
+            f"{strip_marks(story.get('cliffhanger', ''))} Teil {part + 1} kommt als Nächstes. "
+            "Folge uns, damit du ihn nicht verpasst."
+        ).strip()
+    elif story.get("question"):
         speech = f"{strip_marks(story['question'])} Schreib es in die Kommentare. {speech}".strip()
     segs.append({"kind": "cta", "text": "\n".join(cta_lines), "image": 0, "speech": speech})
     for seg in segs:
