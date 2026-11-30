@@ -10,3 +10,18 @@ assets/people_generated/*.mp4
 # Story-Reels: Videos liegen auf den Branches story-media-*, Bilder sind nur Cache
 assets/story_reels/*/*.mp4
 assets/story_reels/*/img_*.jpg
+
+# Kaufkraft-Reels: Videos liegen auf dem Branch kaufkraft-media
+assets/kaufkraft_generated/*.mp4
+
+# Power of Christ: gebaute Reels liegen auf den Branches poc-media-*
+poc/out/
+poc/output/
+
+# Fadenbild-Reels: Videos liegen auf dem Medien-Branch
+assets/string_art/out/*
+!assets/string_art/out/next_post.json
+selfie_test/
+
+# Story-Teaser-Daten entstehen nur im Lauf
+assets/story_reels/*/next_story.json

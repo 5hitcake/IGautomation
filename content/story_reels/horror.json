@@ -27,11 +27,12 @@
       "Folge {handle}",
       "für mehr wahre Geschichten"
     ],
+    "support_line": "👻 Dir gefallen die Geschichten? Unterstütze die Seite – Link in der Bio",
     "caption_cta": [
-      "Hättest du dich getraut? Schreib's in die Kommentare 👇",
-      "Kanntest du diesen Fall? 👇",
-      "Schick das jemandem, der nachts nicht schlafen soll 🕯️",
-      "Was glaubst du, was wirklich passiert ist? 👇"
+      "Erklärbar oder unheimlich? Schreib's in die Kommentare 👇",
+      "Hättest du dich getraut – ja oder nein? 👇",
+      "Zufall oder Fluch? Was glaubst du? 👇",
+      "Kanntest du diesen Fall – ja oder nein? 👇"
     ],
     "image_style": "dark realistic oil painting, cinematic digital painting, dramatic chiaroscuro lighting, eerie unsettling atmosphere, muted desaturated colors, painterly texture, highly detailed, vertical composition, no gore, no text, no letters, no signature, no watermark",
     "hashtags": [
@@ -121,7 +122,7 @@
       "Heilanstalt verlassen",
       "rätselhafter Todesfall"
     ],
-    "writer_example": "hinterkaifeck",
+    "writer_example": "phantom_heilbronn",
     "wiki_seeds_en": [
       "en:Mary Reeser",
       "en:Hexham Heads",
@@ -160,7 +161,8 @@
       "#truecrime",
       "#wahregeschichte",
       "#fürdich"
-    ]
+    ],
+    "key": "horror"
   },
   "stories": [
     {
@@ -982,15 +984,11 @@
       },
       "scenes": [
         {
-          "text": "Palermo, Sizilien, 1920. Die zweijährige Rosalia Lombardo stirbt an einer Lungenentzündung.",
+          "text": "Palermo, 1920. Die zweijährige Rosalia Lombardo stirbt an einer Lungenentzündung.",
           "image": "old Sicilian city at dusk with church domes, melancholic"
         },
         {
-          "text": "Ihr Vater kann den Verlust nicht ertragen. Er bittet einen berühmten Einbalsamierer um Hilfe.",
-          "image": "grieving father in 1920s clothes in a dim room with candles"
-        },
-        {
-          "text": "Das Ergebnis ist so perfekt, dass Rosalia aussieht, als würde sie *nur schlafen*.",
+          "text": "Ihr Vater bittet einen berühmten Einbalsamierer um Hilfe. Sie sieht aus, als würde sie *nur schlafen*.",
           "image": "small glass coffin in a dim crypt with soft light from a high window, no face visible"
         },
         {
@@ -998,15 +996,11 @@
           "image": "catacomb hall with many mummified figures in old clothes along stone walls, candlelight"
         },
         {
-          "text": "Besucher berichten etwas Unheimliches: Im Laufe des Tages scheinen sich ihre *Augen zu öffnen*.",
+          "text": "Besucher berichten: Im Laufe des Tages scheinen sich ihre *Augen zu öffnen*.",
           "image": "shaft of light moving across a crypt floor, dust in the air"
         },
         {
-          "text": "Videos davon gehen um die Welt. Ist das Kind gar nicht ganz tot?",
-          "image": "eerie candle-lit crypt with shadows on the wall"
-        },
-        {
-          "text": "Die Erklärung: Licht aus den Fenstern fällt im Tagesverlauf anders. Ihre Augen waren *nie ganz geschlossen*.",
+          "text": "Die Erklärung: Das Licht fällt anders. Ihre Augen waren *nie ganz geschlossen*.",
           "image": "old crypt window with sunlight streaming through, dramatic"
         },
         {
@@ -1017,7 +1011,8 @@
       "tags": [
         "#palermo",
         "#katakomben"
-      ]
+      ],
+      "question": "Hättest du dich in die Gruft getraut?"
     },
     {
       "id": "phantom_heilbronn",
@@ -1027,42 +1022,998 @@
       },
       "scenes": [
         {
-          "text": "1993. An einem Tatort in Deutschland wird die DNA einer unbekannten Frau gesichert.",
+          "text": "1993. An einem Tatort wird die DNA einer unbekannten Frau gesichert.",
           "image": "forensic investigator collecting evidence at night, flashlight"
         },
         {
-          "text": "In den folgenden Jahren taucht dieselbe DNA immer wieder auf. In Deutschland, Österreich und Frankreich.",
+          "text": "Dieselbe DNA taucht immer wieder auf. Rund 40 Tatorte in drei Ländern.",
           "image": "map of central europe with red pins and strings on a wall, police office"
-        },
-        {
-          "text": "Einbrüche. Diebstähle. Sogar Morde. Rund 40 Tatorte.",
-          "image": "dark parking lot at night with a lonely police car, blue tone"
         },
         {
           "text": "2007 wird in Heilbronn eine Polizistin erschossen. Wieder: *dieselbe DNA*.",
           "image": "rainy german town square at night with police tape"
         },
         {
-          "text": "Die Presse nennt die Täterin „Das Phantom von Heilbronn“. Eine Belohnung von 300.000 Euro wird ausgesetzt.",
+          "text": "Die Presse nennt sie „Das Phantom von Heilbronn“. 300.000 Euro Belohnung.",
           "image": "newspaper headlines on a table about a mysterious phantom, dramatic light"
         },
         {
-          "text": "Doch etwas passt nicht. Die DNA taucht an Orten auf, die nichts miteinander zu tun haben.",
-          "image": "detective staring at a wall of evidence in a dark office"
-        },
-        {
-          "text": "2009 die Auflösung: Die DNA stammte von einer Arbeiterin – in der Fabrik, die die *Wattestäbchen verpackte*.",
+          "text": "2009 die Auflösung: Die DNA stammte von einer Arbeiterin, die *Wattestäbchen verpackte*.",
           "image": "forensic lab with sterile cotton swabs in plastic packaging, cold light"
         },
         {
-          "text": "Das Phantom von Heilbronn hat es nie gegeben. Der Mord an der Polizistin wurde später der Terrorgruppe NSU zugeordnet.",
+          "text": "Das Phantom gab es nie. Der Mord wurde später der Terrorgruppe NSU zugeordnet.",
           "image": "empty police evidence room with boxes, cold light"
         }
       ],
       "tags": [
         "#phantomvonheilbronn",
         "#kriminalfall"
-      ]
+      ],
+      "question": "Hättest du der DNA geglaubt?"
+    },
+    {
+      "id": "mary_reeser",
+      "hook": {
+        "text": "Eine Frau verbrennt fast vollständig, nur ihr linker Fuß bleibt *teilweise erhalten*.",
+        "image": "charred remains of a chair in a room with a cement floor, dim light, single window"
+      },
+      "scenes": [
+        {
+          "text": "St. Petersburg, Florida, 2. Juli 1951. Die Vermieterin findet die Tür zu Mary Reesers Apartment warm vor.",
+          "image": "woman trying the doorknob of an apartment door, looking concerned, warm sunlight"
+        },
+        {
+          "text": "Die Polizei findet ihre Überreste, größtenteils Asche, in den Resten eines Stuhls.",
+          "image": "police officers examining the remains of a chair in a room, dark and smoky atmosphere"
+        },
+        {
+          "text": "Übrig bleiben nur ihr linker Fuß, ihr Rückgrat und ihr *geschmolzener Schädel*.",
+          "image": "close-up of a shrunken skull among ashes, dark background, single spotlight"
+        },
+        {
+          "text": "Die Polizei bittet das FBI um Hilfe.",
+          "image": "police chief holding a box of evidence, talking to an FBI agent, serious expressions"
+        },
+        {
+          "text": "Das FBI erklärt den Tod durch den *Wick-Effekt*, ausgelöst durch eine Zigarette. Sie nahm oft *Schlaftabletten*.",
+          "image": "FBI agent examining a burnt cigarette, magnifying glass, dim light"
+        },
+        {
+          "text": "Der Fall Mary Reeser bleibt ein *ungewöhnlicher Tod*, der bis heute Fragen aufwirft.",
+          "image": "old newspaper headlines about the case, dim library atmosphere, single reading lamp"
+        }
+      ],
+      "tags": [
+        "#MaryReeser",
+        "#SpontaneSelbstentzündung"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Death_of_Mary_Reeser",
+      "generated": "2026-11-18",
+      "question": "Erklärbar oder unheimlich?"
+    },
+    {
+      "id": "zodiac_killer",
+      "hook": {
+        "text": "Ein Serienmörder schlägt in der San Francisco Bay Area zu.",
+        "image": "dark and foggy night in a san francisco bay area street with a lone car parked"
+      },
+      "scenes": [
+        {
+          "text": "1968/1969: Mindestens 5 Menschen ermordet, 2 weitere schwer verletzt.",
+          "image": "police crime scene tape at night with flashing lights"
+        },
+        {
+          "text": "Der Täter schickt bizarre Briefe an Lokalzeitungen, einige mit Symbolen verschlüsselt.",
+          "image": "newspaper clippings with cryptic symbols on a desk"
+        },
+        {
+          "text": "Die Opfer sind meist junge Paare, die an einsamen Plätzen angegriffen werden.",
+          "image": "abandoned lake herman road at night with a lone car parked"
+        },
+        {
+          "text": "Der Täter prahlt per Telefon und in Briefen mit den Morden, gibt sich als Zodiac-Killer aus.",
+          "image": "old telephone with a cryptic message on a piece of paper"
+        },
+        {
+          "text": "Die Identität des Mannes bleibt bis heute unklar, trotz vieler Ermittlungen.",
+          "image": "police detectives studying a map of the san francisco bay area"
+        },
+        {
+          "text": "Der Zodiac-Killer behauptet, 37 Morde begangen zu haben, aber nur 7 sind bestätigt.",
+          "image": "a mysterious figure in the shadows with a question mark"
+        }
+      ],
+      "question": "War es ein Serienmörder oder ein Verrückter?",
+      "tags": [
+        "#zodiac_killer",
+        "#serienmörder"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Zodiac-Killer",
+      "generated": "2026-11-19"
+    },
+    {
+      "id": "hexham_heads",
+      "hook": {
+        "text": "Zwei Jungen finden 1971 zwei kleine Steinköpfe in ihrem Garten.",
+        "image": "two boys digging in a garden with a small stone head in the foreground, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Die Köpfe sind etwa 6 cm hoch und werden mit paranormalen Phänomenen in Verbindung gebracht.",
+          "image": "close-up of the two stone heads on a table, dim light"
+        },
+        {
+          "text": "Die Familie Robson berichtet von seltsamen Vorfällen: Die Köpfe bewegen sich allein.",
+          "image": "a family room with furniture moved around, as if something had happened, daytime"
+        },
+        {
+          "text": "Eine Nachbarin, Nelly Dodd, sieht eine halb-menschliche, halb-ziegenähnliche Figur.",
+          "image": "a woman looking out of a window, seeing a strange figure in the distance, night"
+        },
+        {
+          "text": "Die Köpfe werden an Expertin Anne Ross gegeben, die über *keltische Artefakte* forscht.",
+          "image": "a woman, Anne Ross, studying the stone heads in her home, bookshelves in the background"
+        },
+        {
+          "text": "Ross berichtet von weiteren ungewöhnlichen Ereignissen: Ein *Wolfsmensch* wird gesehen.",
+          "image": "a dark corridor with a staircase, a shadowy figure in the background, night"
+        },
+        {
+          "text": "Die Köpfe verschwinden später und ihr Verbleib ist *unbekannt*.",
+          "image": "an empty room with a few boxes, a sense of abandonment, daytime"
+        }
+      ],
+      "question": "Glaubst du an übernatürliche Kräfte?",
+      "tags": [
+        "#HexhamHeads",
+        "#ParanormalePhänomene"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Hexham_Heads",
+      "generated": "2026-11-19"
+    },
+    {
+      "id": "axeman_of_new_orleans",
+      "hook": {
+        "text": "Nachts schlug ein Axtmann in New Orleans zu.",
+        "image": "dark alley in new orleans with a faint axe silhouette"
+      },
+      "scenes": [
+        {
+          "text": "Zwischen 1911 und 1919 wurden 6 Menschen mit einer Axt ermordet.",
+          "image": "police investigation at a crime scene in new orleans"
+        },
+        {
+          "text": "Die Opfer wurden in ihren Betten erschlagen, keine Gegenstände wurden geraubt.",
+          "image": "crime scene with a broken door and an axe on the floor"
+        },
+        {
+          "text": "Die erste Theorie: *Mafia* im Zusammenhang mit Schutzgelderpressung.",
+          "image": "newspaper headlines about mafia and extortion in new orleans"
+        },
+        {
+          "text": "Doch die Opfer waren nicht nur italienische Lebensmittelhändler.",
+          "image": "map of new orleans with various locations marked"
+        },
+        {
+          "text": "Eine Zeugin glaubte, den Täter *Joseph Mumfre* erkannt zu haben.",
+          "image": "police wanted poster with a man's face and a caption"
+        },
+        {
+          "text": "Der Fall bleibt ungelöst, die Legende des Axtmanns lebt weiter.",
+          "image": "new orleans jazz club with a mysterious figure in the background"
+        }
+      ],
+      "question": "Mord oder Wahnsinn?",
+      "tags": [
+        "#AxtmannVonNewOrleans",
+        "#Serienmordfall"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Axeman_of_New_Orleans",
+      "generated": "2026-11-20"
+    },
+    {
+      "id": "lizzie_borden",
+      "hook": {
+        "text": "Ein Vater und eine Stiefmutter werden mit einer *Axt* ermordet.",
+        "image": "old house with a dark atmosphere and a hatchet on the floor"
+      },
+      "scenes": [
+        {
+          "text": "Lizzie Borden, 32, lebt mit ihrer Familie in Fall River, Massachusetts.",
+          "image": "old american house with a family standing outside, sunny day"
+        },
+        {
+          "text": "Ihr Vater, Andrew, ist ein reicher Mann, aber bekannt für seine *Geiz*.",
+          "image": "old man with a stern face, counting money in a dark room"
+        },
+        {
+          "text": "Lizzie und ihre Schwester Emma haben eine angespannte Beziehung zu ihrer Stiefmutter.",
+          "image": "two women with a tense atmosphere, standing in a old kitchen"
+        },
+        {
+          "text": "Am 4. August 1892 werden Andrew und seine Frau Abby brutal ermordet.",
+          "image": "police officers standing outside the old house, with a dark and ominous atmosphere"
+        },
+        {
+          "text": "Lizzie wird verdächtigt, aber ihre Alibis sind *widersprüchlich*.",
+          "image": "woman with a calm face, but with a hint of nervousness, being questioned by police"
+        },
+        {
+          "text": "Die Polizei findet zwei *Äxte* im Keller, aber Lizzie wird freigesprochen.",
+          "image": "police officers searching the basement, with two axes on the floor, and a sense of uncertainty"
+        }
+      ],
+      "question": "Mord oder Unfall?",
+      "tags": [
+        "#LizzieBorden",
+        "#Kriminalfall"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Lizzie_Borden",
+      "generated": "2026-11-20"
+    },
+    {
+      "id": "h_h_holmes",
+      "hook": {
+        "text": "Ein Arzt in Chicago, mit einem *geheimen* Hotel.",
+        "image": "old chicago hotel at night with gas lamps and fog"
+      },
+      "scenes": [
+        {
+          "text": "Henry Howard Holmes, geboren 1861 in New Hampshire, studierte Medizin.",
+          "image": "old university building with students and professors, 19th century"
+        },
+        {
+          "text": "Er änderte seinen Namen und beging ab 1891 eine Reihe von Morden.",
+          "image": "dark alley in chicago at night, 19th century, with a figure in the shadows"
+        },
+        {
+          "text": "Sein Hotel in Chicago hatte *befeuerte Räume* und *Säurebäder*.",
+          "image": "old hotel room with strange devices and a fireplace, 19th century"
+        },
+        {
+          "text": "Holmes wurde 1894 verhaftet und gestand 27 Morde.",
+          "image": "old police station with officers and a prisoner, 19th century"
+        },
+        {
+          "text": "Viele der angeblich von ihm ermordeten Personen waren jedoch noch am Leben.",
+          "image": "newspaper headlines about the case, 19th century, with a question mark"
+        },
+        {
+          "text": "Holmes wurde 1896 gehängt, sein Tod erfolgte durch Ersticken.",
+          "image": "old prison cell with a noose, 19th century, with a dark atmosphere"
+        }
+      ],
+      "question": "War er ein Teufel?",
+      "tags": [
+        "#hhholmes",
+        "#serienmoerder"
+      ],
+      "source": "https://de.wikipedia.org/wiki/H._H._Holmes",
+      "generated": "2026-11-21"
+    },
+    {
+      "id": "mad_trapper",
+      "hook": {
+        "text": "Ein einsamer Trapper lebt in der Arktis, doch seine Vergangenheit ist ein Rätsel.",
+        "image": "isolated cabin in the arctic wilderness with snow and northern lights"
+      },
+      "scenes": [
+        {
+          "text": "Albert Johnson, auch bekannt als der verrückte Trapper, lebt in einer kleinen Hütte am Rat River.",
+          "image": "small cabin on the riverbank with smoke coming out of the chimney"
+        },
+        {
+          "text": "Er wird verdächtigt, Fallen zu stören, und die Polizei kommt, um mit ihm zu sprechen.",
+          "image": "royal canadian mounted police officers approaching the cabin in the snow"
+        },
+        {
+          "text": "Johnson weigert sich, mit den Beamten zu sprechen, und ein Schusswechsel bricht aus.",
+          "image": "gunfire and smoke coming from the cabin, police officers taking cover"
+        },
+        {
+          "text": "Die Polizei startet eine groß angelegte Suche nach Johnson, der in die Wildnis flieht.",
+          "image": "police officers and dogs searching the arctic wilderness, snow and trees"
+        },
+        {
+          "text": "Johnson hinterlässt keine Spuren, doch ein Flugzeug entdeckt seine Fußabdrücke auf dem gefrorenen Fluss.",
+          "image": "ski equipped plane flying over the frozen river, footprints in the snow"
+        },
+        {
+          "text": "Johnson wird schließlich gestellt und getötet, doch seine wahre Identität bleibt ein Geheimnis.",
+          "image": "police officers surrounding johnson, snow and trees, dramatic lighting"
+        }
+      ],
+      "question": "Wer war der Mad Trapper?",
+      "tags": [
+        "#madtrapper",
+        "#kanadischekriminalgeschichte"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Albert_Johnson_(criminal)",
+      "generated": "2026-11-21"
+    },
+    {
+      "id": "lord_lucan",
+      "hook": {
+        "text": "Ein britischer Adeliger verschwindet nach einem Mord.",
+        "image": "foggy london street at night with a big house in the background"
+      },
+      "scenes": [
+        {
+          "text": "Lord Lucan war ein bekannter Gambler und lebte in Luxus.",
+          "image": "luxurious interior of a london house with expensive furniture"
+        },
+        {
+          "text": "1974: Die Kinderfrau Sandra Rivett wird ermordet.",
+          "image": "police crime scene at night in a london street with blue lights"
+        },
+        {
+          "text": "Lucans Frau Veronica überlebt einen Angriff und beschuldigt ihren Mann.",
+          "image": "woman with injuries in a hospital bed, worried expression"
+        },
+        {
+          "text": "Lucan verschwindet und hinterlässt einen Brief, in dem er seine Unschuld beteuert.",
+          "image": "abandoned car on a cliff with a suitcase and a letter on the seat"
+        },
+        {
+          "text": "Die Polizei findet keine Spur von Lucan, trotz einer groß angelegten Suche.",
+          "image": "police searching a forest with dogs and flashlights"
+        },
+        {
+          "text": "1999: Lucan wird für tot erklärt, aber sein Schicksal bleibt ein Rätsel.",
+          "image": "old newspaper headlines on a table about lord lucan's disappearance, dramatic light"
+        }
+      ],
+      "question": "Hat Lucan die Tat begangen?",
+      "tags": [
+        "#LordLucan",
+        "#Kriminalfall"
+      ],
+      "source": "https://en.wikipedia.org/wiki/John_Bingham,_7th_Earl_of_Lucan",
+      "generated": "2026-11-22"
+    },
+    {
+      "id": "karl_denke",
+      "hook": {
+        "text": "Ein Nachbar half einem Landstreicher, doch der Gastgeber hatte *menschliches Fleisch* im Angebot.",
+        "image": "a small, dimly lit room with a table and a plate of food, a guest and a host in the background"
+      },
+      "scenes": [
+        {
+          "text": "Karl Denke, auch „Papa Denke“ genannt, lebte in Münsterberg und galt als hilfsbereit und eigenartig.",
+          "image": "a small town street with old buildings, a few people walking in the distance"
+        },
+        {
+          "text": "Denke tötete mindestens 30 Menschen, meist Landstreicher, und notierte jeden Mord auf loser Zettel.",
+          "image": "a desk with a notebook and a pen, a few loose papers scattered around"
+        },
+        {
+          "text": "Seine Opfer wurden *verarbeitet und gegessen*, einige Teile sogar als Speise angeboten.",
+          "image": "a dark and eerie kitchen with a large pot on the stove, a few utensils on the counter"
+        },
+        {
+          "text": "Die Polizei fand in Denkes Wohnung menschliche Überreste, darunter über 420 Zähne und 480 Knochen.",
+          "image": "a police officer in a room with a large collection of evidence, including bones and teeth"
+        },
+        {
+          "text": "Denke hatte auch *Hosenträger und Schnürsenkel aus Menschenhaut* hergestellt.",
+          "image": "a close-up of a pair of suspenders and shoelaces made from human skin, a few tools and materials in the background"
+        },
+        {
+          "text": "Das Tatmotiv Denkes bleibt unbekannt, er nahm sich vor seiner Verurteilung das Leben.",
+          "image": "a small, dimly lit cell with a single bed and a few personal belongings, a few bars on the window"
+        }
+      ],
+      "question": "War Denke ein Monster oder ein kranker Mensch?",
+      "tags": [
+        "#KarlDenke",
+        "#Serienmörder",
+        "#Kannibale"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Karl_Denke",
+      "generated": "2026-11-22"
+    },
+    {
+      "id": "overtoun_bruecke",
+      "hook": {
+        "text": "Ein Hund springt von einer Brücke. Warum?",
+        "image": "dog standing on a bridge with a steep drop, overcast sky"
+      },
+      "scenes": [
+        {
+          "text": "Die Overtoun-Brücke in Schottland ist seit den 1950ern für unheimliche Vorfälle bekannt.",
+          "image": "overtoun bridge in scotland with a dark and ominous atmosphere"
+        },
+        {
+          "text": "Über 300 Hunde sind von der Brücke gesprungen, mindestens 50 sind dabei ums Leben gekommen.",
+          "image": "map of the area with a red pin marking the bridge, somber lighting"
+        },
+        {
+          "text": "Einige glauben, der *Geruch von Mardern* und anderen Tieren lockt die Hunde zur Brücke.",
+          "image": "close-up of a mink in its natural habitat, forest floor"
+        },
+        {
+          "text": "Andere denken, die Brücke besitzt eine *paranormale* Qualität, die Tiere beeinflusst.",
+          "image": "overtoun bridge at dusk with a misty atmosphere, trees in the background"
+        },
+        {
+          "text": "Einige Bewohner des nahegelegenen Hauses berichten von *agitierten Hunden*, die von der Brücke springen.",
+          "image": "overtoun house with a view of the bridge in the distance, cloudy sky"
+        },
+        {
+          "text": "Die genaue Ursache für das unheimliche Verhalten der Hunde bleibt *unbekannt*.",
+          "image": "a dog standing on the bridge, looking down, with a puzzled expression"
+        }
+      ],
+      "question": "Springen Hunde aus Verwirrung?",
+      "tags": [
+        "#overtounbruecke",
+        "#hundesuizidbruecke"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Overtoun_Bridge",
+      "generated": "2026-11-23"
+    },
+    {
+      "id": "insula_de_las_munecas",
+      "hook": {
+        "text": "Ein Mann hängt Puppen in Bäumen auf, um *böse Geister* zu vertreiben.",
+        "image": "a small island with trees and colorful dolls hanging from branches, sunset"
+      },
+      "scenes": [
+        {
+          "text": "Die Insel der Puppen liegt in den Kanälen von Xochimilco, südlich von Mexico City.",
+          "image": "canals of Xochimilco with gondola-like boats and lush greenery, daytime"
+        },
+        {
+          "text": "Don Julián Santana Barrera sammelte ab den 1950er Jahren Puppen und hängte sie auf der Insel auf.",
+          "image": "a man hanging dolls from trees, with a few dolls already hanging, cloudy sky"
+        },
+        {
+          "text": "Nach Barreras Tod 2001 öffnete seine Familie die Insel für Touristen und baute ein kleines Museum.",
+          "image": "a small museum with newspaper articles and dolls on display, indoor lighting"
+        },
+        {
+          "text": "Einige Besucher berichten, dass die Puppen ihre Köpfe und Arme bewegen und flüstern.",
+          "image": "a visitor looking at a doll with a seemingly moving head, dim lighting"
+        },
+        {
+          "text": "Manche glauben, dass die Insel von dem Geist eines Mädchens heimgesucht wird, das ertrunken ist.",
+          "image": "a canal with a few dolls floating on the water, misty atmosphere"
+        },
+        {
+          "text": "Barrera starb 2001 unter mysteriösen Umständen im selben Kanal, in dem das Mädchen ertrunken sein soll.",
+          "image": "a canal with a few boats and a sense of eeriness, sunset"
+        }
+      ],
+      "question": "Glaubst du an die Legende?",
+      "tags": [
+        "#InselDerPuppen",
+        "#Geisterinsel"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Island_of_the_Dolls",
+      "generated": "2026-11-24"
+    },
+    {
+      "id": "spuk_von_rosenheim",
+      "hook": {
+        "text": "In einer Anwaltskanzlei gingen plötzlich die Lichter aus.",
+        "image": "law office with flickering fluorescent lights and concerned employees"
+      },
+      "scenes": [
+        {
+          "text": "1967 in Rosenheim: Leuchtstoffröhren drehen sich um 90 Grad.",
+          "image": "close-up of a fluorescent light tube being twisted"
+        },
+        {
+          "text": "Lauter Knallgeräusche, Sicherungsautomaten lösen aus, Telefon wählt selbstständig.",
+          "image": "electrical panel with flashing warning lights and sparks"
+        },
+        {
+          "text": "40 Zeugen berichten von seltsamen Erscheinungen, wie *pendelnden* Lampen.",
+          "image": "group of people in a law office looking concerned and frightened"
+        },
+        {
+          "text": "Die Phänomene treten nur auf, wenn Annemarie S. anwesend ist.",
+          "image": "young woman sitting at a desk with a puzzled expression"
+        },
+        {
+          "text": "Kritiker entlarven den Spuk als Schwindel mit Nylonfäden und *Tricks*.",
+          "image": "close-up of a nylon thread attached to a lamp with a skeptical investigator in the background"
+        },
+        {
+          "text": "Der Fall bleibt umstritten, die Wahrheit bleibt unklar.",
+          "image": "law office with question marks and a magnifying glass"
+        }
+      ],
+      "question": "War es Spuk oder Schwindel?",
+      "tags": [
+        "#SpukVonRosenheim",
+        "#Parapsychologie"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Spuk_von_Rosenheim",
+      "generated": "2026-11-25"
+    },
+    {
+      "id": "bridgewater_triangle",
+      "hook": {
+        "text": "Ein 520 km² großes Gebiet, in dem *UFOs* und *Poltergeister* gesichtet wurden.",
+        "image": "dark forest with strange lights in the sky, misty atmosphere"
+      },
+      "scenes": [
+        {
+          "text": "Das Bridgewater Triangle liegt im Südosten von Massachusetts.",
+          "image": "map of southeastern massachusetts with a triangle marked, daytime"
+        },
+        {
+          "text": "Das Freetown-Fall River State Forest ist ein Hotspot für *paranormale Aktivitäten*.",
+          "image": "forest with a rocky outcrop, eerie lighting, fog"
+        },
+        {
+          "text": "Berichte über Bigfoot und Geister häufen sich.",
+          "image": "shadowy figure in the woods, dim lighting, trees in the background"
+        },
+        {
+          "text": "Einige glauben, dass das Gebiet von den Wampanoag *verflucht* wurde.",
+          "image": "native american totem pole in a forest, misty atmosphere, sunset"
+        },
+        {
+          "text": "Andere berichten von *Kultaktivitäten* und Tiermutilationen.",
+          "image": "police tape in a forest, dark and ominous lighting, trees in the background"
+        },
+        {
+          "text": "Das Bridgewater Triangle bleibt ein Rätsel, das Wissenschaftler fasziniert.",
+          "image": "investigator with equipment in a forest, daytime, trees in the background"
+        }
+      ],
+      "question": "Glaubst du an paranormale Phänomene?",
+      "tags": [
+        "#BridgewaterTriangle",
+        "#ParanormalePhänomene"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Bridgewater_Triangle",
+      "generated": "2026-11-25"
+    },
+    {
+      "id": "dorothy_arnold",
+      "hook": {
+        "text": "Eine junge Frau geht einkaufen und verschwindet spurlos.",
+        "image": "woman walking alone on fifth avenue in new york city on a cold winter day with snowflakes"
+      },
+      "scenes": [
+        {
+          "text": "Dorothy Arnold, 25, Tochter eines reichen Importeurs, will am 12. Dezember 1910 ein Kleid kaufen.",
+          "image": "luxurious department store interior with expensive dresses and hats on display"
+        },
+        {
+          "text": "Sie wird in zwei Geschäften gesehen, kauft Schokolade und ein Buch, dann verschwindet sie.",
+          "image": "bookstore interior with woman browsing through shelves, soft light"
+        },
+        {
+          "text": "Ihre Familie sucht sie, findet aber keine Spur, nur *unbeantwortete Briefe*.",
+          "image": "family home interior with worried relatives searching through letters and papers"
+        },
+        {
+          "text": "Der Vater engagiert Detektive, die *transatlantische Ozeandampfer* durchsuchen.",
+          "image": "ocean liner at sea with detectives searching for a passenger, sunny day"
+        },
+        {
+          "text": "Die Polizei wird eingeschaltet, ein *Preisgeld von 1000 Dollar* ausgesetzt.",
+          "image": "police office interior with detectives and reporters discussing the case, serious atmosphere"
+        },
+        {
+          "text": "Dorothys Schicksal bleibt ein Rätsel, ihre Familie sucht sie vergeblich.",
+          "image": "empty street at night with a lone streetlamp, mysterious atmosphere"
+        }
+      ],
+      "question": "Hat sie sich versteckt?",
+      "tags": [
+        "#dorothyarnold",
+        "#verschwinden"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Disappearance_of_Dorothy_Arnold",
+      "generated": "2026-11-25"
+    },
+    {
+      "id": "eastern_air_lines_flug_401",
+      "hook": {
+        "text": "Ein Flugzeug stürzt in den Everglades. 101 Tote.",
+        "image": "crash site in the florida everglades at night with rescue teams and lights"
+      },
+      "scenes": [
+        {
+          "text": "29. Dezember 1972. Eastern Air Lines Flug 401 startet in New York.",
+          "image": "lockheed l-1011 tristar taking off from jfk airport at night"
+        },
+        {
+          "text": "Kurz vor Mitternacht bemerken die Piloten ein Problem mit dem *Landing-Gear-Indicator*.",
+          "image": "cockpit of a lockheed l-1011 tristar with pilots and instruments"
+        },
+        {
+          "text": "Die Piloten sind abgelenkt und bemerken nicht, dass der *Autopilot* ausgeschaltet ist.",
+          "image": "autopilot system in a lockheed l-1011 tristar cockpit"
+        },
+        {
+          "text": "Das Flugzeug beginnt, *unbemerkt* zu sinken und stürzt in den Everglades.",
+          "image": "lockheed l-1011 tristar crashing into the everglades at night"
+        },
+        {
+          "text": "75 Menschen überleben den Absturz. Viele sind *schwer verletzt*.",
+          "image": "rescue teams and survivors in the everglades at night"
+        },
+        {
+          "text": "Der Absturz wird zu einem der schwersten Flugzeugunglücke in der US-Geschichte.",
+          "image": "wreckage of the lockheed l-1011 tristar in the everglades"
+        }
+      ],
+      "question": "War es ein Pilotenfehler?",
+      "tags": [
+        "#Flugzeugabsturz",
+        "#EasternAirLines",
+        "#Flug401"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Eastern_Air_Lines_Flight_401",
+      "generated": "2026-11-26"
+    },
+    {
+      "id": "winchester_house",
+      "hook": {
+        "text": "Eine Witwe baute ein Haus mit 161 Räumen, um *Geistern* zu entkommen.",
+        "image": "a labyrinthine house with many windows and doors, eerie lighting"
+      },
+      "scenes": [
+        {
+          "text": "Sarah Winchester, Witwe des Gewehrfabrikanten William Wirt Winchester, kaufte das Haus 1884.",
+          "image": "a old farmhouse with 8 rooms and 161 acres of land, sunny day"
+        },
+        {
+          "text": "Die Bauarbeiten begannen 1884 und endeten erst mit ihrem Tod 1922.",
+          "image": "construction site with workers building a large house, busy atmosphere"
+        },
+        {
+          "text": "Das Haus hat 40 Schlafzimmer, 47 Kamine und 10.000 Fenster, aber keinen einheitlichen Bauplan.",
+          "image": "a grand staircase with many doors and windows, ornate decorations"
+        },
+        {
+          "text": "Einige Türen führen in den Abgrund, andere in Wände, ein Labyrinth zum Verirren.",
+          "image": "a door opening into a brick wall, confusing architecture"
+        },
+        {
+          "text": "Sarah Winchester glaubte, von den Geistern der mit Winchester-Gewehren Getöteten heimgesucht zu werden.",
+          "image": "a dark and spooky room with cobwebs, eerie atmosphere"
+        },
+        {
+          "text": "Ihre Motive für den Bau des Hauses bleiben unklar, Theorien reichen von Wahnsinn bis zu okkulten Zusammenhängen.",
+          "image": "a old newspaper clipping with a headline about the Winchester House, mysterious background"
+        }
+      ],
+      "question": "War sie geisteskrank oder clever?",
+      "tags": [
+        "#winchesterhouse",
+        "#gruselgeschichte"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Winchester_House",
+      "generated": "2026-11-26"
+    },
+    {
+      "id": "melassekatastrophe_boston",
+      "hook": {
+        "text": "Ein Tank platzt, eine Stadt versinkt in *Melasse*.",
+        "image": "industrial area with large tank and cityscape in the background, dark clouds"
+      },
+      "scenes": [
+        {
+          "text": "Boston, 1919: Ein Tank mit 9.000 m³ Melasse steht im Stadtteil North End.",
+          "image": "industrial tank in a city neighborhood, workers in the background"
+        },
+        {
+          "text": "Der Tank ist alt und hat bauliche Mängel, aber niemand repariert ihn.",
+          "image": "close-up of rusty tank with leaks and cracks, warning signs"
+        },
+        {
+          "text": "Am 15. Januar 1919 bricht der Tank und eine *Sirupwelle* ergießt sich.",
+          "image": "destruction and chaos in the city streets, people running away from the wave"
+        },
+        {
+          "text": "21 Menschen sterben, 150 werden verletzt, und die Stadt ist in *Melasse* ertrunken.",
+          "image": "rescue teams and horses struggling in the sticky mess, cityscape in the background"
+        },
+        {
+          "text": "Die Rettungsarbeiten sind schwierig, die Stadt braucht sechs Monate zum *Reinigen*.",
+          "image": "clean-up efforts with water hoses and workers in protective gear, city streets"
+        },
+        {
+          "text": "Die Firma zahlt eine Million Dollar an die Geschädigten, aber die Frage bleibt: *Warum*?",
+          "image": "courtroom with judge and lawyers, documents and evidence on the table"
+        }
+      ],
+      "question": "War es ein Unfall oder Fahrlässigkeit?",
+      "tags": [
+        "#Melassekatastrophe",
+        "#Boston"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Melassekatastrophe_von_Boston",
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "smog_katastrophe_london_1952",
+      "hook": {
+        "text": "Ein kalter Wintermorgen in London. Die Luft ist plötzlich *giftig*.",
+        "image": "foggy london street at dawn with smokestacks in the background"
+      },
+      "scenes": [
+        {
+          "text": "1952: Eine kalte Wetterperiode und ein Hochdruckgebiet über London.",
+          "image": "weather map of london with high pressure system"
+        },
+        {
+          "text": "Der Smog wird immer dichter, die Sichtweite geht auf wenige Meter zurück.",
+          "image": "london street with people walking in thick fog"
+        },
+        {
+          "text": "Tausende Menschen bekommen Atemprobleme, viele sterben an den Folgen.",
+          "image": "hospital room with patients wearing oxygen masks"
+        },
+        {
+          "text": "Der Smog dringt in Gebäude ein, Kino- und Theatervorführungen werden abgesagt.",
+          "image": "empty movie theater with fog outside"
+        },
+        {
+          "text": "Die Stadt kommt zum Stillstand, der öffentliche Verkehr wird eingestellt.",
+          "image": "abandoned bus on a london street"
+        },
+        {
+          "text": "Nach 4 Tagen hebt sich der Smog, die Bilanz ist verheerend: zwischen 4.000 und 12.000 Tote.",
+          "image": "london street with people cleaning up after the smog"
+        }
+      ],
+      "question": "Hättest du den Smog überlebt?",
+      "tags": [
+        "#smogkatastrophe",
+        "#london1952",
+        "#umweltkatastrophe"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Smog-Katastrophe_in_London_1952",
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "kyschtym_unfall",
+      "hook": {
+        "text": "Ein Tank trocknet aus und löst eine Katastrophe aus.",
+        "image": "abandoned industrial site with a large steel tank in the background, overgrown with vegetation"
+      },
+      "scenes": [
+        {
+          "text": "1957: Ein Tank in der Kerntechnischen Anlage Majak trocknet aus.",
+          "image": "close-up of a rusty steel tank with a cracked surface, dry and barren surroundings"
+        },
+        {
+          "text": "Durch die Selbsterwärmung kommt es zu einer chemischen Explosion.",
+          "image": "mushroom cloud rising from a industrial site, with a reddish-orange glow"
+        },
+        {
+          "text": "Radioaktive Partikel werden bis zu 1000 Meter hoch in die Luft geschleudert.",
+          "image": "aerial view of a contaminated area with a plume of radioactive particles rising into the air"
+        },
+        {
+          "text": "Etwa 20.000 km² werden kontaminiert, 270.000 Menschen sind betroffen.",
+          "image": "map of the contaminated area with a red zone, showing the extent of the radiation"
+        },
+        {
+          "text": "Der Unfall wird jahrelang vertuscht, erst 1989 wird er offiziell eingestanden.",
+          "image": "newspaper headlines from the 1980s, with a story about the Kyschtym accident, dimly lit"
+        },
+        {
+          "text": "Heute sind noch große Mengen an radioaktivem Material in der Umwelt vorhanden.",
+          "image": "a person in a hazmat suit, walking through a contaminated area, with a Geiger counter in hand"
+        }
+      ],
+      "question": "Katastrophe oder Unfall?",
+      "tags": [
+        "#KyschtymUnfall",
+        "#Nuklearkatastrophe"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Kyschtym-Unfall",
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "eisenbahnunfall_eschede",
+      "hook": {
+        "text": "Ein ICE brach in zwei Teile. 101 Tote.",
+        "image": "destroyed train wreckage at a railway station with debris and emergency lights"
+      },
+      "scenes": [
+        {
+          "text": "Am 3. Juni 1998 fuhr der ICE 884 von München nach Hamburg.",
+          "image": "high speed train on a railway track in the german countryside"
+        },
+        {
+          "text": "Ein Radreifen brach durch *Materialermüdung* bei 200 km/h.",
+          "image": "close up of a train wheel with a broken tire and sparks flying"
+        },
+        {
+          "text": "Der Zug entgleiste und eine Brücke stürzte ein.",
+          "image": "collapsed bridge over a railway track with train wreckage underneath"
+        },
+        {
+          "text": "Die Rettungsarbeiten begannen um 11 Uhr mit Notrufen.",
+          "image": "emergency responders and firefighters at the scene of the train crash"
+        },
+        {
+          "text": "37 Berufsfeuerwehrleute mit notfallmedizinischer Ausbildung eilten zur Unfallstelle.",
+          "image": "firefighters in uniform with medical equipment rushing to the scene"
+        },
+        {
+          "text": "Der Unfall war einer der schwersten in der deutschen Geschichte.",
+          "image": "memorial for the victims of the train crash with flowers and candles"
+        }
+      ],
+      "question": "Könnte man den Unfall verhindern?",
+      "tags": [
+        "#EisenbahnunfallEschede",
+        "#ICE884"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Eisenbahnunfall_von_Eschede",
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "bergsturz_von_elm",
+      "hook": {
+        "text": "Schwarze Schieferplatten brachten den Tod.",
+        "image": "dark mountain landscape with steep cliffs and rocky terrain at dusk"
+      },
+      "scenes": [
+        {
+          "text": "1878 begannen unerfahrene Bauern, *Schiefer* abzubauen.",
+          "image": "miners digging in a mountain tunnel with pickaxes and lanterns"
+        },
+        {
+          "text": "Der Steilhang wurde 20 Meter und an der tiefsten Stelle 65 Meter untergraben.",
+          "image": "mountain slope with visible tunnels and excavations, unstable terrain"
+        },
+        {
+          "text": "Starke Regenfälle im Sommer 1881 destabilisierten das Deckgebirge.",
+          "image": "heavy rain pouring down on a mountain landscape with clouds and fog"
+        },
+        {
+          "text": "Am 11. September 1881 brachen 10 Millionen Kubikmeter *Schiefergestein* ab.",
+          "image": "massive landslide with rocks and debris falling down a mountain slope"
+        },
+        {
+          "text": "114 Menschen kamen um, 83 Gebäude wurden vernichtet.",
+          "image": "destroyed village with rubble and debris, mountain landscape in the background"
+        },
+        {
+          "text": "Der Bergsturz von Elm war eine der schlimmsten Katastrophen der Schweiz.",
+          "image": "empty, devastated mountain landscape with a few remaining trees, sunset"
+        }
+      ],
+      "question": "Könnte man die Katastrophe verhindern?",
+      "tags": [
+        "#bergsturzvonelm",
+        "#schweizergeschichte"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Bergsturz_von_Elm",
+      "generated": "2026-11-29"
+    },
+    {
+      "id": "schwarzer_tod",
+      "hook": {
+        "text": "Ein kleiner Floh loeste eine der schlimmsten Pandemien aus.",
+        "image": "medieval european city with black death victims and rats in the streets"
+      },
+      "scenes": [
+        {
+          "text": "1346 trat die Pest in Zentralasien auf und verbreitete sich nach Europa.",
+          "image": "map of central asia and europe with trade routes and black death spread"
+        },
+        {
+          "text": "25 bis 50 Millionen Menschen starben, 33 bis 60 Prozent der Bevölkerung.",
+          "image": "crowded medieval cemetery with graves and mourners"
+        },
+        {
+          "text": "Der Erreger war das Bakterium *Yersinia pestis*, übertragen durch Rattenflöhe.",
+          "image": "microscopic image of yersinia pestis bacteria and rat fleas"
+        },
+        {
+          "text": "Die Pandemie führte zu Judenpogromen und sozialen Unruhen.",
+          "image": "medieval illustration of jewish persecution and social unrest"
+        },
+        {
+          "text": "Die Bezeichnung „Schwarzer Tod“ stammt von der lateinischen Metapher *atra mors*.",
+          "image": "old latin manuscript with illustration of death and darkness"
+        },
+        {
+          "text": "Die Pandemie hinterließ eine tiefe Spur in der europäischen Geschichte.",
+          "image": "medieval european city with black death memorial and mourning citizens"
+        }
+      ],
+      "question": "War es eine Naturkatastrophe?",
+      "tags": [
+        "#schwarzer_tod",
+        "#pestepidemie"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Schwarzer_Tod",
+      "generated": "2026-11-29"
+    },
+    {
+      "id": "rattenfaenger_von_hameln",
+      "hook": {
+        "text": "Ein Pfeifer lockt 130 Kinder aus der Stadt.",
+        "image": "a piper in colorful clothes playing a flute in a medieval town square"
+      },
+      "scenes": [
+        {
+          "text": "Im Jahr 1284 wird Hameln von einer Rattenplage heimgesucht.",
+          "image": "medieval town of Hameln with rats running in the streets"
+        },
+        {
+          "text": "Ein Fremder bietet an, die Stadt von Ratten zu befreien.",
+          "image": "a stranger in a colorful outfit holding a flute and talking to townspeople"
+        },
+        {
+          "text": "Die Bürger versprechen ihm einen Lohn, aber verweigern ihn später.",
+          "image": "townspeople refusing to pay the piper, with angry faces"
+        },
+        {
+          "text": "Der Pfeifer kehrt zurück und lockt die Kinder aus der Stadt.",
+          "image": "the piper playing his flute, with children following him out of town"
+        },
+        {
+          "text": "Die Kinder verschwinden in einen Berg und werden nie mehr gesehen.",
+          "image": "a mountain with a dark cave entrance, and a few children in the distance"
+        },
+        {
+          "text": "Einige Theorien besagen, die Kinder seien nach Osten ausgewandert.",
+          "image": "a map of medieval Europe, with a red line indicating migration to the east"
+        }
+      ],
+      "question": "Wurden die Kinder entführt?",
+      "tags": [
+        "#RattenfaengerVonHameln",
+        "#Sage"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Rattenf%C3%A4nger_von_Hameln",
+      "generated": "2026-11-30"
+    },
+    {
+      "id": "jack_unterweger",
+      "hook": {
+        "text": "Ein Serienmörder schreibt Romane im Knast.",
+        "image": "prison cell with a typewriter and papers on a desk, dim light"
+      },
+      "scenes": [
+        {
+          "text": "Jack Unterweger wird 1976 wegen Mordes zu lebenslanger Haft verurteilt.",
+          "image": "courtroom with a judge and a defendant, serious atmosphere"
+        },
+        {
+          "text": "In der Haft beginnt er zu schreiben und wird zum „Häfenliterat“.",
+          "image": "prison library with books and a writing desk, soft light"
+        },
+        {
+          "text": "1990 wird er auf Bewährung freigelassen und beginnt eine Mordserie.",
+          "image": "city street at night with a dark figure, ominous lighting"
+        },
+        {
+          "text": "Elf Prostituierte werden getötet, alle auf die gleiche Weise.",
+          "image": "police crime scene with a body, forensic investigators"
+        },
+        {
+          "text": "Unterweger wird verhaftet und bestritt die Taten bis zuletzt.",
+          "image": "police interrogation room with a suspect, intense atmosphere"
+        },
+        {
+          "text": "Er wird wegen neunfachen Mordes verurteilt und begeht Suizid.",
+          "image": "prison cell with a noose, dark and somber"
+        }
+      ],
+      "question": "War er schuldig?",
+      "tags": [
+        "#jackunterweger",
+        "#serienmoerder"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Jack_Unterweger",
+      "generated": "2026-11-30"
     }
   ]
 }

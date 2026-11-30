@@ -181,3 +181,87 @@ def test_get_images_aborts_without_ai_images(tmp_path, monkeypatch):
         sr.get_images(cfg, stories[0], str(tmp_path), dry_run=False, seed=1)
     images, sources = sr.get_images(cfg, stories[0], str(tmp_path), dry_run=True, seed=1)
     assert sources.count("fallback") == len(images)
+
+
+def test_question_drives_comment_cta_and_spoken_outro():
+    cfg, stories = sr.load_account("horror")
+    story = dict(stories[0], question="Unfall oder Mord")
+    sr.tidy_story(story)
+    assert story["question"] == "Unfall oder Mord?"
+    assert sr.validate_story(story) == []
+    caption = sr.build_caption(cfg, story)
+    assert "Unfall oder Mord? Schreib's in die Kommentare" in caption
+    assert "Unfall oder Mord?" in sr.build_tiktok_caption(cfg, story)
+    cta = sr.build_segments(cfg, story)[-1]
+    assert cta["speech"].startswith("Unfall oder Mord? Schreib es in die Kommentare.")
+    plain = {k: v for k, v in story.items() if k != "question"}
+    assert sr.comment_cta(cfg, plain) in cfg["caption_cta"]
+    assert sr.validate_story(dict(story, question="Das ist keine Frage.")) != []
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg fehlt")
+def test_story_teaser_is_short_vertical_clip(tmp_path, monkeypatch):
+    import json
+    import subprocess
+
+    import story_teaser as st
+
+    acc_dir = tmp_path / "horror"
+    acc_dir.mkdir()
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=black:s=1080x1920:d=20:r=30",
+         "-f", "lavfi", "-i", "sine=f=220:d=20", "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", str(acc_dir / "reel_x.mp4")],
+        check=True,
+    )  # fmt: skip
+    (acc_dir / "next_post.json").write_text(
+        json.dumps({"file": "reel_x.mp4", "branch": "story-media-horror", "story_id": "x", "duration": 20})
+    )
+    monkeypatch.setattr(sr, "OUT_ROOT", str(tmp_path))
+    path, story = st.make_teaser("horror")
+    assert story == {
+        "type": "story", "file": "story_x.mp4", "branch": "story-media-horror", "account": "horror",
+        "story_id": "x",
+    }  # fmt: skip
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+        capture_output=True, text=True, check=True,
+    )  # fmt: skip
+    assert abs(float(out.stdout) - st.TEASER_SECONDS) < 0.5
+    assert json.loads((acc_dir / "next_story.json").read_text())["file"] == "story_x.mp4"
+
+
+def _series_pair():
+    cfg, stories = sr.load_account("horror")
+    one = dict(stories[0], id="fall_teil1", series={"id": "fall", "part": 1, "of": 2},
+               cliffhanger="Doch dann öffnete jemand die Tür.")  # fmt: skip
+    two = dict(
+        stories[1], id="fall_teil2", series={"id": "fall", "part": 2, "of": 2}, question="Mord oder Unfall?"
+    )
+    return cfg, one, two
+
+
+def test_series_part_two_only_after_part_one():
+    cfg, one, two = _series_pair()
+    single = {"id": "einzel"}
+    order = [one, two, single]
+    assert sr.pick_story(order, {})["id"] == "fall_teil1"
+    assert sr.pick_story(order, {"posted": ["fall_teil1"]})["id"] == "fall_teil2"
+    # Teil 1 verworfen -> Teil 2 kommt nie
+    assert sr.pick_story(order, {"skipped": ["fall_teil1"]})["id"] == "einzel"
+    assert sr.unused_count(order, {"skipped": ["fall_teil1"]}) == 1
+    # Teil 2 wartet hinter einer Einzelgeschichte, bis Teil 1 gepostet ist
+    assert sr.pick_story([single, two, one], {"posted": ["einzel"]})["id"] == "fall_teil1"
+
+
+def test_series_cliffhanger_outro_and_captions():
+    cfg, one, two = _series_pair()
+    segs = sr.build_segments(cfg, one)
+    assert segs[0]["kicker"] == "Teil 1"
+    assert segs[-1]["text"].startswith("Teil 2 folgt")
+    assert segs[-1]["speech"].startswith("Doch dann öffnete jemand die Tür. Teil 2 kommt als Nächstes.")
+    cap = sr.build_caption(cfg, one)
+    assert "Teil 2 folgt" in cap and "für mehr" not in cap
+    assert sr.build_segments(cfg, two)[0]["kicker"] == "Teil 2"
+    assert "Teil 1 findest du im Profil. Mord oder Unfall?" in sr.build_caption(cfg, two)
+    assert sr.validate_story(sr.tidy_story(dict(one))) == []

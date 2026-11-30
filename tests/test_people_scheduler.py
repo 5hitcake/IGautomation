@@ -75,3 +75,55 @@ def test_kaufkraft_workflow_accepts_worker_inputs():
     assert 'KAUFKRAFT_WORKFLOW = "kaufkraft_post.yml"' in _worker_js()
     for name in ("kind:", "product:", "planned:"):
         assert name in wf.split("workflow_dispatch:", 1)[1].split("permissions:", 1)[0]
+
+
+def test_token_refresh_slot_reachable_by_cron_in_summer_and_winter():
+    """Mo 10:22 deutscher Zeit = 09:22 UTC (Winter) bzw. 08:22 UTC (Sommer)."""
+    minutes, hours = _story_cron().split()[:2]
+    js = _worker_js()
+    assert 'TOKEN_SLOT = { weekday: "Mon", hhmm: "10:22" }' in js
+    assert 'TOKEN_WORKFLOW = "token_refresh.yml"' in js
+    assert "22" in minutes.split(",")
+    assert {"8", "9"} <= set(hours.split(","))
+    with open(os.path.join(ROOT, ".github", "workflows", "token_refresh.yml"), encoding="utf-8") as f:
+        wf = f.read()
+    assert "dry_run:" in wf and "schedule:" not in wf
+
+
+def test_poc_slots_reachable_by_cron_in_summer_and_winter():
+    """Power of Christ: 06:52 / 16:22 deutscher Zeit muessen in Sommer- (UTC+2) und Winterzeit (UTC+1)
+    vom gemeinsamen Cron getroffen werden und in poc_post.yml einen Fall haben."""
+    minutes, hours = _story_cron().split()[:2]
+    js = _worker_js()
+    assert 'POC_WORKFLOW = "poc_post.yml"' in js
+    block = js.split("export const POC_SLOTS = {", 1)[1].split("};", 1)[0]
+    slots = re.findall(r'"(\d\d):(\d\d)": "(poc-\w+)"', block)
+    assert {s for *_, s in slots} == {"poc-verse", "poc-story"}
+    with open(os.path.join(ROOT, ".github", "workflows", "poc_post.yml"), encoding="utf-8") as f:
+        wf = f.read()
+    for hh, mm, slot in slots:
+        assert mm in minutes.split(",")
+        for offset in (1, 2):
+            assert str(int(hh) - offset) in hours.split(","), (hh, offset)
+        assert f"{slot})" in wf
+    # Die Story-Reel-Slots (UTC) duerfen von den neuen Stunden nicht getroffen werden
+    for hh, mm, *_ in _story_slots():
+        assert f"{hh}:{mm}" not in {f"{h}:{m}" for h, m, _ in slots}
+
+
+def test_post_time_test_slots_reachable_by_cron():
+    """Kandidaten-Uhrzeiten aus content/post_times.json muessen im STORY_CRON liegen (Winter + Sommer)."""
+    import json
+
+    minutes, hours = _story_cron().split()[:2]
+    with open(os.path.join(ROOT, "content", "post_times.json"), encoding="utf-8") as f:
+        times = json.load(f)
+    for acc, cfg in times.items():
+        if acc.startswith("_"):
+            continue
+        for group in cfg.values():
+            for slot in group["candidates"]:
+                h, m = slot.split(":")
+                assert m in minutes.split(",")
+                for offset in (1, 2):  # MEZ / MESZ
+                    assert str(int(h) - offset) in hours.split(","), (acc, slot, offset)

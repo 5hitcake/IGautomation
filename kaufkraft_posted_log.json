@@ -1,9 +1,24 @@
 {
   "posted_products": [
     "milch",
-    "schokolade"
+    "schokolade",
+    "zahnpasta",
+    "hotel",
+    "kino",
+    "friseur",
+    "bananen",
+    "eis",
+    "benzin",
+    "klopapier",
+    "wein",
+    "tomaten",
+    "zucker",
+    "diesel",
+    "schnitzel",
+    "kartoffeln",
+    "kaffee"
   ],
-  "inflation_index": 0,
+  "inflation_index": 3,
   "history": [
     {
       "date": "2026-11-12",
@@ -14,6 +29,96 @@
       "date": "2026-11-12",
       "kind": "product",
       "what": "schokolade"
+    },
+    {
+      "date": "2026-11-13",
+      "kind": "product",
+      "what": "zahnpasta"
+    },
+    {
+      "date": "2026-11-14",
+      "kind": "product",
+      "what": "hotel"
+    },
+    {
+      "date": "2026-11-15",
+      "kind": "inflation",
+      "what": "rate"
+    },
+    {
+      "date": "2026-11-16",
+      "kind": "product",
+      "what": "kino"
+    },
+    {
+      "date": "2026-11-17",
+      "kind": "product",
+      "what": "friseur"
+    },
+    {
+      "date": "2026-11-18",
+      "kind": "product",
+      "what": "bananen"
+    },
+    {
+      "date": "2026-11-19",
+      "kind": "product",
+      "what": "eis"
+    },
+    {
+      "date": "2026-11-20",
+      "kind": "product",
+      "what": "benzin"
+    },
+    {
+      "date": "2026-11-21",
+      "kind": "product",
+      "what": "klopapier"
+    },
+    {
+      "date": "2026-11-22",
+      "kind": "inflation",
+      "what": "purchasing_power"
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "product",
+      "what": "wein"
+    },
+    {
+      "date": "2026-11-24",
+      "kind": "product",
+      "what": "tomaten"
+    },
+    {
+      "date": "2026-11-25",
+      "kind": "product",
+      "what": "zucker"
+    },
+    {
+      "date": "2026-11-26",
+      "kind": "product",
+      "what": "diesel"
+    },
+    {
+      "date": "2026-11-27",
+      "kind": "product",
+      "what": "schnitzel"
+    },
+    {
+      "date": "2026-11-28",
+      "kind": "product",
+      "what": "kartoffeln"
+    },
+    {
+      "date": "2026-11-29",
+      "kind": "inflation",
+      "what": "movers"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "product",
+      "what": "kaffee"
     }
   ]
 }

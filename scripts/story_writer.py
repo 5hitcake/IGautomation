@@ -3,7 +3,7 @@ wiederholt werden muss.
 
 Quelle der Fakten ist immer ein deutscher Wikipedia-Artikel; eine KI auf Cloudflare Workers AI
 (kostenloses Kontingent) schreibt daraus das Reel-Skript im Format von
-content/story_reels/<account>.json (Hook + 8 Szenen mit Bildbeschreibung).
+content/story_reels/<account>.json (Hook + 6 Szenen mit Bildbeschreibung).
 
 Themenquellen pro Account (in der Account-Datei):
   "wiki_seeds":   kuratierte Liste echter Faelle/Raetsel (Artikel-Titel), wird zuerst abgearbeitet
@@ -191,7 +191,7 @@ Namen, Zahlen, Daten, Zitate oder Details. Ist etwas ungeklaert oder umstritten,
 Trenne bei Theorien deutlich zwischen Belegtem und Spekulation.
 
 Lehne den Artikel ab ("suitable": false), wenn:
-- er keine wahre, gut belegte Begebenheit beschreibt oder zu wenig Stoff fuer 8 Szenen hat,
+- er keine wahre, gut belegte Begebenheit beschreibt oder zu wenig Stoff fuer 6 Szenen hat,
 - Kinder die Opfer von Gewalt sind oder sexuelle Gewalt im Mittelpunkt steht,
 - es ein Fall nach 2010 mit lebenden Privatpersonen (Opfer, Taeter, Angehoerige) ist,
 - er Terror verherrlichen koennte oder menschenverachtende Verschwoerungsmythen behandelt
@@ -202,14 +202,24 @@ Schon behandelte Themen (ebenfalls ablehnen, wenn es dasselbe ist): {covered}
 Format (nur JSON, nichts anderes):
 {{"suitable": true, "reason": "kurz", "id": "kurzer_slug_in_kleinbuchstaben",
  "hook": {{"text": "...", "image": "..."}},
- "scenes": [{{"text": "...", "image": "..."}}, ... genau 8 Szenen ...],
+ "scenes": [{{"text": "...", "image": "..."}}, ... genau 6 Szenen ...],
+ "question": "...",
  "tags": ["#hashtag1", "#hashtag2"]}}
 
 Regeln fuer den Text:
-- Hook: 1 packender Satz, max. 16 Woerter, der sofort schockiert oder neugierig macht - KEINE
-  Zusammenfassung ("Ein Serienmoerder terrorisiert...") sondern die verstoerendste Tatsache des Falls.
-- 8 Szenen, je 12-22 Woerter, zusammen mit dem Hook 100-150 Woerter. Spannender Bogen:
-  Ort/Zeit -> Ereignis -> unheimliche Details -> Ermittlungen/Theorien -> offenes Ende oder Twist.
+- Hook: 1 packender Satz, max. 14 Woerter. Beginne mit einem KONKRETEN, alltaeglichen Detail und
+  einer verstoerenden Wendung - KEINE Zusammenfassung ("Ein Serienmoerder terrorisiert...") und kein
+  grosses Abstraktum ("Er rettete Tausende..."). Bei Raetseln wirkt ein Vergleich mit Bekanntem.
+  Beispiele, die bei unseren Zuschauern am besten liefen:
+  "Hotelgaeste beschwerten sich, dass das Wasser seltsam schmeckte."
+  "Das Schiff war voellig intakt. Nur die Menschen waren weg."
+  "Ein kleiner Heizluefter loeste eine der schlimmsten Katastrophen Oesterreichs aus."
+  "Dieser Tempel ist aelter als Stonehenge und die Pyramiden zusammen."
+- 6 Szenen, je 9-16 Woerter, zusammen mit dem Hook 65-95 Woerter (Reel ca. 45 Sekunden).
+  Straffer Bogen: Ort/Zeit -> Ereignis -> unheimliches Detail -> Theorien -> offenes Ende oder Twist.
+  Jede Szene muss die Spannung erhoehen, kein Fuelltext.
+- "question": eine kurze Entweder-oder-Frage an die Zuschauer zum Fall (max. 8 Woerter, endet mit ?),
+  z.B. "Unfall oder Mord?", "Zufall oder Absicht?", "Haettest du die Nacht dort verbracht?".
 - Kurze, klare Saetze zum Vorlesen. Zahlen als Ziffern. Keine Emojis.
 - Pro Szene hoechstens 1-2 besonders wichtige Woerter in *Sternchen* (werden farbig hervorgehoben),
   nicht in jeder Szene. Jeder Satz endet mit Punkt, Fragezeichen oder Ausrufezeichen.
@@ -218,6 +228,57 @@ Regeln fuer den Text:
   Keine erkennbaren realen Personen (lieber Silhouetten, Orte, Gegenstaende), kein Text, kein Blut.
 - "tags": 2-3 passende deutsche Hashtags zum konkreten Fall.
 - "id": 3-40 Zeichen, nur a-z, 0-9 und Unterstrich."""
+
+
+SERIES_MIN_DAYS = 4  # hoechstens alle 4 Tage ein Zweiteiler -> 1-2 pro Woche und Seite
+SERIES_PROMPT = """
+
+ZWEITEILER MOEGLICH: Waehle dieses Format NUR, wenn die Geschichte wirklich NICHT in ein
+45-Sekunden-Reel passt (mehrere Phasen, viele Wendungen, genug belegter Stoff fuer 12 Szenen).
+Passt sie in ein Reel, nimm das normale Format. Zweiteiler-Format (nur JSON):
+{{"suitable": true, "series": true, "reason": "kurz", "id": "kurzer_slug",
+ "parts": [
+   {{"hook": {{"text": "...", "image": "..."}}, "scenes": [... genau 6 Szenen ...],
+     "cliffhanger": "1 Satz, der an der spannendsten Stelle abbricht (z.B. eine offene Frage oder Wendung)"}},
+   {{"hook": {{"text": "...", "image": "..."}}, "scenes": [... genau 6 Szenen ...],
+     "question": "Entweder-oder-Frage"}}
+ ],
+ "tags": ["#hashtag1", "#hashtag2"]}}
+Teil 1 erzaehlt bis kurz vor die Aufloesung und endet mit dem Aufhaenger ("cliffhanger").
+Teil 2 beginnt mit einem eigenen Hook, der kurz an Teil 1 anknuepft, und loest auf bzw. zeigt die
+Theorien. Beide Teile folgen allen Regeln oben (Hook, 6 Szenen, 65-95 Woerter, Bildbeschreibungen).
+Reicht der Stoff nicht fuer zwei Teile, antworte im normalen Format mit "series": false."""
+
+
+def want_series(stories, today=None):
+    """Zweiteiler anbieten, wenn in den letzten SERIES_MIN_DAYS Tagen keiner geschrieben wurde.
+    Ob die Geschichte wirklich zwei Teile braucht, entscheidet das Modell anhand des Stoffs."""
+    today = today or datetime.now(timezone.utc).date()
+    for s in stories:
+        if s.get("series") and s.get("generated"):
+            try:
+                age = (today - datetime.strptime(s["generated"], "%Y-%m-%d").date()).days
+            except ValueError:
+                continue
+            if age < SERIES_MIN_DAYS:
+                return False
+    return True
+
+
+def split_series(raw):
+    """Zweiteiler-Antwort -> Liste von zwei Geschichten mit series-Angabe."""
+    base = raw.get("id", "")
+    parts = raw.get("parts") or []
+    stories = []
+    for i, part in enumerate(parts, start=1):
+        story = {k: part[k] for k in ("hook", "scenes", "cliffhanger", "question") if k in part}
+        if i == len(parts):
+            story.pop("cliffhanger", None)
+        story.update(
+            id=f"{base}_teil{i}", tags=raw.get("tags", []), series={"id": base, "part": i, "of": len(parts)}
+        )
+        stories.append(sr.tidy_story(story))
+    return stories
 
 
 def style_example(account_cfg):
@@ -231,7 +292,7 @@ def style_example(account_cfg):
     ex = next((s for s in stories if s["id"] == example_id), None)
     if not ex:
         return ""
-    ex = {k: ex[k] for k in ("id", "hook", "scenes", "tags")}
+    ex = {k: ex[k] for k in ("id", "hook", "scenes", "question", "tags") if k in ex}
     return (
         "\n\nSO SOLL ES KLINGEN (Beispiel einer fertigen Geschichte, anderer Fall - nur Stil und Aufbau "
         "uebernehmen, NICHT den Inhalt). Achte auf den packenden Hook, kurze Saetze mit Punkt, "
@@ -251,34 +312,44 @@ def article_prompt(title, text):
     return f'Wikipedia-Artikel "{title}":\n\n{text}'
 
 
-def write_story(account_cfg, title, text, covered, creds, models=None):
+def write_story(account_cfg, title, text, covered, creds, models=None, series=False):
+    """Gibt (Liste von Geschichten, Modell) zurueck - bei einem Zweiteiler zwei Eintraege."""
     theme = account_cfg.get("writer_theme", account_cfg["name"])
+    system = SYSTEM.format(theme=theme, covered=covered) + style_example(account_cfg)
+    if series:
+        system += SERIES_PROMPT
     messages = [
-        {
-            "role": "system",
-            "content": SYSTEM.format(theme=theme, covered=covered) + style_example(account_cfg),
-        },
+        {"role": "system", "content": system},
         {"role": "user", "content": article_prompt(title, text)},
     ]
     errors = []
     for model in models or LLM_MODELS:
         for attempt in range(2):
             try:
-                story = extract_json(cf_chat(messages, *creds, model))
+                raw = extract_json(cf_chat(messages, *creds, model))
             except Exception as exc:  # noqa: BLE001
                 errors.append(f"{model}: {exc}")
                 if "HTTP 4" in str(exc) and "429" not in str(exc):
                     break  # Modell nicht verfuegbar -> naechstes
                 continue
-            if not story.get("suitable", True):
-                return None, f"abgelehnt: {story.get('reason', '')}"
-            story = sr.tidy_story({k: story[k] for k in ("id", "hook", "scenes", "tags") if k in story})
-            problems = sr.validate_story(story)
+            if not raw.get("suitable", True):
+                return None, f"abgelehnt: {raw.get('reason', '')}"
+            if raw.get("series") and len(raw.get("parts") or []) == 2:
+                stories = split_series(raw)
+            else:
+                stories = [
+                    sr.tidy_story(
+                        {k: raw[k] for k in ("id", "hook", "scenes", "question", "tags") if k in raw}
+                    )
+                ]
+            problems = [f"{s.get('id')}: {p}" for s in stories for p in sr.validate_story(s)]
+            if series and len(stories) == 2 and any(not s.get("cliffhanger") for s in stories[:1]):
+                problems.append("Teil 1 braucht einen cliffhanger")
             if not problems:
-                return story, model
+                return stories, model
             errors.append(f"{model}: {'; '.join(problems[:3])}")
             messages = messages[:2] + [
-                {"role": "assistant", "content": json.dumps(story, ensure_ascii=False)},
+                {"role": "assistant", "content": json.dumps(raw, ensure_ascii=False)},
                 {"role": "user", "content": "Bitte korrigieren: " + "; ".join(problems) + ". Nur JSON."},
             ]
     raise RuntimeError(" | ".join(errors[-4:]))
@@ -328,23 +399,35 @@ def generate(account, count, dry_run=False, rng=None):
             made += 1
             continue
         try:
-            story, info = write_story(account_cfg, real_title, text, covered, creds)
+            new, info = write_story(
+                account_cfg, real_title, text, covered, creds, series=want_series(stories)
+            )
         except Exception as exc:  # noqa: BLE001
             print(f"- {real_title}: fehlgeschlagen ({exc})")
             continue
-        if not story:
+        if not new:
             print(f"- {real_title}: {info}")
             continue
-        base, n = story["id"], 2
-        while story["id"] in ids:
-            story["id"] = f"{base}_{n}"
-            n += 1
-        story["source"] = url
-        story["generated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        stories.append(story)
-        ids.add(story["id"])
-        made += 1
-        print(f"+ {real_title}: neue Geschichte '{story['id']}' ({info})")
+
+        def renamed(story, suffix):
+            if story.get("series"):
+                return f"{story['series']['id']}{suffix}_teil{story['series']['part']}"
+            return f"{story['id']}{suffix}"
+
+        suffix, n = "", 2
+        while any(renamed(s, suffix) in ids for s in new):
+            suffix, n = f"_{n}", n + 1
+        for story in new:
+            story["id"] = renamed(story, suffix)
+            if story.get("series"):
+                story["series"]["id"] += suffix
+            story["source"] = url
+            story["generated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            stories.append(story)
+            ids.add(story["id"])
+        made += len(new)
+        kind = "Zweiteiler" if len(new) > 1 else "Geschichte"
+        print(f"+ {real_title}: neuer {kind} {[s['id'] for s in new]} ({info})")
     if not dry_run:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)

@@ -214,3 +214,61 @@ def test_queue_roundtrip_renumbers(tmp_path, monkeypatch):
     assert pr.load_from_queue("17:13", {"count": 8}) == (None, "rejected")
     assert pr.load_from_queue("11:13", {"count": 8}) == (None, "missing")
     assert list(tmp_path.iterdir()) == []
+
+
+def test_telegram_retries_connection_reset(monkeypatch):
+    import requests
+
+    monkeypatch.setattr(pr.time, "sleep", lambda s: None)
+
+    class Resp:
+        def json(self):
+            return {"ok": True, "result": {"message_id": 1}}
+
+    class FlakySession:
+        calls = 0
+
+        def post(self, *a, **k):
+            FlakySession.calls += 1
+            if FlakySession.calls < 3:
+                raise requests.exceptions.ConnectionError("Connection reset by peer")
+            return Resp()
+
+    tg = pr.Telegram("t", "1", session=FlakySession())
+    assert tg.send_text("hi") == {"message_id": 1}
+    assert FlakySession.calls == 3
+
+
+def test_notify_never_fails(monkeypatch):
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "1")
+
+    def boom(self, text):
+        raise RuntimeError("offline")
+
+    monkeypatch.setattr(pr.Telegram, "send_text", boom)
+    monkeypatch.setattr("sys.argv", ["people_review.py", "--notify", "x"])
+    pr.main()  # darf keine Ausnahme werfen
+
+
+def test_send_candidate_reencodes_when_telegram_rejects_photo():
+    from io import BytesIO
+
+    from PIL import Image
+
+    buf = BytesIO()
+    Image.new("RGB", (40, 50), (120, 30, 30)).save(buf, "JPEG")
+    calls = []
+
+    class Rejecting(pr.Telegram):
+        def __init__(self):
+            super().__init__("t", "c")
+
+        def call(self, method, files=None, http_timeout=60, **params):
+            calls.append(method)
+            if method == "sendPhoto" and len(calls) == 1:
+                raise RuntimeError("Telegram sendPhoto fehlgeschlagen: Bad Request: IMAGE_PROCESS_FAILED")
+            return {"message_id": 7}
+
+    assert Rejecting().send_candidate(buf.getvalue(), "Text", "tok") == 7
+    assert calls == ["sendPhoto", "sendPhoto"]

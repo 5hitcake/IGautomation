@@ -91,7 +91,8 @@ def test_product_post_renders_offline(tmp_path, monkeypatch):
     monkeypatch.setattr(kp, "PHOTOS_DIR", str(tmp_path / "photos"))
     products = kd.load_products()
     state = {}
-    path, caption, pid = kp.make_product_post(products, state, "butter", str(tmp_path))
+    path, caption, pid, reel = kp.make_product_post(products, state, "butter", str(tmp_path))
+    assert reel is None
     assert os.path.exists(path) and pid == "butter"
     assert "2001: 0,52 €" in caption and "Keine Anlageberatung" in caption
     assert state["posted_products"] == ["butter"]
@@ -104,7 +105,8 @@ def test_inflation_posts_render_offline(tmp_path, monkeypatch, kind):
     rates = {f"2026-{m:02d}": 2.0 + m / 10 for m in range(1, 10)}
     monkeypatch.setattr(kd, "fetch_annual_rates",
                         lambda codes, geos, since=None, **kw: {(c, g): rates for c in codes for g in geos})
-    path, caption, _ = kp.make_inflation_post(kd.load_products(), {}, kind, str(tmp_path))
+    path, caption, _, reel = kp.make_inflation_post(kd.load_products(), {}, kind, str(tmp_path))
+    assert reel is None
     assert os.path.exists(path)
     assert "Eurostat" in caption
 
@@ -191,3 +193,72 @@ def test_story_is_9_16_jpeg_and_points_to_post(tmp_path, monkeypatch):
     assert story == {"type": "story", "file": "assets/kaufkraft_generated/story_produkt_20261112_butter.jpg"}
     img = Image.open(tmp_path / story["file"])
     assert img.size == (1080, 1920) and img.format == "JPEG"
+
+
+def test_reserved_product_is_picked_next_and_cleared(tmp_path, monkeypatch):
+    series = monthly({"2001": 50, "2010": 75, "2015": 100, "2025": 200})
+    monkeypatch.setattr(kd, "fetch_indices", lambda codes, **kw: {c: series for c in codes})
+    monkeypatch.delenv("CLOUDFLARE_ACCOUNT_ID", raising=False)
+    monkeypatch.setattr(kp, "PHOTOS_DIR", str(tmp_path / "photos"))
+    state = {"next_product": "kino"}
+    assert kp.pick_product(kd.load_products(), state)["id"] == "kino"
+    _, _, pid, _ = kp.make_product_post(kd.load_products(), state, out_dir=str(tmp_path))
+    assert pid == "kino" and "next_product" not in state
+
+
+def test_reel_post_json_points_to_media_branch(tmp_path, monkeypatch):
+    import kaufkraft_reel as kreel
+
+    monkeypatch.setattr(kp, "GENERATED_DIR", str(tmp_path))
+    card = os.path.join(kp.ROOT, "assets", "kaufkraft_generated", "produkt_x.jpg")
+    kp.write_post(card, "hallo", reel=str(tmp_path / "reel_x.mp4"))
+    post = json.loads((tmp_path / "next_post.json").read_text())
+    assert post["type"] == "reel" and post["file"] == "reel_x.mp4"
+    assert post["branch"] == kreel.MEDIA_BRANCH and post["card"] == "assets/kaufkraft_generated/produkt_x.jpg"
+
+
+@pytest.mark.parametrize("t", [0.0, 2.9, 5.0, 8.8, 11.5])
+def test_reel_frames_render(tmp_path, t):
+    import kaufkraft_reel as kreel
+    from PIL import Image
+
+    prices = {"today": 7.32, "2001": 3.62, "2010": 4.21, "pct_2001": 102.2, "pct_2010": 73.9,
+              "latest_period": "2026-09"}
+    out = kreel.render_still({"id": "doener", "name": "Döner", "amount": "1 Stück"}, prices, None,
+                             str(tmp_path / "f.jpg"), kd.fmt_eur, kd.fmt_pct, t)
+    assert Image.open(out).size == (1080, 1920)
+
+
+def test_reel_audio_has_full_length():
+    import kaufkraft_reel as kreel
+
+    audio = kreel.synth_audio([("2001", 1), ("2010", 2), ("HEUTE", 3)], True)
+    assert len(audio) == int(kreel.DURATION * kreel.RATE) and abs(int(audio.max())) > 1000
+
+
+def test_tiktok_caption_is_short_and_lands_in_reel_post(tmp_path, monkeypatch):
+    prices = {"today": 7.32, "2001": 3.62, "pct_2001": 102.2}
+    text = kp.tiktok_caption({"id": "doener", "name": "Döner", "amount": "1 Stück"}, prices)
+    assert "2001 3,62 € → heute 7,32 € (+102,2 %)" in text and len(text) < 300
+    monkeypatch.setattr(kp, "GENERATED_DIR", str(tmp_path))
+    kp.write_post(os.path.join(kp.ROOT, "x.jpg"), "lang", reel=str(tmp_path / "r.mp4"), tiktok=text)
+    assert json.loads((tmp_path / "next_post.json").read_text())["tiktok_caption"] == text
+
+
+@pytest.mark.parametrize("kind", kp.INFLATION_KINDS)
+def test_inflation_reel_frames_render(tmp_path, kind):
+    import kaufkraft_inflation_reel as ir
+    from PIL import Image
+
+    data = {
+        "rate": {"period": "2026-10", "rate": 2.9,
+                 "history": [(f"2025-{m:02d}", 2 + m / 10) for m in range(1, 13)]},
+        "purchasing_power": {"period": "2026-10", "rows": [("2001", 58.7), ("2010", 67.6), ("2020", 77.3)]},
+        "movers": {"period": "2026-10", "items": [("Diesel", 39.6), ("Eier", 14.2), ("Honig", 7.7)]},
+        "europe": {"period": "2026-10", "items": [("Italien", 5.6), ("Deutschland", 2.9)]},
+    }[kind]
+    for t in (0.5, 4.0, 8.5, 12.0):
+        out = ir.render_still(kind, data, str(tmp_path / f"{t}.jpg"),
+                              kd.fmt_eur, kd.fmt_pct, kd.period_label, t)
+        assert Image.open(out).size == (1080, 1920)
+    assert kp.inflation_tiktok_caption(kind, data).startswith(kp.inflation_caption(kind, data).split("\n")[0])

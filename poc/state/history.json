@@ -1,0 +1,105 @@
+{
+ "verses": [
+  "Matthäus 5,14",
+  "Psalm 73,26",
+  "Jesaja 26,3",
+  "Galater 6,2",
+  "Epheser 4,26",
+  "Sprüche 16,3",
+  "Henoch 108,11",
+  "Psalm 34,19"
+ ],
+ "stories": [
+  "Daniel 6",
+  "Johannes 13,1-17",
+  "Hesekiel 37",
+  "Johannes 20,24-29",
+  "Henoch 72-75",
+  "1. Mose 32,23-33",
+  "Matthäus 17,1-9",
+  "2. Könige 5"
+ ],
+ "story_count": 8,
+ "posts": [
+  {
+   "time": "2026-11-23T06:55+01:00",
+   "kind": "verse",
+   "id": "Matthäus 5,14"
+  },
+  {
+   "time": "2026-11-23T16:30+01:00",
+   "kind": "story",
+   "id": "Daniel 6"
+  },
+  {
+   "time": "2026-11-24T06:55+01:00",
+   "kind": "verse",
+   "id": "Psalm 73,26"
+  },
+  {
+   "time": "2026-11-24T16:29+01:00",
+   "kind": "story",
+   "id": "Johannes 13,1-17"
+  },
+  {
+   "time": "2026-11-25T06:55+01:00",
+   "kind": "verse",
+   "id": "Jesaja 26,3"
+  },
+  {
+   "time": "2026-11-25T16:29+01:00",
+   "kind": "story",
+   "id": "Hesekiel 37"
+  },
+  {
+   "time": "2026-11-26T07:02+01:00",
+   "kind": "verse",
+   "id": "Galater 6,2"
+  },
+  {
+   "time": "2026-11-26T16:28+01:00",
+   "kind": "story",
+   "id": "Johannes 20,24-29"
+  },
+  {
+   "time": "2026-11-27T06:54+01:00",
+   "kind": "verse",
+   "id": "Epheser 4,26"
+  },
+  {
+   "time": "2026-11-27T16:28+01:00",
+   "kind": "story",
+   "id": "Henoch 72-75"
+  },
+  {
+   "time": "2026-11-28T06:54+01:00",
+   "kind": "verse",
+   "id": "Sprüche 16,3"
+  },
+  {
+   "time": "2026-11-28T16:27+01:00",
+   "kind": "story",
+   "id": "1. Mose 32,23-33"
+  },
+  {
+   "time": "2026-11-29T06:55+01:00",
+   "kind": "verse",
+   "id": "Henoch 108,11"
+  },
+  {
+   "time": "2026-11-29T16:28+01:00",
+   "kind": "story",
+   "id": "Matthäus 17,1-9"
+  },
+  {
+   "time": "2026-11-30T06:55+01:00",
+   "kind": "verse",
+   "id": "Psalm 34,19"
+  },
+  {
+   "time": "2026-11-30T16:28+01:00",
+   "kind": "story",
+   "id": "2. Könige 5"
+  }
+ ]
+}

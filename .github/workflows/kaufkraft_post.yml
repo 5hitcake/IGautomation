@@ -1,8 +1,10 @@
 name: Kaufkraft-Check Post
 
 # Taeglich ein Post fuer den Instagram-Account @kaufkraft.check:
-#   Mo-Sa  Produkt: Foto + Preis 2001 / 2010 / heute (scripts/kaufkraft_post.py)
-#   So     Inflation der Woche (rotiert: Rate, 100-Euro-Kaufkraft, Preistreiber, Europa)
+#   Mo-Sa  Produkt als Reel: Bild + Preis 2001 / 2010 / heute (scripts/kaufkraft_post.py,
+#          Video aus scripts/kaufkraft_reel.py, liegt auf dem Branch kaufkraft-media)
+#   So     Inflation der Woche als Reel (scripts/kaufkraft_inflation_reel.py; rotiert: Rate,
+#          100-Euro-Kaufkraft, Preistreiber, Europa)
 # Daten: Eurostat HVPI (frei, kein Schluessel). Produktbilder (schlichte
 # Studiobilder, Cloudflare Workers AI) vorab erzeugen und pruefen mit dem
 # Workflow "Kaufkraft-Check Fotos". Gepostet werden zuerst Produkte mit Bild.
@@ -70,6 +72,14 @@ jobs:
             echo "::warning::WOE_ACCOUNT_TOKEN / WOE_ACCOUNT_ID fehlen - kein Post (siehe README)."
             exit 0
           fi
+          # Ersatz-Cron kommt bei GitHub oft Stunden zu spaet. Nach Mitternacht wuerde er sonst
+          # mitten in der Nacht den Post des neuen Tages vorwegnehmen -> nur 19-23 Uhr Berlin.
+          hour="$(TZ="Europe/Berlin" date +%-H)"
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$hour" -lt 19 ] || [ "$hour" -gt 23 ]; }; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Ueberspringe: Ersatz-Cron kam zu spaet ($hour Uhr Berlin)."
+            exit 0
+          fi
           today="$(TZ="Europe/Berlin" date +%Y-%m-%d)"
           if git log --grep="Kaufkraft-Post: $today" --oneline | grep -q .; then
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -85,7 +95,17 @@ jobs:
 
       - name: Install dependencies
         if: steps.gate.outputs.run == 'true'
-        run: pip install requests Pillow
+        run: |
+          pip install requests Pillow numpy imageio-ffmpeg==0.6.0
+          # Fertiges ffmpeg aus dem pip-Paket (Sekunden statt ~10 Min apt-get, das den Post verspaetete).
+          # Nur wenn es kein H.264 kann, wie frueher per apt nachinstallieren.
+          if ! ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264; then
+            sudo ln -sf "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          fi
+          if ! ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264; then
+            sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          fi
+          ffmpeg -hide_banner -version | head -1
 
       - name: Post erzeugen
         if: steps.gate.outputs.run == 'true'
@@ -113,6 +133,21 @@ jobs:
           fi
           git commit -m "$msg" || echo "nichts zu committen"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+
+      - name: Reel auf den Medien-Branch legen (haelt main klein)
+        if: >-
+          steps.gate.outputs.run == 'true' && steps.gate.outputs.publish == 'true'
+          && hashFiles('assets/kaufkraft_generated/*.mp4') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tmp=$(mktemp -d)
+          cp assets/kaufkraft_generated/reel_*.mp4 "$tmp/"
+          cd "$tmp"
+          git init -q -b kaufkraft-media
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -qm "Aktuelles Reel"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" kaufkraft-media
 
       - name: Wait for raw.githubusercontent.com propagation
         if: steps.gate.outputs.run == 'true' && steps.gate.outputs.publish == 'true'
@@ -151,3 +186,22 @@ jobs:
           python scripts/publish.py
           --post-file assets/kaufkraft_generated/next_story.json
           --expect-username "$IG_USERNAME"
+
+      # TikTok (@kaufkraft.check): dasselbe Reel, NACH der Story (TikTok verarbeitet oft 5-10 Min). Modus "inbox": Video landet als Entwurf in der
+      # TikTok-App ("Bearbeiten und posten"), solange die TikTok-App nicht geprueft ist.
+      # Benoetigt das Secret KAUFKRAFT_TIKTOK_REFRESH_TOKEN (einmalig mit scripts/tiktok_auth.py).
+      - name: Zusaetzlich auf TikTok hochladen
+        if: "!cancelled() && steps.publish.outcome == 'success' && hashFiles('assets/kaufkraft_generated/*.mp4') != ''"
+        continue-on-error: true
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.KAUFKRAFT_TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_MODE: ${{ vars.KAUFKRAFT_TIKTOK_MODE || 'inbox' }}
+          TIKTOK_EXPECT_NAME: ${{ vars.KAUFKRAFT_TIKTOK_NAME || 'Kaufkraft.check' }}
+        run: |
+          if [ -z "$TIKTOK_CLIENT_KEY" ] || [ -z "$TIKTOK_REFRESH_TOKEN" ]; then
+            echo "Kein TikTok-Zugang hinterlegt (KAUFKRAFT_TIKTOK_REFRESH_TOKEN) - uebersprungen."
+            exit 0
+          fi
+          python scripts/tiktok_story_publish.py --post-file assets/kaufkraft_generated/next_post.json

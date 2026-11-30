@@ -147,15 +147,22 @@ die genaue Fehlermeldung.
 
 ---
 
-## Wartung: Token-Erneuerung
+## Wartung: Token-Erneuerung (automatisch)
 
-Der Long-Lived Token läuft nach **~60 Tagen** ab. Alle **50 Tage**:
-1. Im Meta Developer Dashboard → App → Instagram → "API setup with Instagram login"
-   → im Abschnitt "Generate access token" erneut "Generate token" klicken (Schritt 2.5).
-2. `IG_ACCESS_TOKEN` Secret in GitHub mit dem neuen Wert überschreiben.
+Instagram-Tokens laufen nach **60 Tagen** ab. Der Workflow **Token-Erneuerung (alle Accounts)**
+(`token_refresh.yml`) verlängert **jeden Montag um 10:22 Uhr** (gestartet vom Cloudflare-Zeitgeber) alle Instagram-Tokens um weitere 60 Tage und
+prüft die TikTok-Refresh-Tokens. Gibt Meta oder TikTok dabei einen neuen Token aus, wird er
+automatisch als GitHub-Secret gespeichert. Per Telegram kommt nur eine Nachricht, wenn ein
+Token neu gespeichert wurde oder etwas nicht geklappt hat.
 
-Ohne diesen Schritt schlagen die Posts irgendwann mit einem Auth-Fehler fehl (sichtbar
-im Actions-Log).
+**Einmalig einrichten:** Secret `SECRETS_WRITE_TOKEN` anlegen, ein fein granularer GitHub-Token:
+github.com/settings/personal-access-tokens → *Generate new token* → *Repository access*: nur
+dieses Repo → *Permissions*: **Secrets: Read and write** → erzeugen und als Secret eintragen.
+Testen: Actions → *Token-Erneuerung (alle Accounts)* → *Run workflow*.
+
+Von Hand nötig ist nur noch etwas, wenn ein Token komplett ungültig ist (z. B. nach Änderungen
+an der Meta-App oder einem geänderten Passwort): dann im Meta Developer Dashboard → App →
+Instagram → "API setup with Instagram login" → "Generate token" und das Secret ersetzen.
 
 ---
 
@@ -388,8 +395,9 @@ Bei der Sammel-Freigabe gilt: ohne Antwort bis 8:13 Uhr werden beide gepostet.
 - **Gratis-Kontingent**: 10.000 Neurons pro Tag (Reset 00:00 UTC). FLUX-2 Klein 9B
   braucht ca. 1.450 pro Bild, 3 Posts kosten also ca. 4.400. Teure Modelle wie FLUX-2 Dev
   (8.000+) sind deshalb nicht in der Kette.
-- **Mix aus Bild und Reel**: Der Morgen-Post (8:13 AR) ist ein Bild-Post, die Posts um 14:13 und
-  20:43 AR sind Reels (`REEL_SLOTS` in `people_post.yml`). Reels lassen sich insgesamt über
+- **Nur Reels**: Alle drei Posts (8:13, 14:13 und 20:43 AR) sind Reels (`REEL_SLOTS` in
+  `people_post.yml`). Bild-Posts kamen im Schnitt nur auf ~3 Aufrufe, Reels auf ~400; das
+  Portrait als Bild geht weiter als Story raus. Reels lassen sich insgesamt über
   `REEL_ENABLED` ein- und ausschalten, sie sind aus, bis der eigene Song da ist.
 - **Reels** (`scripts/people_reel.py`, 9 s, 1080×1920): Nahaufnahme der
   Augen mit Zoom heraus („Look closely.“ → „Do you know this person?“), Glitch-Effekt mit Blitz,
@@ -592,12 +600,30 @@ Andere Stimme: `"voice"` ändern (z.B. `de-DE-ConradNeural`). Ohne Sprecher:
 Cloudflare hat keine deutsche Stimme (nur Englisch und Spanisch), und die Hugging-Face-Gratis-GPU-Zeit
 reicht nicht für tägliche Minuten-Reels.
 
+### Mehrteiler mit Aufhänger
+
+**1-2 Mal pro Woche und Seite** (höchstens alle 4 Tage) darf der Generator einen **Zweiteiler** schreiben –
+aber nur, wenn die Geschichte wirklich nicht in ein 45-Sekunden-Reel passt. Teil 1 trägt den Kicker „TEIL 1“ und endet an der spannendsten Stelle mit einem gesprochenen
+Aufhänger plus „Teil 2 kommt als Nächstes. Folge uns, damit du ihn nicht verpasst.“ (Einblendung
+„Teil 2 folgt / Folge @…“). Teil 2 kommt beim nächsten Termin derselben Seite, mit „TEIL 2“ und dem Hinweis
+„Teil 1 findest du im Profil“ in der Caption. Wird Teil 1 per ❌/🔄 verworfen, kommt Teil 2 nie.
+In `content/story_reels/<account>.json` erkennbar an `"series": {"id": …, "part": 1, "of": 2}`.
+
+### Instagram-Story (automatisch)
+
+Direkt nach jedem Reel teilt der Workflow einen **Story-Teaser** auf derselben Seite: die ersten
+15 Sekunden des Reels mit dem Banner „NEUES REEL – Die ganze Geschichte jetzt im Profil“
+(`scripts/story_teaser.py`). Link-Sticker gehen über die Instagram-API nicht, deshalb der Hinweis
+aufs Profil. Scheitert die Story, bleibt das Reel davon unberührt; Telegram meldet „+ Story geteilt“
+bzw. „Story-Teaser fehlgeschlagen“.
+
 ### TikTok (optional, pro Account)
 
 Nach dem Instagram-Post wird dasselbe Video zusätzlich zu TikTok geschickt, sobald die Secrets da
 sind. Schlägt TikTok fehl, bleibt der Instagram-Post davon unberührt.
-Hängt TikTok beim Verarbeiten, wartet das Skript bis zu 10 Minuten und lädt notfalls einmal neu
-hoch. Klappt es trotzdem nicht (Telegram meldet „TikTok-Upload fehlgeschlagen“): **Actions →
+TikTok braucht für die Verarbeitung manchmal 10 Minuten und mehr, die Benachrichtigung in der App
+kommt teils Stunden später. Das Skript lädt deshalb nur **einmal** hoch und wartet bis zu 30 Minuten,
+ein zweiter Upload würde doppelte Entwürfe erzeugen. Kommt wirklich kein Entwurf an (Telegram meldet „TikTok-Upload fehlgeschlagen“): **Actions →
 „TikTok nachholen (Story-Reel)“ → Run workflow → Account wählen** lädt das zuletzt gepostete Reel
 erneut als Entwurf hoch.
 
@@ -669,6 +695,16 @@ voll automatisch über `kaufkraft_post.yml` zu deutschen Top-Zeiten: **Mo–Fr 1
 - **So: Inflation der Woche**, rotiert: aktuelle Inflationsrate (24-Monats-Verlauf) →
   „Was sind 100 € noch wert?“ → Preistreiber des Jahres → Europa-Vergleich
 - **Story**: jeder Post kommt direkt danach zusätzlich als Story (9:16, gleiche Grafik)
+- **Reel**: Produkt-Posts gehen als 14-Sekunden-Reel raus (`scripts/kaufkraft_reel.py`):
+  „Rate mal“-Aufhänger → Balken 2001/2010/heute zählen hoch → Prozentwert → 10-€-Merksatz + Aufruf.
+  Ton wird synthetisch erzeugt; eigener Song geht über `assets/kaufkraft_music/theme.mp3`.
+  Das Video liegt auf dem Branch `kaufkraft-media`, nicht in `main`. `--format image` postet wie früher ein Bild.
+  Testreel fürs nächste Produkt (wird vorgemerkt): `python scripts/kaufkraft_post.py --test-reel test.mp4`
+- **TikTok (@kaufkraft.check)**: jedes Reel geht zusätzlich auf TikTok, mit kurzer eigener Beschreibung.
+  Einrichtung: einmalig `python scripts/tiktok_auth.py` am PC (mit dem TikTok-Account einloggen) und den
+  Refresh-Token als Secret `KAUFKRAFT_TIKTOK_REFRESH_TOKEN` speichern. Standard ist der Modus `inbox`
+  (Entwurf in der TikTok-App, dort auf Posten tippen); Variable `KAUFKRAFT_TIKTOK_MODE=direct` postet direkt,
+  sobald die TikTok-App geprüft ist. Der Anzeigename muss `Kaufkraft.check` sein (sonst Variable `KAUFKRAFT_TIKTOK_NAME`).
 
 ### Woher die Zahlen kommen
 

@@ -1,5 +1,5 @@
-// Startet zu jedem Cron-Termin den passenden Modus von people_post.yml, story_reels.yml
-// bzw. kaufkraft_post.yml.
+// Startet zu jedem Cron-Termin den passenden Modus von people_post.yml, story_reels.yml,
+// kaufkraft_post.yml bzw. token_refresh.yml.
 // Secrets (per wrangler aus den GitHub-Secrets gesetzt):
 //   GH_DISPATCH_TOKEN   fein granularer GitHub-Token, nur dieses Repo, "Actions: Read and write"
 //   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID   Warnung, falls der Start scheitert
@@ -13,8 +13,9 @@ export const SCHEDULE = {
 // Story-Reels (story_reels.yml) + Kaufkraft-Check (kaufkraft_post.yml): EIN gemeinsamer
 // Cron-Trigger (Gratis-Tarif: max. 5 pro Konto). Der Worker schaut auf die Uhrzeit und startet
 // nur zu den Zeiten in STORY_SLOTS (UTC) bzw. KAUFKRAFT_SLOTS (deutsche Zeit).
-// Stunden 8,9,16,17 decken die Kaufkraft-Termine in Sommer- und Winterzeit ab.
-export const STORY_CRON = "22,52 8,9,11,13,16,17,19 * * *";
+// Stunden 8,9,16,17 decken die Kaufkraft-Termine in Sommer- und Winterzeit ab,
+// Stunden 4,5,14,15 die Power-of-Christ-Termine (POC_SLOTS).
+export const STORY_CRON = "22,52 4,5,8,9,10,11,12,13,14,15,16,17,18,19 * * *";
 export const STORY_WORKFLOW = "story_reels.yml";
 export const STORY_SLOTS = {
   "11:52": { slot: "52 11 * * *", account: "horror" },
@@ -23,12 +24,48 @@ export const STORY_SLOTS = {
   "19:22": { slot: "22 19 * * *", account: "mysteries" },
 };
 
+// Fadenbild-Reels (string_art.yml): Vorschau 75 Min. vor dem Termin, Termine 11:07 + 17:07 UTC.
+// Fenster 09:52-11:07 und 15:52-17:07 ueberschneiden sich nicht mit den Story-Reel-Freigaben.
+export const STRING_WORKFLOW = "string_art.yml";
+export const STRING_SLOTS = {
+  "09:52": "52 9 * * *",
+  "15:52": "52 15 * * *",
+};
+
+export function stringSlot(scheduledTime) {
+  const d = new Date(scheduledTime);
+  const hhmm = `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
+  return STRING_SLOTS[hhmm] || null;
+}
+
 // Kaufkraft-Check: deutsche Top-Zeiten (Europe/Berlin, Sommer-/Winterzeit automatisch).
 export const KAUFKRAFT_WORKFLOW = "kaufkraft_post.yml";
 export const KAUFKRAFT_SLOTS = {
   weekday: "18:52", // Mo-Fr: Feierabend-Peak
   weekend: "10:52", // Sa+So: Wochenend-Vormittag
 };
+
+// Power of Christ (poc_post.yml): deutsche Zeit, Sommer-/Winterzeit automatisch.
+// 06:52 = 05:52 UTC (Winter) / 04:52 UTC (Sommer); 16:22 = 15:22 / 14:22 UTC.
+export const POC_WORKFLOW = "poc_post.yml";
+export const POC_SLOTS = {
+  "06:52": "poc-verse", // Vers-Reel, online ca. 07:00
+  "16:22": "poc-story", // Bibelgeschichte, online ca. 16:35
+};
+
+export function pocSlot(scheduledTime) {
+  return POC_SLOTS[berlinTime(scheduledTime).hhmm] || null;
+}
+
+// Token-Erneuerung (token_refresh.yml): montags 10:22 deutscher Zeit (= 09:22 UTC im Winter,
+// 08:22 UTC im Sommer, beides im STORY_CRON). Der GitHub-Cron dafuer fiel aus, deshalb hier.
+export const TOKEN_WORKFLOW = "token_refresh.yml";
+export const TOKEN_SLOT = { weekday: "Mon", hhmm: "10:22" };
+
+export function tokenRefreshDue(scheduledTime) {
+  const { weekday, hhmm } = berlinTime(scheduledTime);
+  return weekday === TOKEN_SLOT.weekday && hhmm === TOKEN_SLOT.hhmm;
+}
 
 export function berlinTime(scheduledTime) {
   const parts = new Intl.DateTimeFormat("en-GB", {
@@ -38,10 +75,43 @@ export function berlinTime(scheduledTime) {
   return { weekday: get("weekday"), hhmm: `${get("hour")}:${get("minute")}` };
 }
 
-export function kaufkraftDue(scheduledTime) {
+// Posting-Zeit-Test (content/post_times.json, gepflegt von scripts/ig_insights.py):
+// Steht dort fuer eine Gruppe "best", gilt diese Uhrzeit; sonst wird taeglich reihum eine der
+// "candidates" genommen. Ohne Datei (oder bei Fehler) gelten die festen KAUFKRAFT_SLOTS.
+export const POST_TIMES_URL = (repo) => `https://raw.githubusercontent.com/${repo}/main/content/post_times.json`;
+
+export function berlinDayIndex(scheduledTime) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(new Date(scheduledTime));
+  return Math.floor(Date.parse(`${parts}T00:00:00Z`) / 86400000);
+}
+
+export function plannedSlot(group, fallback, scheduledTime) {
+  if (!group) return fallback;
+  if (group.best) return group.best;
+  const c = group.candidates || [];
+  return c.length ? c[berlinDayIndex(scheduledTime) % c.length] : fallback;
+}
+
+export function kaufkraftDue(scheduledTime, times) {
   const { weekday, hhmm } = berlinTime(scheduledTime);
   const isWeekend = weekday === "Sat" || weekday === "Sun";
-  return hhmm === (isWeekend ? KAUFKRAFT_SLOTS.weekend : KAUFKRAFT_SLOTS.weekday);
+  const cfg = (times && times.kaufkraft) || {};
+  const slot = isWeekend
+    ? plannedSlot(cfg.weekend, KAUFKRAFT_SLOTS.weekend, scheduledTime)
+    : plannedSlot(cfg.weekday, KAUFKRAFT_SLOTS.weekday, scheduledTime);
+  return hhmm === slot;
+}
+
+async function loadPostTimes(env) {
+  try {
+    const res = await fetch(POST_TIMES_URL(env.GH_REPO), { cf: { cacheTtl: 300 } });
+    return res.ok ? await res.json() : null;
+  } catch (e) {
+    console.log(`post_times.json nicht lesbar: ${e}`);
+    return null;
+  }
 }
 
 export function storySlot(scheduledTime) {
@@ -90,7 +160,7 @@ async function start(env, label, inputs, workflow) {
   return false;
 }
 
-export function jobsFor(cron, scheduledTime) {
+export function jobsFor(cron, scheduledTime, times = null) {
   const jobs = [];
   if (cron === STORY_CRON) {
     const slot = storySlot(scheduledTime);
@@ -101,12 +171,32 @@ export function jobsFor(cron, scheduledTime) {
         workflow: STORY_WORKFLOW,
       });
     }
-    if (kaufkraftDue(scheduledTime)) {
+    const stringSlotCron = stringSlot(scheduledTime);
+    if (stringSlotCron) {
+      jobs.push({
+        label: `Fadenbild-Reel (${stringSlotCron})`,
+        inputs: { publish: "true", slot: stringSlotCron },
+        workflow: STRING_WORKFLOW,
+      });
+    }
+    if (kaufkraftDue(scheduledTime, times)) {
       jobs.push({
         label: "Kaufkraft-Check Post",
         inputs: { kind: "auto", product: "", planned: "true" },
         workflow: KAUFKRAFT_WORKFLOW,
       });
+    }
+    const poc = pocSlot(scheduledTime);
+    if (poc) {
+      const kind = poc === "poc-verse" ? "verse" : "story";
+      jobs.push({
+        label: `Power of Christ ${kind}`,
+        inputs: { kind, publish: "true", slot: poc },
+        workflow: POC_WORKFLOW,
+      });
+    }
+    if (tokenRefreshDue(scheduledTime)) {
+      jobs.push({ label: "Token-Erneuerung", inputs: { dry_run: "false" }, workflow: TOKEN_WORKFLOW });
     }
     return jobs;
   }
@@ -119,7 +209,8 @@ export function jobsFor(cron, scheduledTime) {
 export default {
   async scheduled(event, env) {
     const failed = [];
-    for (const job of jobsFor(event.cron, event.scheduledTime)) {
+    const times = event.cron === STORY_CRON ? await loadPostTimes(env) : null;
+    for (const job of jobsFor(event.cron, event.scheduledTime, times)) {
       if (!(await start(env, job.label, job.inputs, job.workflow))) failed.push(job.label);
     }
     if (failed.length) throw new Error(`Dispatch fehlgeschlagen: ${failed.join(", ")}`);

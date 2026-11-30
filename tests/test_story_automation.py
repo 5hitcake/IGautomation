@@ -192,8 +192,9 @@ def test_write_story_valid_and_retry(monkeypatch):
     answers = [json.dumps(make_story_json(3)), json.dumps(make_story_json(8))]
     monkeypatch.setattr(sw, "cf_chat", lambda msgs, a, t, m: answers.pop(0))
     cfg, _ = sr.load_account("horror")
-    story, model = sw.write_story(cfg, "Titel", "Text", "dyatlov", ("a", "t"), models=["m1"])
-    assert story["id"] == "neuer_fall" and len(story["scenes"]) == 8 and model == "m1"
+    stories, model = sw.write_story(cfg, "Titel", "Text", "dyatlov", ("a", "t"), models=["m1"])
+    assert len(stories) == 1 and model == "m1"
+    assert stories[0]["id"] == "neuer_fall" and len(stories[0]["scenes"]) == 8
 
 
 def test_write_story_rejected(monkeypatch):
@@ -222,7 +223,7 @@ def test_generate_appends_story_and_marks_article(tmp_state, tmp_path, monkeypat
             None if t == "Fall A" else (t, t, "x" * 3000, "https://de.wikipedia.org/wiki/B", {"en:Case B"})
         ),
     )
-    monkeypatch.setattr(sw, "write_story", lambda *a, **k: (dict(make_story_json()), "m1"))
+    monkeypatch.setattr(sw, "write_story", lambda *a, **k: ([dict(make_story_json())], "m1"))
     monkeypatch.setattr(sw, "wiki_search", lambda *a, **k: [])
     assert sw.generate("horror", 1) == 1
     new = json.load(open(content / "horror.json", encoding="utf-8"))["stories"][-1]
@@ -280,7 +281,7 @@ def test_same_case_in_other_language_is_skipped(tmp_state, tmp_path, monkeypatch
     monkeypatch.setattr(sw, "wiki_search", lambda *a, **k: [])
     calls = []
     monkeypatch.setattr(
-        sw, "write_story", lambda *a, **k: calls.append(a[1]) or (dict(make_story_json()), "m")
+        sw, "write_story", lambda *a, **k: calls.append(a[1]) or ([dict(make_story_json())], "m")
     )
     assert sw.generate("horror", 2) == 1
     assert calls == ["Zodiac-Killer"]
@@ -291,3 +292,42 @@ def test_english_article_prompt_asks_for_german():
         "Bell Witch", "The Bell Witch was a legend and the family was haunted."
     )
     assert "DEUTSCH" not in sw.article_prompt("Spuk", "Der Spuk war in der Stadt und die Leute hatten Angst.")
+
+
+def make_series_json():
+    one = make_story_json(6)
+    two = make_story_json(6)
+    return {
+        "suitable": True,
+        "series": True,
+        "id": "zwei_teile",
+        "parts": [
+            {
+                "hook": one["hook"],
+                "scenes": one["scenes"],
+                "cliffhanger": "Doch dann fanden sie etwas im Keller",
+            },
+            {"hook": two["hook"], "scenes": two["scenes"], "question": "Mord oder Unfall?"},
+        ],
+        "tags": ["#grusel"],
+    }
+
+
+def test_write_story_series_gives_two_linked_parts(monkeypatch):
+    monkeypatch.setattr(sw, "cf_chat", lambda msgs, a, t, m: json.dumps(make_series_json()))
+    cfg, _ = sr.load_account("horror")
+    stories, _ = sw.write_story(cfg, "T", "X", "", ("a", "t"), models=["m1"], series=True)
+    assert [s["id"] for s in stories] == ["zwei_teile_teil1", "zwei_teile_teil2"]
+    assert stories[0]["cliffhanger"].endswith(".") and "cliffhanger" not in stories[1]
+    assert stories[1]["series"] == {"id": "zwei_teile", "part": 2, "of": 2}
+
+
+def test_want_series_at_most_every_four_days():
+    from datetime import date
+
+    today = date(2026, 12, 10)
+    recent = {"id": "x_teil1", "series": {"id": "x", "part": 1, "of": 2}, "generated": "2026-12-08"}
+    old = dict(recent, generated="2026-12-05")
+    assert sw.want_series([{"id": "a"}], today)
+    assert not sw.want_series([recent], today)
+    assert sw.want_series([old], today)

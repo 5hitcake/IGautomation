@@ -46,6 +46,19 @@ POLL_TIMEOUT = 50  # Long-Polling, Sekunden
 APPROVE, REROLL, REJECT = "approve", "reroll", "reject"
 
 
+def reencode_jpeg(jpeg, max_side=1600):
+    """Bild als einfaches RGB-JPEG neu speichern (ohne Metadaten, begrenzte Groesse)."""
+    from io import BytesIO
+
+    from PIL import Image
+
+    img = Image.open(BytesIO(jpeg)).convert("RGB")
+    img.thumbnail((max_side, max_side))
+    out = BytesIO()
+    img.save(out, "JPEG", quality=90)
+    return out.getvalue()
+
+
 class Telegram:
     def __init__(self, token, chat_id, session=None):
         self.token = token
@@ -53,9 +66,17 @@ class Telegram:
         self.http = session or requests.Session()
         self.offset = None
 
-    def call(self, method, files=None, http_timeout=60, **params):
-        resp = self.http.post(API.format(token=self.token, method=method), data=params, files=files,
-                              timeout=http_timeout)
+    def call(self, method, files=None, http_timeout=60, retries=3, **params):
+        # Kurze Netzwerkaussetzer (z. B. "Connection reset by peer") nicht gleich als Fehler werten.
+        for attempt in range(retries):
+            try:
+                resp = self.http.post(API.format(token=self.token, method=method), data=params,
+                                      files=files, timeout=http_timeout)
+                break
+            except requests.exceptions.ConnectionError:
+                if attempt == retries - 1:
+                    raise
+                time.sleep(5 * (attempt + 1))
         data = resp.json()
         if not data.get("ok"):
             raise RuntimeError(f"Telegram {method} fehlgeschlagen: {data.get('description')}")
@@ -70,8 +91,21 @@ class Telegram:
             {"text": "🔄 Neue Person", "callback_data": f"{REROLL}:{token}"},
             {"text": "❌ Verwerfen", "callback_data": f"{REJECT}:{token}"},
         ]]}
-        msg = self.call("sendPhoto", files={"photo": ("person.jpg", jpeg, "image/jpeg")},
-                        chat_id=self.chat_id, caption=caption[:1024], reply_markup=json.dumps(keyboard))
+        params = dict(chat_id=self.chat_id, caption=caption[:1024], reply_markup=json.dumps(keyboard))
+        try:
+            msg = self.call("sendPhoto", files={"photo": ("person.jpg", jpeg, "image/jpeg")}, **params)
+        except RuntimeError as exc:
+            # Telegram lehnt manche KI-JPEGs ab ("IMAGE_PROCESS_FAILED"). Dann sauber neu kodieren,
+            # notfalls als Datei schicken - die Knoepfe funktionieren dort genauso.
+            if "IMAGE_PROCESS_FAILED" not in str(exc) and "PHOTO_INVALID" not in str(exc):
+                raise
+            print(f"Telegram lehnt das Foto ab ({exc}) - neu kodiert erneut senden.")
+            clean = reencode_jpeg(jpeg)
+            try:
+                msg = self.call("sendPhoto", files={"photo": ("person.jpg", clean, "image/jpeg")}, **params)
+            except RuntimeError:
+                msg = self.call("sendDocument", files={"document": ("person.jpg", clean, "image/jpeg")},
+                                **params)
         return msg["message_id"]
 
     def set_status(self, message_id, caption):
@@ -344,7 +378,10 @@ def main():
 
     if args.notify is not None:
         if tg:
-            tg.send_text(args.notify)
+            try:
+                tg.send_text(args.notify)
+            except Exception as exc:  # Hinweis darf den Ablauf (z. B. die Story) nie stoppen
+                print(f"Telegram-Hinweis nicht zugestellt: {exc}")
         return
 
     state = pg.load_state()

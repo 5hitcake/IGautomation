@@ -1,0 +1,67 @@
+# Power of Christ – Einstellungen
+account:
+  # Instagram-Nutzername OHNE @. Wird klein ins Vers-Bild geschrieben und vor dem Posten geprüft
+  # (Token muss zu genau diesem Konto gehören). Leer = kein Name im Bild, keine Prüfung.
+  instagram_username: "power_of.christ"
+  name: "Power of Christ"
+
+claude:
+  # Nur genutzt, wenn das Secret ANTHROPIC_API_KEY existiert – sonst Cloudflare Workers AI (gratis)
+  model: "claude-sonnet-5-5"
+  max_tokens: 2000
+
+images:
+  provider: "pollinations"          # mit Secret POLLI_TOKEN; Reserve: Cloudflare FLUX
+  model: "flux"
+  width: 1080
+  height: 1920
+  verse_prefix: "Italian Renaissance tempera painting on gold-leaf wood panel, Uffizi Florence, Giotto and Fra Angelico style"
+  verse_style: >-
+    early Italian Renaissance and late medieval Florentine panel painting, as displayed in the
+    Uffizi Gallery in Florence, in the manner of Giotto, Fra Angelico and Botticelli, oil and
+    egg tempera on aged wood panel, gold leaf halos and gilded accents, fine craquelure, muted
+    earthy pigments, ultramarine and vermilion, soft sacred light, museum masterpiece,
+    vertical composition, no text, no letters, no frame
+  story_prefix: "Old master oil painting, Florentine Renaissance, visible acrylic brushstrokes, chiaroscuro"
+  story_style: >-
+    old master oil painting with visible acrylic brushstrokes, Florentine Renaissance church
+    fresco atmosphere, dramatic chiaroscuro, warm candlelight, aged varnish and craquelure,
+    rich ochre, umber and lapis blue, cinematic biblical scene, museum masterpiece,
+    vertical composition, no text, no letters, no frame
+
+voice:
+  name: "de-DE-ConradNeural"        # Alternativen: de-DE-KillianNeural, de-DE-FlorianMultilingualNeural
+  rate: "-3%"                       # etwas ruhiger, feierlicher
+  pitch: "-4Hz"
+
+music:                              # Hintergrundmusik (Dateien in poc/assets/music/)
+  # Liste = täglicher Wechsel, Vers und Story versetzt. Einzelner Name = immer dasselbe Stück.
+  # Beim Vers-Reel wird jeweils ein Ausschnitt aus der Mitte genommen.
+  verse: ["vers_chor.mp3", "story_musik.mp3"]   # Chor „Celestial Echoes“ / Cello „Sacred Dawn“
+  story: ["vers_chor.mp3", "story_musik.mp3"]
+  gain:                             # Lautstärke-Ausgleich: der Chor ist ca. 5 dB lauter abgemischt
+    vers_chor.mp3: 0.6
+
+verse_reel:
+  seconds: 12
+  music_volume: 0.9
+
+story_reel:
+  target_seconds: 80
+  scenes: 8
+  music_volume: 0.16
+  # Reihenfolge der Quellen; wiederholt sich. Henoch kommt so jede 5. Geschichte.
+  rotation: ["AT", "NT", "AT", "NT", "Henoch"]
+
+# Zeiten: cloudflare/people_scheduler/src/index.js (POC_SLOTS, deutsche Zeit)
+
+support:                            # Unterstützungs-Hinweis unter den Story-Reels (leer = aus)
+  url: "https://ko-fi.com/5hitcake"   # gehört in die Instagram-Bio (Links in Captions sind nicht klickbar)
+  story_text: "🕊️ Du möchtest diese Seite unterstützen? Link in der Bio 🙏"
+
+hashtags:
+  base: ["#bibelvers", "#glaube", "#jesus", "#gott", "#christ", "#bibel", "#hoffnung", "#segen"]
+  story: ["#bibelgeschichte", "#wunder"]
+  AT: ["#altestestament"]
+  NT: ["#neuestestament"]
+  henoch: ["#buchhenoch", "#henoch", "#engel"]
