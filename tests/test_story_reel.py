@@ -229,3 +229,39 @@ def test_story_teaser_is_short_vertical_clip(tmp_path, monkeypatch):
     )  # fmt: skip
     assert abs(float(out.stdout) - st.TEASER_SECONDS) < 0.5
     assert json.loads((acc_dir / "next_story.json").read_text())["file"] == "story_x.mp4"
+
+
+def _series_pair():
+    cfg, stories = sr.load_account("horror")
+    one = dict(stories[0], id="fall_teil1", series={"id": "fall", "part": 1, "of": 2},
+               cliffhanger="Doch dann öffnete jemand die Tür.")  # fmt: skip
+    two = dict(
+        stories[1], id="fall_teil2", series={"id": "fall", "part": 2, "of": 2}, question="Mord oder Unfall?"
+    )
+    return cfg, one, two
+
+
+def test_series_part_two_only_after_part_one():
+    cfg, one, two = _series_pair()
+    single = {"id": "einzel"}
+    order = [one, two, single]
+    assert sr.pick_story(order, {})["id"] == "fall_teil1"
+    assert sr.pick_story(order, {"posted": ["fall_teil1"]})["id"] == "fall_teil2"
+    # Teil 1 verworfen -> Teil 2 kommt nie
+    assert sr.pick_story(order, {"skipped": ["fall_teil1"]})["id"] == "einzel"
+    assert sr.unused_count(order, {"skipped": ["fall_teil1"]}) == 1
+    # Teil 2 wartet hinter einer Einzelgeschichte, bis Teil 1 gepostet ist
+    assert sr.pick_story([single, two, one], {"posted": ["einzel"]})["id"] == "fall_teil1"
+
+
+def test_series_cliffhanger_outro_and_captions():
+    cfg, one, two = _series_pair()
+    segs = sr.build_segments(cfg, one)
+    assert segs[0]["kicker"] == "Teil 1"
+    assert segs[-1]["text"].startswith("Teil 2 folgt")
+    assert segs[-1]["speech"].startswith("Doch dann öffnete jemand die Tür. Teil 2 kommt als Nächstes.")
+    cap = sr.build_caption(cfg, one)
+    assert "Teil 2 folgt" in cap and "für mehr" not in cap
+    assert sr.build_segments(cfg, two)[0]["kicker"] == "Teil 2"
+    assert "Teil 1 findest du im Profil. Mord oder Unfall?" in sr.build_caption(cfg, two)
+    assert sr.validate_story(sr.tidy_story(dict(one))) == []

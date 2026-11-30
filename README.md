@@ -601,6 +601,15 @@ Andere Stimme: `"voice"` ändern (z.B. `de-DE-ConradNeural`). Ohne Sprecher:
 Cloudflare hat keine deutsche Stimme (nur Englisch und Spanisch), und die Hugging-Face-Gratis-GPU-Zeit
 reicht nicht für tägliche Minuten-Reels.
 
+### Mehrteiler mit Aufhänger
+
+**1-2 Mal pro Woche und Seite** (höchstens alle 4 Tage) darf der Generator einen **Zweiteiler** schreiben –
+aber nur, wenn die Geschichte wirklich nicht in ein 45-Sekunden-Reel passt. Teil 1 trägt den Kicker „TEIL 1“ und endet an der spannendsten Stelle mit einem gesprochenen
+Aufhänger plus „Teil 2 kommt als Nächstes. Folge uns, damit du ihn nicht verpasst.“ (Einblendung
+„Teil 2 folgt / Folge @…“). Teil 2 kommt beim nächsten Termin derselben Seite, mit „TEIL 2“ und dem Hinweis
+„Teil 1 findest du im Profil“ in der Caption. Wird Teil 1 per ❌/🔄 verworfen, kommt Teil 2 nie.
+In `content/story_reels/<account>.json` erkennbar an `"series": {"id": …, "part": 1, "of": 2}`.
+
 ### Instagram-Story (automatisch)
 
 Direkt nach jedem Reel teilt der Workflow einen **Story-Teaser** auf derselben Seite: die ersten
