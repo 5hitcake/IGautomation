@@ -197,3 +197,35 @@ def test_question_drives_comment_cta_and_spoken_outro():
     plain = {k: v for k, v in story.items() if k != "question"}
     assert sr.comment_cta(cfg, plain) in cfg["caption_cta"]
     assert sr.validate_story(dict(story, question="Das ist keine Frage.")) != []
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg fehlt")
+def test_story_teaser_is_short_vertical_clip(tmp_path, monkeypatch):
+    import json
+    import subprocess
+
+    import story_teaser as st
+
+    acc_dir = tmp_path / "horror"
+    acc_dir.mkdir()
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=black:s=1080x1920:d=20:r=30",
+         "-f", "lavfi", "-i", "sine=f=220:d=20", "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", str(acc_dir / "reel_x.mp4")],
+        check=True,
+    )  # fmt: skip
+    (acc_dir / "next_post.json").write_text(
+        json.dumps({"file": "reel_x.mp4", "branch": "story-media-horror", "story_id": "x", "duration": 20})
+    )
+    monkeypatch.setattr(sr, "OUT_ROOT", str(tmp_path))
+    path, story = st.make_teaser("horror")
+    assert story == {
+        "type": "story", "file": "story_x.mp4", "branch": "story-media-horror", "account": "horror",
+        "story_id": "x",
+    }  # fmt: skip
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+        capture_output=True, text=True, check=True,
+    )  # fmt: skip
+    assert abs(float(out.stdout) - st.TEASER_SECONDS) < 0.5
+    assert json.loads((acc_dir / "next_story.json").read_text())["file"] == "story_x.mp4"

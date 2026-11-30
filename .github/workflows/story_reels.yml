@@ -183,8 +183,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ACC: ${{ steps.acc.outputs.account }}
         run: |
+          # Story-Teaser (erste 15 s + Hinweis aufs Profil). Scheitert er, geht das Reel trotzdem raus.
+          python scripts/story_teaser.py --account "$ACC" || echo "::warning::Story-Teaser konnte nicht erstellt werden."
           tmp=$(mktemp -d)
           cp assets/story_reels/$ACC/reel_*.mp4 "$tmp/"
+          cp assets/story_reels/$ACC/story_*.mp4 "$tmp/" 2>/dev/null || true
           cd "$tmp"
           git init -q -b "story-media-$ACC"
           git add .
@@ -221,6 +224,27 @@ jobs:
             echo "::warning::Instagram konnte das Video nicht verarbeiten - neuer Versuch in 90 s."
             sleep 90
           done
+
+      - name: Teaser als Instagram-Story teilen
+        id: igstory
+        if: steps.publish.outcome == 'success'
+        continue-on-error: true
+        env:
+          ACC: ${{ steps.acc.outputs.account }}
+          HORROR_IG_ACCESS_TOKEN: ${{ secrets.HORROR_IG_ACCESS_TOKEN }}
+          HORROR_IG_ACCOUNT_ID: ${{ secrets.HORROR_IG_ACCOUNT_ID }}
+          MYSTERY_IG_ACCESS_TOKEN: ${{ secrets.MYSTERY_IG_ACCESS_TOKEN }}
+          MYSTERY_IG_ACCOUNT_ID: ${{ secrets.MYSTERY_IG_ACCOUNT_ID }}
+        run: |
+          [ -f "assets/story_reels/$ACC/next_story.json" ] || { echo "Kein Story-Teaser - übersprungen."; exit 0; }
+          # Eindeutige Zuordnung wie beim Reel: Grusel nur mit Grusel-Zugang, Rätsel nur mit Rätsel-Zugang.
+          case "$ACC" in
+            horror)    export IG_ACCESS_TOKEN="$HORROR_IG_ACCESS_TOKEN" IG_ACCOUNT_ID="$HORROR_IG_ACCOUNT_ID" ;;
+            mysteries) export IG_ACCESS_TOKEN="$MYSTERY_IG_ACCESS_TOKEN" IG_ACCOUNT_ID="$MYSTERY_IG_ACCOUNT_ID" ;;
+            *) echo "Unbekannter Account $ACC"; exit 1 ;;
+          esac
+          expected=$(python -c "import json;print(json.load(open('content/story_reels/$ACC.json'))['account']['instagram_username'])")
+          python scripts/publish.py --post-file assets/story_reels/$ACC/next_story.json --expect-username "$expected"
 
       - name: Zusätzlich auf TikTok hochladen (optional)
         id: tiktok
@@ -284,6 +308,8 @@ jobs:
           acc="${{ steps.acc.outputs.account }}"
           if [ "${{ steps.publish.outcome }}" = "success" ]; then
             msg="📲 Reel ($acc) ist auf Instagram online"
+            [ "${{ steps.igstory.outcome }}" = "success" ] && msg="$msg + Story geteilt"
+            [ "${{ steps.igstory.outcome }}" = "failure" ] && msg="$msg - ⚠️ Story-Teaser fehlgeschlagen"
             [ "${{ steps.tiktok.outcome }}" = "failure" ] && msg="$msg - ⚠️ TikTok-Upload fehlgeschlagen: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           elif [ "${{ steps.review.outputs.publish }}" = "false" ]; then
             exit 0  # bewusst ausgelassen
