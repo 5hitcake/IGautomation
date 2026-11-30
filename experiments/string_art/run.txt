@@ -1,3 +1,0 @@
-# Test Qualitaetscheck
-eagle
-lion
