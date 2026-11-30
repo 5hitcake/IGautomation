@@ -6,7 +6,6 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 STATE_PATH = os.path.join(ROOT, "posted_log.json")
 QUOTES_PATH = os.path.join(ROOT, "content", "quotes_de.json")
 HASHTAGS_PATH = os.path.join(ROOT, "content", "hashtags.json")
-REELS_PATH = os.path.join(ROOT, "content", "reels.json")
 BACKGROUNDS_DIR = os.path.join(ROOT, "assets", "backgrounds")
 BG_VIDEOS_DIR = os.path.join(ROOT, "assets", "bg_videos")
 MUSIC_DIR = os.path.join(ROOT, "assets", "music")
@@ -14,6 +13,11 @@ GENERATED_DIR = os.path.join(ROOT, "assets", "generated")
 FONTS_DIR = os.path.join(ROOT, "assets", "fonts")
 
 RECENT_BACKGROUND_WINDOW = 5
+
+# Hintergrund-Themen fuer die Reels - assets/backgrounds/<theme>/ und
+# assets/bg_videos/<theme>/ halten die passenden Bilder/Clips. "_unused" wird
+# nie automatisch ausgewaehlt.
+THEMES = ["galaxy", "beach", "city", "garden", "mountains", "ocean", "nature"]
 
 
 def load_json(path):
@@ -23,12 +27,7 @@ def load_json(path):
 
 def load_state():
     if not os.path.exists(STATE_PATH):
-        return {
-            "posted_quote_ids": [],
-            "posted_reel_ids": [],
-            "recent_backgrounds": [],
-            "recent_bg_videos": [],
-        }
+        return {"posted_quote_ids": [], "recent_assets": {}}
     return load_json(STATE_PATH)
 
 
@@ -42,7 +41,7 @@ def pick_next_quote(state):
     posted = set(state.get("posted_quote_ids", []))
     unused = [q for q in quotes if q["id"] not in posted]
     if not unused:
-        # Alle Zitate durch - Zyklus neu starten
+        # Alle zitate wurden gezeigt -> naechster Aufruf resettet den Zyklus statt zu crashen
         state["posted_quote_ids"] = []
         unused = quotes
     quote = random.choice(unused)
@@ -50,35 +49,50 @@ def pick_next_quote(state):
     return quote
 
 
-def pick_background(state):
-    files = sorted(os.listdir(BACKGROUNDS_DIR))
-    recent = state.get("recent_backgrounds", [])
-    candidates = [f for f in files if f not in recent] or files
-    choice = random.choice(candidates)
-    recent = (recent + [choice])[-RECENT_BACKGROUND_WINDOW:]
-    state["recent_backgrounds"] = recent
-    return os.path.join(BACKGROUNDS_DIR, choice)
+def _theme_assets(theme):
+    """Liste von (pfad, ist_video) fuer ein Thema: Videos (echte Bewegung)
+    zuerst, dann Standbilder."""
+    assets = []
+    video_dir = os.path.join(BG_VIDEOS_DIR, theme)
+    if os.path.isdir(video_dir):
+        assets += [
+            (os.path.join(video_dir, f), True)
+            for f in sorted(os.listdir(video_dir))
+            if f.lower().endswith((".mp4", ".mov"))
+        ]
+    image_dir = os.path.join(BACKGROUNDS_DIR, theme)
+    if os.path.isdir(image_dir):
+        assets += [
+            (os.path.join(image_dir, f), False)
+            for f in sorted(os.listdir(image_dir))
+            if f.lower().endswith((".png", ".jpg", ".jpeg"))
+        ]
+    return assets
 
 
-def pick_next_reel(state):
-    reels = load_json(REELS_PATH)
-    entries = reels["reels"]
-    posted = set(state.get("posted_reel_ids", []))
-    unused = [r for r in entries if r["id"] not in posted]
-    if not unused:
-        state["posted_reel_ids"] = []
-        unused = entries
-    reel = random.choice(unused)
-    state.setdefault("posted_reel_ids", []).append(reel["id"])
+def pick_theme_asset(state, theme):
+    """Waehlt ein Hintergrund-Asset (Video oder Bild) passend zum Thema des
+    Zitats, vermeidet kuerzlich benutzte. Ist das Thema (noch) leer - z.B.
+    bevor KI-Hintergruende dafuer generiert wurden - wird auf irgendein
+    anderes Thema ausgewichen, damit nie ohne Hintergrund gepostet wird.
+    Gibt (pfad, ist_video) zurueck."""
+    assets = _theme_assets(theme)
+    fallback_theme = theme
+    if not assets:
+        for other in THEMES:
+            assets = _theme_assets(other)
+            if assets:
+                fallback_theme = other
+                break
+    if not assets:
+        raise RuntimeError("Kein Hintergrund-Asset in assets/backgrounds oder assets/bg_videos gefunden.")
 
-    bg_videos = reels["bg_videos"]
-    recent = state.get("recent_bg_videos", [])
-    candidates = [v for v in bg_videos if v not in recent] or bg_videos
-    bg_choice = random.choice(candidates)
-    recent = (recent + [bg_choice])[-RECENT_BACKGROUND_WINDOW:]
-    state["recent_bg_videos"] = recent
-
-    return reel, os.path.join(BG_VIDEOS_DIR, bg_choice)
+    recent = state.setdefault("recent_assets", {}).setdefault(fallback_theme, [])
+    candidates = [(p, v) for p, v in assets if os.path.basename(p) not in recent] or assets
+    choice_path, is_video = random.choice(candidates)
+    recent.append(os.path.basename(choice_path))
+    state["recent_assets"][fallback_theme] = recent[-RECENT_BACKGROUND_WINDOW:]
+    return choice_path, is_video
 
 
 def pick_music():

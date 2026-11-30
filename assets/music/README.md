@@ -1,7 +1,7 @@
 # Musik fuer Reels (optional)
 
 Lege hier lizenzfreie Musiktracks ab (`.mp3`, `.wav`, `.m4a` oder `.aac`).
-`generate_reel.py` wählt automatisch einen zufälligen Track aus diesem Ordner und legt
+`generate_quote_reel.py` wählt automatisch einen zufälligen Track aus diesem Ordner und legt
 ihn gedämpft unter das Reel. Ist der Ordner leer, wird das Reel einfach **stumm** erstellt
 - kein Zutun nötig.
 

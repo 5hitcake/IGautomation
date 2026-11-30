@@ -45,11 +45,13 @@ jobs:
 
       - name: Install dependencies
         if: steps.gate.outputs.run == 'true'
-        run: pip install -r requirements.txt
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -r requirements.txt
 
-      - name: Generate quote card
+      - name: Generate quote reel
         if: steps.gate.outputs.run == 'true'
-        run: python scripts/generate_quote_card.py
+        run: python scripts/generate_quote_reel.py
 
       - name: Commit generated asset
         if: steps.gate.outputs.run == 'true'
