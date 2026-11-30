@@ -1005,6 +1005,10 @@ def make_reel(account, story_id=None, dry_run=False, preview=False, rng=None, vo
     for old in glob.glob(os.path.join(out_dir, "reel_*.mp4")):
         if os.path.basename(old) != filename:
             os.remove(old)
+    # Alter Story-Teaser darf nie zum neuen Reel gepostet werden (wird von story_teaser.py neu gebaut).
+    for old in glob.glob(os.path.join(out_dir, "story_*.mp4")) + [os.path.join(out_dir, "next_story.json")]:
+        if os.path.exists(old):
+            os.remove(old)
     return out_path, post
 
 
