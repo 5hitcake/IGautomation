@@ -1934,6 +1934,46 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Schwarzer_Tod",
       "generated": "2026-11-29"
+    },
+    {
+      "id": "rattenfaenger_von_hameln",
+      "hook": {
+        "text": "Ein Pfeifer lockt 130 Kinder aus der Stadt.",
+        "image": "a piper in colorful clothes playing a flute in a medieval town square"
+      },
+      "scenes": [
+        {
+          "text": "Im Jahr 1284 wird Hameln von einer Rattenplage heimgesucht.",
+          "image": "medieval town of Hameln with rats running in the streets"
+        },
+        {
+          "text": "Ein Fremder bietet an, die Stadt von Ratten zu befreien.",
+          "image": "a stranger in a colorful outfit holding a flute and talking to townspeople"
+        },
+        {
+          "text": "Die Bürger versprechen ihm einen Lohn, aber verweigern ihn später.",
+          "image": "townspeople refusing to pay the piper, with angry faces"
+        },
+        {
+          "text": "Der Pfeifer kehrt zurück und lockt die Kinder aus der Stadt.",
+          "image": "the piper playing his flute, with children following him out of town"
+        },
+        {
+          "text": "Die Kinder verschwinden in einen Berg und werden nie mehr gesehen.",
+          "image": "a mountain with a dark cave entrance, and a few children in the distance"
+        },
+        {
+          "text": "Einige Theorien besagen, die Kinder seien nach Osten ausgewandert.",
+          "image": "a map of medieval Europe, with a red line indicating migration to the east"
+        }
+      ],
+      "question": "Wurden die Kinder entführt?",
+      "tags": [
+        "#RattenfaengerVonHameln",
+        "#Sage"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Rattenf%C3%A4nger_von_Hameln",
+      "generated": "2026-11-30"
     }
   ]
 }
