@@ -79,9 +79,11 @@ def load_json(path, default):
 
 
 def recent_ids(log, days=NO_REPEAT_DAYS):
+    """Gesperrte Motive: alles jemals Gepostete (nie doppelt) + in den letzten `days` Tagen
+    Abgelehnte/Aussortierte."""
     cut = datetime.now(timezone.utc) - timedelta(days=days)
-    out = set()
-    for e in log.get("posts", []) + log.get("skipped", []):
+    out = {e["id"] for e in log.get("posts", []) if "id" in e}
+    for e in log.get("skipped", []):
         try:
             if datetime.fromisoformat(e["date"]) >= cut:
                 out.add(e["id"])
@@ -279,7 +281,8 @@ def build_spec(m, template, rng):
                 (0.33, 0.19, 0.12, 0)])]
             spec = sf.circle_wormhole(layers=layers)
         return spec, "circle"
-    shape = "circle" if rng.random() < 0.75 else "square"
+    # Tiere nur rund: auf dem Quadrat fuellt ein dunkler Tierkoerper zu viel Flaeche (Adler 30.11.)
+    shape = "circle" if m["kind"] == "animal" or rng.random() < 0.75 else "square"
     crop = (0.5, 0.5, 0.95) if m["kind"] == "building" else (0.5, 0.45, 0.85)
     spec = sa.style_portrait(template, shape=shape, center=crop[:2], scale=crop[2], preset="ultra")
     return spec, shape
@@ -314,13 +317,45 @@ def rng_choice(xs):
     return _rng.choice(xs)
 
 
-def produce(m, rng, workdir):
-    os.makedirs(workdir, exist_ok=True)
-    template, source = None, None
-    if m["kind"] != "illusion":
+TEMPLATE_TRIES = 2  # neue Vorlagen je Motiv, wenn der Qualitaetscheck durchfaellt
+
+
+class QualityError(RuntimeError):
+    """Motiv ist auch nach neuen Vorlagen nicht erkennbar -> anderes Motiv nehmen."""
+
+
+def quality_checked_spec(m, rng, workdir, notify=None):
+    """Vorlage erzeugen, Faeden berechnen, fertiges Bild von einer Bild-KI pruefen lassen.
+    Bei schlechter Bewertung neue Vorlage (anderer Seed). -> (template, source, spec, shape, quality)"""
+    import selfie_art
+    import string_quality as sq
+
+    best = None
+    for n in range(TEMPLATE_TRIES):
         template = os.path.join(workdir, f"vorlage_{m['id']}.png")
         source = make_template(m, template, rng)
-    spec, shape = build_spec(m, template, rng)
+        spec, shape = build_spec(m, template, rng)
+        board = os.path.join(workdir, f"check_{m['id']}.png")
+        selfie_art.board_png(spec, "panel_white", shape, board)
+        q = sq.check(m["title"], m["kind"], board)
+        print(f"Qualitaetscheck {m['title']} (Versuch {n + 1}): {q}")
+        if q["ok"] is None or q["ok"]:
+            return template, source, spec, shape, q
+        if best is None or q["score"] > best[4]["score"]:
+            best = (template, source, spec, shape, q)
+        if notify:
+            notify(f"🤖 {m['title']}: Fadenbild kaum erkennbar ({q['score']:.0f}/10, „{q['seen']}“) – "
+                   f"{'neue Vorlage' if n + 1 < TEMPLATE_TRIES else 'nehme ein anderes Motiv'}.")
+    raise QualityError(f"{m['title']}: {best[4]['score']:.0f}/10 – {best[4]['problem'] or best[4]['seen']}")
+
+
+def produce(m, rng, workdir, notify=None):
+    os.makedirs(workdir, exist_ok=True)
+    template, source, quality = None, None, None
+    if m["kind"] != "illusion":
+        template, source, spec, shape, quality = quality_checked_spec(m, rng, workdir, notify)
+    else:
+        spec, shape = build_spec(m, template, rng)
     panel = rng.choice(["panel_white", "panel_white", "panel_natural"])
     name = f"reel_{m['id']}_{datetime.now(timezone.utc):%Y%m%d_%H%M}"
     video = sa.render(spec, "dark_walnut", panel, shape, workdir, name)
@@ -331,6 +366,7 @@ def produce(m, rng, workdir):
         "thumb_offset": int((info["seconds"] - 2.0) * 1000),  # Titelbild = fertiges Bild
         "caption": caption_for(m, spec), "motif": m["id"], "kind": m["kind"], "title": m["title"],
         "template_source": source, "nails": len(spec["nails"]), "threads": len(spec["segs"]),
+        "quality": quality,
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     return video, post
@@ -404,8 +440,14 @@ def main():
                        motif_id=args.motif if attempt == 0 else None, exclude=tried)
         tried.append(m["id"])
         print(f"Motiv: {m['title']} ({m['kind']})")
+        notify = (lambda text: tg.call("sendMessage", chat_id=tg.chat_id, text=text)) if tg else None
         try:
-            video, post = produce(m, rng, args.out)
+            video, post = produce(m, rng, args.out, notify)
+        except QualityError as e:
+            print(f"Qualitaetscheck: {e} - anderes Motiv")
+            log["skipped"].append({"id": m["id"], "date": now.isoformat(timespec="seconds"),
+                                   "reason": "quality"})
+            continue
         except Exception as e:  # noqa: BLE001
             print(f"Erstellung fehlgeschlagen: {e}")
             continue
@@ -413,7 +455,9 @@ def main():
             json.dump(post, f, ensure_ascii=False, indent=2)
         if args.preview:
             if tg:
-                text = f"🧵 Vorschau (wird nicht gepostet): {m['title']}\n\n{post['caption']}"
+                import string_quality as sq
+                check = (sq.summary(post["quality"]) + "\n") if post.get("quality") else ""
+                text = f"🧵 Vorschau (wird nicht gepostet): {m['title']}\n{check}\n{post['caption']}"
                 tg.send_video(video, text, "x")
             write_output(publish="false", motif=m["id"])
             return
@@ -421,8 +465,10 @@ def main():
         if tg:
             tok = secrets.token_hex(4)
             left = max(1, int((deadline - datetime.now(timezone.utc)).total_seconds() // 60))
-            msg = tg.send_video(video, f"🧵 Fadenbild: {m['title']} – postet automatisch in ~{left} Min.\n\n"
-                                       f"{post['caption']}", tok)
+            import string_quality as sq
+            check = (sq.summary(post["quality"]) + "\n") if post.get("quality") else ""
+            msg = tg.send_video(video, f"🧵 Fadenbild: {m['title']} – postet automatisch in ~{left} Min.\n"
+                                       f"{check}\n{post['caption']}", tok)
             decision = tg.wait_for_decision(tok, deadline) or pr.APPROVE
             tg.set_status(msg, {pr.APPROVE: "✅ Wird gepostet", pr.REROLL: "🔄 Anderes Motiv kommt",
                                 pr.REJECT: "❌ Ausgelassen"}[decision])
@@ -438,6 +484,10 @@ def main():
             json.dump(log, f, ensure_ascii=False, indent=1)
         if decision == pr.REJECT or datetime.now(timezone.utc) >= deadline:
             break
+    if tg and any(e.get("reason") == "quality" for e in log["skipped"] if e.get("date") == now.isoformat(
+            timespec="seconds")):
+        tg.call("sendMessage", chat_id=tg.chat_id,
+                text="⚠️ Kein Fadenbild-Post in diesem Termin: die Motive waren nicht gut erkennbar.")
     write_output(publish="false")
 
 

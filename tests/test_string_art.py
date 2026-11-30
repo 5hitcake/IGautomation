@@ -34,9 +34,10 @@ def test_pick_motif_avoids_recent_posts():
     assert m["id"] == supers[-1]
 
 
-def test_old_posts_may_repeat():
-    old = (datetime.now(timezone.utc) - timedelta(days=sp.NO_REPEAT_DAYS + 5)).isoformat()
-    assert sp.recent_ids({"posts": [{"id": "batman", "date": old}]}) == set()
+def test_posted_motifs_never_repeat_but_old_rejections_may():
+    old = (datetime.now(timezone.utc) - timedelta(days=sp.NO_REPEAT_DAYS + 400)).isoformat()
+    log = {"posts": [{"id": "batman", "date": old}], "skipped": [{"id": "joker", "date": old}]}
+    assert sp.recent_ids(log) == {"batman"}  # einmal gepostet = nie wieder
 
 
 def test_prompts_ask_for_contrast_and_white_background():
