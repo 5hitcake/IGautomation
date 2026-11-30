@@ -1854,6 +1854,86 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Eisenbahnunfall_von_Eschede",
       "generated": "2026-11-28"
+    },
+    {
+      "id": "bergsturz_von_elm",
+      "hook": {
+        "text": "Schwarze Schieferplatten brachten den Tod.",
+        "image": "dark mountain landscape with steep cliffs and rocky terrain at dusk"
+      },
+      "scenes": [
+        {
+          "text": "1878 begannen unerfahrene Bauern, *Schiefer* abzubauen.",
+          "image": "miners digging in a mountain tunnel with pickaxes and lanterns"
+        },
+        {
+          "text": "Der Steilhang wurde 20 Meter und an der tiefsten Stelle 65 Meter untergraben.",
+          "image": "mountain slope with visible tunnels and excavations, unstable terrain"
+        },
+        {
+          "text": "Starke Regenfälle im Sommer 1881 destabilisierten das Deckgebirge.",
+          "image": "heavy rain pouring down on a mountain landscape with clouds and fog"
+        },
+        {
+          "text": "Am 11. September 1881 brachen 10 Millionen Kubikmeter *Schiefergestein* ab.",
+          "image": "massive landslide with rocks and debris falling down a mountain slope"
+        },
+        {
+          "text": "114 Menschen kamen um, 83 Gebäude wurden vernichtet.",
+          "image": "destroyed village with rubble and debris, mountain landscape in the background"
+        },
+        {
+          "text": "Der Bergsturz von Elm war eine der schlimmsten Katastrophen der Schweiz.",
+          "image": "empty, devastated mountain landscape with a few remaining trees, sunset"
+        }
+      ],
+      "question": "Könnte man die Katastrophe verhindern?",
+      "tags": [
+        "#bergsturzvonelm",
+        "#schweizergeschichte"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Bergsturz_von_Elm",
+      "generated": "2026-11-29"
+    },
+    {
+      "id": "schwarzer_tod",
+      "hook": {
+        "text": "Ein kleiner Floh loeste eine der schlimmsten Pandemien aus.",
+        "image": "medieval european city with black death victims and rats in the streets"
+      },
+      "scenes": [
+        {
+          "text": "1346 trat die Pest in Zentralasien auf und verbreitete sich nach Europa.",
+          "image": "map of central asia and europe with trade routes and black death spread"
+        },
+        {
+          "text": "25 bis 50 Millionen Menschen starben, 33 bis 60 Prozent der Bevölkerung.",
+          "image": "crowded medieval cemetery with graves and mourners"
+        },
+        {
+          "text": "Der Erreger war das Bakterium *Yersinia pestis*, übertragen durch Rattenflöhe.",
+          "image": "microscopic image of yersinia pestis bacteria and rat fleas"
+        },
+        {
+          "text": "Die Pandemie führte zu Judenpogromen und sozialen Unruhen.",
+          "image": "medieval illustration of jewish persecution and social unrest"
+        },
+        {
+          "text": "Die Bezeichnung „Schwarzer Tod“ stammt von der lateinischen Metapher *atra mors*.",
+          "image": "old latin manuscript with illustration of death and darkness"
+        },
+        {
+          "text": "Die Pandemie hinterließ eine tiefe Spur in der europäischen Geschichte.",
+          "image": "medieval european city with black death memorial and mourning citizens"
+        }
+      ],
+      "question": "War es eine Naturkatastrophe?",
+      "tags": [
+        "#schwarzer_tod",
+        "#pestepidemie"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Schwarzer_Tod",
+      "generated": "2026-11-29"
     }
   ]
 }

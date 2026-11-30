@@ -6,7 +6,8 @@
   "Galater 6,2",
   "Epheser 4,26",
   "Sprüche 16,3",
-  "Henoch 108,11"
+  "Henoch 108,11",
+  "Psalm 34,19"
  ],
  "stories": [
   "Daniel 6",
@@ -14,9 +15,10 @@
   "Hesekiel 37",
   "Johannes 20,24-29",
   "Henoch 72-75",
-  "1. Mose 32,23-33"
+  "1. Mose 32,23-33",
+  "Matthäus 17,1-9"
  ],
- "story_count": 6,
+ "story_count": 7,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -82,6 +84,16 @@
    "time": "2026-11-29T06:55+01:00",
    "kind": "verse",
    "id": "Henoch 108,11"
+  },
+  {
+   "time": "2026-11-29T16:28+01:00",
+   "kind": "story",
+   "id": "Matthäus 17,1-9"
+  },
+  {
+   "time": "2026-11-30T06:55+01:00",
+   "kind": "verse",
+   "id": "Psalm 34,19"
   }
  ]
 }

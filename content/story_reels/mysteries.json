@@ -1833,6 +1833,88 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Philadelphia-Experiment",
       "generated": "2026-11-28"
+    },
+    {
+      "id": "majestic_12",
+      "hook": {
+        "text": "Ein *geheimes Komitee* soll 1947 gegründet worden sein.",
+        "image": "aerial view of the white house at night, with a hint of mystery"
+      },
+      "scenes": [
+        {
+          "text": "Das Ziel: Untersuchung der *extraterrestrischen Raumfahrt* nach dem Roswell-Zwischenfall.",
+          "image": "ufo flying over a desert landscape at sunset"
+        },
+        {
+          "text": "1987 tauchten angebliche *Geheimdokumente* auf, die von Ufologen veröffentlicht wurden.",
+          "image": "a person holding a classified document, with a questioning expression"
+        },
+        {
+          "text": "Die Regierung bestreitet die Existenz von Majestic-12 und bezeichnet die Dokumente als Fälschungen.",
+          "image": "a government official denying something, with a serious expression"
+        },
+        {
+          "text": "Das FBI untersuchte die *Echtheit* der Dokumente und fand keine Beweise.",
+          "image": "an fbi agent examining a document, with a magnifying glass"
+        },
+        {
+          "text": "Die meisten Dokumente wurden als *Fälschungen* entlarvt, aber die Theorie lebt weiter.",
+          "image": "a person holding a fake document, with a disappointed expression"
+        },
+        {
+          "text": "Trotzdem inspirierte die Theorie viele *TV-Serien* und *Spiele*, wie Akte X und Deus Ex.",
+          "image": "a tv screen showing a scene from a sci-fi series, with a futuristic background"
+        }
+      ],
+      "question": "Wahrheit oder Fälschung?",
+      "tags": [
+        "#ufologie",
+        "#verschwoerungstheorie",
+        "#majestic12"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Majestic_12",
+      "generated": "2026-11-29"
+    },
+    {
+      "id": "operation_mockingbird",
+      "hook": {
+        "text": "Die CIA infiltriert *400 Medienagenten* in Nachrichtenredaktionen.",
+        "image": "newspaper headlines with hidden faces in the background, dim lighting"
+      },
+      "scenes": [
+        {
+          "text": "In den 1950er Jahren startete die CIA ein geheimes Projekt.",
+          "image": "old CIA building in Washington D.C., foggy morning"
+        },
+        {
+          "text": "Ziel war es, die öffentliche Meinung durch *Medienmanipulation* zu beeinflussen.",
+          "image": "newspaper editor working at a desk with a hidden earpiece, low key"
+        },
+        {
+          "text": "Die Operation Mockingbird sollte die US-Regierung positiv darstellen.",
+          "image": "American flag waving in front of a news studio, bright lights"
+        },
+        {
+          "text": "Dabei wurden *Nachrichten unterdrückt* und Desinformation verbreitet.",
+          "image": "newspaper articles with blacked out text, mysterious atmosphere"
+        },
+        {
+          "text": "Auch heute gibt es Hinweise auf eine Fortsetzung dieser Praktiken.",
+          "image": "modern newsroom with journalists working on computers, subtle surveillance hints"
+        },
+        {
+          "text": "Kann man den Nachrichten noch trauen, wenn *Geheimdienste* involviert sind?",
+          "image": "person reading a newspaper with a questioning expression, blurred background"
+        }
+      ],
+      "question": "Medienfreiheit oder Manipulation?",
+      "tags": [
+        "#OperationMockingbird",
+        "#CIA",
+        "#Medienmanipulation"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Operation_Mockingbird",
+      "generated": "2026-11-29"
     }
   ]
 }
