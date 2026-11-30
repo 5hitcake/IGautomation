@@ -601,6 +601,14 @@ Andere Stimme: `"voice"` ändern (z.B. `de-DE-ConradNeural`). Ohne Sprecher:
 Cloudflare hat keine deutsche Stimme (nur Englisch und Spanisch), und die Hugging-Face-Gratis-GPU-Zeit
 reicht nicht für tägliche Minuten-Reels.
 
+### Instagram-Story (automatisch)
+
+Direkt nach jedem Reel teilt der Workflow einen **Story-Teaser** auf derselben Seite: die ersten
+15 Sekunden des Reels mit dem Banner „NEUES REEL – Die ganze Geschichte jetzt im Profil“
+(`scripts/story_teaser.py`). Link-Sticker gehen über die Instagram-API nicht, deshalb der Hinweis
+aufs Profil. Scheitert die Story, bleibt das Reel davon unberührt; Telegram meldet „+ Story geteilt“
+bzw. „Story-Teaser fehlgeschlagen“.
+
 ### TikTok (optional, pro Account)
 
 Nach dem Instagram-Post wird dasselbe Video zusätzlich zu TikTok geschickt, sobald die Secrets da

@@ -49,7 +49,7 @@
       "#faktencheck"
     ],
     "cta_voice": "Folge uns für mehr Rätsel.",
-    "writer_theme": "Rätsel der Geschichte und Verschwörungen mit wahrem Kern: rätselhafte archäologische Funde, alte Bauwerke und Karten, unentzifferte Schriften, belegte Geheimprojekte und Vertuschungen, UFO-Fälle, Weltraum-Rätsel, Wissenschaftler, die ignoriert oder zum Schweigen gebracht wurden. Immer klar trennen: Was ist belegt, was ist Theorie.",
+    "writer_theme": "Schwerpunkt (laut Auswertung bringen diese Themen die meisten Aufrufe und neuen Follower): Uralt-Rätsel und rätselhafte Bauwerke (Pyramiden, Megalithen, verschollene Zivilisationen), unerklärte archäologische Funde und unentzifferte Schriften, UFO-Fälle, Aliens und Weltraum-Rätsel. Seltener: belegte Geheimprojekte. Politische Affären und Wissenschaftsgeschichte nur, wenn sie einen starken Rätsel- oder UFO-Bezug haben. Immer klar trennen: Was ist belegt, was ist Theorie.",
     "wiki_seeds": [
       "Kaspar Hauser",
       "Bernsteinzimmer",
@@ -73,14 +73,7 @@
       "Foo-Fighter",
       "Philadelphia-Experiment",
       "Majestic 12",
-      "Operation Mockingbird",
-      "COINTELPRO",
-      "Tonkin-Zwischenfall",
-      "Iran-Contra-Affäre",
       "Project Blue Book",
-      "Ettore Majorana",
-      "Dag Hammarskjöld",
-      "Uwe Barschel",
       "Rudolf Diesel",
       "Bermudadreieck",
       "Flug 19",
@@ -119,19 +112,18 @@
     "wiki_queries": [
       "rätselhafter archäologischer Fund",
       "ungelöstes Rätsel",
-      "Verschwörungstheorie",
       "UFO-Sichtung",
       "Geheimprojekt Kalter Krieg",
       "archäologische Fälschung",
       "verschollene Zivilisation",
       "unentzifferte Schrift",
-      "rätselhafter Tod",
       "Meteoriteneinschlag",
       "unerklärliches Lichtphänomen",
       "Megalithanlage",
-      "Geheimdienst Affäre freigegeben",
       "verschollener Schatz",
-      "Expedition verschollen"
+      "Expedition verschollen",
+      "Außerirdische Hypothese",
+      "prähistorisches Bauwerk Rätsel"
     ],
     "writer_example": "nazca",
     "wiki_seeds_en": [
@@ -160,13 +152,13 @@
       "out-of-place artifact",
       "unexplained phenomenon",
       "UFO incident",
-      "declassified CIA program",
       "archaeological mystery",
       "undeciphered script",
       "lost civilization",
       "cold war secret project",
       "unexplained underwater sound",
-      "conspiracy theory proven true"
+      "ancient astronaut hypothesis",
+      "unidentified anomalous phenomena"
     ],
     "instagram_username": "imysteryhistoryi",
     "tiktok_name": "MYSTERY=HISTORY",
