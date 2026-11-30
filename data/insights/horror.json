@@ -1,0 +1,826 @@
+{
+ "posts": {
+  "18005779571801637": {
+   "id": "18005779571801637",
+   "timestamp": "2026-11-30T19:09:01+00:00",
+   "type": "REELS",
+   "caption": "Schwarze Schieferplatten brachten den Tod.",
+   "permalink": "https://www.instagram.com/reel/DgYHrtpBzB7/",
+   "metrics": {
+    "views": 141,
+    "reach": 130,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 1,
+    "ig_reels_avg_watch_time": 8993
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18132142147842301": {
+   "id": "18132142147842301",
+   "timestamp": "2026-11-30T13:09:20+00:00",
+   "type": "REELS",
+   "caption": "Ein ICE brach in zwei Teile. 101 Tote.",
+   "permalink": "https://www.instagram.com/reel/DgXeiaVhPOI/",
+   "metrics": {
+    "views": 130,
+    "reach": 126,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 6663
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18098187788165832": {
+   "id": "18098187788165832",
+   "timestamp": "2026-11-29T19:09:14+00:00",
+   "type": "REELS",
+   "caption": "Ein Tank trocknet aus und löst eine Katastrophe aus.",
+   "permalink": "https://www.instagram.com/reel/DgVi6CvgvYp/",
+   "metrics": {
+    "views": 33,
+    "reach": 28,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 10644
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18145063111661492": {
+   "id": "18145063111661492",
+   "timestamp": "2026-11-29T13:08:44+00:00",
+   "type": "REELS",
+   "caption": "Ein kalter Wintermorgen in London. Die Luft ist plötzlich giftig.",
+   "permalink": "https://www.instagram.com/reel/DgU5p_ag-_d/",
+   "metrics": {
+    "views": 127,
+    "reach": 114,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 7336
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18364688932301868": {
+   "id": "18364688932301868",
+   "timestamp": "2026-11-28T19:08:20+00:00",
+   "type": "REELS",
+   "caption": "Ein Tank platzt, eine Stadt versinkt in Melasse.",
+   "permalink": "https://www.instagram.com/reel/DgS-DPzuJLU/",
+   "metrics": {
+    "views": 140,
+    "reach": 138,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 4645
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "17956941492346964": {
+   "id": "17956941492346964",
+   "timestamp": "2026-11-28T13:08:52+00:00",
+   "type": "REELS",
+   "caption": "Eine Witwe baute ein Haus mit 161 Räumen, um Geistern zu entkommen.",
+   "permalink": "https://www.instagram.com/reel/DgSU5NLhKnp/",
+   "metrics": {
+    "views": 31,
+    "reach": 24,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 19103
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18131434093920670": {
+   "id": "18131434093920670",
+   "timestamp": "2026-11-27T19:09:33+00:00",
+   "type": "REELS",
+   "caption": "Ein Flugzeug stürzt in den Everglades. 101 Tote.",
+   "permalink": "https://www.instagram.com/reel/DgQZWpFIn9O/",
+   "metrics": {
+    "views": 51,
+    "reach": 45,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 6582
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "17984584833129747": {
+   "id": "17984584833129747",
+   "timestamp": "2026-11-27T13:09:46+00:00",
+   "type": "REELS",
+   "caption": "Eine junge Frau geht einkaufen und verschwindet spurlos.",
+   "permalink": "https://www.instagram.com/reel/DgPwMZvBYKM/",
+   "metrics": {
+    "views": 134,
+    "reach": 120,
+    "likes": 2,
+    "comments": 0,
+    "shares": 1,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 6741
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18135760891743664": {
+   "id": "18135760891743664",
+   "timestamp": "2026-11-26T19:09:20+00:00",
+   "type": "REELS",
+   "caption": "Ein 520 km² großes Gebiet, in dem UFOs und Poltergeister gesichtet wurden.",
+   "permalink": "https://www.instagram.com/reel/DgN0kIRRXjb/",
+   "metrics": {
+    "views": 23,
+    "reach": 22,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 11439
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18048961415827226": {
+   "id": "18048961415827226",
+   "timestamp": "2026-11-26T13:08:41+00:00",
+   "type": "REELS",
+   "caption": "In einer Anwaltskanzlei gingen plötzlich die Lichter aus.",
+   "permalink": "https://www.instagram.com/reel/DgNLTPHhNNF/",
+   "metrics": {
+    "views": 90,
+    "reach": 80,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 10942
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18114503744627674": {
+   "id": "18114503744627674",
+   "timestamp": "2026-11-25T19:09:41+00:00",
+   "type": "REELS",
+   "caption": "Ein Mann hängt Puppen in Bäumen auf, um böse Geister zu vertreiben.",
+   "permalink": "https://www.instagram.com/reel/DgLPy4xJIW5/",
+   "metrics": {
+    "views": 132,
+    "reach": 122,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saved": 1,
+    "ig_reels_avg_watch_time": 10919
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18120978770171451": {
+   "id": "18120978770171451",
+   "timestamp": "2026-11-25T13:08:59+00:00",
+   "type": "REELS",
+   "caption": "Ein Hund springt von einer Brücke. Warum?",
+   "permalink": "https://www.instagram.com/reel/DgKmhA0hWMi/",
+   "metrics": {
+    "views": 133,
+    "reach": 119,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 6668
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18146709469610079": {
+   "id": "18146709469610079",
+   "timestamp": "2026-11-24T19:08:49+00:00",
+   "type": "REELS",
+   "caption": "Ein Nachbar half einem Landstreicher, doch der Gastgeber hatte menschliches Fleisch im Ang",
+   "permalink": "https://www.instagram.com/reel/DgIq5ELgn7O/",
+   "metrics": {
+    "views": 131,
+    "reach": 117,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 9189
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18655441117023366": {
+   "id": "18655441117023366",
+   "timestamp": "2026-11-24T13:08:47+00:00",
+   "type": "REELS",
+   "caption": "Ein britischer Adeliger verschwindet nach einem Mord.",
+   "permalink": "https://www.instagram.com/reel/DgIBr8ZiEUT/",
+   "metrics": {
+    "views": 20,
+    "reach": 20,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 3114
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18380940940243928": {
+   "id": "18380940940243928",
+   "timestamp": "2026-11-23T19:10:32+00:00",
+   "type": "REELS",
+   "caption": "Ein einsamer Trapper lebt in der Arktis, doch seine Vergangenheit ist ein Rätsel.",
+   "permalink": "https://www.instagram.com/reel/DgGGSsskv8Q/",
+   "metrics": {
+    "views": 28,
+    "reach": 25,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 8682
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18103444700649435": {
+   "id": "18103444700649435",
+   "timestamp": "2026-11-23T13:08:43+00:00",
+   "type": "REELS",
+   "caption": "Ein Arzt in Chicago, mit einem geheimen Hotel.",
+   "permalink": "https://www.instagram.com/reel/DgFc4g_DCKL/",
+   "metrics": {
+    "views": 73,
+    "reach": 62,
+    "likes": 4,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 5914
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18012439058778578": {
+   "id": "18012439058778578",
+   "timestamp": "2026-11-22T13:08:44+00:00",
+   "type": "REELS",
+   "caption": "Ein Vater und eine Stiefmutter werden mit einer Axt ermordet.",
+   "permalink": "https://www.instagram.com/reel/DgC4F-HnBrK/",
+   "metrics": {
+    "views": 29,
+    "reach": 28,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 7462
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18112129349220515": {
+   "id": "18112129349220515",
+   "timestamp": "2026-11-21T19:08:47+00:00",
+   "type": "REELS",
+   "caption": "Nachts schlug ein Axtmann in New Orleans zu.",
+   "permalink": "https://www.instagram.com/reel/DgA8f6WEXyw/",
+   "metrics": {
+    "views": 138,
+    "reach": 128,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 6778
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "17915089311588042": {
+   "id": "17915089311588042",
+   "timestamp": "2026-11-21T13:08:50+00:00",
+   "type": "REELS",
+   "caption": "Zwei Jungen finden 1971 zwei kleine Steinköpfe in ihrem Garten.",
+   "permalink": "https://www.instagram.com/reel/DgATUEpChJY/",
+   "metrics": {
+    "views": 131,
+    "reach": 124,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 10596
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18058169486589133": {
+   "id": "18058169486589133",
+   "timestamp": "2026-11-20T19:08:20+00:00",
+   "type": "REELS",
+   "caption": "Ein Serienmörder schlägt in der San Francisco Bay Area zu.",
+   "permalink": "https://www.instagram.com/reel/Df-XsTljgG0/",
+   "metrics": {
+    "views": 128,
+    "reach": 120,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 5724
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18120183353118548": {
+   "id": "18120183353118548",
+   "timestamp": "2026-11-20T13:08:56+00:00",
+   "type": "REELS",
+   "caption": "Eine Frau verbrennt fast vollständig, nur ihr linker Fuß bleibt teilweise erhalten.",
+   "permalink": "https://www.instagram.com/reel/Df9uh0ED-TL/",
+   "metrics": {
+    "views": 145,
+    "reach": 132,
+    "likes": 4,
+    "comments": 0,
+    "shares": 0,
+    "saved": 2,
+    "ig_reels_avg_watch_time": 8981
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18130245265949491": {
+   "id": "18130245265949491",
+   "timestamp": "2026-11-19T19:08:42+00:00",
+   "type": "REELS",
+   "caption": "16 Jahre jagte die Polizei eine Mörderin, die es nie gab.",
+   "permalink": "https://www.instagram.com/reel/Df7y5hjAU7l/",
+   "metrics": {
+    "views": 153,
+    "reach": 151,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 7306
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "17996365178848883": {
+   "id": "17996365178848883",
+   "timestamp": "2026-11-19T13:08:49+00:00",
+   "type": "REELS",
+   "caption": "Seit über 100 Jahren öffnet dieses Mädchen angeblich die Augen.",
+   "permalink": "https://www.instagram.com/reel/Df7JuUmiIOU/",
+   "metrics": {
+    "views": 144,
+    "reach": 130,
+    "likes": 4,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 11067
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18030182123815801": {
+   "id": "18030182123815801",
+   "timestamp": "2026-11-18T19:09:29+00:00",
+   "type": "REELS",
+   "caption": "Der Mörder verhängte jeden Spiegel im Haus.",
+   "permalink": "https://www.instagram.com/reel/Df5ONL-lEW2/",
+   "metrics": {
+    "views": 146,
+    "reach": 134,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saved": 1,
+    "ig_reels_avg_watch_time": 7212
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18143482306714204": {
+   "id": "18143482306714204",
+   "timestamp": "2026-11-18T13:08:35+00:00",
+   "type": "REELS",
+   "caption": "In einer einzigen Nacht starben über 1.700 Menschen. Lautlos.",
+   "permalink": "https://www.instagram.com/reel/Df4k5hUiPwJ/",
+   "metrics": {
+    "views": 86,
+    "reach": 83,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 8302
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18503253904102973": {
+   "id": "18503253904102973",
+   "timestamp": "2026-11-17T19:08:48+00:00",
+   "type": "REELS",
+   "caption": "Ein kleiner Heizlüfter löste eine der schlimmsten Katastrophen Österreichs aus.",
+   "permalink": "https://www.instagram.com/reel/Df2pTqLk7yq/",
+   "metrics": {
+    "views": 262,
+    "reach": 227,
+    "likes": 5,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 11912
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18083965763710429": {
+   "id": "18083965763710429",
+   "timestamp": "2026-11-17T13:08:37+00:00",
+   "type": "REELS",
+   "caption": "Fünf Freunde ließen ihr Auto stehen – und liefen in die verschneiten Berge.",
+   "permalink": "https://www.instagram.com/reel/Df2AHzimayW/",
+   "metrics": {
+    "views": 176,
+    "reach": 152,
+    "likes": 4,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 9666
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18451972369135834": {
+   "id": "18451972369135834",
+   "timestamp": "2026-11-16T19:08:52+00:00",
+   "type": "REELS",
+   "caption": "Zwei Tote auf einem Hügel. Sie trugen Masken aus Blei.",
+   "permalink": "https://www.instagram.com/reel/Df0EiKzEZqv/",
+   "metrics": {
+    "views": 154,
+    "reach": 139,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saved": 1,
+    "ig_reels_avg_watch_time": 8535
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "17999639100019738": {
+   "id": "17999639100019738",
+   "timestamp": "2026-11-16T13:08:38+00:00",
+   "type": "REELS",
+   "caption": "Unter Tschernobyl liegt etwas, das dich in Minuten töten konnte.",
+   "permalink": "https://www.instagram.com/reel/DfzbTxslaj1/",
+   "metrics": {
+    "views": 130,
+    "reach": 116,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 1,
+    "ig_reels_avg_watch_time": 11813
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18221099905346344": {
+   "id": "18221099905346344",
+   "timestamp": "2026-11-15T19:08:34+00:00",
+   "type": "REELS",
+   "caption": "1518 tanzten Hunderte Menschen in Straßburg – bis sie zusammenbrachen.",
+   "permalink": "https://www.instagram.com/reel/DfxftPQDKnv/",
+   "metrics": {
+    "views": 194,
+    "reach": 188,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 4050
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "17995431726052615": {
+   "id": "17995431726052615",
+   "timestamp": "2026-11-15T13:08:43+00:00",
+   "type": "REELS",
+   "caption": "Am Mount Everest dienen Tote als Wegweiser.",
+   "permalink": "https://www.instagram.com/reel/Dfw2hiPEYD6/",
+   "metrics": {
+    "views": 96,
+    "reach": 83,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 11031
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "17956630899340473": {
+   "id": "17956630899340473",
+   "timestamp": "2026-11-14T19:08:36+00:00",
+   "type": "REELS",
+   "caption": "In dieser Stadt brennt der Boden – seit über 60 Jahren.",
+   "permalink": "https://www.instagram.com/reel/Dfu66ozitfJ/",
+   "metrics": {
+    "views": 67,
+    "reach": 59,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 5840
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18201840736382259": {
+   "id": "18201840736382259",
+   "timestamp": "2026-11-14T13:08:54+00:00",
+   "type": "REELS",
+   "caption": "Zwei Löwen verfolgten Bauarbeiter monatelang – und holten sie nachts aus den Zelten.",
+   "permalink": "https://www.instagram.com/reel/DfuRt-IAgmX/",
+   "metrics": {
+    "views": 43,
+    "reach": 37,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 9269
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18062942402795876": {
+   "id": "18062942402795876",
+   "timestamp": "2026-11-11T19:08:49+00:00",
+   "type": "REELS",
+   "caption": "Eine Polizistin sah, wie sich ein Stuhl von selbst bewegte – und unterschrieb es.",
+   "permalink": "https://www.instagram.com/reel/DfnMkY9E-ft/",
+   "metrics": {
+    "views": 32,
+    "reach": 29,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 7937
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "17968604172197924": {
+   "id": "17968604172197924",
+   "timestamp": "2026-11-11T13:08:49+00:00",
+   "type": "REELS",
+   "caption": "Sie hatte 9 falsche Identitäten – und niemand weiß, wer sie wirklich war.",
+   "permalink": "https://www.instagram.com/reel/DfmjWyHgSfQ/",
+   "metrics": {
+    "views": 185,
+    "reach": 165,
+    "likes": 6,
+    "comments": 0,
+    "shares": 0,
+    "saved": 1,
+    "ig_reels_avg_watch_time": 12352
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18080475959406065": {
+   "id": "18080475959406065",
+   "timestamp": "2026-11-10T19:08:58+00:00",
+   "type": "REELS",
+   "caption": "Ein Toter am Strand. In seiner Tasche: ein Zettel mit nur zwei Wörtern.",
+   "permalink": "https://www.instagram.com/reel/Dfknx2eit3Z/",
+   "metrics": {
+    "views": 41,
+    "reach": 36,
+    "likes": 4,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 13516
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "17915413290514446": {
+   "id": "17915413290514446",
+   "timestamp": "2026-11-10T13:09:03+00:00",
+   "type": "REELS",
+   "caption": "Drei Leuchtturmwärter. Eine einsame Insel. Keiner wurde je gefunden.",
+   "permalink": "https://www.instagram.com/reel/Dfj-lnoFH1R/",
+   "metrics": {
+    "views": 43,
+    "reach": 40,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 10542
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18180037132445683": {
+   "id": "18180037132445683",
+   "timestamp": "2026-11-09T19:09:04+00:00",
+   "type": "REELS",
+   "caption": "Das Schiff war völlig intakt. Nur die Menschen waren weg.",
+   "permalink": "https://www.instagram.com/reel/DfiC_kckiWs/",
+   "metrics": {
+    "views": 216,
+    "reach": 202,
+    "likes": 6,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 10402
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "17909170224355171": {
+   "id": "17909170224355171",
+   "timestamp": "2026-11-09T13:08:48+00:00",
+   "type": "REELS",
+   "caption": "Hotelgäste beschwerten sich, dass das Wasser seltsam schmeckte.",
+   "permalink": "https://www.instagram.com/reel/DfhZwzcgfJq/",
+   "metrics": {
+    "views": 229,
+    "reach": 195,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 12905
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18427426510084798": {
+   "id": "18427426510084798",
+   "timestamp": "2026-11-08T19:08:46+00:00",
+   "type": "REELS",
+   "caption": "Tagelang hörte die Familie Schritte auf dem Dachboden. Dann waren alle tot.",
+   "permalink": "https://www.instagram.com/reel/DffeKf9Gndn/",
+   "metrics": {
+    "views": 143,
+    "reach": 125,
+    "likes": 7,
+    "comments": 0,
+    "shares": 1,
+    "saved": 1,
+    "ig_reels_avg_watch_time": 11353
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18024967634714560": {
+   "id": "18024967634714560",
+   "timestamp": "2026-11-07T20:35:52+00:00",
+   "type": "REELS",
+   "caption": "9 Wanderer schnitten ihr Zelt von innen auf – und rannten barfuß in die Nacht.",
+   "permalink": "https://www.instagram.com/reel/DfdDVmkDveY/",
+   "metrics": {
+    "views": 140,
+    "reach": 134,
+    "likes": 5,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 7903
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18474051709118298": {
+   "id": "18474051709118298",
+   "timestamp": "2026-10-14T18:25:00+00:00",
+   "type": "REELS",
+   "caption": "#truecrime #wahregeschichten #fyp #unerklärlich #viral",
+   "permalink": "https://www.instagram.com/reel/DefBTJbAd5p/",
+   "metrics": {
+    "views": 160,
+    "reach": 143,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 11161
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18103910168316398": {
+   "id": "18103910168316398",
+   "timestamp": "2026-10-12T19:01:34+00:00",
+   "type": "REELS",
+   "caption": "#truecrime #wahregeschichten #fyp #viral #unerklärlich",
+   "permalink": "https://www.instagram.com/reel/DeZ7ncbg8ti/",
+   "metrics": {
+    "views": 206,
+    "reach": 189,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 19565
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18118328264076512": {
+   "id": "18118328264076512",
+   "timestamp": "2026-10-10T13:07:02+00:00",
+   "type": "REELS",
+   "caption": "#truecrime #wahregeschichten #fyp #viral #unerklärlich",
+   "permalink": "https://www.instagram.com/reel/DeUJxGmAsbp/",
+   "metrics": {
+    "views": 148,
+    "reach": 139,
+    "likes": 5,
+    "comments": 0,
+    "shares": 0,
+    "saved": 1,
+    "ig_reels_avg_watch_time": 11901
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "17930337249409798": {
+   "id": "17930337249409798",
+   "timestamp": "2026-10-07T17:04:35+00:00",
+   "type": "REELS",
+   "caption": "#truecrime #wahregeschichten #fyp #viral #unerklärlich",
+   "permalink": "https://www.instagram.com/reel/DeM2kPGgVsh/",
+   "metrics": {
+    "views": 132,
+    "reach": 122,
+    "likes": 3,
+    "comments": 0,
+    "shares": 1,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 14078
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18150964783535780": {
+   "id": "18150964783535780",
+   "timestamp": "2026-10-05T18:28:44+00:00",
+   "type": "REELS",
+   "caption": "#truecrime #wahregeschichten #fyp #viral #creepytok",
+   "permalink": "https://www.instagram.com/reel/DeH2ml9Asdl/",
+   "metrics": {
+    "views": 215,
+    "reach": 195,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saved": 1,
+    "ig_reels_avg_watch_time": 9500
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18114361019119659": {
+   "id": "18114361019119659",
+   "timestamp": "2026-10-03T22:15:23+00:00",
+   "type": "REELS",
+   "caption": "#truecrime #wahregeschichten #fyp #unerklärlich #viral",
+   "permalink": "https://www.instagram.com/reel/DeDG9n0AEZh/",
+   "metrics": {
+    "views": 231,
+    "reach": 208,
+    "likes": 9,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 16651
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  },
+  "18132303404508794": {
+   "id": "18132303404508794",
+   "timestamp": "2026-10-02T18:51:44+00:00",
+   "type": "REELS",
+   "caption": "#truecrime #wahregeschichten #fyp #unerklärlich #viral",
+   "permalink": "https://www.instagram.com/reel/DeAK3BsgMJV/",
+   "metrics": {
+    "views": 194,
+    "reach": 170,
+    "likes": 6,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 13016
+   },
+   "fetched_at": "2026-11-30T21:38:35.382783+00:00"
+  }
+ },
+ "followers": [
+  {
+   "date": "2026-11-30",
+   "count": 365
+  }
+ ]
+}
