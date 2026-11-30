@@ -79,9 +79,11 @@ def load_json(path, default):
 
 
 def recent_ids(log, days=NO_REPEAT_DAYS):
+    """Gesperrte Motive: alles jemals Gepostete (nie doppelt) + in den letzten `days` Tagen
+    Abgelehnte/Aussortierte."""
     cut = datetime.now(timezone.utc) - timedelta(days=days)
-    out = set()
-    for e in log.get("posts", []) + log.get("skipped", []):
+    out = {e["id"] for e in log.get("posts", []) if "id" in e}
+    for e in log.get("skipped", []):
         try:
             if datetime.fromisoformat(e["date"]) >= cut:
                 out.add(e["id"])
