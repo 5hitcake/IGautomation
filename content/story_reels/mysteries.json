@@ -1956,6 +1956,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/COINTELPRO",
       "generated": "2026-11-30"
+    },
+    {
+      "id": "tonkin_zwischenfall",
+      "hook": {
+        "text": "Ein US-Zerstörer wird im Golf von Tonkin angegriffen.",
+        "image": "US destroyer in the Gulf of Tonkin at sunset, with a hint of tension"
+      },
+      "scenes": [
+        {
+          "text": "Im August 1964 eskaliert der Konflikt zwischen den USA und Nordvietnam.",
+          "image": "map of the Gulf of Tonkin with US and North Vietnamese ships, tense atmosphere"
+        },
+        {
+          "text": "Der US-Zerstörer Maddox wird auf eine *Aufklärungsmission* geschickt.",
+          "image": "US destroyer Maddox sailing in the Gulf of Tonkin, with a sense of surveillance"
+        },
+        {
+          "text": "Am 2. August greifen nordvietnamesische Schnellboote den Zerstörer an.",
+          "image": "North Vietnamese torpedo boats attacking the Maddox, chaotic scene"
+        },
+        {
+          "text": "Die USA reagieren mit einer Protestnote, aber nicht mit militärischer Vergeltung.",
+          "image": "US President Lyndon B. Johnson in the Oval Office, looking concerned"
+        },
+        {
+          "text": "Zwei Tage später berichten die USA von einem zweiten Angriff, aber *keine Beweise* existieren.",
+          "image": "US Navy officials discussing the second incident, with a hint of doubt"
+        },
+        {
+          "text": "Der Tonkin-Zwischenfall wird zum *Präzedenzfall* für den US-Eintritt in den Vietnamkrieg.",
+          "image": "US troops arriving in Vietnam, with a sense of escalation"
+        }
+      ],
+      "question": "Kriegsgrund oder Propaganda?",
+      "tags": [
+        "#tonkin_zwischenfall",
+        "#vietnamkrieg",
+        "#usa"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Tonkin-Zwischenfall",
+      "generated": "2026-11-30"
     }
   ]
 }
