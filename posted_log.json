@@ -23,7 +23,8 @@
     76,
     67,
     2,
-    1
+    1,
+    48
   ],
   "posted_reel_ids": [
     5,
@@ -37,11 +38,11 @@
     9
   ],
   "recent_backgrounds": [
-    "bg_10_abstract_smoke.png",
     "bg_15_night_road.png",
     "bg_05_gym.png",
     "bg_14_snow_peak.png",
-    "bg_03_city_night.png"
+    "bg_03_city_night.png",
+    "bg_08_forest.png"
   ],
   "recent_bg_videos": [
     "reel_07_rooftop.mp4",
