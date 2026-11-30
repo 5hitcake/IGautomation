@@ -1915,6 +1915,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Operation_Mockingbird",
       "generated": "2026-11-29"
+    },
+    {
+      "id": "cointelpro",
+      "hook": {
+        "text": "Das FBI überwachte *tausende US-Bürger* heimlich.",
+        "image": "fbi headquarters building in washington d c at night, dark and ominous"
+      },
+      "scenes": [
+        {
+          "text": "Von 1956 bis 1971 lief das geheime Programm COINTELPRO.",
+          "image": "old fbi documents and files in a dimly lit archive room"
+        },
+        {
+          "text": "Ziel waren *politisch aktive Organisationen* und Personen.",
+          "image": "black and white photo of martin luther king and other civil rights activists, vintage"
+        },
+        {
+          "text": "Das FBI nutzte *vier Methoden*: Unterwanderung, Psychoterror, Verfolgung und Gewalt.",
+          "image": "silhouette of a person being followed by another person in a dark alley, mysterious"
+        },
+        {
+          "text": "Prominente Opfer waren Martin Luther King und die Black Panther.",
+          "image": "photo of fred hampton, black panther leader, in a newspaper clipping, vintage"
+        },
+        {
+          "text": "1971 wurden Dokumente gestohlen und der Presse übergeben.",
+          "image": "newspaper headlines about the fbi scandal in 1971, historic"
+        },
+        {
+          "text": "Die Täter blieben 43 Jahre unerkannt und traten 2014 an die Öffentlichkeit.",
+          "image": "group of people in shadows, anonymous, with a cityscape in the background, night"
+        }
+      ],
+      "question": "Rechtstaat oder Überwachungsstaat?",
+      "tags": [
+        "#cointelpro",
+        "#fbi",
+        "#überwachung"
+      ],
+      "source": "https://de.wikipedia.org/wiki/COINTELPRO",
+      "generated": "2026-11-30"
     }
   ]
 }
