@@ -1,18 +1,6 @@
 {
-  "count": 78,
+  "count": 79,
   "recent": [
-    {
-      "gender": "man",
-      "age_range": [
-        30,
-        39
-      ],
-      "heritage": [
-        "white Australian",
-        "white_australian"
-      ],
-      "setting": "in a snowy street"
-    },
     {
       "gender": "man",
       "age_range": [
@@ -720,6 +708,18 @@
         "british"
       ],
       "setting": "at a beach at dusk"
+    },
+    {
+      "gender": "woman",
+      "age_range": [
+        20,
+        29
+      ],
+      "heritage": [
+        "West African",
+        "west_african"
+      ],
+      "setting": "at a harbor with boats"
     }
   ],
   "reserve_used": [
