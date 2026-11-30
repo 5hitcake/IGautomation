@@ -108,9 +108,13 @@ def create_media_container(ig_account_id, access_token, post, dry_run):
         if post.get("thumb_offset") is not None:
             params["thumb_offset"] = str(post["thumb_offset"])
     elif post["type"] == "story":
-        # Stories haben keine Caption; die API nimmt Bilder nur als JPEG an.
+        # Stories haben keine Caption. Unterstuetzt sowohl Bild- als auch
+        # Video-Stories (z.B. ein Reel, das zusaetzlich als Story geteilt wird).
         params["media_type"] = "STORIES"
-        params["image_url"] = asset_url
+        if post["file"].lower().endswith((".mp4", ".mov")):
+            params["video_url"] = asset_url
+        else:
+            params["image_url"] = asset_url
     else:
         params["image_url"] = asset_url
     if post["type"] != "story":

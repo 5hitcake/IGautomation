@@ -204,13 +204,16 @@ def main():
         render_video(bg_path, is_video, text_filters, music_path, output_path, duration)
 
     caption = build_caption(quote["text"], quote["category"])
-    next_post = {
-        "type": "reel",
-        "file": os.path.relpath(output_path, ROOT).replace("\\", "/"),
-        "caption": caption,
-    }
+    relative_path = os.path.relpath(output_path, ROOT).replace("\\", "/")
+    next_post = {"type": "reel", "file": relative_path, "caption": caption}
     with open(os.path.join(GENERATED_DIR, "next_post.json"), "w", encoding="utf-8") as f:
         json.dump(next_post, f, ensure_ascii=False, indent=2)
+
+    # Dasselbe Reel zusaetzlich automatisch als Story teilen (mehr Reichweite,
+    # keine zusaetzliche Generierung noetig).
+    next_story = {"type": "story", "file": relative_path}
+    with open(os.path.join(GENERATED_DIR, "next_story.json"), "w", encoding="utf-8") as f:
+        json.dump(next_story, f, ensure_ascii=False, indent=2)
 
     save_state(state)
     print(f"Erstellt: {output_path} (Thema: {quote.get('theme')}, Musik: {'ja' if music_path else 'nein'})")
