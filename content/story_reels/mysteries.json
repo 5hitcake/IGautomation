@@ -2030,6 +2030,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Project_Blue_Book",
       "generated": "2026-12-01"
+    },
+    {
+      "id": "bermudadreieck",
+      "hook": {
+        "text": "Flugzeuge und Schiffe verschwinden spurlos im Bermudadreieck.",
+        "image": "mysterious fog over the atlantic ocean, eerie atmosphere"
+      },
+      "scenes": [
+        {
+          "text": "Das Bermudadreieck liegt vor der Ostküste der USA, nordöstlich der Karibik.",
+          "image": "map of the bermuda triangle in the western atlantic, daytime"
+        },
+        {
+          "text": "Viele Autoren beschreiben es als ein Gebiet mit *unerklärlichen* Vorfällen.",
+          "image": "old books and articles about the bermuda triangle, dim lighting"
+        },
+        {
+          "text": "Flugzeugabstürze und Schiffsunglücke sollen dort *häufiger* vorkommen.",
+          "image": "wreckage of a plane or ship in the ocean, stormy weather"
+        },
+        {
+          "text": "Aber die US-Küstenwache sieht das Gebiet nicht als spezifische *Gefahrenzone*.",
+          "image": "us coast guard ship patrolling the bermuda triangle, sunny day"
+        },
+        {
+          "text": "Einige verschwundene Schiffe wurden *Jahrzehnte* später wieder gefunden.",
+          "image": "shipwreck discovered on the ocean floor, underwater exploration"
+        },
+        {
+          "text": "Die Legende vom Bermudadreieck bleibt ein beliebter *Topos* in der Popkultur.",
+          "image": "bermuda triangle legend in a movie or book, mysterious atmosphere"
+        }
+      ],
+      "question": "Mysteriöse Zone oder normales Seegebiet?",
+      "tags": [
+        "#bermudadreieck",
+        "#mysterium",
+        "#atlantik"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Bermudadreieck",
+      "generated": "2026-12-01"
     }
   ]
 }
