@@ -1989,6 +1989,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Tonkin-Zwischenfall",
       "generated": "2026-11-30"
+    },
+    {
+      "id": "project_blue_book",
+      "hook": {
+        "text": "Die US-Luftwaffe untersuchte *tausende UFO-Sichtungen*.",
+        "image": "aerial view of a us air force base with a ufo in the sky, sunset"
+      },
+      "scenes": [
+        {
+          "text": "Das Project Blue Book startete 1952 und sammelte Berichte von Piloten und Radarstationen.",
+          "image": "us air force personnel examining ufo reports in a office, 1950s style"
+        },
+        {
+          "text": "Vorher gab es Project Sign und Grudge, die aber von Vorgesetzten behindert wurden.",
+          "image": "high ranking us air force officers discussing ufo reports in a meeting room, 1940s style"
+        },
+        {
+          "text": "Project Blue Book fand *22 % unbekannte Sichtungen*, die nicht erklärt werden konnten.",
+          "image": "ufo sighting reports on a desk with a magnifying glass, mysterious"
+        },
+        {
+          "text": "Trotzdem behauptete die Air Force, es gebe keine Beweise für außerirdische Fahrzeuge.",
+          "image": "us air force press conference with reporters and officers, 1960s style"
+        },
+        {
+          "text": "Der Leiter Edward J. Ruppelt kritisierte die politische Instrumentalisierung der Ergebnisse.",
+          "image": "edward j ruppelt sitting at a desk with ufo reports, concerned"
+        },
+        {
+          "text": "Heute sind viele Dokumente des Project Blue Book öffentlich zugänglich und werden weiter analysiert.",
+          "image": "ufo documents and reports on a table with a researcher examining them, modern style"
+        }
+      ],
+      "question": "Wurden UFOs vertuscht?",
+      "tags": [
+        "#ufo",
+        "#projectbluebook",
+        "#usluftwaffe"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Project_Blue_Book",
+      "generated": "2026-12-01"
     }
   ]
 }

@@ -200,7 +200,8 @@
       "foo_fighter",
       "karen_silkwood",
       "philadelphia_experiment",
-      "majestic_12"
+      "majestic_12",
+      "operation_mockingbird"
     ],
     "recent_music": [
       "theme.mp3"
@@ -291,7 +292,9 @@
       "COINTELPRO",
       "en:COINTELPRO",
       "Tonkin-Zwischenfall",
-      "en:Gulf of Tonkin incident"
+      "en:Gulf of Tonkin incident",
+      "Project Blue Book",
+      "en:Project Blue Book"
     ]
   }
 }
