@@ -2014,6 +2014,46 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Jack_Unterweger",
       "generated": "2026-11-30"
+    },
+    {
+      "id": "robert_die_puppe",
+      "hook": {
+        "text": "Eine Puppe zwinkert und huscht mit übernatürlicher Geschwindigkeit.",
+        "image": "old doll in a glass case with a mysterious atmosphere and dim lighting"
+      },
+      "scenes": [
+        {
+          "text": "Robert, eine 1,02 m große Puppe, gehörte einem Jungen namens Eugene.",
+          "image": "vintage doll in a sailor suit on a shelf in a old house"
+        },
+        {
+          "text": "Die Puppe wurde von Eugenes Großvater in Deutschland erworben.",
+          "image": "old german toy store with steiff dolls in the early 20th century"
+        },
+        {
+          "text": "Eugene und Robert waren unzertrennlich, aber seltsame Vorfälle häuften sich.",
+          "image": "eugene and robert in a old house with a creepy atmosphere"
+        },
+        {
+          "text": "Möbel wurden umgeworfen und Nachbarn sahen Robert selbsttätig wandern.",
+          "image": "old house with overturned furniture and a doll in the background"
+        },
+        {
+          "text": "Eugene behauptete immer: „Robert did it!“",
+          "image": "eugene pointing at robert with a frightened expression"
+        },
+        {
+          "text": "Heute wird Robert in einem Museum ausgestellt und soll noch immer verflucht sein.",
+          "image": "robert in a glass case in a museum with a warning sign"
+        }
+      ],
+      "question": "Glaubst du an Roberts Fluch?",
+      "tags": [
+        "#robertdiepuppe",
+        "#verfluchtepuppe"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Robert_(Puppe)",
+      "generated": "2026-12-01"
     }
   ]
 }
