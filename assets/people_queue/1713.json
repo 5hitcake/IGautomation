@@ -1,0 +1,36 @@
+{
+  "slot": "17:13",
+  "rejected": false,
+  "persona": {
+    "gender": "man",
+    "age": 54,
+    "age_range": [
+      50,
+      59
+    ],
+    "heritage": [
+      "Mexican",
+      "mexican"
+    ],
+    "name": "Joaquín",
+    "hair": "a shaved head",
+    "facial_hair": "a goatee",
+    "detail": "a single small mole on the cheek",
+    "clothing": "all-black goth clothing with a lace collar",
+    "setting": "on a rooftop",
+    "lighting": "light rain and moody sky",
+    "camera": "shot on Sony A7 III, 50mm f/1.8",
+    "framing": "close-up headshot",
+    "expression": "laughing naturally, looking directly into the camera",
+    "attractive": null,
+    "traits": [
+      "several small ear piercings",
+      "colorful sleeve tattoos on both arms"
+    ],
+    "bold": true
+  },
+  "prompt": "Close-up headshot photo of a 54-year-old Mexican man with a shaved head, a goatee, several small ear piercings, colorful sleeve tattoos on both arms and a single small mole on the cheek, wearing all-black goth clothing with a lace collar, laughing naturally, looking directly into the camera, on a rooftop, light rain and moody sky, shot on Sony A7 III, 50mm f/1.8, looks exactly 54 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "model": "@cf/black-forest-labs/flux-2-klein-9b",
+  "reserve": null,
+  "caption": "Not a real person. Not a real moment.\n\nPerson No. 0081 · \"Joaquín\", 54\n\nDo they look like someone you know? Tag them below 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #lookalike #fakeface #aiart #generativeai #artificialintelligence #fluxai"
+}
