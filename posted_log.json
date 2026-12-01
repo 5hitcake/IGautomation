@@ -24,7 +24,8 @@
     67,
     2,
     1,
-    48
+    48,
+    63
   ],
   "posted_reel_ids": [
     5,
@@ -50,5 +51,10 @@
     "reel_06_clouds_dawn.mp4",
     "reel_08_night_road.mp4",
     "reel_01_mountain_drone.mp4"
-  ]
+  ],
+  "recent_assets": {
+    "mountains": [
+      "reel_04_mountain_walk.mp4"
+    ]
+  }
 }
