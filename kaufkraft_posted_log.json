@@ -16,7 +16,8 @@
     "diesel",
     "schnitzel",
     "kartoffeln",
-    "kaffee"
+    "kaffee",
+    "hackfleisch"
   ],
   "inflation_index": 3,
   "history": [
@@ -119,6 +120,11 @@
       "date": "2026-11-30",
       "kind": "product",
       "what": "kaffee"
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "product",
+      "what": "hackfleisch"
     }
   ]
 }
