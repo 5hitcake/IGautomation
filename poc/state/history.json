@@ -7,7 +7,8 @@
   "Epheser 4,26",
   "Sprüche 16,3",
   "Henoch 108,11",
-  "Psalm 34,19"
+  "Psalm 34,19",
+  "Psalm 27,1"
  ],
  "stories": [
   "Daniel 6",
@@ -100,6 +101,11 @@
    "time": "2026-11-30T16:28+01:00",
    "kind": "story",
    "id": "2. Könige 5"
+  },
+  {
+   "time": "2026-12-01T06:55+01:00",
+   "kind": "verse",
+   "id": "Psalm 27,1"
   }
  ]
 }
