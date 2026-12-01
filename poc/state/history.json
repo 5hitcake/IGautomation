@@ -18,9 +18,10 @@
   "Henoch 72-75",
   "1. Mose 32,23-33",
   "Matthäus 17,1-9",
-  "2. Könige 5"
+  "2. Könige 5",
+  "Markus 4,35-41"
  ],
- "story_count": 8,
+ "story_count": 9,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -106,6 +107,11 @@
    "time": "2026-12-01T06:55+01:00",
    "kind": "verse",
    "id": "Psalm 27,1"
+  },
+  {
+   "time": "2026-12-01T16:28+01:00",
+   "kind": "story",
+   "id": "Markus 4,35-41"
   }
  ]
 }
