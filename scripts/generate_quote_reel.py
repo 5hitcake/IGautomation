@@ -164,7 +164,7 @@ def render_video(bg_path, is_video, text_filters, music_path, output_path, durat
 
     if music_path:
         cmd = base_cmd + ["-stream_loop", "-1", "-i", music_path]
-        filter_complex = f"[0:v]{video_chain}[v];[2:a]volume={MUSIC_VOLUME}[a]"
+        filter_complex = f"[0:v]{video_chain}[v];[1:a]volume={MUSIC_VOLUME}[a]"
         cmd += [
             "-filter_complex", filter_complex,
             "-map", "[v]", "-map", "[a]",
