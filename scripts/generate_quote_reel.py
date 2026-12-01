@@ -171,6 +171,7 @@ def render_video(bg_path, is_video, text_filters, music_path, output_path, durat
             "-c:v", "libx264", "-pix_fmt", "yuv420p",
             "-c:a", "aac",
             "-t", str(duration),
+            "-movflags", "+faststart",
             output_path,
         ]
     else:
@@ -180,6 +181,7 @@ def render_video(bg_path, is_video, text_filters, music_path, output_path, durat
             "-map", "[v]",
             "-c:v", "libx264", "-pix_fmt", "yuv420p",
             "-t", str(duration),
+            "-movflags", "+faststart",
             output_path,
         ]
     subprocess.run(cmd, check=True)
