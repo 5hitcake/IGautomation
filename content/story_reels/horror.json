@@ -2054,6 +2054,46 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Robert_(Puppe)",
       "generated": "2026-12-01"
+    },
+    {
+      "id": "black_dahlia",
+      "hook": {
+        "text": "Ein Frauenkörper, in zwei Teile zerschnitten, in einem leeren Grundstück gefunden.",
+        "image": "abandoned lot in Los Angeles with police tape and officers in the background"
+      },
+      "scenes": [
+        {
+          "text": "Elizabeth Short, 22 Jahre alt, wurde am 15. Januar 1947 in Leimert Park entdeckt.",
+          "image": "police officers examining the crime scene with flashlights"
+        },
+        {
+          "text": "Ihre Leiche war *severely mutiliert*, mit tiefen Schnitten im Gesicht und am Körper.",
+          "image": "close-up of a police officer's face with a shocked expression"
+        },
+        {
+          "text": "Die Polizei fand keine Fingerabdrücke oder andere Spuren, die zum Täter führten.",
+          "image": "police detectives searching the area with magnifying glasses"
+        },
+        {
+          "text": "Shorts Leben war geprägt von *Armut* und *Gewalt*, sie hatte keine bekannten Schauspieljobs.",
+          "image": "old photograph of Elizabeth Short with a sad expression"
+        },
+        {
+          "text": "Die Ermittler befragten über 150 Verdächtige, aber es gab keine Festnahmen.",
+          "image": "police interrogation room with a detective and a suspect"
+        },
+        {
+          "text": "Der Fall der Black Dahlia bleibt einer der *unbekanntesten Morde* in der US-Geschichte.",
+          "image": "Los Angeles cityscape at night with a sense of mystery and danger"
+        }
+      ],
+      "question": "Mord oder Unfall?",
+      "tags": [
+        "#BlackDahlia",
+        "#KriminalfallLosAngeles"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Black_Dahlia",
+      "generated": "2026-12-01"
     }
   ]
 }
