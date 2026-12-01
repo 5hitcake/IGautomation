@@ -98,10 +98,10 @@ def build_text_and_box_filters(lines, font_size, line_height, tmp_dir):
     box_top = start_y - 55
     box_bottom = start_y + total_height + 55
     filters = [
-        # Ganzflaechige dunkle Abtoenung fuer das dunkle Design (zusaetzlich zu eq/vignette
-        # im Hintergrund-Filter), dahinter nochmal dunkler fuer die Textlesbarkeit.
-        f"drawbox=x=0:y=0:w={CANVAS_SIZE[0]}:h={CANVAS_SIZE[1]}:color=black@0.38:t=fill",
-        f"drawbox=x=0:y={box_top}:w={CANVAS_SIZE[0]}:h={box_bottom - box_top}:color=black@0.42:t=fill",
+        # Nur hinter dem Text abdunkeln (Lesbarkeit) - der Hintergrund selbst bleibt
+        # sichtbar (Mond/Sterne/Landschaft), eq/vignette im Hintergrund-Filter geben
+        # schon die dunkle Stimmung.
+        f"drawbox=x=0:y={box_top}:w={CANVAS_SIZE[0]}:h={box_bottom - box_top}:color=black@0.32:t=fill",
     ]
 
     for i, line in enumerate(lines):
@@ -145,7 +145,7 @@ def render_video(bg_path, is_video, text_filters, music_path, output_path, durat
         bg_filters = (
             f"scale={cover_w}:{cover_h}:force_original_aspect_ratio=increase,"
             f"crop={cover_w}:{cover_h},scale={w}:{h},"
-            "eq=brightness=-0.18:saturation=0.72,vignette"
+            "eq=brightness=-0.09:saturation=0.85,vignette"
         )
         base_cmd = ["ffmpeg", "-y", "-stream_loop", "-1", "-i", bg_path]
     else:
@@ -156,7 +156,7 @@ def render_video(bg_path, is_video, text_filters, music_path, output_path, durat
             f"zoompan=z='min(zoom+0.0007,1.18)':d={frames}:"
             "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
             f"s={w}x{h}:fps={FPS},"
-            "eq=brightness=-0.18:saturation=0.72,vignette"
+            "eq=brightness=-0.09:saturation=0.85,vignette"
         )
         base_cmd = ["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", bg_path]
 
