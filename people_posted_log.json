@@ -1,18 +1,6 @@
 {
-  "count": 84,
+  "count": 85,
   "recent": [
-    {
-      "gender": "man",
-      "age_range": [
-        20,
-        29
-      ],
-      "heritage": [
-        "Mexican",
-        "mexican"
-      ],
-      "setting": "at a bus stop"
-    },
     {
       "gender": "woman",
       "age_range": [
@@ -720,6 +708,18 @@
         "irish"
       ],
       "setting": "on a mountain trail"
+    },
+    {
+      "gender": "man",
+      "age_range": [
+        20,
+        29
+      ],
+      "heritage": [
+        "Afro-Caribbean",
+        "caribbean"
+      ],
+      "setting": "in a home kitchen"
     }
   ],
   "reserve_used": [
