@@ -2094,6 +2094,46 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Black_Dahlia",
       "generated": "2026-12-01"
+    },
+    {
+      "id": "knox_mine_disaster",
+      "hook": {
+        "text": "Ein Bergwerk unter dem Susquehanna-Fluss brach ein.",
+        "image": "mining accident scene at night with rescue teams and floodlights"
+      },
+      "scenes": [
+        {
+          "text": "Am 22. Januar 1959 kam es zum Knox-Mine-Desaster in Pennsylvania.",
+          "image": "map of pennsylvania with river susquehanna and mine location marked"
+        },
+        {
+          "text": "Das Bergwerk war unter dem Fluss erweitert worden, ohne notwendige Vorsichtsmaßnahmen.",
+          "image": "mining tunnel under river with warning signs and construction equipment"
+        },
+        {
+          "text": "Die Dicke der Decke betrug nur 6 bis 8 Fuß, nicht die erforderlichen 50 Fuß.",
+          "image": "mining engineer inspecting roof thickness with measuring tape and flashlight"
+        },
+        {
+          "text": "Am Tag des Unfalls war der Fluss gefährlich hoch und eisig.",
+          "image": "flooded river with ice and rescue boats at night"
+        },
+        {
+          "text": "Es dauerte drei Tage, das Loch im Flussbett zu verschließen.",
+          "image": "rescue teams dumping debris into whirlpool to plug hole"
+        },
+        {
+          "text": "12 Bergleute starben, ihre Leichen wurden nie geborgen.",
+          "image": "memorial for miners with flowers and candles at night"
+        }
+      ],
+      "question": "War es ein Unfall oder Fahrlässigkeit?",
+      "tags": [
+        "#KnoxMineDisaster",
+        "#Bergbauunglück"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Knox_Mine_disaster",
+      "generated": "2026-12-02"
     }
   ]
 }
