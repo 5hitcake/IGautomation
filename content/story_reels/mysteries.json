@@ -2071,6 +2071,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Bermudadreieck",
       "generated": "2026-12-01"
+    },
+    {
+      "id": "flug_19",
+      "hook": {
+        "text": "Fünf Torpedobomber verschwanden spurlos über dem Meer.",
+        "image": "five TBF Avenger planes flying in formation over the ocean, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Die US Navy trainierte am 5. Dezember 1945 vor der Ostküste Floridas.",
+          "image": "US Navy base in Fort Lauderdale, Florida, with planes taking off"
+        },
+        {
+          "text": "Die fünf Flugzeuge führten ein *Navigationstraining* durch.",
+          "image": "pilots in the cockpit of a TBF Avenger, navigating with maps"
+        },
+        {
+          "text": "Plötzlich meldeten die Piloten, dass sie sich *verirrt* hatten.",
+          "image": "pilot looking confused and worried in the cockpit, instrument panel"
+        },
+        {
+          "text": "Ein Ausbilder gab Anweisungen, um die Küste Floridas zu erreichen.",
+          "image": "air traffic controller talking on the radio, radar screen in the background"
+        },
+        {
+          "text": "Die Funkverbindung brach jedoch ab, und die Flugzeuge verschwanden.",
+          "image": "radio equipment with static noise, darkness outside"
+        },
+        {
+          "text": "Eine *Such- und Rettungsaktion* wurde gestartet, aber vergeblich.",
+          "image": "search and rescue planes flying over the ocean, sunset"
+        }
+      ],
+      "question": "Absicht oder Unfall?",
+      "tags": [
+        "#Flug19",
+        "#Bermudadreieck",
+        "#USNavy"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Flight_19",
+      "generated": "2026-12-02"
     }
   ]
 }
