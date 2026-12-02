@@ -20,9 +20,10 @@
   "1. Mose 32,23-33",
   "Matthäus 17,1-9",
   "2. Könige 5",
-  "Markus 4,35-41"
+  "Markus 4,35-41",
+  "Henoch 8"
  ],
- "story_count": 9,
+ "story_count": 10,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -118,6 +119,11 @@
    "time": "2026-12-02T06:55+01:00",
    "kind": "verse",
    "id": "Markus 10,27"
+  },
+  {
+   "time": "2026-12-02T16:28+01:00",
+   "kind": "story",
+   "id": "Henoch 8"
   }
  ]
 }
