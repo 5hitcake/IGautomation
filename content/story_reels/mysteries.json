@@ -2112,6 +2112,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Flight_19",
       "generated": "2026-12-02"
+    },
+    {
+      "id": "fluch_des_pharao",
+      "hook": {
+        "text": "Tutanchamuns Grab wurde 1922 geöffnet. Dann starben plötzlich viele.",
+        "image": "golden mask of Tutankhamun in the desert, sunset"
+      },
+      "scenes": [
+        {
+          "text": "Der Archäologe Howard Carter entdeckte das Grab im Tal der Könige.",
+          "image": "archaeologist Howard Carter in front of the tomb, desert landscape"
+        },
+        {
+          "text": "Das Grab war fast 3.000 Jahre unberührt. Ein *Fluch* sollte es schützen.",
+          "image": "ancient egyptian hieroglyphs on the tomb wall, mysterious lighting"
+        },
+        {
+          "text": "Lord Carnarvon, der Finanzier, starb plötzlich 1923. Ein *Unfall* oder?",
+          "image": "Lord Carnarvon in Egypt, 1922, black and white photo"
+        },
+        {
+          "text": "Weitere Todesfälle folgten. Die Presse sprach von einem *Fluch des Pharao*.",
+          "image": "newspaper headlines about the curse, 1920s style"
+        },
+        {
+          "text": "Aber gab es wirklich einen Fluch? Oder war es nur *Aberglaube*?",
+          "image": "mummy in a museum, people in the background, skeptical atmosphere"
+        },
+        {
+          "text": "Die Wahrheit bleibt ein Rätsel. Doch die Legende lebt weiter.",
+          "image": "Tutankhamun's tomb at night, stars above, mysterious ambiance"
+        }
+      ],
+      "question": "Fluch oder Zufall?",
+      "tags": [
+        "#fluchdespharao",
+        "#tutanchamun",
+        "#ägypten"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Fluch_des_Pharao",
+      "generated": "2026-12-02"
     }
   ]
 }
