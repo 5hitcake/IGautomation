@@ -2134,6 +2134,46 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Knox_Mine_disaster",
       "generated": "2026-12-02"
+    },
+    {
+      "id": "fluch_des_pharao",
+      "hook": {
+        "text": "Ein Grab, das seit 3000 Jahren unberührt war, wurde geöffnet.",
+        "image": "ancient egyptian tomb entrance with sand and hieroglyphics"
+      },
+      "scenes": [
+        {
+          "text": "1922 entdeckte Howard Carter das Grab des Tutanchamun.",
+          "image": "archaeologist howard carter in front of tomb entrance with desert landscape"
+        },
+        {
+          "text": "Die Öffnung des Grabes löste Gerüchte über einen *Fluch* aus.",
+          "image": "newspaper headlines about the curse of the pharaoh with dramatic light"
+        },
+        {
+          "text": "Lord Carnarvon starb 1923 unter mysteriösen Umständen.",
+          "image": "lord carnarvon in egyptian desert with tomb in background"
+        },
+        {
+          "text": "Die Presse berichtete über den Fluch des Pharao.",
+          "image": "journalists and cameras in front of tomb entrance with egyptian officials"
+        },
+        {
+          "text": "Wissenschaftler zweifeln die Existenz des Fluches *heute noch* an.",
+          "image": "scientist in laboratory with ancient egyptian artifacts and skeptical expression"
+        },
+        {
+          "text": "Der Fluch des Pharao bleibt ein *unlösbares* Rätsel.",
+          "image": "mysterious desert landscape with ancient egyptian tomb in distance"
+        }
+      ],
+      "question": "Glaubst du an den Fluch?",
+      "tags": [
+        "#fluchdespharao",
+        "#tutanchamun"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Fluch_des_Pharao",
+      "generated": "2026-12-02"
     }
   ]
 }
