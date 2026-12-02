@@ -1,18 +1,6 @@
 {
-  "count": 83,
+  "count": 84,
   "recent": [
-    {
-      "gender": "man",
-      "age_range": [
-        20,
-        29
-      ],
-      "heritage": [
-        "Eastern European",
-        "eastern_european"
-      ],
-      "setting": "in a library"
-    },
     {
       "gender": "man",
       "age_range": [
@@ -720,6 +708,18 @@
         "eastern_european"
       ],
       "setting": "in a bustling night market"
+    },
+    {
+      "gender": "woman",
+      "age_range": [
+        30,
+        39
+      ],
+      "heritage": [
+        "Irish",
+        "irish"
+      ],
+      "setting": "on a mountain trail"
     }
   ],
   "reserve_used": [
