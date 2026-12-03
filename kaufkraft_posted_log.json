@@ -18,7 +18,8 @@
     "kartoffeln",
     "kaffee",
     "hackfleisch",
-    "gouda"
+    "gouda",
+    "cola"
   ],
   "inflation_index": 3,
   "history": [
@@ -131,6 +132,11 @@
       "date": "2026-12-02",
       "kind": "product",
       "what": "gouda"
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "product",
+      "what": "cola"
     }
   ]
 }
