@@ -2153,6 +2153,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Fluch_des_Pharao",
       "generated": "2026-12-02"
+    },
+    {
+      "id": "atlantis",
+      "hook": {
+        "text": "Ein mythisches Inselreich, das vor 9600 Jahren unterging.",
+        "image": "ancient island city in the middle of the ocean, sunset"
+      },
+      "scenes": [
+        {
+          "text": "Der griechische Philosoph Platon beschrieb Atlantis als Seemacht.",
+          "image": "old parchment with greek text, dim light"
+        },
+        {
+          "text": "Laut Platon war Atlantis ein Reich größer als Libyen und Asien zusammen.",
+          "image": "ancient map of libya and asia, faded colors"
+        },
+        {
+          "text": "Die Hauptinsel lag außerhalb der Säulen des Herakles im Atlantik.",
+          "image": "ancient greek columns in the sea, misty atmosphere"
+        },
+        {
+          "text": "Atlantis war reich an Rohstoffen, insbesondere an Gold, Silber und *Oreichalkos*.",
+          "image": "ancient treasure chest filled with gold and silver, warm light"
+        },
+        {
+          "text": "Die Insel war äußerst fruchtbar, mit künstlichen Kanälen und zwei Ernten jährlich.",
+          "image": "ancient irrigation system, lush greenery"
+        },
+        {
+          "text": "Nach einem gescheiterten Angriff auf Athen sank Atlantis in einem Tag und einer Nacht.",
+          "image": "ancient city sinking into the sea, dramatic stormy weather"
+        }
+      ],
+      "question": "Mythos oder Realität?",
+      "tags": [
+        "#atlantis",
+        "#mythos",
+        "#platon"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Atlantis",
+      "generated": "2026-12-03"
     }
   ]
 }
