@@ -2174,6 +2174,86 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Fluch_des_Pharao",
       "generated": "2026-12-02"
+    },
+    {
+      "id": "kakanj_1965",
+      "hook": {
+        "text": "128 Bergleute sterben bei einer Explosion.",
+        "image": "coal mine entrance with rescue teams and ambulances at night"
+      },
+      "scenes": [
+        {
+          "text": "7. Juni 1965, 12:25 Uhr, Kakanj, Bosnien. *Methan* explodiert.",
+          "image": "mining tunnel with warning signs and helmets on the ground"
+        },
+        {
+          "text": "Die Explosion verursacht einen Einsturz. 183 Bergleute sind in der Mine.",
+          "image": "rescue workers in a mine shaft with headlamps and ropes"
+        },
+        {
+          "text": "Am Abend werden 114 Tote und 30 Verletzte gemeldet.",
+          "image": "hospital room with injured miners and medical staff at night"
+        },
+        {
+          "text": "Die Zahl der Toten steigt auf 126. 30.000 Menschen nehmen an der Beerdigung teil.",
+          "image": "funeral procession with mourners and coffins in a town square"
+        },
+        {
+          "text": "Prozesse beginnen. Angeklagte sind Mitglieder der Mine-Leitung.",
+          "image": "courtroom with judges, lawyers, and defendants, serious atmosphere"
+        },
+        {
+          "text": "Urteile: 7½ Jahre Haft für Bucek, 7 Jahre für Omerović und Špec.",
+          "image": "judge's desk with gavel and court documents, solemn atmosphere"
+        }
+      ],
+      "question": "Unfall oder Fahrlässigkeit?",
+      "tags": [
+        "#Kakanj",
+        "#Bergbaukatastrophe"
+      ],
+      "source": "https://en.wikipedia.org/wiki/1965_Kakanj_mine_disaster",
+      "generated": "2026-12-03"
+    },
+    {
+      "id": "hartley_colliery",
+      "hook": {
+        "text": "Ein Pumpenmotor brach und fiel in den Schacht.",
+        "image": "coal mine shaft with broken engine beam at night, dark and dusty"
+      },
+      "scenes": [
+        {
+          "text": "16. Januar 1862: 204 Männer und Jungen sterben bei dem Unglück.",
+          "image": "old coal mine building with memorial plaque, cloudy sky"
+        },
+        {
+          "text": "Der Unfall passierte im Hester-Pit, einem Teil der Hartley-Colliery.",
+          "image": "coal mine map with highlighted Hester Pit, old paper texture"
+        },
+        {
+          "text": "Die Männer waren unter Tage gefangen, als der Motor brach.",
+          "image": "coal miners trapped underground, dim light and dust"
+        },
+        {
+          "text": "Ein Rettungsteam unter der Leitung von Joseph Humble wurde gebildet.",
+          "image": "rescue team with ropes and axes, night scene with lanterns"
+        },
+        {
+          "text": "Die Rettungsarbeiten waren gefährlich, viele Retter riskierten ihr Leben.",
+          "image": "rescue worker descending into mine shaft with rope, dark and dusty"
+        },
+        {
+          "text": "Der Unfall führte zu einer Änderung des britischen Rechts: Minen mussten zwei unabhängige Fluchtwege haben.",
+          "image": "parliament building with miners protesting outside, sunny day"
+        }
+      ],
+      "question": "Könnten die Toten gerettet werden?",
+      "tags": [
+        "#HartleyColliery",
+        "#KohlebergbauUnglück"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Hartley_Colliery_disaster",
+      "generated": "2026-12-03"
     }
   ]
 }
