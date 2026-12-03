@@ -22,9 +22,10 @@
   "Matthäus 17,1-9",
   "2. Könige 5",
   "Markus 4,35-41",
-  "Henoch 8"
+  "Henoch 8",
+  "1. Mose 18-19"
  ],
- "story_count": 10,
+ "story_count": 11,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -130,6 +131,11 @@
    "time": "2026-12-03T06:55+01:00",
    "kind": "verse",
    "id": "Hebräer 11,1"
+  },
+  {
+   "time": "2026-12-03T16:29+01:00",
+   "kind": "story",
+   "id": "1. Mose 18-19"
   }
  ]
 }
