@@ -9,7 +9,8 @@
   "Henoch 108,11",
   "Psalm 34,19",
   "Psalm 27,1",
-  "Markus 10,27"
+  "Markus 10,27",
+  "Hebräer 11,1"
  ],
  "stories": [
   "Daniel 6",
@@ -124,6 +125,11 @@
    "time": "2026-12-02T16:28+01:00",
    "kind": "story",
    "id": "Henoch 8"
+  },
+  {
+   "time": "2026-12-03T06:55+01:00",
+   "kind": "verse",
+   "id": "Hebräer 11,1"
   }
  ]
 }
