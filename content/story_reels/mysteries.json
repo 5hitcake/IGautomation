@@ -2194,6 +2194,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Atlantis",
       "generated": "2026-12-03"
+    },
+    {
+      "id": "guelb_er_richat",
+      "hook": {
+        "text": "Ein *Auge* in der Sahara, sichtbar vom Weltraum.",
+        "image": "aerial view of Guelb er Richat, desert landscape, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Guelb er Richat, ein ringförmiges Gebilde in Mauretanien, 45 Kilometer Durchmesser.",
+          "image": "desert landscape with ring-shaped structure, vast and dry"
+        },
+        {
+          "text": "Es ist eingetieft und hat eine komplexe Struktur.",
+          "image": "satellite image of Guelb er Richat, showing its size and depth"
+        },
+        {
+          "text": "Ursprünglich wurde es als *Meteoritenkrater* interpretiert.",
+          "image": "illustration of a meteorite impact, crater formation, dramatic lighting"
+        },
+        {
+          "text": "Doch fehlende Impaktgesteine sprechen gegen diese Theorie.",
+          "image": "geologist examining rock samples, puzzled expression, desert background"
+        },
+        {
+          "text": "Neuere Studien deuten auf eine *magmatische* Entstehung hin.",
+          "image": "cross-section of the Earth's crust, magma movement, colorful illustration"
+        },
+        {
+          "text": "Durch Erosion einer Domstruktur, verursacht von *hydrothermalen Fluiden*, bleibt die Frage nach dem Ursprung.",
+          "image": "diagram of geological processes, erosion and fluid movement, complex and detailed"
+        }
+      ],
+      "question": "Meteorit oder Magmatismus?",
+      "tags": [
+        "#GuelbErRichat",
+        "#Sahara",
+        "#Geologie"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Guelb_er_Richat",
+      "generated": "2026-12-03"
     }
   ]
 }
