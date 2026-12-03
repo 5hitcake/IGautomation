@@ -1,18 +1,6 @@
 {
-  "count": 86,
+  "count": 87,
   "recent": [
-    {
-      "gender": "man",
-      "age_range": [
-        30,
-        39
-      ],
-      "heritage": [
-        "Nepali",
-        "nepali"
-      ],
-      "setting": "on a busy city street"
-    },
     {
       "gender": "man",
       "age_range": [
@@ -720,6 +708,18 @@
         "nepali"
       ],
       "setting": "at a bus stop"
+    },
+    {
+      "gender": "man",
+      "age_range": [
+        20,
+        29
+      ],
+      "heritage": [
+        "mixed-race",
+        "mixed"
+      ],
+      "setting": "on a rainy sidewalk"
     }
   ],
   "reserve_used": [
