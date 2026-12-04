@@ -2254,6 +2254,46 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Hartley_Colliery_disaster",
       "generated": "2026-12-03"
+    },
+    {
+      "id": "geisterstaedte",
+      "hook": {
+        "text": "Eine Stadt, in der niemand mehr lebt.",
+        "image": "abandoned city street with empty buildings and no people"
+      },
+      "scenes": [
+        {
+          "text": "Geisterstädte entstehen, wenn Menschen ihre Heimat verlassen.",
+          "image": "old, abandoned houses in a row, overgrown with plants"
+        },
+        {
+          "text": "Ein Beispiel ist die Stadt Centralia in den USA, die wegen eines Kohlebrands evakuiert wurde.",
+          "image": "abandoned town with smoke rising from the ground, coal mine in the background"
+        },
+        {
+          "text": "Auch in Europa gibt es Geisterstädte, wie die italienische Stadt Craco.",
+          "image": "old, abandoned town on a hill, with a church in the center"
+        },
+        {
+          "text": "Craco wurde nach einem Erdrutsch aufgegeben und ist heute eine Filmkulisse.",
+          "image": "abandoned town with a film crew, cameras and lights"
+        },
+        {
+          "text": "Ein weiteres Beispiel ist die spanische Stadt Valdeluz, die wegen der Finanzkrise nicht fertiggestellt wurde.",
+          "image": "unfinished, abandoned city with empty buildings and construction equipment"
+        },
+        {
+          "text": "Geisterstädte sind ein Mahnmal für die Vergangenheit und die Folgen von Katastrophen.",
+          "image": "abandoned city at sunset, with a sense of nostalgia and decay"
+        }
+      ],
+      "question": "Werden sie jemals wieder bewohnt?",
+      "tags": [
+        "#geisterstaedte",
+        "#verlasseneorte"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Geisterstadt",
+      "generated": "2026-12-04"
     }
   ]
 }
