@@ -2235,6 +2235,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Guelb_er_Richat",
       "generated": "2026-12-03"
+    },
+    {
+      "id": "yonaguni",
+      "hook": {
+        "text": "Ein Taucher entdeckt *geometrische Steinformationen* unter Wasser.",
+        "image": "diver exploring underwater rock formation in the East China Sea, sunlight filtering down"
+      },
+      "scenes": [
+        {
+          "text": "Die Yonaguni-Inseln im Südwesten Japans, nahe Taiwan, liegen etwa 100 Kilometer von der Küste entfernt.",
+          "image": "aerial view of Yonaguni Island, East China Sea, cloudy sky"
+        },
+        {
+          "text": "1985 findet Kihachiro Aratake *seltsame Gesteinsformationen* in 5-30 Metern Tiefe.",
+          "image": "japanese diver Kihachiro Aratake examining underwater rock formation, 1985"
+        },
+        {
+          "text": "Die Formationen haben *exakte Proportionen und Kanten*, etwa 200 Meter lang und 150 Meter breit.",
+          "image": "underwater rock formation with straight edges and right angles, clear water"
+        },
+        {
+          "text": "Geologen streiten, ob sie *natürlich* oder *menschlich* entstanden sind, seit der Eiszeit unter Wasser.",
+          "image": "geologists discussing underwater rock formation, conference room"
+        },
+        {
+          "text": "Einige Forscher sehen *Überreste einer alten Kultur*, andere halten sie für *natürliche Erosionsplattformen*.",
+          "image": "archaeologists examining underwater rock formation, looking for evidence of ancient civilization"
+        },
+        {
+          "text": "Das Yonaguni-Monument bleibt ein Rätsel, dessen Ursprung weiter erforscht wird, um seine Geheimnisse zu lüften.",
+          "image": "diver and archaeologist examining underwater rock formation, sunset"
+        }
+      ],
+      "question": "Natur oder Kultur?",
+      "tags": [
+        "#Yonaguni",
+        "#Unterwasserarchaeologie",
+        "#Geheimnis"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Yonaguni-Monument",
+      "generated": "2026-12-04"
     }
   ]
 }
