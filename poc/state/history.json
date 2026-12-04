@@ -24,9 +24,10 @@
   "2. Könige 5",
   "Markus 4,35-41",
   "Henoch 8",
-  "1. Mose 18-19"
+  "1. Mose 18-19",
+  "Matthäus 2,1-12"
  ],
- "story_count": 11,
+ "story_count": 12,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -142,6 +143,11 @@
    "time": "2026-12-04T06:55+01:00",
    "kind": "verse",
    "id": "Psalm 121,7-8"
+  },
+  {
+   "time": "2026-12-04T16:27+01:00",
+   "kind": "story",
+   "id": "Matthäus 2,1-12"
   }
  ]
 }
