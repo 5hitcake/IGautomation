@@ -2276,6 +2276,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Yonaguni-Monument",
       "generated": "2026-12-04"
+    },
+    {
+      "id": "gunung_padang",
+      "hook": {
+        "text": "Ein *alter* Tempel in Indonesien, dessen *Geheimnis* Forscher spaltet.",
+        "image": "ancient temple in the jungle, mysterious atmosphere, golden hour"
+      },
+      "scenes": [
+        {
+          "text": "Gunung Padang liegt in der Nähe des Dorfes Karyamukti, 30 Kilometer von Cianjur entfernt.",
+          "image": "jungle landscape with a temple in the distance, misty morning"
+        },
+        {
+          "text": "Die Anlage besteht aus fünf Terrassen, verbunden durch *Basaltsäulen*.",
+          "image": "basalt columns marking the ascending stairs, lush green surroundings"
+        },
+        {
+          "text": "Einige Säulen wiegen über *600 Kilogramm* und sind 1,5 Meter lang.",
+          "image": "large basalt column, measuring tape and weighing scale, sunny day"
+        },
+        {
+          "text": "Umstrittene Forscher datieren Teile des Bauwerks auf *22.000 v. Chr.*.",
+          "image": "archaeologist examining ancient artifacts, dusty laboratory"
+        },
+        {
+          "text": "Andere Untersuchungen behaupten, die Anlage sei sogar *27.000 Jahre alt*.",
+          "image": "carbon dating equipment, samples and charts, scientific atmosphere"
+        },
+        {
+          "text": "Die Angaben sind jedoch *umstritten* und wurden teilweise zurückgezogen.",
+          "image": "archaeological journal, crossed out articles, controversial debate"
+        }
+      ],
+      "question": "Natürliche Formation oder alter Tempel?",
+      "tags": [
+        "#gunungpadang",
+        "#indonesien",
+        "#archaeologie"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Gunung_Padang",
+      "generated": "2026-12-04"
     }
   ]
 }
