@@ -2294,6 +2294,46 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Geisterstadt",
       "generated": "2026-12-04"
+    },
+    {
+      "id": "ss_edmund_fitzgerald",
+      "hook": {
+        "text": "Am 10. November 1975 sank das Schiff in einem Sturm.",
+        "image": "stormy lake superior with waves and dark clouds"
+      },
+      "scenes": [
+        {
+          "text": "Die SS Edmund Fitzgerald war ein amerikanischer Frachter auf den Großen Seen.",
+          "image": "large freighter ship on lake superior with cargo holds"
+        },
+        {
+          "text": "Sie wurde 1958 gebaut und war damals das größte Schiff auf den Großen Seen.",
+          "image": "shipyard with workers and large ship under construction"
+        },
+        {
+          "text": "Am 9. November 1975 begann ihre letzte Reise von Superior, Wisconsin, nach Detroit.",
+          "image": "ship leaving harbor with cargo and crew on board"
+        },
+        {
+          "text": "Das Schiff sank plötzlich in kanadischen Gewässern, 17 Meilen von Whitefish Bay entfernt.",
+          "image": "map of lake superior with location of shipwreck marked"
+        },
+        {
+          "text": "Alle 29 Besatzungsmitglieder kamen ums Leben, keine Leichen wurden geborgen.",
+          "image": "memorial for crew members with flowers and flags"
+        },
+        {
+          "text": "Die genaue Ursache des Untergangs bleibt unbekannt, trotz vielen Untersuchungen.",
+          "image": "divers exploring shipwreck underwater with lights and equipment"
+        }
+      ],
+      "question": "War es ein Unfall oder ein Versagen?",
+      "tags": [
+        "#SS_Edmund_Fitzgerald",
+        "#Schiffskatastrophe"
+      ],
+      "source": "https://en.wikipedia.org/wiki/SS_Edmund_Fitzgerald",
+      "generated": "2026-12-04"
     }
   ]
 }
