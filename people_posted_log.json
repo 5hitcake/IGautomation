@@ -1,18 +1,6 @@
 {
-  "count": 88,
+  "count": 89,
   "recent": [
-    {
-      "gender": "woman",
-      "age_range": [
-        30,
-        39
-      ],
-      "heritage": [
-        "French",
-        "french"
-      ],
-      "setting": "at a train station"
-    },
     {
       "gender": "woman",
       "age_range": [
@@ -720,6 +708,18 @@
         "eastern_european"
       ],
       "setting": "in a snowy street"
+    },
+    {
+      "gender": "woman",
+      "age_range": [
+        30,
+        39
+      ],
+      "heritage": [
+        "Sámi",
+        "sami"
+      ],
+      "setting": "in a sunflower field"
     }
   ],
   "reserve_used": [
