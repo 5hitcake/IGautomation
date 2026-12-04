@@ -28,7 +28,8 @@
     63,
     68,
     50,
-    5
+    5,
+    18
   ],
   "posted_reel_ids": [
     5,
@@ -63,6 +64,9 @@
     ],
     "galaxy": [
       "bg_09_starry_sky.png"
+    ],
+    "city": [
+      "reel_03_city_timelapse.mp4"
     ]
   }
 }
