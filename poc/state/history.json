@@ -8,7 +8,10 @@
   "Sprüche 16,3",
   "Henoch 108,11",
   "Psalm 34,19",
-  "Psalm 27,1"
+  "Psalm 27,1",
+  "Markus 10,27",
+  "Hebräer 11,1",
+  "Psalm 121,7-8"
  ],
  "stories": [
   "Daniel 6",
@@ -19,9 +22,12 @@
   "1. Mose 32,23-33",
   "Matthäus 17,1-9",
   "2. Könige 5",
-  "Markus 4,35-41"
+  "Markus 4,35-41",
+  "Henoch 8",
+  "1. Mose 18-19",
+  "Matthäus 2,1-12"
  ],
- "story_count": 9,
+ "story_count": 12,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -112,6 +118,36 @@
    "time": "2026-12-01T16:28+01:00",
    "kind": "story",
    "id": "Markus 4,35-41"
+  },
+  {
+   "time": "2026-12-02T06:55+01:00",
+   "kind": "verse",
+   "id": "Markus 10,27"
+  },
+  {
+   "time": "2026-12-02T16:28+01:00",
+   "kind": "story",
+   "id": "Henoch 8"
+  },
+  {
+   "time": "2026-12-03T06:55+01:00",
+   "kind": "verse",
+   "id": "Hebräer 11,1"
+  },
+  {
+   "time": "2026-12-03T16:29+01:00",
+   "kind": "story",
+   "id": "1. Mose 18-19"
+  },
+  {
+   "time": "2026-12-04T06:55+01:00",
+   "kind": "verse",
+   "id": "Psalm 121,7-8"
+  },
+  {
+   "time": "2026-12-04T16:27+01:00",
+   "kind": "story",
+   "id": "Matthäus 2,1-12"
   }
  ]
 }

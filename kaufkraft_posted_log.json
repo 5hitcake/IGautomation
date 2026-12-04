@@ -17,7 +17,10 @@
     "schnitzel",
     "kartoffeln",
     "kaffee",
-    "hackfleisch"
+    "hackfleisch",
+    "gouda",
+    "cola",
+    "zeitung"
   ],
   "inflation_index": 3,
   "history": [
@@ -125,6 +128,21 @@
       "date": "2026-12-01",
       "kind": "product",
       "what": "hackfleisch"
+    },
+    {
+      "date": "2026-12-02",
+      "kind": "product",
+      "what": "gouda"
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "product",
+      "what": "cola"
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "product",
+      "what": "zeitung"
     }
   ]
 }

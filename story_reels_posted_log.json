@@ -43,7 +43,13 @@
       "eisenbahnunfall_eschede",
       "bergsturz_von_elm",
       "schwarzer_tod",
-      "rattenfaenger_von_hameln"
+      "rattenfaenger_von_hameln",
+      "jack_unterweger",
+      "robert_die_puppe",
+      "black_dahlia",
+      "knox_mine_disaster",
+      "fluch_des_pharao",
+      "kakanj_1965"
     ],
     "recent_music": [
       "theme.mp3"
@@ -160,7 +166,33 @@
       "en:Robert (doll)",
       "Unglück am Matterhorn 1865",
       "en:Black Dahlia",
-      "Elizabeth Short"
+      "Elizabeth Short",
+      "en:Knox Mine disaster",
+      "Oak Island – Fluch und Legende",
+      "en:The Curse of Oak Island",
+      "Candyman’s Fluch",
+      "en:Candyman (1992 film)",
+      "Fluch des Pharao",
+      "en:Curse of the pharaohs",
+      "Brian Hallisay",
+      "en:Brian Hallisay",
+      "Nicholle Tom",
+      "Grey’s Anatomy",
+      "en:Grey's Anatomy",
+      "Joseph Mazzello",
+      "en:Joseph Mazzello",
+      "Shailene Woodley",
+      "en:Shailene Woodley",
+      "Pedro Pascal",
+      "en:Pedro Pascal",
+      "Mary Elizabeth Ellis",
+      "Seamus Dever",
+      "en:1965 Kakanj mine disaster",
+      "en:Hartley Colliery disaster",
+      "Geisterstadt",
+      "en:Ghost town",
+      "en:SS Edmund Fitzgerald",
+      "Edmund Fitzgerald (Schiff)"
     ]
   },
   "mysteries": {
@@ -206,7 +238,13 @@
       "philadelphia_experiment",
       "majestic_12",
       "operation_mockingbird",
-      "cointelpro"
+      "cointelpro",
+      "tonkin_zwischenfall",
+      "project_blue_book",
+      "bermudadreieck",
+      "flug_19",
+      "fluch_des_pharao",
+      "atlantis"
     ],
     "recent_music": [
       "theme.mp3"
@@ -303,7 +341,21 @@
       "Rudolf Diesel",
       "en:Rudolf Diesel",
       "Bermudadreieck",
-      "en:Bermuda Triangle"
+      "en:Bermuda Triangle",
+      "Flug 19",
+      "Flight 19",
+      "en:Flight 19",
+      "Fluch des Pharao",
+      "en:Curse of the pharaohs",
+      "Atlantis",
+      "en:Atlantis",
+      "Richat-Struktur",
+      "Guelb er Richat",
+      "en:Richat Structure",
+      "Yonaguni-Monument",
+      "en:Yonaguni Monument",
+      "Gunung Padang",
+      "en:Gunung Padang"
     ]
   }
 }
