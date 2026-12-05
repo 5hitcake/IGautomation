@@ -26,9 +26,10 @@
   "Markus 4,35-41",
   "Henoch 8",
   "1. Mose 18-19",
-  "Matthäus 2,1-12"
+  "Matthäus 2,1-12",
+  "1. Mose 22"
  ],
- "story_count": 12,
+ "story_count": 13,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -154,6 +155,11 @@
    "time": "2026-12-05T06:54+01:00",
    "kind": "verse",
    "id": "Sprüche 11,25"
+  },
+  {
+   "time": "2026-12-05T16:29+01:00",
+   "kind": "story",
+   "id": "1. Mose 22"
   }
  ]
 }
