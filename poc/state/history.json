@@ -11,7 +11,8 @@
   "Psalm 27,1",
   "Markus 10,27",
   "Hebräer 11,1",
-  "Psalm 121,7-8"
+  "Psalm 121,7-8",
+  "Sprüche 11,25"
  ],
  "stories": [
   "Daniel 6",
@@ -148,6 +149,11 @@
    "time": "2026-12-04T16:27+01:00",
    "kind": "story",
    "id": "Matthäus 2,1-12"
+  },
+  {
+   "time": "2026-12-05T06:54+01:00",
+   "kind": "verse",
+   "id": "Sprüche 11,25"
   }
  ]
 }
