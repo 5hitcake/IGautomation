@@ -29,7 +29,8 @@
     68,
     50,
     5,
-    18
+    18,
+    16
   ],
   "posted_reel_ids": [
     5,
@@ -66,7 +67,8 @@
       "bg_09_starry_sky.png"
     ],
     "city": [
-      "reel_03_city_timelapse.mp4"
+      "reel_03_city_timelapse.mp4",
+      "bg_03_city_night.png"
     ]
   }
 }
