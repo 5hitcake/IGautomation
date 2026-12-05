@@ -2317,6 +2317,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Gunung_Padang",
       "generated": "2026-12-04"
+    },
+    {
+      "id": "derinkuyu",
+      "hook": {
+        "text": "Ein *tiefer Schacht* in der Türkei führt zu einer geheimen Welt.",
+        "image": "narrow staircase leading down into darkness, mysterious"
+      },
+      "scenes": [
+        {
+          "text": "Die Stadt Derinkuyu in Kappadokien, Türkei, birgt ein großes Geheimnis.",
+          "image": "small town in central anatolia, sunny day"
+        },
+        {
+          "text": "Eine unterirdische Stadt mit vielen Etagen, seit dem 4. Jahrhundert v. Chr. bekannt.",
+          "image": "ancient underground city with multiple levels, dimly lit"
+        },
+        {
+          "text": "Die Stadt war über Jahrhunderte kontinuierlich besiedelt, Münzfunde belegen dies.",
+          "image": "old coins and artifacts on display, museum setting"
+        },
+        {
+          "text": "Eine armenische Basilika aus dem Jahr 1858 befindet sich in der Nähe.",
+          "image": "impressive armenian basilica with a free-standing bell tower, sunny day"
+        },
+        {
+          "text": "Nach dem Völkermord an den Armeniern wurde der Bau von griechischen Christen übernommen.",
+          "image": "abandoned church with a bell tower, overgrown with vegetation"
+        },
+        {
+          "text": "Heute beherbergt der Bau ein kleines Museum, ein Zeugnis der Geschichte.",
+          "image": "small museum with artifacts and exhibits, quiet atmosphere"
+        }
+      ],
+      "question": "Warum wurde die Stadt unterirdisch gebaut?",
+      "tags": [
+        "#derinkuyu",
+        "#unterirdischestadt",
+        "#tuerkei"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Derinkuyu",
+      "generated": "2026-12-05"
     }
   ]
 }
