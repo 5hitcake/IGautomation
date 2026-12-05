@@ -1,0 +1,33 @@
+{
+  "slot": "11:13",
+  "rejected": false,
+  "persona": {
+    "gender": "woman",
+    "age": 22,
+    "age_range": [
+      20,
+      29
+    ],
+    "heritage": [
+      "Southeast Asian",
+      "southeast_asian"
+    ],
+    "name": "Ploy",
+    "hair": "tight natural curls",
+    "facial_hair": null,
+    "detail": "slightly sunburned nose",
+    "clothing": "a football jersey",
+    "setting": "in a workshop",
+    "lighting": "afternoon sunlight through a window",
+    "camera": "shot on Sony A7 III, 50mm f/1.8",
+    "framing": "close-up headshot",
+    "expression": "a confident gaze into the camera",
+    "attractive": "strikingly attractive",
+    "traits": [],
+    "bold": false
+  },
+  "prompt": "Close-up headshot photo of a strikingly attractive 22-year-old young Southeast Asian woman with tight natural curls and slightly sunburned nose, wearing a football jersey, a confident gaze into the camera, in a workshop, afternoon sunlight through a window, shot on Sony A7 III, 50mm f/1.8, looks exactly 22 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "model": "@cf/black-forest-labs/flux-2-klein-9b",
+  "reserve": null,
+  "caption": "Not a real person. Not a real moment.\n\nPerson No. 0092 · \"Ploy\", 22\n\nDoes this face remind you of someone? Tell us who 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #digitalhuman #generativeai #portrait #fakeface #streetportrait #lookalike"
+}
