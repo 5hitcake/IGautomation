@@ -2358,6 +2358,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Derinkuyu",
       "generated": "2026-12-05"
+    },
+    {
+      "id": "hessdalen_lichter",
+      "hook": {
+        "text": "In Norwegen erscheinen seit 1981 mysteriose Lichter am Himmel.",
+        "image": "norwegian mountains at dusk with strange lights in the sky"
+      },
+      "scenes": [
+        {
+          "text": "Das Hessdalen-Tal liegt nahe Trondheim in der Provinz Trøndelag.",
+          "image": "scenic view of hessdalen valley in norway"
+        },
+        {
+          "text": "Die Lichter sind rund, dreieckig oder unregelmäßig geformt und *schnell beweglich*.",
+          "image": "fast moving lights in the night sky over hessdalen"
+        },
+        {
+          "text": "Manche bleiben bis zu einer Stunde an einem Punkt *still*.",
+          "image": "steady light in the sky over norwegian mountains at night"
+        },
+        {
+          "text": "Forscher haben eine automatische Messstation mit *Nachtsichtkameras* eingerichtet.",
+          "image": "research station with night vision cameras in hessdalen"
+        },
+        {
+          "text": "Viele Lichter blieben trotz moderner Technik *unidentifiziert*.",
+          "image": "unidentified lights in the sky over hessdalen at night"
+        },
+        {
+          "text": "Theorien reichen von *Plasma-Wellen* bis zu geologischen Sonderfällen.",
+          "image": "norwegian mountains with plasma-like lights in the sky at dusk"
+        }
+      ],
+      "question": "Naturphänomen oder UFO?",
+      "tags": [
+        "#HessdalenLichter",
+        "#UFO",
+        "#Norwegen"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Hessdalen-Lichter",
+      "generated": "2026-12-05"
     }
   ]
 }
