@@ -2334,6 +2334,46 @@
       ],
       "source": "https://en.wikipedia.org/wiki/SS_Edmund_Fitzgerald",
       "generated": "2026-12-04"
+    },
+    {
+      "id": "goehrde_morde",
+      "hook": {
+        "text": "Zwei Paare ermordet, 800 Meter voneinander entfernt.",
+        "image": "dark forest with police tape and flashlights"
+      },
+      "scenes": [
+        {
+          "text": "1989: Zwei Doppelmorde im Staatsforst Göhrde, Niedersachsen.",
+          "image": "map of Lower Saxony with forest area highlighted"
+        },
+        {
+          "text": "Erstes Opferpaar: Ursula und Peter Reinold, 45 und 51 Jahre alt.",
+          "image": "police searching for clues in a forest clearing"
+        },
+        {
+          "text": "Zweites Opferpaar: Ingrid Warmbier und Bernd-Michael Köpping, 46 und 43 Jahre alt.",
+          "image": "forensic experts examining evidence at a crime scene"
+        },
+        {
+          "text": "Täter entwendet Autoschlüssel und flieht mit den Fahrzeugen.",
+          "image": "abandoned car on a forest road"
+        },
+        {
+          "text": "Parallelen zwischen den Taten: gleicher Wald, ähnliche Opfer.",
+          "image": "police discussing case details in a meeting room"
+        },
+        {
+          "text": "2017: Polizei identifiziert Kurt-Werner Wichmann als mutmaßlichen Täter.",
+          "image": "police press conference with a photo of the suspect"
+        }
+      ],
+      "question": "Zufall oder Serientäter?",
+      "tags": [
+        "#GöhrdeMorde",
+        "#Kriminalfall"
+      ],
+      "source": "https://de.wikipedia.org/wiki/G%C3%B6hrde-Morde",
+      "generated": "2026-12-05"
     }
   ]
 }
