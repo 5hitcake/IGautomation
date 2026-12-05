@@ -20,7 +20,8 @@
     "hackfleisch",
     "gouda",
     "cola",
-    "zeitung"
+    "zeitung",
+    "doener"
   ],
   "inflation_index": 3,
   "history": [
@@ -143,6 +144,11 @@
       "date": "2026-12-04",
       "kind": "product",
       "what": "zeitung"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "product",
+      "what": "doener"
     }
   ]
 }
