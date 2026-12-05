@@ -1,18 +1,6 @@
 {
-  "count": 93,
+  "count": 94,
   "recent": [
-    {
-      "gender": "man",
-      "age_range": [
-        20,
-        29
-      ],
-      "heritage": [
-        "Southeast Asian",
-        "southeast_asian"
-      ],
-      "setting": "at a harbor with boats"
-    },
     {
       "gender": "woman",
       "age_range": [
@@ -720,6 +708,18 @@
         "southern_european"
       ],
       "setting": "in a library"
+    },
+    {
+      "gender": "man",
+      "age_range": [
+        20,
+        29
+      ],
+      "heritage": [
+        "Middle Eastern",
+        "middle_eastern"
+      ],
+      "setting": "in a snowy street"
     }
   ],
   "reserve_used": [
