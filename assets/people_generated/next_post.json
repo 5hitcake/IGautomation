@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261204_2343_0091.mp4",
-  "caption": "This person does not exist.\n\nPerson No. 0091 · \"Harry\", 31\n\nKnow someone who looks just like them? Tag their real-life doppelgänger 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #portraitphotography #digitalhuman #aiart #fakeface #artificialintelligence #generativeai",
+  "file": "reel_20261205_1113_0092.mp4",
+  "caption": "Not a real person. Not a real moment.\n\nPerson No. 0092 · \"Ploy\", 22\n\nDoes this face remind you of someone? Tell us who 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #digitalhuman #generativeai #portrait #fakeface #streetportrait #lookalike",
   "model": "@cf/black-forest-labs/flux-2-klein-9b",
-  "prompt": "Head and shoulders portrait photo of a 31-year-old British man with short dreadlocks, clean-shaven, several small ear piercings and a gap between the front teeth, wearing a leather jacket, a calm neutral expression, looking directly into the camera, in a cozy living room, dim moody ambient light, shot on Sony A7 III, 50mm f/1.8, looks exactly 31 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 91,
-  "name": "Harry",
-  "age": 31,
-  "image": "assets/people_generated/person_20261204_2343_0091.jpg",
+  "prompt": "Close-up headshot photo of a strikingly attractive 22-year-old young Southeast Asian woman with tight natural curls and slightly sunburned nose, wearing a football jersey, a confident gaze into the camera, in a workshop, afternoon sunlight through a window, shot on Sony A7 III, 50mm f/1.8, looks exactly 22 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 92,
+  "name": "Ploy",
+  "age": 22,
+  "image": "assets/people_generated/person_20261205_1113_0092.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }
