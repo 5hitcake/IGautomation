@@ -2374,6 +2374,46 @@
       ],
       "source": "https://de.wikipedia.org/wiki/G%C3%B6hrde-Morde",
       "generated": "2026-12-05"
+    },
+    {
+      "id": "villisca_axe_murders",
+      "hook": {
+        "text": "Ein Ehemann und seine Frau wurden mit einer Axt brutal ermordet.",
+        "image": "old house in iowa with a dark and ominous atmosphere, night"
+      },
+      "scenes": [
+        {
+          "text": "Die Morde geschahen in der Nacht vom 9. auf den 10. Juni 1912 in Villisca, Iowa.",
+          "image": "small town in iowa with a church and houses, night"
+        },
+        {
+          "text": "Die Opfer waren die sechs Mitglieder der Moore-Familie und zwei Gäste.",
+          "image": "family photo of the moore family and their guests, old picture"
+        },
+        {
+          "text": "Die Polizei fand die Leichen mit schweren Kopfverletzungen durch eine Axt.",
+          "image": "police investigation at the crime scene, old house"
+        },
+        {
+          "text": "Ein langer Ermittlungsprozess ergab mehrere Verdächtige, aber keine klaren Beweise.",
+          "image": "police officers discussing the case, old office"
+        },
+        {
+          "text": "Die Mordwaffe war eine Axt, die dem Vater der Familie gehörte.",
+          "image": "old axe with bloodstains, crime scene"
+        },
+        {
+          "text": "Die Ermittler fanden Spuren, die darauf hindeuten, dass der Mörder im Dachboden gewartet hatte.",
+          "image": "attic with old trunks and a window, dark atmosphere"
+        }
+      ],
+      "question": "War es ein Einzeltäter oder ein Serienmörder?",
+      "tags": [
+        "#villisca_axe_murders",
+        "#wahre_gruselgeschichten"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Villisca_axe_murders",
+      "generated": "2026-12-05"
     }
   ]
 }
