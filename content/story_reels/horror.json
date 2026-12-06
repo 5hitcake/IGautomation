@@ -2414,6 +2414,46 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Villisca_axe_murders",
       "generated": "2026-12-05"
+    },
+    {
+      "id": "jersey_devil",
+      "hook": {
+        "text": "Ein merkwürdiges Mischwesen soll im Süden von New Jersey vorkommen.",
+        "image": "dark forest in new jersey with mist and trees"
+      },
+      "scenes": [
+        {
+          "text": "Der Jersey Devil ist etwa 1,50 Meter groß und hat Hufen, kurze Arme und Flügel.",
+          "image": "creature with hooves and wings in a dark forest"
+        },
+        {
+          "text": "Die Legende besagt, dass er das 13. Kind von Mrs. Leeds ist.",
+          "image": "old house in the pine barrens with a chimney"
+        },
+        {
+          "text": "Er soll durch den Kamin entflohen sein und in die Sümpfe geflogen sein.",
+          "image": "swamp in new jersey with trees and mist"
+        },
+        {
+          "text": "Sichtungen des Jersey Devils gab es seit dem 18. Jahrhundert.",
+          "image": "newspaper headlines about the jersey devil"
+        },
+        {
+          "text": "Einige Berichte beschreiben ihn als ein Wesen mit rotglühenden Augen.",
+          "image": "creature with glowing eyes in a dark forest"
+        },
+        {
+          "text": "Die wahrscheinlichste Erklärung für die Sichtungen ist der Kanadakranich.",
+          "image": "canada crane in a field with trees"
+        }
+      ],
+      "question": "Existiert der Jersey Devil?",
+      "tags": [
+        "#jerseydevil",
+        "#legende"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Jersey_Devil",
+      "generated": "2026-12-06"
     }
   ]
 }
