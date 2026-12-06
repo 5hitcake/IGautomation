@@ -2399,6 +2399,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Hessdalen-Lichter",
       "generated": "2026-12-05"
+    },
+    {
+      "id": "marfa_lichter",
+      "hook": {
+        "text": "In der texanischen Wüste erscheinen *geisterhafte Lichter*.",
+        "image": "dark desert landscape with strange lights in the distance, starry night sky"
+      },
+      "scenes": [
+        {
+          "text": "Die Marfa-Lichter treten seit 1957 auf, besonders nach Einbruch der Dunkelheit.",
+          "image": "vast desert plain under a dark sky with a few cars driving by in the distance"
+        },
+        {
+          "text": "Sie werden als kugelförmig und sehr hell leuchtend beschrieben, oft regungslos.",
+          "image": "a bright, glowing orb hovering above the desert ground, eerie atmosphere"
+        },
+        {
+          "text": "Manche Berichte sprechen von gemächlichen Bewegungen, andere von hektischen Manövern.",
+          "image": "a fast-moving light streaking across the desert sky, blurred motion"
+        },
+        {
+          "text": "Eine örtliche Legende behauptet, sie seien die Seelen ermordeter Apachen-Indianer.",
+          "image": "a ghostly figure in the desert, faint and translucent, under a full moon"
+        },
+        {
+          "text": "Während des Ersten Weltkrieges vermutete das Militär, sie seien das Machwerk deutscher Agenten.",
+          "image": "a vintage military vehicle driving through the desert, old-fashioned headlights shining"
+        },
+        {
+          "text": "Eine Untersuchung von 2004 zeigte, dass viele Lichter von vorbeifahrenden Autos stammen.",
+          "image": "a car driving down a highway at night, its headlights shining into the distance, desert landscape"
+        }
+      ],
+      "question": "Natürliches Phänomen oder unerklärliches Ereignis?",
+      "tags": [
+        "#MarfaLichter",
+        "#Ufo",
+        "#Texas"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Marfa-Lichter",
+      "generated": "2026-12-06"
     }
   ]
 }
