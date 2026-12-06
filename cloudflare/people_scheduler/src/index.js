@@ -15,7 +15,7 @@ export const SCHEDULE = {
 // nur zu den Zeiten in STORY_SLOTS (UTC) bzw. KAUFKRAFT_SLOTS (deutsche Zeit).
 // Stunden 8,9,16,17 decken die Kaufkraft-Termine in Sommer- und Winterzeit ab,
 // Stunden 4,5,14,15 die Power-of-Christ-Termine (POC_SLOTS).
-export const STORY_CRON = "22,52 4,5,8,9,11,13,14,15,16,17,19 * * *";
+export const STORY_CRON = "22,52 4,5,8,9,10,11,12,13,14,15,16,17,18,19 * * *";
 export const STORY_WORKFLOW = "story_reels.yml";
 export const STORY_SLOTS = {
   "11:52": { slot: "52 11 * * *", account: "horror" },
@@ -75,10 +75,43 @@ export function berlinTime(scheduledTime) {
   return { weekday: get("weekday"), hhmm: `${get("hour")}:${get("minute")}` };
 }
 
-export function kaufkraftDue(scheduledTime) {
+// Posting-Zeit-Test (content/post_times.json, gepflegt von scripts/ig_insights.py):
+// Steht dort fuer eine Gruppe "best", gilt diese Uhrzeit; sonst wird taeglich reihum eine der
+// "candidates" genommen. Ohne Datei (oder bei Fehler) gelten die festen KAUFKRAFT_SLOTS.
+export const POST_TIMES_URL = (repo) => `https://raw.githubusercontent.com/${repo}/main/content/post_times.json`;
+
+export function berlinDayIndex(scheduledTime) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(new Date(scheduledTime));
+  return Math.floor(Date.parse(`${parts}T00:00:00Z`) / 86400000);
+}
+
+export function plannedSlot(group, fallback, scheduledTime) {
+  if (!group) return fallback;
+  if (group.best) return group.best;
+  const c = group.candidates || [];
+  return c.length ? c[berlinDayIndex(scheduledTime) % c.length] : fallback;
+}
+
+export function kaufkraftDue(scheduledTime, times) {
   const { weekday, hhmm } = berlinTime(scheduledTime);
   const isWeekend = weekday === "Sat" || weekday === "Sun";
-  return hhmm === (isWeekend ? KAUFKRAFT_SLOTS.weekend : KAUFKRAFT_SLOTS.weekday);
+  const cfg = (times && times.kaufkraft) || {};
+  const slot = isWeekend
+    ? plannedSlot(cfg.weekend, KAUFKRAFT_SLOTS.weekend, scheduledTime)
+    : plannedSlot(cfg.weekday, KAUFKRAFT_SLOTS.weekday, scheduledTime);
+  return hhmm === slot;
+}
+
+async function loadPostTimes(env) {
+  try {
+    const res = await fetch(POST_TIMES_URL(env.GH_REPO), { cf: { cacheTtl: 300 } });
+    return res.ok ? await res.json() : null;
+  } catch (e) {
+    console.log(`post_times.json nicht lesbar: ${e}`);
+    return null;
+  }
 }
 
 export function storySlot(scheduledTime) {
@@ -127,7 +160,7 @@ async function start(env, label, inputs, workflow) {
   return false;
 }
 
-export function jobsFor(cron, scheduledTime) {
+export function jobsFor(cron, scheduledTime, times = null) {
   const jobs = [];
   if (cron === STORY_CRON) {
     const slot = storySlot(scheduledTime);
@@ -146,7 +179,7 @@ export function jobsFor(cron, scheduledTime) {
         workflow: STRING_WORKFLOW,
       });
     }
-    if (kaufkraftDue(scheduledTime)) {
+    if (kaufkraftDue(scheduledTime, times)) {
       jobs.push({
         label: "Kaufkraft-Check Post",
         inputs: { kind: "auto", product: "", planned: "true" },
@@ -176,7 +209,8 @@ export function jobsFor(cron, scheduledTime) {
 export default {
   async scheduled(event, env) {
     const failed = [];
-    for (const job of jobsFor(event.cron, event.scheduledTime)) {
+    const times = event.cron === STORY_CRON ? await loadPostTimes(env) : null;
+    for (const job of jobsFor(event.cron, event.scheduledTime, times)) {
       if (!(await start(env, job.label, job.inputs, job.workflow))) failed.push(job.label);
     }
     if (failed.length) throw new Error(`Dispatch fehlgeschlagen: ${failed.join(", ")}`);

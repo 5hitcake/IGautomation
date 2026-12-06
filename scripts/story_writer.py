@@ -230,6 +230,57 @@ Regeln fuer den Text:
 - "id": 3-40 Zeichen, nur a-z, 0-9 und Unterstrich."""
 
 
+SERIES_MIN_DAYS = 4  # hoechstens alle 4 Tage ein Zweiteiler -> 1-2 pro Woche und Seite
+SERIES_PROMPT = """
+
+ZWEITEILER MOEGLICH: Waehle dieses Format NUR, wenn die Geschichte wirklich NICHT in ein
+45-Sekunden-Reel passt (mehrere Phasen, viele Wendungen, genug belegter Stoff fuer 12 Szenen).
+Passt sie in ein Reel, nimm das normale Format. Zweiteiler-Format (nur JSON):
+{{"suitable": true, "series": true, "reason": "kurz", "id": "kurzer_slug",
+ "parts": [
+   {{"hook": {{"text": "...", "image": "..."}}, "scenes": [... genau 6 Szenen ...],
+     "cliffhanger": "1 Satz, der an der spannendsten Stelle abbricht (z.B. eine offene Frage oder Wendung)"}},
+   {{"hook": {{"text": "...", "image": "..."}}, "scenes": [... genau 6 Szenen ...],
+     "question": "Entweder-oder-Frage"}}
+ ],
+ "tags": ["#hashtag1", "#hashtag2"]}}
+Teil 1 erzaehlt bis kurz vor die Aufloesung und endet mit dem Aufhaenger ("cliffhanger").
+Teil 2 beginnt mit einem eigenen Hook, der kurz an Teil 1 anknuepft, und loest auf bzw. zeigt die
+Theorien. Beide Teile folgen allen Regeln oben (Hook, 6 Szenen, 65-95 Woerter, Bildbeschreibungen).
+Reicht der Stoff nicht fuer zwei Teile, antworte im normalen Format mit "series": false."""
+
+
+def want_series(stories, today=None):
+    """Zweiteiler anbieten, wenn in den letzten SERIES_MIN_DAYS Tagen keiner geschrieben wurde.
+    Ob die Geschichte wirklich zwei Teile braucht, entscheidet das Modell anhand des Stoffs."""
+    today = today or datetime.now(timezone.utc).date()
+    for s in stories:
+        if s.get("series") and s.get("generated"):
+            try:
+                age = (today - datetime.strptime(s["generated"], "%Y-%m-%d").date()).days
+            except ValueError:
+                continue
+            if age < SERIES_MIN_DAYS:
+                return False
+    return True
+
+
+def split_series(raw):
+    """Zweiteiler-Antwort -> Liste von zwei Geschichten mit series-Angabe."""
+    base = raw.get("id", "")
+    parts = raw.get("parts") or []
+    stories = []
+    for i, part in enumerate(parts, start=1):
+        story = {k: part[k] for k in ("hook", "scenes", "cliffhanger", "question") if k in part}
+        if i == len(parts):
+            story.pop("cliffhanger", None)
+        story.update(
+            id=f"{base}_teil{i}", tags=raw.get("tags", []), series={"id": base, "part": i, "of": len(parts)}
+        )
+        stories.append(sr.tidy_story(story))
+    return stories
+
+
 def style_example(account_cfg):
     """Eine handgeschriebene Geschichte desselben Accounts als Stilvorbild."""
     example_id = account_cfg.get("writer_example")
@@ -261,36 +312,44 @@ def article_prompt(title, text):
     return f'Wikipedia-Artikel "{title}":\n\n{text}'
 
 
-def write_story(account_cfg, title, text, covered, creds, models=None):
+def write_story(account_cfg, title, text, covered, creds, models=None, series=False):
+    """Gibt (Liste von Geschichten, Modell) zurueck - bei einem Zweiteiler zwei Eintraege."""
     theme = account_cfg.get("writer_theme", account_cfg["name"])
+    system = SYSTEM.format(theme=theme, covered=covered) + style_example(account_cfg)
+    if series:
+        system += SERIES_PROMPT
     messages = [
-        {
-            "role": "system",
-            "content": SYSTEM.format(theme=theme, covered=covered) + style_example(account_cfg),
-        },
+        {"role": "system", "content": system},
         {"role": "user", "content": article_prompt(title, text)},
     ]
     errors = []
     for model in models or LLM_MODELS:
         for attempt in range(2):
             try:
-                story = extract_json(cf_chat(messages, *creds, model))
+                raw = extract_json(cf_chat(messages, *creds, model))
             except Exception as exc:  # noqa: BLE001
                 errors.append(f"{model}: {exc}")
                 if "HTTP 4" in str(exc) and "429" not in str(exc):
                     break  # Modell nicht verfuegbar -> naechstes
                 continue
-            if not story.get("suitable", True):
-                return None, f"abgelehnt: {story.get('reason', '')}"
-            story = sr.tidy_story(
-                {k: story[k] for k in ("id", "hook", "scenes", "question", "tags") if k in story}
-            )
-            problems = sr.validate_story(story)
+            if not raw.get("suitable", True):
+                return None, f"abgelehnt: {raw.get('reason', '')}"
+            if raw.get("series") and len(raw.get("parts") or []) == 2:
+                stories = split_series(raw)
+            else:
+                stories = [
+                    sr.tidy_story(
+                        {k: raw[k] for k in ("id", "hook", "scenes", "question", "tags") if k in raw}
+                    )
+                ]
+            problems = [f"{s.get('id')}: {p}" for s in stories for p in sr.validate_story(s)]
+            if series and len(stories) == 2 and any(not s.get("cliffhanger") for s in stories[:1]):
+                problems.append("Teil 1 braucht einen cliffhanger")
             if not problems:
-                return story, model
+                return stories, model
             errors.append(f"{model}: {'; '.join(problems[:3])}")
             messages = messages[:2] + [
-                {"role": "assistant", "content": json.dumps(story, ensure_ascii=False)},
+                {"role": "assistant", "content": json.dumps(raw, ensure_ascii=False)},
                 {"role": "user", "content": "Bitte korrigieren: " + "; ".join(problems) + ". Nur JSON."},
             ]
     raise RuntimeError(" | ".join(errors[-4:]))
@@ -340,23 +399,35 @@ def generate(account, count, dry_run=False, rng=None):
             made += 1
             continue
         try:
-            story, info = write_story(account_cfg, real_title, text, covered, creds)
+            new, info = write_story(
+                account_cfg, real_title, text, covered, creds, series=want_series(stories)
+            )
         except Exception as exc:  # noqa: BLE001
             print(f"- {real_title}: fehlgeschlagen ({exc})")
             continue
-        if not story:
+        if not new:
             print(f"- {real_title}: {info}")
             continue
-        base, n = story["id"], 2
-        while story["id"] in ids:
-            story["id"] = f"{base}_{n}"
-            n += 1
-        story["source"] = url
-        story["generated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        stories.append(story)
-        ids.add(story["id"])
-        made += 1
-        print(f"+ {real_title}: neue Geschichte '{story['id']}' ({info})")
+
+        def renamed(story, suffix):
+            if story.get("series"):
+                return f"{story['series']['id']}{suffix}_teil{story['series']['part']}"
+            return f"{story['id']}{suffix}"
+
+        suffix, n = "", 2
+        while any(renamed(s, suffix) in ids for s in new):
+            suffix, n = f"_{n}", n + 1
+        for story in new:
+            story["id"] = renamed(story, suffix)
+            if story.get("series"):
+                story["series"]["id"] += suffix
+            story["source"] = url
+            story["generated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            stories.append(story)
+            ids.add(story["id"])
+        made += len(new)
+        kind = "Zweiteiler" if len(new) > 1 else "Geschichte"
+        print(f"+ {real_title}: neuer {kind} {[s['id'] for s in new]} ({info})")
     if not dry_run:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)

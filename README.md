@@ -6,8 +6,9 @@ für eine Account-Sperre.
 
 **Instagram (@mindset_und.motivation)** – Motivations-Content über die
 **Instagram Graph API**:
-- **Täglich**: 1 Zitat-Bild (`daily_post.yml`)
-- **Wöchentlich** (sonntags): 1 Reel mit animiertem Text-Overlay, optional mit Musik (`weekly_reel.yml`)
+- **Täglich**: 1 dunkel gestaltetes Reel - thematisch zum Zitat passender Hintergrund
+  (Galaxie/Strand/Smart City/japanischer Garten/Berge/Ozean/Natur) mit sanftem Zoom
+  oder echtem Video, Text kaskadierend eingeblendet, optional ruhige Musik (`daily_post.yml`)
 
 **TikTok (@weirdworld.ai) + zweiter Instagram-Account** – täglich ein
 KI-generiertes Ghibli/Anime-Video, gleichzeitig über die **TikTok Content
@@ -33,8 +34,9 @@ Details unter [Story-Reels](#story-reels-wahre-gruselgeschichten--rätsel--versc
 ## Wie es funktioniert
 
 1. GitHub Actions läuft zeitgesteuert (Cron) auf GitHub-Servern – dein PC muss nicht an sein.
-2. Ein Python-Skript wählt ein noch nicht verwendetes Zitat + Hintergrundbild/-video aus
-   `content/` bzw. `assets/` und rendert den fertigen Post.
+2. Ein Python-Skript wählt ein noch nicht verwendetes Zitat + ein zum Zitat-Thema
+   passendes Hintergrundbild/-video aus `content/` bzw. `assets/` und rendert daraus
+   das fertige Reel (ffmpeg: Zoom/Video-Loop + animierter Text + optionale Musik).
 3. Der generierte Post wird ins Repo committet (dadurch über
    `raw.githubusercontent.com` öffentlich abrufbar – das braucht die Graph API).
 4. `publish.py` ruft die Instagram Graph API auf und veröffentlicht den Post.
@@ -102,22 +104,19 @@ Im GitHub-Repo: **Settings → Secrets and variables → Actions → New reposit
 
 ## Schritt 4: Testen
 
-**Lokal (ohne echten API-Call):**
+**Lokal (ohne echten API-Call):** benötigt zusätzlich **ffmpeg** installiert
+(auf GitHub Actions bereits vorhanden, lokal z.B. via `winget install Gyan.FFmpeg`).
 ```
 pip install -r requirements.txt
-python scripts/generate_quote_card.py
+python scripts/generate_quote_reel.py
 python scripts/publish.py --dry-run
 ```
-Das Bild landet in `assets/generated/`, die geplante API-Anfrage wird nur angezeigt,
+Das Reel landet in `assets/generated/`, die geplante API-Anfrage wird nur angezeigt,
 nicht ausgeführt.
 
 **Erster echter Post (nach Abschluss von Schritt 2+3):**
 Im GitHub-Repo unter **Actions → Daily Quote Post → Run workflow** manuell auslösen
 (statt auf den Zeitplan zu warten) und danach den Instagram-Account prüfen.
-
-Für Reels lokal: `python scripts/generate_reel.py` benötigt zusätzlich **ffmpeg**
-installiert (auf GitHub Actions bereits vorhanden, lokal z.B. via
-`winget install Gyan.FFmpeg`).
 
 ---
 
@@ -127,8 +126,8 @@ Bei jedem Push/Pull Request prüft `.github/workflows/ci.yml` automatisch:
 - **Lint** (`ruff check .`) - Code-Stil und offensichtliche Fehler (unbenutzte Imports etc.)
 - **Unit-Tests** (`pytest tests/`) - testet die Auswahl-Logik in `scripts/common.py`
   (Zitat-/Hintergrund-/Musik-Auswahl, Zyklus-Verhalten, Caption-Aufbau)
-- **Smoke-Tests** - führt `generate_quote_card.py` und `generate_reel.py` einmal
-  wirklich aus und prüft, ob ein gültiger Post entsteht
+- **Smoke-Test** - führt `generate_quote_reel.py` einmal wirklich aus und prüft,
+  ob ein gültiger Post entsteht
 - **Dry-Run** von `publish.py` - prüft, dass die Publish-Logik fehlerfrei durchläuft
 
 Lokal ausführen:
@@ -601,6 +600,23 @@ Andere Stimme: `"voice"` ändern (z.B. `de-DE-ConradNeural`). Ohne Sprecher:
 Cloudflare hat keine deutsche Stimme (nur Englisch und Spanisch), und die Hugging-Face-Gratis-GPU-Zeit
 reicht nicht für tägliche Minuten-Reels.
 
+### Mehrteiler mit Aufhänger
+
+**1-2 Mal pro Woche und Seite** (höchstens alle 4 Tage) darf der Generator einen **Zweiteiler** schreiben –
+aber nur, wenn die Geschichte wirklich nicht in ein 45-Sekunden-Reel passt. Teil 1 trägt den Kicker „TEIL 1“ und endet an der spannendsten Stelle mit einem gesprochenen
+Aufhänger plus „Teil 2 kommt als Nächstes. Folge uns, damit du ihn nicht verpasst.“ (Einblendung
+„Teil 2 folgt / Folge @…“). Teil 2 kommt beim nächsten Termin derselben Seite, mit „TEIL 2“ und dem Hinweis
+„Teil 1 findest du im Profil“ in der Caption. Wird Teil 1 per ❌/🔄 verworfen, kommt Teil 2 nie.
+In `content/story_reels/<account>.json` erkennbar an `"series": {"id": …, "part": 1, "of": 2}`.
+
+### Instagram-Story (automatisch)
+
+Direkt nach jedem Reel teilt der Workflow einen **Story-Teaser** auf derselben Seite: die ersten
+15 Sekunden des Reels mit dem Banner „NEUES REEL – Die ganze Geschichte jetzt im Profil“
+(`scripts/story_teaser.py`). Link-Sticker gehen über die Instagram-API nicht, deshalb der Hinweis
+aufs Profil. Scheitert die Story, bleibt das Reel davon unberührt; Telegram meldet „+ Story geteilt“
+bzw. „Story-Teaser fehlgeschlagen“.
+
 ### TikTok (optional, pro Account)
 
 Nach dem Instagram-Post wird dasselbe Video zusätzlich zu TikTok geschickt, sobald die Secrets da
@@ -753,30 +769,39 @@ Lokal ansehen: `python scripts/kaufkraft_post.py --preview /tmp/vorschau`
 
 ## Content erweitern
 
-- **Neue Zitate**: In `content/quotes_de.json` einfach neue Einträge mit fortlaufender
-  `id` ergänzen.
-- **Neue Hintergrundbilder**: PNG/JPG (Hochformat, ca. 4:5) in `assets/backgrounds/`
-  ablegen – wird automatisch mit einbezogen.
-- **Neue Reels**: Neues Hintergrundvideo in `assets/bg_videos/` ablegen und/oder in
-  `content/reels.json` einen neuen Eintrag mit Text ergänzen. Kein Code muss angefasst werden.
-- **Musik für Reels**: Lizenzfreie Tracks (mp3/wav/m4a/aac) in `assets/music/` ablegen –
-  wird automatisch gedämpft unter die Reels gelegt. Ohne Dateien dort bleiben Reels stumm.
-  Details und Quellen: `assets/music/README.md`.
-- **Posting-Frequenz ändern**: Cron-Zeile in `.github/workflows/daily_post.yml` bzw.
-  `weekly_reel.yml` anpassen ([crontab.guru](https://crontab.guru) hilft beim Format).
+- **Neue Zitate**: In `content/quotes_de.json` einen neuen Eintrag mit fortlaufender
+  `id` und passendem `theme` ergänzen (`galaxy`/`beach`/`city`/`garden`/`mountains`/
+  `ocean`/`nature`). Danach optional `python scripts/assign_quote_themes.py` laufen
+  lassen, um das Thema bei mehreren neuen Zitaten automatisch nach Kategorie/Schlüsselwort
+  vorzuschlagen.
+- **Neue Hintergrundbilder**: PNG/JPG (Hochformat, ca. 9:16 oder beliebig - wird
+  passend zugeschnitten) in das passende Unterverzeichnis von `assets/backgrounds/<thema>/`
+  ablegen – wird automatisch mit einbezogen. Ist ein Thema (noch) leer, weicht
+  `generate_quote_reel.py` übergangsweise auf ein anderes Thema aus.
+- **Neue Hintergrundbilder per KI generieren**: Im GitHub-Repo unter
+  **Actions → Hintergruende generieren (Mindset Reels) → Run workflow** Thema und
+  Anzahl wählen - nutzt Cloudflare Workers AI (FLUX.1-schnell, dieselben Secrets wie
+  beim TikTok-Workflow) und committet die Bilder automatisch.
+- **Neue Hintergrundvideos**: Video-Clip (idealerweise 9:16, wird sonst zugeschnitten)
+  in `assets/bg_videos/<thema>/` ablegen. Videos haben Vorrang vor Standbildern, da sie
+  echte Bewegung statt simuliertem Zoom liefern.
+- **Musik für Reels**: Ruhige, lizenzfreie Tracks (mp3/wav/m4a/aac) in `assets/music/`
+  ablegen – wird automatisch gedämpft unter die Reels gelegt. Ohne Dateien dort bleiben
+  Reels stumm. Details und Quellen: `assets/music/README.md`.
+- **Posting-Frequenz ändern**: Cron-Zeile in `.github/workflows/daily_post.yml`
+  anpassen ([crontab.guru](https://crontab.guru) hilft beim Format).
 
 ## Struktur
 
 ```
-assets/backgrounds/   Hintergrundbilder fuer Zitat-Cards
-assets/bg_videos/     Hintergrund-Clips fuer Reels
+assets/backgrounds/<thema>/   Hintergrundbilder fuer die Reels, je Thema ein Unterordner
+assets/bg_videos/<thema>/     Hintergrund-Clips fuer die Reels, je Thema ein Unterordner
 assets/music/         Optionale lizenzfreie Musiktracks fuer Reels (von dir befuellt)
 assets/tiktok_music/  Optionale lizenzfreie Musiktracks fuer TikTok-Videos (von dir befuellt)
 assets/fonts/         Poppins (Open Font License)
 assets/generated/     Wird von den Skripten befuellt (Output)
-content/quotes_de.json   Zitat-Datenbank
+content/quotes_de.json   Zitat-Datenbank (inkl. "theme" je Zitat fuer die Hintergrund-Auswahl)
 content/hashtags.json    Hashtag-Bank
-content/reels.json       Reel-Texte + Zuordnung zu Kategorien
 scripts/                 Python-Skripte (Generierung + Publish)
 assets/tiktok_generated/ Wird von tiktok_generate_video.py befuellt (Output)
 content/tiktok_topics.json Themen-Datenbank fuer die TikTok-Videos

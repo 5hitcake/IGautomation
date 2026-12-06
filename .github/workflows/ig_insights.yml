@@ -1,0 +1,55 @@
+name: Instagram-Wochenbericht (alle Accounts)
+
+# Jeden Montag: Statistik aller Instagram-Accounts per Telegram (Aufrufe, Trend, Follower,
+# bester Post, beste Uhrzeiten) und Auswertung des Posting-Zeit-Tests (content/post_times.json).
+# Daten werden in data/insights/ gesammelt. Postet nichts.
+on:
+  schedule:
+    - cron: "41 8 * * 1"  # Montag ~09:41 deutscher Zeit (GitHub startet oft spaeter, egal)
+  workflow_dispatch:
+    inputs:
+      send:
+        description: "Bericht per Telegram senden?"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-insights
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Statistik sammeln, Zeit-Test auswerten, Bericht senden
+        env:
+          WOE_ACCOUNT_TOKEN: ${{ secrets.WOE_ACCOUNT_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PTNE_API_TOKEN: ${{ secrets.PTNE_API_TOKEN }}
+          HORROR_IG_ACCESS_TOKEN: ${{ secrets.HORROR_IG_ACCESS_TOKEN }}
+          MYSTERY_IG_ACCESS_TOKEN: ${{ secrets.MYSTERY_IG_ACCESS_TOKEN }}
+          JOTALABS_IG_ACCESS_TOKEN: ${{ secrets.JOTALABS_IG_ACCESS_TOKEN }}
+          POWEROFCHRIST_ACCESS_TOKEN: ${{ secrets.POWEROFCHRIST_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${{ github.event.inputs.send }}" = "false" ]; then
+            python scripts/ig_insights.py --no-send
+          else
+            python scripts/ig_insights.py
+          fi
+      - name: Daten committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/insights content/post_times.json
+          git commit -qm "Instagram-Statistik: $(date -u +%Y-%m-%d)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

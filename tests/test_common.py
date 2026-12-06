@@ -44,9 +44,19 @@ def hashtags_file(tmp_path, monkeypatch):
 def backgrounds_dir(tmp_path, monkeypatch):
     path = tmp_path / "backgrounds"
     path.mkdir()
+    theme_dir = path / "mountains"
+    theme_dir.mkdir()
     for name in ("bg1.png", "bg2.png", "bg3.png"):
-        (path / name).write_bytes(b"")
+        (theme_dir / name).write_bytes(b"")
     monkeypatch.setattr(common, "BACKGROUNDS_DIR", str(path))
+    return path
+
+
+@pytest.fixture
+def bg_videos_dir(tmp_path, monkeypatch):
+    path = tmp_path / "bg_videos"
+    path.mkdir()
+    monkeypatch.setattr(common, "BG_VIDEOS_DIR", str(path))
     return path
 
 
@@ -58,30 +68,8 @@ def music_dir(tmp_path, monkeypatch):
     return path
 
 
-@pytest.fixture
-def reels_file(tmp_path, monkeypatch):
-    path = tmp_path / "reels.json"
-    write_json(
-        path,
-        {
-            "bg_videos": ["v1.mp4", "v2.mp4"],
-            "reels": [
-                {"id": 1, "quote_id": 1, "category": "Disziplin", "text": "Reel eins."},
-                {"id": 2, "quote_id": 2, "category": "Erfolg", "text": "Reel zwei."},
-            ],
-        },
-    )
-    monkeypatch.setattr(common, "REELS_PATH", str(path))
-    return path
-
-
 def empty_state():
-    return {
-        "posted_quote_ids": [],
-        "posted_reel_ids": [],
-        "recent_backgrounds": [],
-        "recent_bg_videos": [],
-    }
+    return {"posted_quote_ids": [], "recent_assets": {}}
 
 
 def test_pick_next_quote_cycles_before_repeating(quotes_file):
@@ -93,23 +81,30 @@ def test_pick_next_quote_cycles_before_repeating(quotes_file):
     assert third["id"] in {1, 2}
 
 
-def test_pick_background_avoids_immediate_repeats(backgrounds_dir):
+def test_pick_theme_asset_avoids_immediate_repeats(backgrounds_dir, bg_videos_dir):
     state = empty_state()
-    picks = [os.path.basename(common.pick_background(state)) for _ in range(3)]
+    picks = [os.path.basename(common.pick_theme_asset(state, "mountains")[0]) for _ in range(3)]
     # Bei 3 Dateien und leerem Verlauf muessen die ersten 3 Picks alle unterschiedlich sein
     assert len(set(picks)) == 3
 
 
-def test_pick_next_reel_cycles_before_repeating(reels_file):
+def test_pick_theme_asset_falls_back_to_other_theme_when_empty(backgrounds_dir, bg_videos_dir):
     state = empty_state()
-    seen_ids = {common.pick_next_reel(state)[0]["id"] for _ in range(2)}
-    assert seen_ids == {1, 2}
+    # "ocean" hat (im Test-Fixture) keine Dateien - muss trotzdem einen Hintergrund liefern
+    path, is_video = common.pick_theme_asset(state, "ocean")
+    assert os.path.basename(path) in {"bg1.png", "bg2.png", "bg3.png"}
+    assert is_video is False
 
 
-def test_pick_next_reel_returns_valid_bg_video_path(reels_file):
-    state = empty_state()
-    _, bg_path = common.pick_next_reel(state)
-    assert os.path.basename(bg_path) in {"v1.mp4", "v2.mp4"}
+def test_pick_theme_asset_prefers_video_when_both_exist(backgrounds_dir, bg_videos_dir):
+    video_theme_dir = os.path.join(common.BG_VIDEOS_DIR, "mountains")
+    os.makedirs(video_theme_dir, exist_ok=True)
+    with open(os.path.join(video_theme_dir, "clip.mp4"), "wb"):
+        pass
+    state = {"posted_quote_ids": [], "recent_assets": {"mountains": ["bg1.png", "bg2.png", "bg3.png"]}}
+    path, is_video = common.pick_theme_asset(state, "mountains")
+    assert is_video is True
+    assert os.path.basename(path) == "clip.mp4"
 
 
 def test_pick_music_returns_none_when_empty(music_dir):

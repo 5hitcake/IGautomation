@@ -1,0 +1,20 @@
+{
+  "_info": "Posting-Zeit-Test (deutsche Zeit). Der Cloudflare-Zeitgeber postet taeglich reihum zu einer der 'candidates'. scripts/ig_insights.py legt 'best' fest, sobald jede Uhrzeit genug ausgewertete Posts hat, und startet nach 8 Wochen einen neuen Test. Zum Zuruecksetzen 'best' und 'decided' loeschen.",
+  "kaufkraft": {
+    "weekday": {
+      "candidates": [
+        "12:22",
+        "17:52",
+        "18:52",
+        "20:22"
+      ]
+    },
+    "weekend": {
+      "candidates": [
+        "10:52",
+        "14:52",
+        "18:52"
+      ]
+    }
+  }
+}
