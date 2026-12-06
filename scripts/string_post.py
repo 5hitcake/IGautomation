@@ -131,13 +131,13 @@ TREND_PROMPT = """Here are yesterday's most viewed Wikipedia articles:
 {titles}
 
 Pick up to 4 that would make a striking black-and-white string-art PORTRAIT for Instagram and that
-people currently care about. Allowed: actors, musicians, athletes, other pop-culture celebrities,
-fictional characters (movies, series, games, comics), animals, famous landmarks.
-NOT allowed: politicians, people known for crimes, victims, people in the news because of death,
-illness or scandal, minors, private persons, events, lists, countries, abstract topics.
-For each pick give a short English visual description of the subject's typical look (hair, beard,
-glasses, costume...) without inventing details you are unsure about.
-Answer ONLY with JSON: {{"picks": [{{"title": "...", "kind": "person|character|animal|building",
+people currently care about. Allowed ONLY: fictional characters (movies, series, games, comics),
+animals, famous landmarks.
+NOT allowed: real people of any kind (actors, musicians, athletes, politicians, influencers ...),
+events, lists, countries, abstract topics, anything violent or sad.
+For each pick give a short English visual description of the subject's typical look (costume, mask,
+hair, colours ...) without inventing details you are unsure about.
+Answer ONLY with JSON: {{"picks": [{{"title": "...", "kind": "character|animal|building",
 "subject_en": "...", "title_en": "..."}}]}}"""
 
 
@@ -168,11 +168,16 @@ def trending_motifs(avoid):
     out = []
     for p in data.get("picks", []):
         mid = "trend_" + re.sub(r"[^a-z0-9]+", "_", p.get("title", "").lower()).strip("_")
-        if not p.get("subject_en") or mid in avoid:
+        kind = {"animal": "animal", "building": "building", "character": "trending"}.get(p.get("kind"))
+        # Keine echten Personen: Bild-KIs zeichnen sie nicht wiedererkennbar (6.12.: "Dwayne Johnson"
+        # war ein beliebiger Mann), und fremde Gesichter fuer Werbung zu nutzen ist rechtlich heikel.
+        if not kind or not p.get("subject_en") or mid in avoid:
             continue
-        kind = {"animal": "animal", "building": "building"}.get(p.get("kind"), "trending")
-        out.append({"id": mid, "kind": kind, "trend": True, "title": p.get("title_en") or p["title"],
-                    "subject": p["subject_en"], "tags": [re.sub(r"\W+", "", p["title"].lower())]})
+        title = p.get("title_en") or p["title"]
+        # Name in die Bildbeschreibung, sonst entsteht nur "irgendwer im Kostuem"
+        subject = p["subject_en"] if kind != "trending" else f"{title}, {p['subject_en']}"
+        out.append({"id": mid, "kind": kind, "trend": True, "title": title,
+                    "subject": subject, "tags": [re.sub(r"\W+", "", p["title"].lower())]})
     return out
 
 
@@ -207,7 +212,8 @@ def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=()):
 
 
 def prompt_for(m):
-    tmpl = {"superhero": SUPERHERO_PROMPT, "game": PORTRAIT_PROMPT, "animal": ANIMAL_PROMPT,
+    tmpl = {"superhero": SUPERHERO_PROMPT, "trending": SUPERHERO_PROMPT, "game": PORTRAIT_PROMPT,
+            "animal": ANIMAL_PROMPT,
             "building": BUILDING_PROMPT}.get(m["kind"], PORTRAIT_PROMPT)
     return tmpl.format(subject=m["subject"])
 
