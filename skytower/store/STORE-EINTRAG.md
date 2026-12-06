@@ -9,7 +9,7 @@ Alles, was in der Play Console eingetragen wird. Grafiken liegen in diesem Ordne
 | `screenshot-de-text-1…5.png` | Smartphone-Screenshots mit Überschrift, Deutsch (1080 × 1920), in dieser Reihenfolge |
 | `screenshot-en-text-1…5.png` | Smartphone-Screenshots mit Überschrift, Englisch (1080 × 1920) |
 | `screenshot-de-1…5.png`, `screenshot-en-1…5.png` | Rohbilder ohne Text (Quelle für `scripts/make-store-screenshots.mjs`) |
-| YouTube-Video | Promo-Video (Hochformat, 30 s) auf YouTube hochladen, Link unter „Video“ eintragen |
+| YouTube-Video | Deutsch: https://www.youtube.com/watch?v=UdjJKA0nOJw · Englisch: https://www.youtube.com/watch?v=sdx5M5TMz14 (Quelle: `store/video/wolki-promo-*.mp4`) |
 
 Neu erzeugen: `node scripts/make-store-assets.mjs` (Icon und Titelbild), `node scripts/make-store-screenshots.mjs` (Screenshots mit Überschrift).
 
