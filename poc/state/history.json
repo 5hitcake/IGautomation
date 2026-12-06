@@ -12,7 +12,8 @@
   "Markus 10,27",
   "Hebräer 11,1",
   "Psalm 121,7-8",
-  "Sprüche 11,25"
+  "Sprüche 11,25",
+  "Psalm 18,3"
  ],
  "stories": [
   "Daniel 6",
@@ -160,6 +161,11 @@
    "time": "2026-12-05T16:29+01:00",
    "kind": "story",
    "id": "1. Mose 22"
+  },
+  {
+   "time": "2026-12-06T06:54+01:00",
+   "kind": "verse",
+   "id": "Psalm 18,3"
   }
  ]
 }
