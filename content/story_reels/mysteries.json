@@ -2440,6 +2440,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Marfa-Lichter",
       "generated": "2026-12-06"
+    },
+    {
+      "id": "d_b_cooper",
+      "hook": {
+        "text": "Ein Flugzeugentführer sprang 1971 mit 200.000 US-Dollar *aus der Luft*.",
+        "image": "boeing 727 in flight over cloudy mountains, dramatic"
+      },
+      "scenes": [
+        {
+          "text": "Die Boeing 727 war auf dem Weg von Portland nach Seattle.",
+          "image": "boeing 727 taking off from portland airport, sunny day"
+        },
+        {
+          "text": "Ein Mann namens Dan Cooper drohte mit einer *Bombe*.",
+          "image": "man in black raincoat and sunglasses holding a briefcase, ominous"
+        },
+        {
+          "text": "Er forderte Lösegeld und Fallschirme, dann ließ er die Geiseln frei.",
+          "image": "passengers leaving the plane at seattle airport, relieved"
+        },
+        {
+          "text": "Cooper wusste viel über Flugzeugtechnik, aber wenig über *Fallschirme*.",
+          "image": "boeing 727 cockpit with pilot and copilot, serious"
+        },
+        {
+          "text": "Er sprang bei Sturm und Regen über dem Südwesten von Washington ab.",
+          "image": "boeing 727 flying over stormy mountains, dark"
+        },
+        {
+          "text": "Sein Schicksal ist bis heute ein Rätsel, nur einige Geldscheine wurden gefunden.",
+          "image": "money bundles on the riverbank, mysterious"
+        }
+      ],
+      "question": "Überlebte Cooper den Absprung?",
+      "tags": [
+        "#dbcooper",
+        "#flugzeugentführung",
+        "#rätsel"
+      ],
+      "source": "https://de.wikipedia.org/wiki/D._B._Cooper",
+      "generated": "2026-12-06"
     }
   ]
 }
