@@ -34,9 +34,10 @@ def test_pick_motif_avoids_recent_posts():
     assert m["id"] == supers[-1]
 
 
-def test_old_posts_may_repeat():
-    old = (datetime.now(timezone.utc) - timedelta(days=sp.NO_REPEAT_DAYS + 5)).isoformat()
-    assert sp.recent_ids({"posts": [{"id": "batman", "date": old}]}) == set()
+def test_posted_motifs_never_repeat_but_old_rejections_may():
+    old = (datetime.now(timezone.utc) - timedelta(days=sp.NO_REPEAT_DAYS + 400)).isoformat()
+    log = {"posts": [{"id": "batman", "date": old}], "skipped": [{"id": "joker", "date": old}]}
+    assert sp.recent_ids(log) == {"batman"}  # einmal gepostet = nie wieder
 
 
 def test_prompts_ask_for_contrast_and_white_background():
@@ -95,3 +96,26 @@ def test_square_nail_jitter_breaks_regular_grid_but_stays_on_sides():
     c1, _ = sa.frame_nails("circle", 360)
     c2, _ = sa.frame_nails("circle", 360, jitter=0.35)
     assert (c1 == c2).all()
+
+
+def test_trends_skip_real_people_and_name_characters(monkeypatch):
+    class R:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"items": [{"articles": [{"article": "Dwayne_Johnson"}, {"article": "Shrek"}]}]}
+    monkeypatch.setattr(sp.requests, "get", lambda *a, **k: R())
+    answer = json.dumps({"picks": [
+        {"title": "Dwayne Johnson", "kind": "person", "subject_en": "bald muscular man",
+         "title_en": "Dwayne Johnson"},
+        {"title": "Shrek", "kind": "character", "subject_en": "green ogre with trumpet ears",
+         "title_en": "Shrek"},
+        {"title": "Snow leopard", "kind": "animal", "subject_en": "a snow leopard",
+         "title_en": "Snow Leopard"}]})
+    monkeypatch.setattr(sp, "cf_chat", lambda prompt: answer)
+    out = sp.trending_motifs(set())
+    assert [m["title"] for m in out] == ["Shrek", "Snow Leopard"]  # keine echte Person
+    shrek = out[0]
+    assert shrek["subject"].startswith("Shrek, ") and "Shrek" in sp.prompt_for(shrek)
+    assert "real people" in sp.TREND_PROMPT
