@@ -1,18 +1,6 @@
 {
-  "count": 95,
+  "count": 96,
   "recent": [
-    {
-      "gender": "man",
-      "age_range": [
-        20,
-        29
-      ],
-      "heritage": [
-        "South Asian",
-        "south_asian"
-      ],
-      "setting": "on a busy city street"
-    },
     {
       "gender": "woman",
       "age_range": [
@@ -720,6 +708,18 @@
         "east_asian"
       ],
       "setting": "on a subway platform"
+    },
+    {
+      "gender": "man",
+      "age_range": [
+        40,
+        49
+      ],
+      "heritage": [
+        "white Australian",
+        "white_australian"
+      ],
+      "setting": "on a rainy sidewalk"
     }
   ],
   "reserve_used": [
