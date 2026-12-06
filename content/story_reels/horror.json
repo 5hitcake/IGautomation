@@ -2454,6 +2454,46 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Jersey_Devil",
       "generated": "2026-12-06"
+    },
+    {
+      "id": "karl_erivan_haub",
+      "hook": {
+        "text": "Ein Milliardär verschwindet während eines Skirennens.",
+        "image": "ski resort in the swiss alps with a skier in the distance, snowy mountains"
+      },
+      "scenes": [
+        {
+          "text": "Karl-Erivan Haub, CEO von Tengelmann, trainiert für das Patrouille des Glaciers.",
+          "image": "skier in a snowy mountain range, Matterhorn in the background"
+        },
+        {
+          "text": "Am 7. April 2018 verschwindet er während des Trainings.",
+          "image": "empty ski slope with a few trees, snowy mountains"
+        },
+        {
+          "text": "Die Familie verliert die Hoffnung, ihn lebend zu finden.",
+          "image": "family members looking worried and sad, a photo of Haub in the background"
+        },
+        {
+          "text": "Es gibt Gerüchte über ein geheimes Doppelleben und eine Affäre in Russland.",
+          "image": "a cityscape of Moscow at night, a few people walking in the distance"
+        },
+        {
+          "text": "Einige glauben, er könnte mit einer Geliebten untergetaucht sein.",
+          "image": "a couple walking hand in hand, their faces not visible"
+        },
+        {
+          "text": "Andere spekulieren über einen Unfalltod oder ein unfreiwilliges Verschwinden.",
+          "image": "a snowy mountain range with a few trees, a sense of uncertainty"
+        }
+      ],
+      "question": "Unfall oder Untertauchen?",
+      "tags": [
+        "#karlerivanhaub",
+        "#tengelmann"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Karl-Erivan_Haub",
+      "generated": "2026-12-06"
     }
   ]
 }
