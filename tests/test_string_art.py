@@ -98,7 +98,7 @@ def test_square_nail_jitter_breaks_regular_grid_but_stays_on_sides():
     assert (c1 == c2).all()
 
 
-def test_trends_skip_real_people_and_name_characters(monkeypatch):
+def test_trend_names_reach_the_image_prompt(monkeypatch):
     class R:
         def raise_for_status(self):
             pass
@@ -114,8 +114,7 @@ def test_trends_skip_real_people_and_name_characters(monkeypatch):
         {"title": "Snow leopard", "kind": "animal", "subject_en": "a snow leopard",
          "title_en": "Snow Leopard"}]})
     monkeypatch.setattr(sp, "cf_chat", lambda prompt: answer)
-    out = sp.trending_motifs(set())
-    assert [m["title"] for m in out] == ["Shrek", "Snow Leopard"]  # keine echte Person
-    shrek = out[0]
-    assert shrek["subject"].startswith("Shrek, ") and "Shrek" in sp.prompt_for(shrek)
-    assert "real people" in sp.TREND_PROMPT
+    rock, shrek, leo = sp.trending_motifs(set())
+    assert rock["kind"] == "trending" and "Dwayne Johnson" in sp.prompt_for(rock)  # Name, nicht nur Aussehen
+    assert shrek["kind"] == "superhero" and sp.prompt_for(shrek).count("Shrek") == 1
+    assert leo["subject"] == "a snow leopard"
