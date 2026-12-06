@@ -23,7 +23,7 @@
     "zeitung",
     "doener"
   ],
-  "inflation_index": 3,
+  "inflation_index": 4,
   "history": [
     {
       "date": "2026-11-12",
@@ -149,6 +149,11 @@
       "date": "2026-12-05",
       "kind": "product",
       "what": "doener"
+    },
+    {
+      "date": "2026-12-06",
+      "kind": "inflation",
+      "what": "europe"
     }
   ]
 }
