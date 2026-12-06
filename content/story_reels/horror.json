@@ -2014,6 +2014,406 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Jack_Unterweger",
       "generated": "2026-11-30"
+    },
+    {
+      "id": "robert_die_puppe",
+      "hook": {
+        "text": "Eine Puppe zwinkert und huscht mit übernatürlicher Geschwindigkeit.",
+        "image": "old doll in a glass case with a mysterious atmosphere and dim lighting"
+      },
+      "scenes": [
+        {
+          "text": "Robert, eine 1,02 m große Puppe, gehörte einem Jungen namens Eugene.",
+          "image": "vintage doll in a sailor suit on a shelf in a old house"
+        },
+        {
+          "text": "Die Puppe wurde von Eugenes Großvater in Deutschland erworben.",
+          "image": "old german toy store with steiff dolls in the early 20th century"
+        },
+        {
+          "text": "Eugene und Robert waren unzertrennlich, aber seltsame Vorfälle häuften sich.",
+          "image": "eugene and robert in a old house with a creepy atmosphere"
+        },
+        {
+          "text": "Möbel wurden umgeworfen und Nachbarn sahen Robert selbsttätig wandern.",
+          "image": "old house with overturned furniture and a doll in the background"
+        },
+        {
+          "text": "Eugene behauptete immer: „Robert did it!“",
+          "image": "eugene pointing at robert with a frightened expression"
+        },
+        {
+          "text": "Heute wird Robert in einem Museum ausgestellt und soll noch immer verflucht sein.",
+          "image": "robert in a glass case in a museum with a warning sign"
+        }
+      ],
+      "question": "Glaubst du an Roberts Fluch?",
+      "tags": [
+        "#robertdiepuppe",
+        "#verfluchtepuppe"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Robert_(Puppe)",
+      "generated": "2026-12-01"
+    },
+    {
+      "id": "black_dahlia",
+      "hook": {
+        "text": "Ein Frauenkörper, in zwei Teile zerschnitten, in einem leeren Grundstück gefunden.",
+        "image": "abandoned lot in Los Angeles with police tape and officers in the background"
+      },
+      "scenes": [
+        {
+          "text": "Elizabeth Short, 22 Jahre alt, wurde am 15. Januar 1947 in Leimert Park entdeckt.",
+          "image": "police officers examining the crime scene with flashlights"
+        },
+        {
+          "text": "Ihre Leiche war *severely mutiliert*, mit tiefen Schnitten im Gesicht und am Körper.",
+          "image": "close-up of a police officer's face with a shocked expression"
+        },
+        {
+          "text": "Die Polizei fand keine Fingerabdrücke oder andere Spuren, die zum Täter führten.",
+          "image": "police detectives searching the area with magnifying glasses"
+        },
+        {
+          "text": "Shorts Leben war geprägt von *Armut* und *Gewalt*, sie hatte keine bekannten Schauspieljobs.",
+          "image": "old photograph of Elizabeth Short with a sad expression"
+        },
+        {
+          "text": "Die Ermittler befragten über 150 Verdächtige, aber es gab keine Festnahmen.",
+          "image": "police interrogation room with a detective and a suspect"
+        },
+        {
+          "text": "Der Fall der Black Dahlia bleibt einer der *unbekanntesten Morde* in der US-Geschichte.",
+          "image": "Los Angeles cityscape at night with a sense of mystery and danger"
+        }
+      ],
+      "question": "Mord oder Unfall?",
+      "tags": [
+        "#BlackDahlia",
+        "#KriminalfallLosAngeles"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Black_Dahlia",
+      "generated": "2026-12-01"
+    },
+    {
+      "id": "knox_mine_disaster",
+      "hook": {
+        "text": "Ein Bergwerk unter dem Susquehanna-Fluss brach ein.",
+        "image": "mining accident scene at night with rescue teams and floodlights"
+      },
+      "scenes": [
+        {
+          "text": "Am 22. Januar 1959 kam es zum Knox-Mine-Desaster in Pennsylvania.",
+          "image": "map of pennsylvania with river susquehanna and mine location marked"
+        },
+        {
+          "text": "Das Bergwerk war unter dem Fluss erweitert worden, ohne notwendige Vorsichtsmaßnahmen.",
+          "image": "mining tunnel under river with warning signs and construction equipment"
+        },
+        {
+          "text": "Die Dicke der Decke betrug nur 6 bis 8 Fuß, nicht die erforderlichen 50 Fuß.",
+          "image": "mining engineer inspecting roof thickness with measuring tape and flashlight"
+        },
+        {
+          "text": "Am Tag des Unfalls war der Fluss gefährlich hoch und eisig.",
+          "image": "flooded river with ice and rescue boats at night"
+        },
+        {
+          "text": "Es dauerte drei Tage, das Loch im Flussbett zu verschließen.",
+          "image": "rescue teams dumping debris into whirlpool to plug hole"
+        },
+        {
+          "text": "12 Bergleute starben, ihre Leichen wurden nie geborgen.",
+          "image": "memorial for miners with flowers and candles at night"
+        }
+      ],
+      "question": "War es ein Unfall oder Fahrlässigkeit?",
+      "tags": [
+        "#KnoxMineDisaster",
+        "#Bergbauunglück"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Knox_Mine_disaster",
+      "generated": "2026-12-02"
+    },
+    {
+      "id": "fluch_des_pharao",
+      "hook": {
+        "text": "Ein Grab, das seit 3000 Jahren unberührt war, wurde geöffnet.",
+        "image": "ancient egyptian tomb entrance with sand and hieroglyphics"
+      },
+      "scenes": [
+        {
+          "text": "1922 entdeckte Howard Carter das Grab des Tutanchamun.",
+          "image": "archaeologist howard carter in front of tomb entrance with desert landscape"
+        },
+        {
+          "text": "Die Öffnung des Grabes löste Gerüchte über einen *Fluch* aus.",
+          "image": "newspaper headlines about the curse of the pharaoh with dramatic light"
+        },
+        {
+          "text": "Lord Carnarvon starb 1923 unter mysteriösen Umständen.",
+          "image": "lord carnarvon in egyptian desert with tomb in background"
+        },
+        {
+          "text": "Die Presse berichtete über den Fluch des Pharao.",
+          "image": "journalists and cameras in front of tomb entrance with egyptian officials"
+        },
+        {
+          "text": "Wissenschaftler zweifeln die Existenz des Fluches *heute noch* an.",
+          "image": "scientist in laboratory with ancient egyptian artifacts and skeptical expression"
+        },
+        {
+          "text": "Der Fluch des Pharao bleibt ein *unlösbares* Rätsel.",
+          "image": "mysterious desert landscape with ancient egyptian tomb in distance"
+        }
+      ],
+      "question": "Glaubst du an den Fluch?",
+      "tags": [
+        "#fluchdespharao",
+        "#tutanchamun"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Fluch_des_Pharao",
+      "generated": "2026-12-02"
+    },
+    {
+      "id": "kakanj_1965",
+      "hook": {
+        "text": "128 Bergleute sterben bei einer Explosion.",
+        "image": "coal mine entrance with rescue teams and ambulances at night"
+      },
+      "scenes": [
+        {
+          "text": "7. Juni 1965, 12:25 Uhr, Kakanj, Bosnien. *Methan* explodiert.",
+          "image": "mining tunnel with warning signs and helmets on the ground"
+        },
+        {
+          "text": "Die Explosion verursacht einen Einsturz. 183 Bergleute sind in der Mine.",
+          "image": "rescue workers in a mine shaft with headlamps and ropes"
+        },
+        {
+          "text": "Am Abend werden 114 Tote und 30 Verletzte gemeldet.",
+          "image": "hospital room with injured miners and medical staff at night"
+        },
+        {
+          "text": "Die Zahl der Toten steigt auf 126. 30.000 Menschen nehmen an der Beerdigung teil.",
+          "image": "funeral procession with mourners and coffins in a town square"
+        },
+        {
+          "text": "Prozesse beginnen. Angeklagte sind Mitglieder der Mine-Leitung.",
+          "image": "courtroom with judges, lawyers, and defendants, serious atmosphere"
+        },
+        {
+          "text": "Urteile: 7½ Jahre Haft für Bucek, 7 Jahre für Omerović und Špec.",
+          "image": "judge's desk with gavel and court documents, solemn atmosphere"
+        }
+      ],
+      "question": "Unfall oder Fahrlässigkeit?",
+      "tags": [
+        "#Kakanj",
+        "#Bergbaukatastrophe"
+      ],
+      "source": "https://en.wikipedia.org/wiki/1965_Kakanj_mine_disaster",
+      "generated": "2026-12-03"
+    },
+    {
+      "id": "hartley_colliery",
+      "hook": {
+        "text": "Ein Pumpenmotor brach und fiel in den Schacht.",
+        "image": "coal mine shaft with broken engine beam at night, dark and dusty"
+      },
+      "scenes": [
+        {
+          "text": "16. Januar 1862: 204 Männer und Jungen sterben bei dem Unglück.",
+          "image": "old coal mine building with memorial plaque, cloudy sky"
+        },
+        {
+          "text": "Der Unfall passierte im Hester-Pit, einem Teil der Hartley-Colliery.",
+          "image": "coal mine map with highlighted Hester Pit, old paper texture"
+        },
+        {
+          "text": "Die Männer waren unter Tage gefangen, als der Motor brach.",
+          "image": "coal miners trapped underground, dim light and dust"
+        },
+        {
+          "text": "Ein Rettungsteam unter der Leitung von Joseph Humble wurde gebildet.",
+          "image": "rescue team with ropes and axes, night scene with lanterns"
+        },
+        {
+          "text": "Die Rettungsarbeiten waren gefährlich, viele Retter riskierten ihr Leben.",
+          "image": "rescue worker descending into mine shaft with rope, dark and dusty"
+        },
+        {
+          "text": "Der Unfall führte zu einer Änderung des britischen Rechts: Minen mussten zwei unabhängige Fluchtwege haben.",
+          "image": "parliament building with miners protesting outside, sunny day"
+        }
+      ],
+      "question": "Könnten die Toten gerettet werden?",
+      "tags": [
+        "#HartleyColliery",
+        "#KohlebergbauUnglück"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Hartley_Colliery_disaster",
+      "generated": "2026-12-03"
+    },
+    {
+      "id": "geisterstaedte",
+      "hook": {
+        "text": "Eine Stadt, in der niemand mehr lebt.",
+        "image": "abandoned city street with empty buildings and no people"
+      },
+      "scenes": [
+        {
+          "text": "Geisterstädte entstehen, wenn Menschen ihre Heimat verlassen.",
+          "image": "old, abandoned houses in a row, overgrown with plants"
+        },
+        {
+          "text": "Ein Beispiel ist die Stadt Centralia in den USA, die wegen eines Kohlebrands evakuiert wurde.",
+          "image": "abandoned town with smoke rising from the ground, coal mine in the background"
+        },
+        {
+          "text": "Auch in Europa gibt es Geisterstädte, wie die italienische Stadt Craco.",
+          "image": "old, abandoned town on a hill, with a church in the center"
+        },
+        {
+          "text": "Craco wurde nach einem Erdrutsch aufgegeben und ist heute eine Filmkulisse.",
+          "image": "abandoned town with a film crew, cameras and lights"
+        },
+        {
+          "text": "Ein weiteres Beispiel ist die spanische Stadt Valdeluz, die wegen der Finanzkrise nicht fertiggestellt wurde.",
+          "image": "unfinished, abandoned city with empty buildings and construction equipment"
+        },
+        {
+          "text": "Geisterstädte sind ein Mahnmal für die Vergangenheit und die Folgen von Katastrophen.",
+          "image": "abandoned city at sunset, with a sense of nostalgia and decay"
+        }
+      ],
+      "question": "Werden sie jemals wieder bewohnt?",
+      "tags": [
+        "#geisterstaedte",
+        "#verlasseneorte"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Geisterstadt",
+      "generated": "2026-12-04"
+    },
+    {
+      "id": "ss_edmund_fitzgerald",
+      "hook": {
+        "text": "Am 10. November 1975 sank das Schiff in einem Sturm.",
+        "image": "stormy lake superior with waves and dark clouds"
+      },
+      "scenes": [
+        {
+          "text": "Die SS Edmund Fitzgerald war ein amerikanischer Frachter auf den Großen Seen.",
+          "image": "large freighter ship on lake superior with cargo holds"
+        },
+        {
+          "text": "Sie wurde 1958 gebaut und war damals das größte Schiff auf den Großen Seen.",
+          "image": "shipyard with workers and large ship under construction"
+        },
+        {
+          "text": "Am 9. November 1975 begann ihre letzte Reise von Superior, Wisconsin, nach Detroit.",
+          "image": "ship leaving harbor with cargo and crew on board"
+        },
+        {
+          "text": "Das Schiff sank plötzlich in kanadischen Gewässern, 17 Meilen von Whitefish Bay entfernt.",
+          "image": "map of lake superior with location of shipwreck marked"
+        },
+        {
+          "text": "Alle 29 Besatzungsmitglieder kamen ums Leben, keine Leichen wurden geborgen.",
+          "image": "memorial for crew members with flowers and flags"
+        },
+        {
+          "text": "Die genaue Ursache des Untergangs bleibt unbekannt, trotz vielen Untersuchungen.",
+          "image": "divers exploring shipwreck underwater with lights and equipment"
+        }
+      ],
+      "question": "War es ein Unfall oder ein Versagen?",
+      "tags": [
+        "#SS_Edmund_Fitzgerald",
+        "#Schiffskatastrophe"
+      ],
+      "source": "https://en.wikipedia.org/wiki/SS_Edmund_Fitzgerald",
+      "generated": "2026-12-04"
+    },
+    {
+      "id": "goehrde_morde",
+      "hook": {
+        "text": "Zwei Paare ermordet, 800 Meter voneinander entfernt.",
+        "image": "dark forest with police tape and flashlights"
+      },
+      "scenes": [
+        {
+          "text": "1989: Zwei Doppelmorde im Staatsforst Göhrde, Niedersachsen.",
+          "image": "map of Lower Saxony with forest area highlighted"
+        },
+        {
+          "text": "Erstes Opferpaar: Ursula und Peter Reinold, 45 und 51 Jahre alt.",
+          "image": "police searching for clues in a forest clearing"
+        },
+        {
+          "text": "Zweites Opferpaar: Ingrid Warmbier und Bernd-Michael Köpping, 46 und 43 Jahre alt.",
+          "image": "forensic experts examining evidence at a crime scene"
+        },
+        {
+          "text": "Täter entwendet Autoschlüssel und flieht mit den Fahrzeugen.",
+          "image": "abandoned car on a forest road"
+        },
+        {
+          "text": "Parallelen zwischen den Taten: gleicher Wald, ähnliche Opfer.",
+          "image": "police discussing case details in a meeting room"
+        },
+        {
+          "text": "2017: Polizei identifiziert Kurt-Werner Wichmann als mutmaßlichen Täter.",
+          "image": "police press conference with a photo of the suspect"
+        }
+      ],
+      "question": "Zufall oder Serientäter?",
+      "tags": [
+        "#GöhrdeMorde",
+        "#Kriminalfall"
+      ],
+      "source": "https://de.wikipedia.org/wiki/G%C3%B6hrde-Morde",
+      "generated": "2026-12-05"
+    },
+    {
+      "id": "villisca_axe_murders",
+      "hook": {
+        "text": "Ein Ehemann und seine Frau wurden mit einer Axt brutal ermordet.",
+        "image": "old house in iowa with a dark and ominous atmosphere, night"
+      },
+      "scenes": [
+        {
+          "text": "Die Morde geschahen in der Nacht vom 9. auf den 10. Juni 1912 in Villisca, Iowa.",
+          "image": "small town in iowa with a church and houses, night"
+        },
+        {
+          "text": "Die Opfer waren die sechs Mitglieder der Moore-Familie und zwei Gäste.",
+          "image": "family photo of the moore family and their guests, old picture"
+        },
+        {
+          "text": "Die Polizei fand die Leichen mit schweren Kopfverletzungen durch eine Axt.",
+          "image": "police investigation at the crime scene, old house"
+        },
+        {
+          "text": "Ein langer Ermittlungsprozess ergab mehrere Verdächtige, aber keine klaren Beweise.",
+          "image": "police officers discussing the case, old office"
+        },
+        {
+          "text": "Die Mordwaffe war eine Axt, die dem Vater der Familie gehörte.",
+          "image": "old axe with bloodstains, crime scene"
+        },
+        {
+          "text": "Die Ermittler fanden Spuren, die darauf hindeuten, dass der Mörder im Dachboden gewartet hatte.",
+          "image": "attic with old trunks and a window, dark atmosphere"
+        }
+      ],
+      "question": "War es ein Einzeltäter oder ein Serienmörder?",
+      "tags": [
+        "#villisca_axe_murders",
+        "#wahre_gruselgeschichten"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Villisca_axe_murders",
+      "generated": "2026-12-05"
     }
   ]
 }

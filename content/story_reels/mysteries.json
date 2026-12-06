@@ -1989,6 +1989,416 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Tonkin-Zwischenfall",
       "generated": "2026-11-30"
+    },
+    {
+      "id": "project_blue_book",
+      "hook": {
+        "text": "Die US-Luftwaffe untersuchte *tausende UFO-Sichtungen*.",
+        "image": "aerial view of a us air force base with a ufo in the sky, sunset"
+      },
+      "scenes": [
+        {
+          "text": "Das Project Blue Book startete 1952 und sammelte Berichte von Piloten und Radarstationen.",
+          "image": "us air force personnel examining ufo reports in a office, 1950s style"
+        },
+        {
+          "text": "Vorher gab es Project Sign und Grudge, die aber von Vorgesetzten behindert wurden.",
+          "image": "high ranking us air force officers discussing ufo reports in a meeting room, 1940s style"
+        },
+        {
+          "text": "Project Blue Book fand *22 % unbekannte Sichtungen*, die nicht erklärt werden konnten.",
+          "image": "ufo sighting reports on a desk with a magnifying glass, mysterious"
+        },
+        {
+          "text": "Trotzdem behauptete die Air Force, es gebe keine Beweise für außerirdische Fahrzeuge.",
+          "image": "us air force press conference with reporters and officers, 1960s style"
+        },
+        {
+          "text": "Der Leiter Edward J. Ruppelt kritisierte die politische Instrumentalisierung der Ergebnisse.",
+          "image": "edward j ruppelt sitting at a desk with ufo reports, concerned"
+        },
+        {
+          "text": "Heute sind viele Dokumente des Project Blue Book öffentlich zugänglich und werden weiter analysiert.",
+          "image": "ufo documents and reports on a table with a researcher examining them, modern style"
+        }
+      ],
+      "question": "Wurden UFOs vertuscht?",
+      "tags": [
+        "#ufo",
+        "#projectbluebook",
+        "#usluftwaffe"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Project_Blue_Book",
+      "generated": "2026-12-01"
+    },
+    {
+      "id": "bermudadreieck",
+      "hook": {
+        "text": "Flugzeuge und Schiffe verschwinden spurlos im Bermudadreieck.",
+        "image": "mysterious fog over the atlantic ocean, eerie atmosphere"
+      },
+      "scenes": [
+        {
+          "text": "Das Bermudadreieck liegt vor der Ostküste der USA, nordöstlich der Karibik.",
+          "image": "map of the bermuda triangle in the western atlantic, daytime"
+        },
+        {
+          "text": "Viele Autoren beschreiben es als ein Gebiet mit *unerklärlichen* Vorfällen.",
+          "image": "old books and articles about the bermuda triangle, dim lighting"
+        },
+        {
+          "text": "Flugzeugabstürze und Schiffsunglücke sollen dort *häufiger* vorkommen.",
+          "image": "wreckage of a plane or ship in the ocean, stormy weather"
+        },
+        {
+          "text": "Aber die US-Küstenwache sieht das Gebiet nicht als spezifische *Gefahrenzone*.",
+          "image": "us coast guard ship patrolling the bermuda triangle, sunny day"
+        },
+        {
+          "text": "Einige verschwundene Schiffe wurden *Jahrzehnte* später wieder gefunden.",
+          "image": "shipwreck discovered on the ocean floor, underwater exploration"
+        },
+        {
+          "text": "Die Legende vom Bermudadreieck bleibt ein beliebter *Topos* in der Popkultur.",
+          "image": "bermuda triangle legend in a movie or book, mysterious atmosphere"
+        }
+      ],
+      "question": "Mysteriöse Zone oder normales Seegebiet?",
+      "tags": [
+        "#bermudadreieck",
+        "#mysterium",
+        "#atlantik"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Bermudadreieck",
+      "generated": "2026-12-01"
+    },
+    {
+      "id": "flug_19",
+      "hook": {
+        "text": "Fünf Torpedobomber verschwanden spurlos über dem Meer.",
+        "image": "five TBF Avenger planes flying in formation over the ocean, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Die US Navy trainierte am 5. Dezember 1945 vor der Ostküste Floridas.",
+          "image": "US Navy base in Fort Lauderdale, Florida, with planes taking off"
+        },
+        {
+          "text": "Die fünf Flugzeuge führten ein *Navigationstraining* durch.",
+          "image": "pilots in the cockpit of a TBF Avenger, navigating with maps"
+        },
+        {
+          "text": "Plötzlich meldeten die Piloten, dass sie sich *verirrt* hatten.",
+          "image": "pilot looking confused and worried in the cockpit, instrument panel"
+        },
+        {
+          "text": "Ein Ausbilder gab Anweisungen, um die Küste Floridas zu erreichen.",
+          "image": "air traffic controller talking on the radio, radar screen in the background"
+        },
+        {
+          "text": "Die Funkverbindung brach jedoch ab, und die Flugzeuge verschwanden.",
+          "image": "radio equipment with static noise, darkness outside"
+        },
+        {
+          "text": "Eine *Such- und Rettungsaktion* wurde gestartet, aber vergeblich.",
+          "image": "search and rescue planes flying over the ocean, sunset"
+        }
+      ],
+      "question": "Absicht oder Unfall?",
+      "tags": [
+        "#Flug19",
+        "#Bermudadreieck",
+        "#USNavy"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Flight_19",
+      "generated": "2026-12-02"
+    },
+    {
+      "id": "fluch_des_pharao",
+      "hook": {
+        "text": "Tutanchamuns Grab wurde 1922 geöffnet. Dann starben plötzlich viele.",
+        "image": "golden mask of Tutankhamun in the desert, sunset"
+      },
+      "scenes": [
+        {
+          "text": "Der Archäologe Howard Carter entdeckte das Grab im Tal der Könige.",
+          "image": "archaeologist Howard Carter in front of the tomb, desert landscape"
+        },
+        {
+          "text": "Das Grab war fast 3.000 Jahre unberührt. Ein *Fluch* sollte es schützen.",
+          "image": "ancient egyptian hieroglyphs on the tomb wall, mysterious lighting"
+        },
+        {
+          "text": "Lord Carnarvon, der Finanzier, starb plötzlich 1923. Ein *Unfall* oder?",
+          "image": "Lord Carnarvon in Egypt, 1922, black and white photo"
+        },
+        {
+          "text": "Weitere Todesfälle folgten. Die Presse sprach von einem *Fluch des Pharao*.",
+          "image": "newspaper headlines about the curse, 1920s style"
+        },
+        {
+          "text": "Aber gab es wirklich einen Fluch? Oder war es nur *Aberglaube*?",
+          "image": "mummy in a museum, people in the background, skeptical atmosphere"
+        },
+        {
+          "text": "Die Wahrheit bleibt ein Rätsel. Doch die Legende lebt weiter.",
+          "image": "Tutankhamun's tomb at night, stars above, mysterious ambiance"
+        }
+      ],
+      "question": "Fluch oder Zufall?",
+      "tags": [
+        "#fluchdespharao",
+        "#tutanchamun",
+        "#ägypten"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Fluch_des_Pharao",
+      "generated": "2026-12-02"
+    },
+    {
+      "id": "atlantis",
+      "hook": {
+        "text": "Ein mythisches Inselreich, das vor 9600 Jahren unterging.",
+        "image": "ancient island city in the middle of the ocean, sunset"
+      },
+      "scenes": [
+        {
+          "text": "Der griechische Philosoph Platon beschrieb Atlantis als Seemacht.",
+          "image": "old parchment with greek text, dim light"
+        },
+        {
+          "text": "Laut Platon war Atlantis ein Reich größer als Libyen und Asien zusammen.",
+          "image": "ancient map of libya and asia, faded colors"
+        },
+        {
+          "text": "Die Hauptinsel lag außerhalb der Säulen des Herakles im Atlantik.",
+          "image": "ancient greek columns in the sea, misty atmosphere"
+        },
+        {
+          "text": "Atlantis war reich an Rohstoffen, insbesondere an Gold, Silber und *Oreichalkos*.",
+          "image": "ancient treasure chest filled with gold and silver, warm light"
+        },
+        {
+          "text": "Die Insel war äußerst fruchtbar, mit künstlichen Kanälen und zwei Ernten jährlich.",
+          "image": "ancient irrigation system, lush greenery"
+        },
+        {
+          "text": "Nach einem gescheiterten Angriff auf Athen sank Atlantis in einem Tag und einer Nacht.",
+          "image": "ancient city sinking into the sea, dramatic stormy weather"
+        }
+      ],
+      "question": "Mythos oder Realität?",
+      "tags": [
+        "#atlantis",
+        "#mythos",
+        "#platon"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Atlantis",
+      "generated": "2026-12-03"
+    },
+    {
+      "id": "guelb_er_richat",
+      "hook": {
+        "text": "Ein *Auge* in der Sahara, sichtbar vom Weltraum.",
+        "image": "aerial view of Guelb er Richat, desert landscape, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Guelb er Richat, ein ringförmiges Gebilde in Mauretanien, 45 Kilometer Durchmesser.",
+          "image": "desert landscape with ring-shaped structure, vast and dry"
+        },
+        {
+          "text": "Es ist eingetieft und hat eine komplexe Struktur.",
+          "image": "satellite image of Guelb er Richat, showing its size and depth"
+        },
+        {
+          "text": "Ursprünglich wurde es als *Meteoritenkrater* interpretiert.",
+          "image": "illustration of a meteorite impact, crater formation, dramatic lighting"
+        },
+        {
+          "text": "Doch fehlende Impaktgesteine sprechen gegen diese Theorie.",
+          "image": "geologist examining rock samples, puzzled expression, desert background"
+        },
+        {
+          "text": "Neuere Studien deuten auf eine *magmatische* Entstehung hin.",
+          "image": "cross-section of the Earth's crust, magma movement, colorful illustration"
+        },
+        {
+          "text": "Durch Erosion einer Domstruktur, verursacht von *hydrothermalen Fluiden*, bleibt die Frage nach dem Ursprung.",
+          "image": "diagram of geological processes, erosion and fluid movement, complex and detailed"
+        }
+      ],
+      "question": "Meteorit oder Magmatismus?",
+      "tags": [
+        "#GuelbErRichat",
+        "#Sahara",
+        "#Geologie"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Guelb_er_Richat",
+      "generated": "2026-12-03"
+    },
+    {
+      "id": "yonaguni",
+      "hook": {
+        "text": "Ein Taucher entdeckt *geometrische Steinformationen* unter Wasser.",
+        "image": "diver exploring underwater rock formation in the East China Sea, sunlight filtering down"
+      },
+      "scenes": [
+        {
+          "text": "Die Yonaguni-Inseln im Südwesten Japans, nahe Taiwan, liegen etwa 100 Kilometer von der Küste entfernt.",
+          "image": "aerial view of Yonaguni Island, East China Sea, cloudy sky"
+        },
+        {
+          "text": "1985 findet Kihachiro Aratake *seltsame Gesteinsformationen* in 5-30 Metern Tiefe.",
+          "image": "japanese diver Kihachiro Aratake examining underwater rock formation, 1985"
+        },
+        {
+          "text": "Die Formationen haben *exakte Proportionen und Kanten*, etwa 200 Meter lang und 150 Meter breit.",
+          "image": "underwater rock formation with straight edges and right angles, clear water"
+        },
+        {
+          "text": "Geologen streiten, ob sie *natürlich* oder *menschlich* entstanden sind, seit der Eiszeit unter Wasser.",
+          "image": "geologists discussing underwater rock formation, conference room"
+        },
+        {
+          "text": "Einige Forscher sehen *Überreste einer alten Kultur*, andere halten sie für *natürliche Erosionsplattformen*.",
+          "image": "archaeologists examining underwater rock formation, looking for evidence of ancient civilization"
+        },
+        {
+          "text": "Das Yonaguni-Monument bleibt ein Rätsel, dessen Ursprung weiter erforscht wird, um seine Geheimnisse zu lüften.",
+          "image": "diver and archaeologist examining underwater rock formation, sunset"
+        }
+      ],
+      "question": "Natur oder Kultur?",
+      "tags": [
+        "#Yonaguni",
+        "#Unterwasserarchaeologie",
+        "#Geheimnis"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Yonaguni-Monument",
+      "generated": "2026-12-04"
+    },
+    {
+      "id": "gunung_padang",
+      "hook": {
+        "text": "Ein *alter* Tempel in Indonesien, dessen *Geheimnis* Forscher spaltet.",
+        "image": "ancient temple in the jungle, mysterious atmosphere, golden hour"
+      },
+      "scenes": [
+        {
+          "text": "Gunung Padang liegt in der Nähe des Dorfes Karyamukti, 30 Kilometer von Cianjur entfernt.",
+          "image": "jungle landscape with a temple in the distance, misty morning"
+        },
+        {
+          "text": "Die Anlage besteht aus fünf Terrassen, verbunden durch *Basaltsäulen*.",
+          "image": "basalt columns marking the ascending stairs, lush green surroundings"
+        },
+        {
+          "text": "Einige Säulen wiegen über *600 Kilogramm* und sind 1,5 Meter lang.",
+          "image": "large basalt column, measuring tape and weighing scale, sunny day"
+        },
+        {
+          "text": "Umstrittene Forscher datieren Teile des Bauwerks auf *22.000 v. Chr.*.",
+          "image": "archaeologist examining ancient artifacts, dusty laboratory"
+        },
+        {
+          "text": "Andere Untersuchungen behaupten, die Anlage sei sogar *27.000 Jahre alt*.",
+          "image": "carbon dating equipment, samples and charts, scientific atmosphere"
+        },
+        {
+          "text": "Die Angaben sind jedoch *umstritten* und wurden teilweise zurückgezogen.",
+          "image": "archaeological journal, crossed out articles, controversial debate"
+        }
+      ],
+      "question": "Natürliche Formation oder alter Tempel?",
+      "tags": [
+        "#gunungpadang",
+        "#indonesien",
+        "#archaeologie"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Gunung_Padang",
+      "generated": "2026-12-04"
+    },
+    {
+      "id": "derinkuyu",
+      "hook": {
+        "text": "Ein *tiefer Schacht* in der Türkei führt zu einer geheimen Welt.",
+        "image": "narrow staircase leading down into darkness, mysterious"
+      },
+      "scenes": [
+        {
+          "text": "Die Stadt Derinkuyu in Kappadokien, Türkei, birgt ein großes Geheimnis.",
+          "image": "small town in central anatolia, sunny day"
+        },
+        {
+          "text": "Eine unterirdische Stadt mit vielen Etagen, seit dem 4. Jahrhundert v. Chr. bekannt.",
+          "image": "ancient underground city with multiple levels, dimly lit"
+        },
+        {
+          "text": "Die Stadt war über Jahrhunderte kontinuierlich besiedelt, Münzfunde belegen dies.",
+          "image": "old coins and artifacts on display, museum setting"
+        },
+        {
+          "text": "Eine armenische Basilika aus dem Jahr 1858 befindet sich in der Nähe.",
+          "image": "impressive armenian basilica with a free-standing bell tower, sunny day"
+        },
+        {
+          "text": "Nach dem Völkermord an den Armeniern wurde der Bau von griechischen Christen übernommen.",
+          "image": "abandoned church with a bell tower, overgrown with vegetation"
+        },
+        {
+          "text": "Heute beherbergt der Bau ein kleines Museum, ein Zeugnis der Geschichte.",
+          "image": "small museum with artifacts and exhibits, quiet atmosphere"
+        }
+      ],
+      "question": "Warum wurde die Stadt unterirdisch gebaut?",
+      "tags": [
+        "#derinkuyu",
+        "#unterirdischestadt",
+        "#tuerkei"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Derinkuyu",
+      "generated": "2026-12-05"
+    },
+    {
+      "id": "hessdalen_lichter",
+      "hook": {
+        "text": "In Norwegen erscheinen seit 1981 mysteriose Lichter am Himmel.",
+        "image": "norwegian mountains at dusk with strange lights in the sky"
+      },
+      "scenes": [
+        {
+          "text": "Das Hessdalen-Tal liegt nahe Trondheim in der Provinz Trøndelag.",
+          "image": "scenic view of hessdalen valley in norway"
+        },
+        {
+          "text": "Die Lichter sind rund, dreieckig oder unregelmäßig geformt und *schnell beweglich*.",
+          "image": "fast moving lights in the night sky over hessdalen"
+        },
+        {
+          "text": "Manche bleiben bis zu einer Stunde an einem Punkt *still*.",
+          "image": "steady light in the sky over norwegian mountains at night"
+        },
+        {
+          "text": "Forscher haben eine automatische Messstation mit *Nachtsichtkameras* eingerichtet.",
+          "image": "research station with night vision cameras in hessdalen"
+        },
+        {
+          "text": "Viele Lichter blieben trotz moderner Technik *unidentifiziert*.",
+          "image": "unidentified lights in the sky over hessdalen at night"
+        },
+        {
+          "text": "Theorien reichen von *Plasma-Wellen* bis zu geologischen Sonderfällen.",
+          "image": "norwegian mountains with plasma-like lights in the sky at dusk"
+        }
+      ],
+      "question": "Naturphänomen oder UFO?",
+      "tags": [
+        "#HessdalenLichter",
+        "#UFO",
+        "#Norwegen"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Hessdalen-Lichter",
+      "generated": "2026-12-05"
     }
   ]
 }

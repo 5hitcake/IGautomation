@@ -23,19 +23,18 @@ jobs:
       - name: Unit tests
         run: pytest tests/ -q
 
-      - name: Smoke-Test - Zitat-Bild generieren
-        run: |
-          python scripts/generate_quote_card.py
-          test -f assets/generated/next_post.json
-
-      - name: Smoke-Test - Reel generieren
+      - name: Smoke-Test - Zitat-Reel generieren
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
-          python scripts/generate_reel.py
+          python scripts/generate_quote_reel.py
           test -f assets/generated/next_post.json
+          test -f assets/generated/next_story.json
 
       - name: Dry-Run Publish (kein echter API-Call)
-        run: python scripts/publish.py --dry-run
+        run: |
+          python scripts/publish.py --dry-run
+          python scripts/publish.py --post-file assets/generated/next_story.json --dry-run
+          git checkout -- . && git clean -fdq assets/generated posted_log.json
 
       - name: Dry-Run Jota-Labs-Story (kein echter API-Call)
         run: |

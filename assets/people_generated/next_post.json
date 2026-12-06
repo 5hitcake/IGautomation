@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261130_1713_0078.mp4",
-  "caption": "Every detail is made up. Every single one.\n\nPerson No. 0078 · \"Harry\", 29\n\nDoes this face remind you of someone? Tell us who 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #artificialintelligence #notreal #fluxai #generativeai #digitalhuman #fakeface",
+  "file": "reel_20261205_2343_0094.mp4",
+  "caption": "This person does not exist.\n\nPerson No. 0094 · \"Karim\", 20\n\nIs this your doppelgänger? Drop a comment 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #digitalhuman #peopleofinstagram #aiart #generativeai #artificialintelligence #fakeface",
   "model": "@cf/black-forest-labs/flux-2-klein-9b",
-  "prompt": "Close-up headshot photo of a 29-year-old young British man with a neat side part, clean-shaven and a single small mole on the cheek, wearing a linen shirt, a slight smirk, looking directly into the camera, at a beach at dusk, light rain and moody sky, shot on Kodak Portra 400 film, 35mm, looks exactly 29 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 78,
-  "name": "Harry",
-  "age": 29,
-  "image": "assets/people_generated/person_20261130_1713_0078.jpg",
+  "prompt": "Close-up headshot photo of a 20-year-old young Middle Eastern man with shoulder-length wavy hair, a trimmed moustache and light freckles, wearing a denim jacket, a calm neutral expression, looking directly into the camera, in a snowy street, warm evening light, shot on Fujifilm X-T4, 56mm f/1.2, looks exactly 20 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 94,
+  "name": "Karim",
+  "age": 20,
+  "image": "assets/people_generated/person_20261205_2343_0094.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }

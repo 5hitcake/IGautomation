@@ -1,0 +1,51 @@
+name: Hintergruende generieren (Mindset Reels)
+
+on:
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: "Fuer welches Thema sollen neue Hintergruende erzeugt werden?"
+        type: choice
+        options:
+          - galaxy
+          - beach
+          - city
+          - garden
+          - mountains
+          - ocean
+          - nature
+        required: true
+      count:
+        description: "Wie viele Bilder?"
+        type: number
+        default: 3
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Hintergruende per KI generieren (Cloudflare Workers AI)
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python scripts/generate_backgrounds.py --theme "${{ inputs.theme }}" --count "${{ inputs.count }}"
+
+      - name: Commit neue Hintergruende
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "assets/backgrounds/${{ inputs.theme }}"
+          git commit -m "Neue KI-Hintergruende fuer Thema ${{ inputs.theme }}"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

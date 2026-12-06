@@ -2,8 +2,8 @@ name: Daily Quote Post
 
 on:
   schedule:
-    - cron: "23 14 * * *"  # ~16:23 deutsche Sommerzeit (MESZ, UTC+2)
-    - cron: "23 15 * * *"  # ~16:23 deutsche Winterzeit (MEZ, UTC+1)
+    - cron: "37 10 * * *"  # ~12:37 deutsche Sommerzeit (MESZ, UTC+2)
+    - cron: "37 11 * * *"  # ~12:37 deutsche Winterzeit (MEZ, UTC+1)
   workflow_dispatch: {}
 
 permissions:
@@ -17,7 +17,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Nur einmal taeglich ab 16 Uhr deutscher Zeit posten
+      - name: Nur einmal taeglich ab 12 Uhr (mittags) deutscher Zeit posten
         id: gate
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then
@@ -25,9 +25,9 @@ jobs:
             exit 0
           fi
           hour="$(TZ="Europe/Berlin" date +%H)"
-          if [ "$hour" -lt 16 ]; then
+          if [ "$hour" -lt 12 ]; then
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Ueberspringe: erst $hour Uhr deutscher Zeit, noch vor 16 Uhr."
+            echo "Ueberspringe: erst $hour Uhr deutscher Zeit, noch vor 12 Uhr."
             exit 0
           fi
           today="$(date -u +%Y-%m-%d)"
@@ -45,11 +45,13 @@ jobs:
 
       - name: Install dependencies
         if: steps.gate.outputs.run == 'true'
-        run: pip install -r requirements.txt
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -r requirements.txt
 
-      - name: Generate quote card
+      - name: Generate quote reel
         if: steps.gate.outputs.run == 'true'
-        run: python scripts/generate_quote_card.py
+        run: python scripts/generate_quote_reel.py
 
       - name: Commit generated asset
         if: steps.gate.outputs.run == 'true'
@@ -62,7 +64,7 @@ jobs:
 
       - name: Wait for raw.githubusercontent.com propagation
         if: steps.gate.outputs.run == 'true'
-        run: sleep 15
+        run: sleep 30
 
       - name: Publish to Instagram
         if: steps.gate.outputs.run == 'true'
@@ -70,3 +72,10 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
         run: python scripts/publish.py
+
+      - name: Dasselbe Reel zusaetzlich als Story teilen
+        if: steps.gate.outputs.run == 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+        run: python scripts/publish.py --post-file assets/generated/next_story.json
