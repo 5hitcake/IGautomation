@@ -153,3 +153,6 @@ Both embed the fonts, so nothing is loaded from the internet. Progress and troph
 Once a journey has begun, the title menu offers **Continue** (the saved journey, or the furthest stage reached) and
 **New game**, which after a confirmation wipes everything as on the very first start: progress, the saved journey,
 trophies, stats and victories (and with them Valhalla). Sound and language settings stay.
+
+The valknut on the title screen and the panel corners is a gold emblem drawn by `tools/make_valknut.py`: three triangles
+interlaced like Borromean rings, each band passing over the next and under the one before it.
