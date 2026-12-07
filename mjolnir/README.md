@@ -19,11 +19,13 @@ green eyes from `tools/eye_colour.py`. The soundtrack is seven recorded tracks (
 seamless loops by `tools/build_music.py`: a Valhalla triumph (title screen, Asgard 11-3 and the hidden Valhalla realm: two epic orchestral pieces made with MiniMax Music on Hugging Face,
 joined on the beat into `assets/raw/music/triumph.mp3`), a hero theme (Asgard), an anthem for Midgard, adventure (Alfheim), Vanaheim's own playful theme, cold and death (Jötunheim, Járnviðr, Niflheim, Helheim), fire and storm (Muspelheim, Ægir's Sea,
 Svartalfheim), each realm playing its track a touch faster or slower, and a fast track for the Rainbow Rush.
-In Járnviðr Thor rides a compact goat chariot drawn by Tanngrisnir and Tanngnjóstr (the stages are unchanged), the goats white with
-black eye masks and brown horns of their own, as in the old paintings: a small cart with
-the two goats pulled right up against it, only about twice his length, the team galloping through three painted phases
-(`tools/build_chariot.py` from `assets/raw/chariot_gallop0..2.png`, a Z-Image painting and two FLUX.1 Kontext edits). At the goal he
-hops off and leaves it standing behind him.
+Thor's goat chariot, drawn by Tanngrisnir and Tanngnjóstr (two chubby, fluffy white goats with black eye masks and angry red
+eyes, a Z-Image Turbo painting cut by `tools/build_goatcart.py` from `assets/raw/goatcart.png`), fetches him at the end of every
+realm: it rumbles down out of the clouds, he hops in and the goats pull him off into the sky. In Járnviðr he rides it through
+the whole stage (the stages are unchanged) and leaves it parked at the goal. Sleipnir now carries Odin: at the end of the hidden
+Valhalla realm the Allfather swoops down on him, hops out of the saddle and the feast begins.
+Rows of coins that used to hover at Thor's head height are spread out when a level is built: some at running height, some high
+up for a jump, some in an arc.
 The animals have real voices, cut by `tools/cut_sfx.py` from field recordings on Wikimedia Commons (originals in `assets/raw/sfx/`):
 a short, high lamb's bleat when Thor bounces on a sheep ("Sheep bleating", earthcalling, public domain, cut short and pitched up),
 now and then a wolf howling far off in the woods when a wolf steps onto the screen (muffled and quiet) ("Wolf howls", U.S. Fish and Wildlife Service, public domain) and the raven's angry caw as it dives
