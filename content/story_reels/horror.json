@@ -2494,6 +2494,86 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Karl-Erivan_Haub",
       "generated": "2026-12-06"
+    },
+    {
+      "id": "massenpsychogene_krankheit",
+      "hook": {
+        "text": "Plötzlich tanzen Hunderte Menschen wie besessen.",
+        "image": "crowd of people dancing in a medieval town square with confused onlookers"
+      },
+      "scenes": [
+        {
+          "text": "Es gibt keine Infektion, aber die Symptome verbreiten sich schnell.",
+          "image": "map of europe with red dots indicating outbreaks of mass psychogenic illness"
+        },
+        {
+          "text": "Die Betroffenen zeigen Anzeichen von Angst und Verwirrung.",
+          "image": "group of people looking anxious and confused in a factory setting"
+        },
+        {
+          "text": "Die Symptome sind oft harmlos, aber die Auswirkungen können groß sein.",
+          "image": "newspaper headlines about a mysterious illness affecting a school"
+        },
+        {
+          "text": "Die Verbreitung erfolgt durch visuellen Kontakt oder mündliche Kommunikation.",
+          "image": "people talking and looking at each other in a worried manner"
+        },
+        {
+          "text": "Die Betroffenen sind oft junge Frauen oder Schülerinnen.",
+          "image": "group of schoolgirls looking worried and frightened"
+        },
+        {
+          "text": "Die Ursachen sind unklar, aber Stress und soziale Kontakte spielen eine Rolle.",
+          "image": "psychologist analyzing data on a computer screen"
+        }
+      ],
+      "question": "Ist es Angst oder Einbildung?",
+      "tags": [
+        "#MassenpsychogeneKrankheit",
+        "#KollektiveHysterie"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Mass_psychogenic_illness",
+      "generated": "2026-12-07"
+    },
+    {
+      "id": "tanganyika_lachepidemie",
+      "hook": {
+        "text": "Schülerinnen lachten unkontrollierbar, die Schule musste schließen.",
+        "image": "african girls school empty classrooms with desks and chairs, natural light"
+      },
+      "scenes": [
+        {
+          "text": "1962, Tansania, ein Mädcheninternat am Victoriasee. 3 Schülerinnen lachten plötzlich unkontrollierbar.",
+          "image": "african girls laughing and crying in a schoolyard, sunny day"
+        },
+        {
+          "text": "Die Lachepidemie breitete sich aus, 95 von 159 Schülerinnen waren betroffen, Lehrer nicht.",
+          "image": "african teachers trying to calm down laughing girls in a classroom, concerned faces"
+        },
+        {
+          "text": "Symptome: Lachen, Weinen, Unruhe, Schmerzen, Ohnmacht, Atemnot, Hautausschlag.",
+          "image": "african girl lying on a bed, crying and holding her stomach, dim light"
+        },
+        {
+          "text": "Die Epidemie griff auf andere Schulen und Dörfer über, 1000 Menschen betroffen, 14 Schulen geschlossen.",
+          "image": "african village with people walking and talking, concerned atmosphere, sunny day"
+        },
+        {
+          "text": "Forscher vermuten, dass *Stress* die Ursache war.",
+          "image": "african girls looking at a blackboard with a map of tanzania, thoughtful faces"
+        },
+        {
+          "text": "Die Lachepidemie endete 18 Monate später, die genaue Ursache bleibt unklar.",
+          "image": "empty african girls school courtyard with a few chairs, sunny day, peaceful atmosphere"
+        }
+      ],
+      "question": "War es Massenhysterie?",
+      "tags": [
+        "#TanganyikaLachepidemie",
+        "#Massenhysterie"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Tanganyika_laughter_epidemic",
+      "generated": "2026-12-07"
     }
   ]
 }

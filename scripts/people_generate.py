@@ -313,15 +313,16 @@ HAIR = {
         "a voluminous afro", "hair tucked under a beanie", "bangs and a ponytail",
     ],
     "man": [
+        # Kurz und lang gemischt, aber Herrenfrisuren: lange Haare offen, keine Zoepfe oder Dutts.
         "short cropped hair", "a shaved head", "messy medium-length hair", "tight curls",
-        "long hair tied back", "short dreadlocks", "a neat side part", "thinning hair",
-        "a high fade", "shoulder-length wavy hair", "hair under a baseball cap", "a man bun",
+        "a classic undercut", "short textured hair", "a neat side part", "thinning hair",
+        "a high fade", "long loose hair", "hair under a baseball cap", "shoulder-length wavy hair",
     ],
 }
 
 FACIAL_HAIR = [
     "clean-shaven", "light stubble", "a full beard", "a trimmed moustache", "a short boxed beard",
-    "a handlebar moustache", "a long braided beard", "mutton chops", "a goatee",
+    "a handlebar moustache", "a well-groomed full beard", "mutton chops", "a goatee",
 ]
 
 DETAILS = [
@@ -581,6 +582,8 @@ def add_traits(persona, rng=random):
     headwear = [h for h, (g, groups) in HEADWEAR.items() if g == persona["gender"] and group in groups]
     counts, weights = zip(*SUBTLE_COUNT_WEIGHTS.items())
     pool = list(SUBTLE_TRAITS) + ["hair_color"] + (["headwear"] if headwear else [])
+    if persona["gender"] == "man":
+        pool.remove("makeup")  # kein Make-up / Lippenstift bei Maennern
     for kind in rng.sample(pool, rng.choices(counts, weights)[0]):
         if kind == "headwear":
             persona["hair"] = rng.choice(headwear)
@@ -594,7 +597,7 @@ def add_traits(persona, rng=random):
 
     if rng.random() < BOLD_CHANCE:
         options = [k for k in list(BOLD_TRAITS) + ["hair_color"] if k not in used]
-        if persona["gender"] == "man" and persona["age"] > 60 and "makeup" in options:
+        if persona["gender"] == "man" and "makeup" in options:
             options.remove("makeup")
         kind = rng.choice(options)
         if kind == "hair_color":
