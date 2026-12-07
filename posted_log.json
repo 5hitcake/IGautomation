@@ -30,7 +30,8 @@
     50,
     5,
     18,
-    16
+    16,
+    56
   ],
   "posted_reel_ids": [
     5,
@@ -64,6 +65,7 @@
       "bg_14_snow_peak.png"
     ],
     "galaxy": [
+      "bg_09_starry_sky.png",
       "bg_09_starry_sky.png"
     ],
     "city": [

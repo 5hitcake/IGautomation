@@ -2414,6 +2414,86 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Villisca_axe_murders",
       "generated": "2026-12-05"
+    },
+    {
+      "id": "jersey_devil",
+      "hook": {
+        "text": "Ein merkwürdiges Mischwesen soll im Süden von New Jersey vorkommen.",
+        "image": "dark forest in new jersey with mist and trees"
+      },
+      "scenes": [
+        {
+          "text": "Der Jersey Devil ist etwa 1,50 Meter groß und hat Hufen, kurze Arme und Flügel.",
+          "image": "creature with hooves and wings in a dark forest"
+        },
+        {
+          "text": "Die Legende besagt, dass er das 13. Kind von Mrs. Leeds ist.",
+          "image": "old house in the pine barrens with a chimney"
+        },
+        {
+          "text": "Er soll durch den Kamin entflohen sein und in die Sümpfe geflogen sein.",
+          "image": "swamp in new jersey with trees and mist"
+        },
+        {
+          "text": "Sichtungen des Jersey Devils gab es seit dem 18. Jahrhundert.",
+          "image": "newspaper headlines about the jersey devil"
+        },
+        {
+          "text": "Einige Berichte beschreiben ihn als ein Wesen mit rotglühenden Augen.",
+          "image": "creature with glowing eyes in a dark forest"
+        },
+        {
+          "text": "Die wahrscheinlichste Erklärung für die Sichtungen ist der Kanadakranich.",
+          "image": "canada crane in a field with trees"
+        }
+      ],
+      "question": "Existiert der Jersey Devil?",
+      "tags": [
+        "#jerseydevil",
+        "#legende"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Jersey_Devil",
+      "generated": "2026-12-06"
+    },
+    {
+      "id": "karl_erivan_haub",
+      "hook": {
+        "text": "Ein Milliardär verschwindet während eines Skirennens.",
+        "image": "ski resort in the swiss alps with a skier in the distance, snowy mountains"
+      },
+      "scenes": [
+        {
+          "text": "Karl-Erivan Haub, CEO von Tengelmann, trainiert für das Patrouille des Glaciers.",
+          "image": "skier in a snowy mountain range, Matterhorn in the background"
+        },
+        {
+          "text": "Am 7. April 2018 verschwindet er während des Trainings.",
+          "image": "empty ski slope with a few trees, snowy mountains"
+        },
+        {
+          "text": "Die Familie verliert die Hoffnung, ihn lebend zu finden.",
+          "image": "family members looking worried and sad, a photo of Haub in the background"
+        },
+        {
+          "text": "Es gibt Gerüchte über ein geheimes Doppelleben und eine Affäre in Russland.",
+          "image": "a cityscape of Moscow at night, a few people walking in the distance"
+        },
+        {
+          "text": "Einige glauben, er könnte mit einer Geliebten untergetaucht sein.",
+          "image": "a couple walking hand in hand, their faces not visible"
+        },
+        {
+          "text": "Andere spekulieren über einen Unfalltod oder ein unfreiwilliges Verschwinden.",
+          "image": "a snowy mountain range with a few trees, a sense of uncertainty"
+        }
+      ],
+      "question": "Unfall oder Untertauchen?",
+      "tags": [
+        "#karlerivanhaub",
+        "#tengelmann"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Karl-Erivan_Haub",
+      "generated": "2026-12-06"
     }
   ]
 }

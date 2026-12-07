@@ -51,7 +51,10 @@
       "fluch_des_pharao",
       "kakanj_1965",
       "hartley_colliery",
-      "geisterstaedte"
+      "geisterstaedte",
+      "ss_edmund_fitzgerald",
+      "goehrde_morde",
+      "villisca_axe_murders"
     ],
     "recent_music": [
       "theme.mp3"
@@ -204,7 +207,39 @@
       "Göhrde-Morde",
       "en:Göhrde murders",
       "en:Villisca axe murders",
-      "Villisca axe murders"
+      "Villisca axe murders",
+      "Peter Cushing",
+      "en:Peter Cushing",
+      "Colm Meaney",
+      "en:Colm Meaney",
+      "Rolf Saxon",
+      "en:Rolf Saxon",
+      "Thomas Nero Wolff",
+      "Bruce Davison",
+      "Kevin McNally",
+      "The Legend of Sleeping Beauty – Dornröschen",
+      "Jersey Devil",
+      "en:Jersey Devil",
+      "Laila Peak (Masherbrum-Berge)",
+      "en:Laila Peak (Hushe Valley)",
+      "Vibram",
+      "en:Vibram",
+      "Unser Charly",
+      "en:Our Charly",
+      "Karl-Erivan Haub",
+      "en:Karl-Erivan Haub",
+      "Giacomo Casanova",
+      "en:Giacomo Casanova",
+      "Karmel St. Joseph (Bonn)",
+      "Otto Steinmeyer",
+      "Krankenhaus West (Stralsund)",
+      "Linz",
+      "en:Linz",
+      "Kvetnica",
+      "Henri de Toulouse-Lautrec",
+      "en:Henri de Toulouse-Lautrec",
+      "Robert Walser",
+      "en:Robert Walser"
     ]
   },
   "mysteries": {
@@ -258,7 +293,9 @@
       "fluch_des_pharao",
       "atlantis",
       "guelb_er_richat",
-      "yonaguni"
+      "yonaguni",
+      "gunung_padang",
+      "derinkuyu"
     ],
     "recent_music": [
       "theme.mp3"
@@ -373,7 +410,12 @@
       "Derinkuyu",
       "en:Derinkuyu",
       "Hessdalen-Lichter",
-      "en:Hessdalen lights"
+      "en:Hessdalen lights",
+      "Marfa-Lichter",
+      "en:Marfa lights",
+      "Kinder von Woolpit",
+      "D. B. Cooper",
+      "en:D. B. Cooper"
     ]
   }
 }

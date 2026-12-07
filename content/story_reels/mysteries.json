@@ -2399,6 +2399,88 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Hessdalen-Lichter",
       "generated": "2026-12-05"
+    },
+    {
+      "id": "marfa_lichter",
+      "hook": {
+        "text": "In der texanischen Wüste erscheinen *geisterhafte Lichter*.",
+        "image": "dark desert landscape with strange lights in the distance, starry night sky"
+      },
+      "scenes": [
+        {
+          "text": "Die Marfa-Lichter treten seit 1957 auf, besonders nach Einbruch der Dunkelheit.",
+          "image": "vast desert plain under a dark sky with a few cars driving by in the distance"
+        },
+        {
+          "text": "Sie werden als kugelförmig und sehr hell leuchtend beschrieben, oft regungslos.",
+          "image": "a bright, glowing orb hovering above the desert ground, eerie atmosphere"
+        },
+        {
+          "text": "Manche Berichte sprechen von gemächlichen Bewegungen, andere von hektischen Manövern.",
+          "image": "a fast-moving light streaking across the desert sky, blurred motion"
+        },
+        {
+          "text": "Eine örtliche Legende behauptet, sie seien die Seelen ermordeter Apachen-Indianer.",
+          "image": "a ghostly figure in the desert, faint and translucent, under a full moon"
+        },
+        {
+          "text": "Während des Ersten Weltkrieges vermutete das Militär, sie seien das Machwerk deutscher Agenten.",
+          "image": "a vintage military vehicle driving through the desert, old-fashioned headlights shining"
+        },
+        {
+          "text": "Eine Untersuchung von 2004 zeigte, dass viele Lichter von vorbeifahrenden Autos stammen.",
+          "image": "a car driving down a highway at night, its headlights shining into the distance, desert landscape"
+        }
+      ],
+      "question": "Natürliches Phänomen oder unerklärliches Ereignis?",
+      "tags": [
+        "#MarfaLichter",
+        "#Ufo",
+        "#Texas"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Marfa-Lichter",
+      "generated": "2026-12-06"
+    },
+    {
+      "id": "d_b_cooper",
+      "hook": {
+        "text": "Ein Flugzeugentführer sprang 1971 mit 200.000 US-Dollar *aus der Luft*.",
+        "image": "boeing 727 in flight over cloudy mountains, dramatic"
+      },
+      "scenes": [
+        {
+          "text": "Die Boeing 727 war auf dem Weg von Portland nach Seattle.",
+          "image": "boeing 727 taking off from portland airport, sunny day"
+        },
+        {
+          "text": "Ein Mann namens Dan Cooper drohte mit einer *Bombe*.",
+          "image": "man in black raincoat and sunglasses holding a briefcase, ominous"
+        },
+        {
+          "text": "Er forderte Lösegeld und Fallschirme, dann ließ er die Geiseln frei.",
+          "image": "passengers leaving the plane at seattle airport, relieved"
+        },
+        {
+          "text": "Cooper wusste viel über Flugzeugtechnik, aber wenig über *Fallschirme*.",
+          "image": "boeing 727 cockpit with pilot and copilot, serious"
+        },
+        {
+          "text": "Er sprang bei Sturm und Regen über dem Südwesten von Washington ab.",
+          "image": "boeing 727 flying over stormy mountains, dark"
+        },
+        {
+          "text": "Sein Schicksal ist bis heute ein Rätsel, nur einige Geldscheine wurden gefunden.",
+          "image": "money bundles on the riverbank, mysterious"
+        }
+      ],
+      "question": "Überlebte Cooper den Absprung?",
+      "tags": [
+        "#dbcooper",
+        "#flugzeugentführung",
+        "#rätsel"
+      ],
+      "source": "https://de.wikipedia.org/wiki/D._B._Cooper",
+      "generated": "2026-12-06"
     }
   ]
 }
