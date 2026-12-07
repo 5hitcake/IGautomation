@@ -1,0 +1,47 @@
+name: Instagram Kommentar-Antworten
+
+# Antwortet automatisch auf neue Kommentare (scripts/ig_comment_replies.py):
+#   @power_of.christ  Segenswunsch bzw. Gebets-Zuspruch; Krisen-Kommentare nur per Telegram
+#   @kaufkraft.check  Quiz-Tipps aufloesen ("Richtig!" / "richtig war B")
+# Alle 2 Stunden (GitHub startet oft spaeter, das ist hier egal).
+on:
+  push:  # TEMP-TEST
+    branches: [ccr-caec29c9-ehfio9]
+    paths: [".github/workflows/ig_comment_replies.yml", "scripts/ig_comment_replies.py"]
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      check:
+        description: "Nur testen (lesen, nichts antworten)?"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ig-comment-replies
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Kommentare beantworten
+        env:
+          POWEROFCHRIST_ACCESS_TOKEN: ${{ secrets.POWEROFCHRIST_ACCESS_TOKEN }}
+          WOE_ACCOUNT_TOKEN: ${{ secrets.WOE_ACCOUNT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event.inputs.check }}" = "true" ]; then
+            python scripts/ig_comment_replies.py --check
+          else
+            python scripts/ig_comment_replies.py
+          fi
