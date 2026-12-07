@@ -1,15 +1,21 @@
 {
   "type": "reel",
-  "file": "reel_sphere_20261207_0953.mp4",
+  "file": "reel_einstein_20261207_1553.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Only straight threads – and your brain still sees 3D 🤯\n\n240 nails · 2160 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #nailart #satisfying #oddlysatisfying #art #diy #artwork #portrait #asmr #customportrait #illusion #opticalillusion #3d",
-  "motif": "sphere",
-  "kind": "illusion",
-  "title": "3D Sphere",
-  "template_source": null,
-  "nails": 240,
-  "threads": 2160,
-  "quality": null,
-  "created_at": "2026-12-07T09:54:54+00:00"
+  "caption": "Albert Einstein – made from nails and a single thread 🧵\n\n360 nails · 5104 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #nailart #satisfying #oddlysatisfying #art #diy #artwork #portrait #asmr #customportrait #einstein #genius",
+  "motif": "einstein",
+  "kind": "icon",
+  "title": "Albert Einstein",
+  "template_source": "pollinations:flux",
+  "nails": 360,
+  "threads": 5104,
+  "quality": {
+    "seen": "string-art portrait with dark hair and intense eyes",
+    "score": 6.0,
+    "problem": "Faces features are present but the likeness/details (especially hair/eyebrows/mouth) are too blurred for most viewers to identify Einstein instantly without the",
+    "ok": true,
+    "by": "pollinations"
+  },
+  "created_at": "2026-12-07T15:56:00+00:00"
 }
