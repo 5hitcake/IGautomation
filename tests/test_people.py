@@ -247,7 +247,8 @@ def test_reserve_used_when_generation_fails(tmp_path, monkeypatch):
     state = {"count": 9, "recent": []}
     cand = pg.create_candidate(state)
     assert cand["reserve"] == "reserve_01" and cand["model"] == "reserve"
-    assert "Person No. 0010" in cand["caption"] and '"Nia", 73' in cand["caption"]
+    assert "Person No. 0010" in cand["caption"] and '"Nia"' in cand["caption"]
+    assert "⬇️ Age ⬇️\n73" in cand["caption"]
     # Beim Neu-Wuerfeln (🔄) wird das gerade gezeigte Reservebild uebersprungen
     assert pg.create_candidate(state, skip_reserve={"reserve_01"})["reserve"] == "reserve_02"
     pg.finalize(state, cand)

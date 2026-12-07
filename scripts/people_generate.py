@@ -627,14 +627,23 @@ def build_prompt(p):
     )
 
 
+def guess_prompt(p):
+    """Alter raten: Die Antwort steht erst am Reel-Ende und weiter unten in der Caption
+    (scripts/ig_comment_replies.py beantwortet Tipps automatisch)."""
+    who = {"man": "he", "woman": "she"}.get(p.get("gender"), "this person")
+    return f"How old is {who}? Guess in the comments before the end 👀"
+
+
 def build_caption(p, number, rng=random):
     tags = HASHTAGS_CORE + rng.sample(HASHTAGS_POOL, 6)
     return (
         f"{rng.choice(HOOKS)}\n\n"
-        f"Person No. {number:04d} · \"{p['name']}\", {p['age']}\n\n"
+        f"{guess_prompt(p)}\n\n"
+        f"Person No. {number:04d} · \"{p['name']}\"\n\n"
         f"{rng.choice(CTAS)}\n\n"
         f"{DISCLOSURE}\n\n"
         + (f"{support_line('people')}\n\n" if support_line("people") else "")
+        + f".\n.\n⬇️ Age ⬇️\n{p['age']}\n\n"
         + f"{' '.join(tags)}"
     )
 
