@@ -28,7 +28,11 @@ frames, pieces = [], []
 # the lifting pose without its painted boulder: the game draws the same boulder there that it throws, so it is one size
 # everywhere (the oval matches the boulder cut below)
 from PIL import ImageDraw
-lift = keyed['base'].copy(); hole = Image.new('L', lift.size, 255); ImageDraw.Draw(hole).ellipse((146, 34, 540, 400), fill=0)
+lift = keyed['base'].copy(); hole = Image.new('L', lift.size, 255); hd = ImageDraw.Draw(hole)
+hd.ellipse((136, 24, 546, 396), fill=0)
+hd.polygon([(462, 292), (560, 250), (560, 420), (440, 420)], fill=255)   # keep his hair spikes beside the boulder
+hd.ellipse((280, 300, 345, 400), fill=0)   # a stray icicle of the old boulder by his head
+hd.polygon([(190, 336), (275, 336), (275, 420), (190, 420)], fill=255)   # and the fingers it rests on
 lift.putalpha(Image.fromarray(np.minimum(np.asarray(lift.getchannel('A')), np.asarray(hole))))
 keyed['lift'] = lift
 for n in ('idle', 'lift', 'throw'):
@@ -53,6 +57,8 @@ bx = (BOULDER[0] + (bb[0] + bb[2]) / 2 - lb[0]) * s
 by = (BOULDER[1] + (bb[1] + bb[3]) / 2 - lb[1]) * s
 atlas.save(ASSETS / 'giant.webp', 'WEBP', quality=90, method=6)
 meta = json.loads((ASSETS / 'sprites.json').read_text())
-meta['giant'] = {'frames': frames, 'h': AH, 'pts': {'boulder': [round(bx, 1), round(by - pieces[1][0].height, 1)]}}
+PALM = (238, 342)   # source px: the top of the open palm the boulder rests on
+palm = [round((PALM[0] - lb[0]) * s, 1), round((PALM[1] - lb[1]) * s - pieces[1][0].height, 1)]
+meta['giant'] = {'frames': frames, 'h': AH, 'pts': {'boulder': [round(bx, 1), round(by - pieces[1][0].height, 1)], 'palm': palm}}
 (ASSETS / 'sprites.json').write_text(json.dumps(meta))
 print('giant:', meta['giant'])
