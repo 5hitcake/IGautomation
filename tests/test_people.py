@@ -344,3 +344,12 @@ def test_men_have_open_masculine_hair():
     banned = ("braid", "bun", "ponytail", "tied", "dreadlock", "plait")
     for option in pg.HAIR["man"] + pg.FACIAL_HAIR:
         assert not any(b in option for b in banned), option
+
+
+def test_no_makeup_on_men():
+    makeup = pg.SUBTLE_TRAITS["makeup"] + pg.BOLD_TRAITS["makeup"]
+    rng = random.Random(11)
+    for _ in range(800):
+        p = pg.roll_persona({"recent": []}, rng)
+        if p["gender"] == "man":
+            assert not any(m in p["traits"] for m in makeup), p["traits"]
