@@ -158,3 +158,7 @@ The valknut on the title screen and the panel corners is a gold emblem made by `
 black-on-white valknut drawn for the game (`assets/raw/valknut.png`), coloured in the game's polished gold.
 On the title screen it sits inside a gold ring of the 24 runes of the elder futhark that turns slowly around it
 (`assets/valknut_ring.webp`, the rune shapes from `tools/runes.json`, exported from the game's own RUNES table).
+
+Jötunheim has its frost giants: one to three jötnar per stage stand their ground and hurl ice boulders at Thor in a
+high arc. They cannot be beaten, only dodged (painted via Pollinations, FLUX.2 Flex and FLUX.1 Kontext; atlas by
+`tools/build_giant.py`).
