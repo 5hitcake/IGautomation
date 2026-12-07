@@ -62,6 +62,16 @@ export function pocSlot(scheduledTime) {
 export const TOKEN_WORKFLOW = "token_refresh.yml";
 export const TOKEN_SLOT = { weekday: "Mon", hhmm: "10:22" };
 
+// Instagram-Wochenbericht (ig_insights.yml): montags 11:22 deutscher Zeit, nach der Token-Erneuerung.
+// Der GitHub-Cron dafuer fiel am 07.12. aus.
+export const INSIGHTS_WORKFLOW = "ig_insights.yml";
+export const INSIGHTS_SLOT = { weekday: "Mon", hhmm: "11:22" };
+
+export function insightsDue(scheduledTime) {
+  const { weekday, hhmm } = berlinTime(scheduledTime);
+  return weekday === INSIGHTS_SLOT.weekday && hhmm === INSIGHTS_SLOT.hhmm;
+}
+
 export function tokenRefreshDue(scheduledTime) {
   const { weekday, hhmm } = berlinTime(scheduledTime);
   return weekday === TOKEN_SLOT.weekday && hhmm === TOKEN_SLOT.hhmm;
@@ -197,6 +207,9 @@ export function jobsFor(cron, scheduledTime, times = null) {
     }
     if (tokenRefreshDue(scheduledTime)) {
       jobs.push({ label: "Token-Erneuerung", inputs: { dry_run: "false" }, workflow: TOKEN_WORKFLOW });
+    }
+    if (insightsDue(scheduledTime)) {
+      jobs.push({ label: "Instagram-Wochenbericht", inputs: { send: "true" }, workflow: INSIGHTS_WORKFLOW });
     }
     return jobs;
   }

@@ -3,9 +3,8 @@ name: Instagram-Wochenbericht (alle Accounts)
 # Jeden Montag: Statistik aller Instagram-Accounts per Telegram (Aufrufe, Trend, Follower,
 # bester Post, beste Uhrzeiten) und Auswertung des Posting-Zeit-Tests (content/post_times.json).
 # Daten werden in data/insights/ gesammelt. Postet nichts.
+# Gestartet montags 11:22 Uhr vom Cloudflare-Zeitgeber (der GitHub-Cron fiel am 07.12. aus).
 on:
-  schedule:
-    - cron: "41 8 * * 1"  # Montag ~09:41 deutscher Zeit (GitHub startet oft spaeter, egal)
   workflow_dispatch:
     inputs:
       send:
