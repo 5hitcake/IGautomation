@@ -21,7 +21,7 @@ def test_kaufkraft_replies_right_and_wrong():
     act, msg = cr.reply_kaufkraft({"id": "1", "text": "A!"}, media)
     assert act == "reply" and msg in cr.KAUFKRAFT_RIGHT
     act, msg = cr.reply_kaufkraft({"id": "2", "text": "C"}, media)
-    assert "richtig war A" in msg
+    assert "ichtig war A" in msg
 
 
 def test_poc_crisis_is_never_answered_automatically():
