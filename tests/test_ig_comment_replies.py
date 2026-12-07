@@ -35,3 +35,23 @@ def test_poc_crisis_is_never_answered_automatically():
 def test_spam_detection():
     assert cr.SPAM.search("Check my page https://x.y") and cr.SPAM.search("DM for promo")
     assert not cr.SPAM.search("Amen, Gott ist gut")
+
+
+PEOPLE_CAP = ("Look closely.\n\nHow old is he? Guess in the comments before the end 👀\n\n"
+              'Person No. 0099 · "Haja"\n\n...\n.\n.\n⬇️ Age ⬇️\n55\n\n#aiportrait')
+
+
+def test_people_answer_new_and_old_caption():
+    assert cr.people_answer(PEOPLE_CAP) == ("Haja", 55)
+    assert cr.people_answer('Hook\n\nPerson No. 0005 · "Ana", 30\n\n#x') == ("Ana", 30)
+
+
+def test_people_age_guess_replies():
+    media = {"caption": PEOPLE_CAP}
+    assert "55" in cr.reply_people({"id": "1", "text": "55"}, media)[1]
+    close = cr.reply_people({"id": "2", "text": "I'd say 53 👀"}, media)[1]
+    assert close in [m.format(name="Haja", age=55) for m in cr.PEOPLE_CLOSE]
+    off = cr.reply_people({"id": "3", "text": "30"}, media)[1]
+    assert off in [m.format(name="Haja", age=55) for m in cr.PEOPLE_OFF]
+    assert cr.reply_people({"id": "4", "text": "@friend this is you"}, media)[1] in cr.PEOPLE_TAG
+    assert cr.age_guess("Between 30 and 40") is None

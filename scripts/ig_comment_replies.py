@@ -5,12 +5,14 @@
                     Telegram-Nachricht mit Antwortvorschlag und Telefonseelsorge.
   @kaufkraft.check  Quiz-Tipps (A/B/C) werden aufgeloest ("Richtig!" / "Knapp daneben, richtig war B"),
                     sonst eine freundliche Antwort mit Gegenfrage.
+  @people.that...   Alters-Tipps werden aufgeloest ("So close! Haja is 55"), Markierungen von
+                    Doppelgaengern bekommen eine Antwort, sonst ein Dank (englisch).
 
 Beantwortet werden nur Kommentare der letzten MAX_AGE_DAYS Tage, die noch keine Antwort des
 eigenen Accounts haben (der Zustand steht also in Instagram selbst, keine eigene Datei noetig).
 Spam (Links, "DM", "promo" ...) wird uebersprungen. Pro Lauf hoechstens MAX_REPLIES je Account.
 
-Umgebung: POWEROFCHRIST_ACCESS_TOKEN, WOE_ACCOUNT_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+Umgebung: POWEROFCHRIST_ACCESS_TOKEN, WOE_ACCOUNT_TOKEN, PTNE_API_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
 Die Tokens brauchen die Berechtigung instagram_business_manage_comments.
 
   python ig_comment_replies.py --check   (nur lesen und zeigen, was geantwortet wuerde)
@@ -109,9 +111,56 @@ def reply_kaufkraft(comment, media):
     return "reply", pick(KAUFKRAFT_OTHER, comment["id"])
 
 
+PEOPLE_EXACT = ["Spot on! 🎯 {name} is {age}.", "Wow, exactly right! {name} is {age} 👏",
+                "Nailed it! 🎯 {age} it is."]
+PEOPLE_CLOSE = ["So close! 👀 {name} is {age}.", "Almost! {name} is {age} 😄", "Very close – {age}! 👌"]
+PEOPLE_OFF = ["Not quite 😉 {name} is {age}.", "Good guess, but {name} is {age} 👀",
+              "Haha, {name} is actually {age} 😄"]
+PEOPLE_TAG = ["Haha, do they really look alike? 😄", "Now we need a side-by-side 👀",
+              "No way 😮 Tell us, do they really look the same?"]
+PEOPLE_OTHER = ["Thanks for watching! 🙌 How old would you guess?",
+                "Glad you like it! Who does {name} remind you of? 👀",
+                "Thank you! A new face every day 🙌"]
+
+
+def people_answer(caption):
+    """(Name, Alter) aus der People-Caption ('Person No. 0099 · "Haja"' + '⬇️ Age ⬇️\n55'
+    oder altes Format 'Person No. 0099 · "Haja", 55')."""
+    c = caption or ""
+    name = re.search(r'Person No\. \d+ · "([^"]+)"', c)
+    age = re.search(r"⬇️ Age ⬇️\s*\n\s*(\d{1,3})", c) or re.search(r'Person No\. \d+ · "[^"]+", (\d{1,3})', c)
+    if not name or not age:
+        return None
+    return name.group(1), int(age.group(1))
+
+
+def age_guess(text):
+    """'30', 'I'd say 45 👀', '40s?' -> Zahl; laengere Texte oder mehrere Zahlen -> None."""
+    t = text.strip()
+    if len(t) > 40:
+        return None
+    nums = re.findall(r"(?<!\d)(\d{1,2})(?!\d)", t)
+    return int(nums[0]) if len(nums) == 1 and 10 <= int(nums[0]) <= 99 else None
+
+
+def reply_people(comment, media):
+    text = comment.get("text", "")
+    ans = people_answer(media.get("caption", ""))
+    guess = age_guess(text)
+    if ans and guess:
+        name, age = ans
+        pool = PEOPLE_EXACT if guess == age else PEOPLE_CLOSE if abs(guess - age) <= 3 else PEOPLE_OFF
+        return "reply", pick(pool, comment["id"]).format(name=name, age=age)
+    if "@" in text:
+        return "reply", pick(PEOPLE_TAG, comment["id"])
+    name = ans[0] if ans else "this person"
+    return "reply", pick(PEOPLE_OTHER, comment["id"]).format(name=name)
+
+
 ACCOUNTS = [
     ("poc", "@power_of.christ", "POWEROFCHRIST_ACCESS_TOKEN", reply_poc),
     ("kaufkraft", "@kaufkraft.check", "WOE_ACCOUNT_TOKEN", reply_kaufkraft),
+    ("people", "@people.that.dont.exist", "PTNE_API_TOKEN", reply_people),
 ]
 
 
