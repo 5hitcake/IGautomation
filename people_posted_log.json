@@ -1,18 +1,6 @@
 {
-  "count": 98,
+  "count": 99,
   "recent": [
-    {
-      "gender": "man",
-      "age_range": [
-        20,
-        29
-      ],
-      "heritage": [
-        "Eastern European",
-        "eastern_european"
-      ],
-      "setting": "at an outdoor market"
-    },
     {
       "gender": "woman",
       "age_range": [
@@ -720,6 +708,18 @@
         "latin_american"
       ],
       "setting": "on a rooftop"
+    },
+    {
+      "gender": "man",
+      "age_range": [
+        50,
+        59
+      ],
+      "heritage": [
+        "Malagasy",
+        "malagasy"
+      ],
+      "setting": "at an outdoor market"
     }
   ],
   "reserve_used": [
