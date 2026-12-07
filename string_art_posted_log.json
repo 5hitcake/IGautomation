@@ -89,12 +89,22 @@
    "id": "hulk",
    "date": "2026-12-06T15:52:57+00:00",
    "title": "Hulk"
+  },
+  {
+   "id": "sphere",
+   "date": "2026-12-07T09:52:50+00:00",
+   "title": "3D Sphere"
   }
  ],
  "skipped": [
   {
    "id": "trend_dwayne_johnson",
    "date": "2026-12-06T15:52:57+00:00"
+  },
+  {
+   "id": "trend_spider_man",
+   "date": "2026-12-07T09:52:50+00:00",
+   "reason": "quality"
   }
  ]
 }
