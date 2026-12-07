@@ -5,9 +5,6 @@ name: Instagram Kommentar-Antworten
 #   @kaufkraft.check  Quiz-Tipps aufloesen ("Richtig!" / "richtig war B")
 # Alle 2 Stunden (GitHub startet oft spaeter, das ist hier egal).
 on:
-  push:  # TEMP-TEST
-    branches: [ccr-caec29c9-ehfio9]
-    paths: [".github/workflows/ig_comment_replies.yml", "scripts/ig_comment_replies.py"]
   schedule:
     - cron: "23 */2 * * *"
   workflow_dispatch:
@@ -40,7 +37,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          if [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event.inputs.check }}" = "true" ]; then
+          if [ "${{ github.event.inputs.check }}" = "true" ]; then
             python scripts/ig_comment_replies.py --check
           else
             python scripts/ig_comment_replies.py
