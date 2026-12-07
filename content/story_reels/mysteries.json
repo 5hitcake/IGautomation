@@ -2481,6 +2481,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/D._B._Cooper",
       "generated": "2026-12-06"
+    },
+    {
+      "id": "piltdown_mensch",
+      "hook": {
+        "text": "Ein Fossiliensammler entdeckt ein *ungewöhnliches Scheitelbein*.",
+        "image": "fossil collector in a quarry, holding a large skull fragment, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Die Kiesgrube von Piltdown in Südostengland, 1908.",
+          "image": "quarry in southern england, workers digging, early 20th century"
+        },
+        {
+          "text": "Charles Dawson findet Schädelfragmente, die als *Missing Link* gelten.",
+          "image": "charles dawson holding a skull fragment, excited expression, vintage photo"
+        },
+        {
+          "text": "Die Funde werden als *Eoanthropus dawsoni* bezeichnet, ein Vorfahr des modernen Menschen.",
+          "image": "reconstructed skull of eoanthropus dawsoni, museum display, vintage"
+        },
+        {
+          "text": "Die wissenschaftliche Gemeinschaft ist überzeugt, doch einige haben *Zweifel*.",
+          "image": "scientists discussing, looking at fossils, skeptical expressions, vintage"
+        },
+        {
+          "text": "1953: Die Fälschung wird aufgedeckt, der Piltdown-Mensch ist ein *Betrug*.",
+          "image": "newspaper headline, piltdown man scandal, 1953, shocked expressions"
+        },
+        {
+          "text": "Die wahre Geschichte hinter dem *Piltdown-Mensch* bleibt ein Rätsel.",
+          "image": "mysterious landscape, piltdown man monument, sunset, misty"
+        }
+      ],
+      "question": "Fälschung oder Fund?",
+      "tags": [
+        "#piltdown_mensch",
+        "#fossilien",
+        "#wissenschaftsskandal"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Piltdown-Mensch",
+      "generated": "2026-12-07"
     }
   ]
 }
