@@ -5108,7 +5108,7 @@ const ES = {
   'BAAA!': '¡BEEE!', 'A Valkyrie watches over you': 'Una valquiria te protege',
   // menus and screens
   'The Lost Hammer of Thor': 'El martillo perdido de Thor',
-  'Loki has stolen Mjölnir. Chase the trickster through eleven realms and take it back!': 'Loki robó a Mjölnir. ¡Perseguí al embaucador por once reinos y recuperalo!',
+  'Loki has stolen Mjölnir. Chase the trickster through nine realms, a dark forest and a stormy sea, and take it back!': 'Loki robó a Mjölnir. ¡Perseguí al embaucador por nueve reinos, un bosque oscuro y un mar tormentoso, y recuperalo!',
   'Use the rune stones at the bottom: left and right to run, the arrow rune to jump.': 'Usá las piedras rúnicas de abajo: izquierda y derecha para correr, la runa flecha para saltar.',
   '← → / A D run  ·  SPACE / W jump  ·  SHIFT sprint  ·  P pause  ·  M sound': '← → / A D correr  ·  ESPACIO / W saltar  ·  SHIFT acelerar  ·  P pausa  ·  M sonido',
   'Stomp wolves, ravens and draugar · bounce on sheep · read the runes before the lightning strikes': 'Pisá lobos, cuervos y draugar · rebotá en las ovejas · leé las runas antes de que caiga el rayo',
@@ -5610,7 +5610,7 @@ function drawTitle(g) {
   txt(g, 'The Lost Hammer of Thor', cx, 214, 26, '#ffd88a', 'center', DISPLAY, 400, '#140a1e', 6);
   drawMjolnir(g, cx - Math.min(300, VW * .33), 160, 1.5, -.35, 1);
   drawValknutSeal(g, cx + Math.min(345, VW * .37), 150, 112);
-  txt(g, 'Loki has stolen Mjölnir. Chase the trickster through eleven realms and take it back!', cx, 258, 19, '#efe3c8');
+  txt(g, 'Loki has stolen Mjölnir. Chase the trickster through nine realms, a dark forest and a stormy sea, and take it back!', cx, 258, 19, '#efe3c8');
   const items = titleItems(), many = items.length >= 4, lots = items.length >= 6, packed = items.length >= 7, bw = 290, bh = packed ? 36 : lots ? 40 : many ? 44 : 50;
   items.forEach(([label, fn], i) => button(g, cx - bw / 2, (lots ? 274 : many ? 280 : 286) + i * (packed ? 41 : lots ? 46 : many ? 52 : 58), bw, bh, label, G.sel === i, fn));
   const touchUI = document.body.classList.contains('touch');
