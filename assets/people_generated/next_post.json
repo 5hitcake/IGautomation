@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261206_2343_0097.mp4",
-  "caption": "Not a real person. Not a real moment.\n\nPerson No. 0097 · \"Jake\", 28\n\nIs this your doppelgänger? Drop a comment 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #notreal #digitalhuman #portrait #lookalike #generativeai #fluxai",
+  "file": "reel_20261207_1114_0098.mp4",
+  "caption": "Look closely. This person isn't real.\n\nPerson No. 0098 · \"Paula\", 27\n\nIs this your doppelgänger? Drop a comment 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #peopleofinstagram #portraitphotography #fluxai #aiart #faces #lookalike",
   "model": "@cf/black-forest-labs/flux-2-klein-9b",
-  "prompt": "Close-up headshot photo of a 28-year-old young white American man with a man bun, a long braided beard and a faint, long-healed scar on the chin, wearing a chef's white jacket, a slight smirk, looking directly into the camera, in front of a brick wall, neon city lights at night, shot on Sony A7 III, 50mm f/1.8, looks exactly 28 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 97,
-  "name": "Jake",
-  "age": 28,
-  "image": "assets/people_generated/person_20261206_2343_0097.jpg",
+  "prompt": "Close-up headshot photo of a 27-year-old young Latin American woman with box braids and rosy cheeks, wearing a wool coat and scarf, a confident gaze into the camera, on a rooftop, blue hour twilight, shot on Kodak Portra 400 film, 35mm, looks exactly 27 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 98,
+  "name": "Paula",
+  "age": 27,
+  "image": "assets/people_generated/person_20261207_1114_0098.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }
