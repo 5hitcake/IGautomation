@@ -2,10 +2,11 @@
 the end of every realm (Sleipnir carries Odin into the feast instead).
 
 Input: assets/raw/goatcart.png, a Z-Image Turbo painting: a compact wooden chariot and two chubby, fluffy white goats
-with black eye masks and angry red eyes, and assets/raw/goatcart_team_*.png, FLUX.1 Kontext edits (via Pollinations)
-of the team alone with the legs in other phases. Everything is keyed off its white background (the soft grey floor
+and assets/raw/goatcart_team_*.png, the team on its own: Nano Banana 2 gave the goats pointed, uneven dark patches
+around their angry red eyes and a different pair of horns each (long twisted ones in front, thick curved ones behind),
+and FLUX.1 Kontext (both via Pollinations) moved their legs into the other phases. Everything is keyed off its white background (the soft grey floor
 shadow first). The cart is cut from the painting; each team pose is scaled so its goats match the painting's height
-and stood on the same ground line. Frames: 0 the cart, 1-3 the team galloping (stride, leap, legs gathered),
+(times GOAT_SCALE, a touch smaller) and stood on the same ground line. Frames: 0 the cart, 1-3 the team galloping (stride, leap, legs gathered),
 4 the team standing. sprites.json 'pts' (atlas px, relative to the cart frame's left edge and the
 shared top) hold where Thor stands in the cart and his floor, the rim of the near side wall (drawn again in front of
 him), the near wheel's centre and radius (spun while driving) and where the team's left edge sits.
@@ -27,6 +28,7 @@ CART = (66, 640)               # source x range of the cart with its shafts
 TEAM = (640, 1240)             # source x range of the two goats
 STAND, FLOOR, RIM = 492, 400, 286   # where Thor stands in the cart, the cart floor, the top of the near side wall
 WHEEL = (262, 428, 98)         # near wheel: centre x, y and radius
+GOAT_SCALE = .88               # the goats a touch smaller than in the painting
 
 a = np.asarray(Image.open(ASSETS / 'raw' / 'goatcart.png').convert('RGB')).astype(int)
 ch, lum = a.max(-1) - a.min(-1), a.mean(-1)
@@ -45,7 +47,7 @@ def team_pose(name):
     c_, l_ = im.max(-1) - im.min(-1), im.mean(-1)
     im[(np.arange(im.shape[0])[:, None] >= im.shape[0] * .78) & (c_ < 22) & (l_ > 120)] = 255
     kk = key_white(Image.fromarray(im.astype(np.uint8)), True); b = kk.getbbox(); kk = kk.crop(b)
-    s = team_h / kk.height * (1.0 if name != 'leap' else .93)
+    s = team_h / kk.height * GOAT_SCALE * (1.0 if name != 'leap' else .93)
     kk = kk.resize((round(kk.width * s), round(kk.height * s)), Image.LANCZOS)
     out = Image.new('RGBA', (max(team0.width, kk.width + 10), bot - top), (0, 0, 0, 0))
     lift = round(team_h * .1) if name == 'leap' else 0
@@ -53,7 +55,7 @@ def team_pose(name):
     return out
 
 
-pieces = [cart, team0] + [team_pose(n) for n in ('leap', 'gather', 'stand')]
+pieces = [cart] + [team_pose(n) for n in ('run', 'leap', 'gather', 'stand')]
 pieces = [p.resize((round(p.width * SCALE), H), Image.LANCZOS) for p in pieces]
 atlas = Image.new('RGBA', (sum(p.width for p in pieces) + 4 * len(pieces), H), (0, 0, 0, 0))
 frames, x = [], 0

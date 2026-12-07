@@ -19,9 +19,9 @@ green eyes from `tools/eye_colour.py`. The soundtrack is seven recorded tracks (
 seamless loops by `tools/build_music.py`: a Valhalla triumph (title screen, Asgard 11-3 and the hidden Valhalla realm: two epic orchestral pieces made with MiniMax Music on Hugging Face,
 joined on the beat into `assets/raw/music/triumph.mp3`), a hero theme (Asgard), an anthem for Midgard, adventure (Alfheim), Vanaheim's own playful theme, cold and death (Jötunheim, Járnviðr, Niflheim, Helheim), fire and storm (Muspelheim, Ægir's Sea,
 Svartalfheim), each realm playing its track a touch faster or slower, and a fast track for the Rainbow Rush.
-Thor's goat chariot, drawn by Tanngrisnir and Tanngnjóstr (two chubby, fluffy white goats with black eye masks and angry red
-eyes, a Z-Image Turbo painting cut by `tools/build_goatcart.py` from `assets/raw/goatcart.png`, with gallop and standing poses of
-the team from FLUX.1 Kontext edits via Pollinations, `assets/raw/goatcart_team_*.png`), fetches him at the end of every
+Thor's goat chariot, drawn by Tanngrisnir and Tanngnjóstr (two chubby, fluffy white goats with pointed dark patches around their
+angry red eyes and a different pair of horns each, a Z-Image Turbo painting cut by `tools/build_goatcart.py` from `assets/raw/goatcart.png`, with the team's faces, horns and
+gallop and standing poses from Nano Banana 2 and FLUX.1 Kontext edits via Pollinations, `assets/raw/goatcart_team_*.png`), fetches him at the end of every
 realm: it rumbles down out of the clouds, he hops in and the goats pull him off into the sky. In Járnviðr he rides it through
 the whole stage (the stages are unchanged) and leaves it parked at the goal. Sleipnir now carries Odin: at the end of the hidden
 Valhalla realm the Allfather swoops down on him (two painted riding frames, `assets/raw/odin_sleipnir.png`, FLUX.2 Flex via
