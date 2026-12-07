@@ -66,10 +66,34 @@ else:
     for i in range(3):
         m = own == i; img[m] = layers[i][1][m]; alpha[m] = 1
     im = Image.fromarray(np.dstack([img * 255, alpha * 255]).astype(np.uint8))
-im = im.crop(im.getbbox())
-im = im.resize((OUT, round(OUT * im.height / im.width)), Image.LANCZOS)
+# square canvas centred on the smallest circle around the knot, so it sits truly centred in the rune ring
+al = np.asarray(im.getchannel('A')) > 100
+ys, xs = np.where(al)
+pts = np.stack([xs, ys], 1).astype(float)
+pts = pts[(xs == xs.min()) | (xs == xs.max()) | (ys == ys.min()) | (ys == ys.max()) | np.isin(np.arange(len(xs)), np.argsort(-(xs + ys))[:200]) | np.isin(np.arange(len(xs)), np.argsort(-(ys - xs))[:200])]
+def circle(P):
+    # minimal enclosing circle by brute force over pairs and triples of a few extreme points
+    from itertools import combinations
+    best = None
+    def ok(c, r): return np.all(np.hypot(P[:, 0] - c[0], P[:, 1] - c[1]) <= r + .5)
+    ext = P[np.unique(np.concatenate([np.argsort(P[:, 0])[:3], np.argsort(-P[:, 0])[:3], np.argsort(P[:, 1])[:3], np.argsort(-P[:, 1])[:3]]))]
+    for a_, b_ in combinations(ext, 2):
+        c = (a_ + b_) / 2; r = np.hypot(*(a_ - b_)) / 2
+        if (best is None or r < best[1]) and ok(c, r): best = (c, r)
+    for a_, b_, c_ in combinations(ext, 3):
+        d = 2 * (a_[0] * (b_[1] - c_[1]) + b_[0] * (c_[1] - a_[1]) + c_[0] * (a_[1] - b_[1]))
+        if abs(d) < 1e-9: continue
+        ux = ((a_ @ a_) * (b_[1] - c_[1]) + (b_ @ b_) * (c_[1] - a_[1]) + (c_ @ c_) * (a_[1] - b_[1])) / d
+        uy = ((a_ @ a_) * (c_[0] - b_[0]) + (b_ @ b_) * (a_[0] - c_[0]) + (c_ @ c_) * (b_[0] - a_[0])) / d
+        r = np.hypot(a_[0] - ux, a_[1] - uy)
+        if (best is None or r < best[1]) and ok((ux, uy), r): best = ((ux, uy), r)
+    return best
+(ccx, ccy), cr = circle(pts)
+side = int(np.ceil(cr * 2)) + 4
+sq = Image.new('RGBA', (side, side), (0, 0, 0, 0)); sq.alpha_composite(im, (round(side / 2 - ccx), round(side / 2 - ccy)))
+im = sq.resize((OUT, OUT), Image.LANCZOS)
 im.save(ASSETS / 'valknut.webp', 'WEBP', quality=92, method=6)
-print('valknut:', im.size)
+print('valknut:', im.size, 'enclosing circle centre', round(ccx), round(ccy), 'r', round(cr))
 
 
 
@@ -82,6 +106,7 @@ S2 = 2048
 seal = Image.new('RGBA', (S2, S2), (0, 0, 0, 0))
 cx = cy = S2 / 2
 ro, rr, ri = S2 * .49, S2 * .35, S2 * .335      # outer rim, rune band inner edge, inner rim
+VK_FILL = .86                                    # the valknut's enclosing circle, as a share of the inner rim
 yy, xx = np.mgrid[:S2, :S2]; dist = np.hypot(xx - cx, yy - cy)
 ringband = ((dist <= ro) & (dist >= ri)).astype(float)
 ang = np.arctan2(yy - cy, xx - cx)
@@ -113,8 +138,8 @@ for n, key in enumerate(FUTHARK):
 seal.resize((512, 512), Image.LANCZOS).save(ASSETS / 'valknut_ring.webp', 'WEBP', quality=92, method=6)
 # the valknut in the middle
 vk = Image.open(ASSETS / 'valknut.webp').convert('RGBA')
-w = round(ri * 1.72); h = round(w * vk.height / vk.width)
-seal.alpha_composite(vk.resize((w, h), Image.LANCZOS), (round(cx - w / 2), round(cy - h * .56)))
+w = round(ri * 2 * VK_FILL)   # the knot's enclosing circle fills VK_FILL of the ring's inner circle, same centre
+seal.alpha_composite(vk.resize((w, w), Image.LANCZOS), (round(cx - w / 2), round(cy - w / 2)))
 seal = seal.resize((512, 512), Image.LANCZOS)
 seal.save(ASSETS / 'valknut_seal.webp', 'WEBP', quality=92, method=6)
 print('valknut seal: 512x512')
