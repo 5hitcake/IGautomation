@@ -5659,8 +5659,9 @@ function drawMap(g) {
       g.lineWidth = sel ? 3 : 2; g.strokeStyle = unlocked ? '#e0b54c' : 'rgba(120,110,100,.5)'; g.stroke();
       if (unlocked) txt(g, `${wi + 1}-${st + 1}`, cx, ry + 1, 15, '#f6ecd4', 'center', BODY, 800, null);
       else drawRune(g, 'i', cx - 3, ry - 8, 16, 'rgba(150,140,130,.6)', 2);
-      // a realm is ticked off with Mjölnir beside its last stage once it is beaten (the last realm once the quest is won)
-      const done = wi < LEVELS.length - 1 ? G.progress >= (wi + 1) * STAGES : G.wins > 0;
+      // a realm is ticked off with Mjölnir beside its last stage once it is beaten (the last realm once Mjölnir is won back,
+      // even if the victory scene was skipped)
+      const done = wi < LEVELS.length - 1 ? G.progress >= (wi + 1) * STAGES : G.wins > 0 || G.trophies.has('worthy');   // Asgard: once Thor has lifted Mjölnir
       if (boss && done) drawMjolnir(g, cx + 30, ry - 2, .36, .35, .6);
       if (unlocked) uiButtons.push({ x: cx - 26, y: ry - 26, w: 52, h: 52, fn: () => startGame(wi, st) });
     }
