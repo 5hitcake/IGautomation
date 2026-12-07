@@ -154,7 +154,7 @@ Once a journey has begun, the title menu offers **Continue** (the saved journey,
 **New game**, which after a confirmation wipes everything as on the very first start: progress, the saved journey,
 trophies, stats and victories (and with them Valhalla). Sound and language settings stay.
 
-The valknut on the title screen and the panel corners is a gold emblem drawn by `tools/make_valknut.py`: three triangles
-interlaced like Borromean rings, each band passing over the next and under the one before it.
+The valknut on the title screen and the panel corners is a gold emblem made by `tools/make_valknut.py` from a
+black-on-white valknut drawn for the game (`assets/raw/valknut.png`), coloured in the game's polished gold.
 On the title screen it sits inside a gold ring of the 24 runes of the elder futhark that turns slowly around it
 (`assets/valknut_ring.webp`, the rune shapes from `tools/runes.json`, exported from the game's own RUNES table).
