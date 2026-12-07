@@ -20,10 +20,12 @@ seamless loops by `tools/build_music.py`: a Valhalla triumph (title screen, Asga
 joined on the beat into `assets/raw/music/triumph.mp3`), a hero theme (Asgard), an anthem for Midgard, adventure (Alfheim), Vanaheim's own playful theme, cold and death (Jötunheim, Járnviðr, Niflheim, Helheim), fire and storm (Muspelheim, Ægir's Sea,
 Svartalfheim), each realm playing its track a touch faster or slower, and a fast track for the Rainbow Rush.
 Thor's goat chariot, drawn by Tanngrisnir and Tanngnjóstr (two chubby, fluffy white goats with black eye masks and angry red
-eyes, a Z-Image Turbo painting cut by `tools/build_goatcart.py` from `assets/raw/goatcart.png`), fetches him at the end of every
+eyes, a Z-Image Turbo painting cut by `tools/build_goatcart.py` from `assets/raw/goatcart.png`, with gallop and standing poses of
+the team from FLUX.1 Kontext edits via Pollinations, `assets/raw/goatcart_team_*.png`), fetches him at the end of every
 realm: it rumbles down out of the clouds, he hops in and the goats pull him off into the sky. In Járnviðr he rides it through
 the whole stage (the stages are unchanged) and leaves it parked at the goal. Sleipnir now carries Odin: at the end of the hidden
-Valhalla realm the Allfather swoops down on him, hops out of the saddle and the feast begins.
+Valhalla realm the Allfather swoops down on him (two painted riding frames, `assets/raw/odin_sleipnir.png`, FLUX.2 Flex via
+Pollinations), hops out of the saddle and the feast begins.
 Rows of coins that used to hover at Thor's head height are spread out when a level is built: some at running height, some high
 up for a jump, some in an arc.
 The animals have real voices, cut by `tools/cut_sfx.py` from field recordings on Wikimedia Commons (originals in `assets/raw/sfx/`):
