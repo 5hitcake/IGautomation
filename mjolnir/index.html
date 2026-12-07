@@ -994,7 +994,7 @@ function drawGnome(g, e) {
   if (e.dash && !e.dead && Math.random() < .4) parts.push({ x: x - e.dir * 12, y: y - 4, vx: -e.dir * 40, vy: -20, life: .35, max: .35, color: 'rgba(160,150,170,.6)', size: 4, g: 0 });
   g.restore();
 }
-const GIANT_H = 190;   // a frost giant stands a little more than twice Thor's height
+const GIANT_H = 310;   // a frost giant towers over Thor, more than three and a half times his height
 function drawIceBoulder(g, x, y, rot, size) {
   if (!imgReady('giant')) { g.beginPath(); g.arc(x, y, size * .45, 0, 7); ink(g, '#cfe6f6', 1.6); return; }
   const f = SPRITE_META.giant.frames[3], k = size / f[2];
@@ -1010,7 +1010,7 @@ function drawGiant(g, e) {
   drawSprite(g, 'giant', fi, x, y, m.h * k, e.face > 0);
   g.restore();
   // frosty breath in the cold air
-  if (Math.random() < .08) parts.push({ x: x + e.face * 22, y: y - GIANT_H * .78, vx: e.face * 20, vy: -10, life: .9, max: .9, color: 'rgba(230,245,255,.45)', size: 4, g: -8 });
+  if (Math.random() < .1) parts.push({ x: x + e.face * GIANT_H * .1, y: y - GIANT_H * .76, vx: e.face * 26, vy: -12, life: 1, max: 1, color: 'rgba(230,245,255,.45)', size: 6, g: -8 });
 }
 function drawPickaxe(g, x, y, rot) {
   if (imgReady('axedwarf')) {
@@ -2557,14 +2557,14 @@ function limitGiants(L) {
   if (gs.length > 3) { const keep = new Set([gs[0], gs[Math.floor(gs.length / 2)], gs[gs.length - 1]]); L.ents = L.ents.filter(e => e.type !== 'giant' || keep.has(e)); gs = [...keep]; }
   if (gs.length) return;
   const w = L.w, ground = tx => { for (let ty = 1; ty < ROWS; ty++) if (SOLID[L.grid[ty * w + tx]]) return ty; return -1; };
-  const busy = x => L.ents.some(e => e.type !== 'coin' && Math.abs(e.x - x) < TS * 4) || (L.goal && Math.abs(L.goal.x - x) < TS * 8) || L.checks.some(c => Math.abs(c.x - x) < TS * 3);
+  const busy = x => L.ents.some(e => e.type !== 'coin' && Math.abs(e.x - x) < TS * 6) || (L.goal && Math.abs(L.goal.x - x) < TS * 8) || L.checks.some(c => Math.abs(c.x - x) < TS * 3);
   for (let k = 0; k < w; k++) {
     const tx = Math.floor(w / 2) + (k % 2 ? 1 : -1) * Math.ceil(k / 2);
     if (tx < 20 || tx > w - 20) continue;
     const gy = ground(tx); if (gy !== ROWS - 2) continue;
-    let ok = true; for (let d = -3; d <= 3; d++) if (ground(tx + d) !== gy) ok = false;
+    let ok = true; for (let d = -4; d <= 4; d++) if (ground(tx + d) !== gy) ok = false;
     if (!ok || busy(tx * TS)) continue;
-    L.ents.push({ type: 'giant', x: tx * TS - 6, y: (ROWS - 2) * TS - GIANT_H, w: 60, h: GIANT_H, mode: 'idle', mt: 0, cd: 1.5, face: -1 });
+    L.ents.push({ type: 'giant', x: tx * TS - 30, y: (ROWS - 2) * TS - GIANT_H, w: 100, h: GIANT_H, mode: 'idle', mt: 0, cd: 1.5, face: -1 });
     return;
   }
 }
@@ -2624,7 +2624,7 @@ function buildLevel(idx, stage = 0) {
     },
     stag(x) { L.ents.push({ type: 'stag', x: x * TS, y: standY(3) - 56, w: 54, h: 56, vx: 0, vy: 0, dir: -1, ph: x, cd: 1 + (x % 3) * .4, crouch: 0, air: false }); },
     // a frost giant of Jötunheim: stands his ground and hurls ice boulders (he can't be beaten, only dodged)
-    giant(x) { L.ents.push({ type: 'giant', x: x * TS - 6, y: standY(3) - GIANT_H, w: 60, h: GIANT_H, mode: 'idle', mt: 0, cd: 1.2 + (x % 5) * .3, face: -1 }); },
+    giant(x) { L.ents.push({ type: 'giant', x: x * TS - 30, y: standY(3) - GIANT_H, w: 100, h: GIANT_H, mode: 'idle', mt: 0, cd: 1.2 + (x % 5) * .3, face: -1 }); },
     eagle(x, y) { const cy = (ROWS - y) * TS + 8; L.ents.push({ type: 'eagle', x: x * TS + 6, y: cy, x0: x * TS + 6, y0: cy, w: 36, h: 30, ph: x * 1.3, vx: 0, vy: 0, mode: 'hover', cd: 1, face: -1 }); },
     cats(x) {
       // three of Freyja's cats grooming side by side: calico, ginger and tuxedo
@@ -3930,12 +3930,12 @@ function updateEnts(dt) {
           if (e.cd <= 0 && Math.abs(dx) < 620 && Math.abs(dx) > 50 && G.state === 'play') { e.mode = 'lift'; e.mt = .75; SFX.snort(); }
         } else if (e.mode === 'lift') {
           if (e.mt <= 0) {
-            e.mode = 'throw'; e.mt = .55; SFX.whoosh();
+            e.mode = 'throw'; e.mt = .55; SFX.whoosh(); G.shake = Math.max(G.shake, 3);
             const m = SPRITE_META.giant, k = GIANT_H / m.frames[0][3], bp = m.pts.boulder;
             const hx = cx + e.face * -(bp[0] - m.frames[1][4]) * k, hy = e.y + e.h + bp[1] * k;
             // aimed where Thor will be, a little ahead of him
             const tx = px + P.vx * .5, t = clamp(Math.abs(tx - hx) / 380, .7, 1.4);
-            L.ents.push({ type: 'iceboulder', x: hx - 17, y: hy - 17, w: 34, h: 34, vx: (tx - hx) / t, vy: ((P.y + P.h - 20) - hy - .5 * GRAV * .45 * t * t) / t, rot: 0, spin: (Math.random() < .5 ? -1 : 1) * (3 + Math.random() * 3) });
+            L.ents.push({ type: 'iceboulder', x: hx - 22, y: hy - 22, w: 44, h: 44, vx: (tx - hx) / t, vy: ((P.y + P.h - 20) - hy - .5 * GRAV * .45 * t * t) / t, rot: 0, spin: (Math.random() < .5 ? -1 : 1) * (3 + Math.random() * 3) });
           }
         } else if (e.mode === 'throw' && e.mt <= 0) { e.mode = 'idle'; e.cd = 1.8 + Math.random() * 1.6; }
         break;
@@ -3944,7 +3944,7 @@ function updateEnts(dt) {
         e.vy += GRAV * .45 * dt; e.x += e.vx * dt; e.y += e.vy * dt; e.rot += e.spin * dt;
         if (solidAt(Math.floor((e.x + e.w / 2) / TS), Math.floor((e.y + e.h - 4) / TS)) || e.y > VH + 60) {
           e.gone = true; SFX.bump(); G.shake = Math.max(G.shake, 4);
-          burst(e.x + e.w / 2, e.y + e.h - 6, 16, '#d8eeff', 200, .5, 3.5, 500); burst(e.x + e.w / 2, e.y + e.h - 6, 8, '#8fc4ee', 140, .45, 2.5, 400);
+          burst(e.x + e.w / 2, e.y + e.h - 6, 22, '#d8eeff', 240, .55, 4, 500); burst(e.x + e.w / 2, e.y + e.h - 6, 12, '#8fc4ee', 170, .5, 3, 400);
         }
         break;
       }
@@ -5326,7 +5326,7 @@ function drawEntity(g, e) {
     case 'stag': drawStag(g, e); break;
     case 'pickaxe': drawPickaxe(g, e.x + e.w / 2, e.y + e.h / 2, e.rot); break;
     case 'giant': drawGiant(g, e); break;
-    case 'iceboulder': drawIceBoulder(g, e.x + e.w / 2, e.y + e.h / 2, e.rot, 46); break;
+    case 'iceboulder': drawIceBoulder(g, e.x + e.w / 2, e.y + e.h / 2, e.rot, 64); break;
     case 'rock': drawRock(g, e); break;
     case 'stalactite': drawStalactite(g, e); break;
     case 'fireball': {
