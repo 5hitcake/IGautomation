@@ -4251,9 +4251,9 @@ function drawOdinArrival(g) {
   }
   g.restore();
   if (t >= ODIN_RIDE.land) {
-    // the hop down from the saddle to his place at the table
+    // the hop down: he swings off over the horse's shoulder (in front of it, facing Thor) to his place at the table
     const q = Math.min(1, (t - ODIN_RIDE.land) / (ODIN_RIDE.hop - ODIN_RIDE.land));
-    drawSprite(g, 'odin', 2, lerp(hx + sit[0], o.x, q), lerp(o.y + sit[1], o.y, q) - Math.sin(q * Math.PI) * 50, lerp(ODIN_RIDER_H, 124, q), false);
+    drawSprite(g, 'odin', 2, lerp(hx - 55, o.x, q), lerp(o.y - 45, o.y, q) - Math.sin(q * Math.PI) * 45, lerp(112, 124, q), false);
   }
   return false;
 }
