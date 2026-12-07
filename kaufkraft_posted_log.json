@@ -21,7 +21,8 @@
     "gouda",
     "cola",
     "zeitung",
-    "doener"
+    "doener",
+    "honig"
   ],
   "inflation_index": 4,
   "history": [
@@ -154,6 +155,11 @@
       "date": "2026-12-06",
       "kind": "inflation",
       "what": "europe"
+    },
+    {
+      "date": "2026-12-07",
+      "kind": "product",
+      "what": "honig"
     }
   ]
 }
