@@ -381,12 +381,13 @@ function hammerBolt(g, t, seed) {
     g.stroke();
   }
   if (live) {
-    // the strike: a jagged bolt through the head (from one side to the other, or down along the handle), with a
-    // branch, drawn in three passes (wide blue halo, blue body, white-hot core) and a flash on the head
-    const fl = .65 + Math.random() * .35, side = rnd(2) < .5 ? -1 : 1, down = rnd(3) < .3;
-    const pts = [], x0 = down ? (rnd(4) - .5) * 10 : -side * 34, y0 = down ? -30 : -12 + (rnd(4) - .5) * 14, x1 = down ? (rnd(5) - .5) * 8 : side * 34, y1 = down ? 36 : -12 + (rnd(5) - .5) * 14;
-    for (let i = 0; i <= 7; i++) { const q = i / 7; pts.push([x0 + (x1 - x0) * q + (i && i < 7 ? (Math.random() - .5) * 11 : 0), y0 + (y1 - y0) * q + (i && i < 7 ? (Math.random() - .5) * 11 : 0)]); }
-    const br = [pts[3]]; for (let i = 0; i < 3; i++) br.push([br[i][0] + (Math.random() - .3) * 10 * side, br[i][1] + 5 + Math.random() * 6]);
+    // the strike: a jagged bolt straight down from the sky through the head and out below it (always vertical on
+    // screen, however the hammer is tilted), with a side branch, drawn in three passes (wide blue halo, blue body,
+    // white-hot core) and a flash on the head
+    const fl = .65 + Math.random() * .35, side = rnd(2) < .5 ? -1 : 1, x0 = (rnd(4) - .5) * 10, x1 = (rnd(5) - .5) * 10, y0 = -78, y1 = 30;
+    const pts = [];
+    for (let i = 0; i <= 9; i++) { const q = i / 9; pts.push([x0 + (x1 - x0) * q + (i && i < 9 ? (Math.random() - .5) * 12 : 0), y0 + (y1 - y0) * q + (i && i < 9 ? (Math.random() - .5) * 5 : 0)]); }
+    const br = [pts[6]]; for (let i = 0; i < 3; i++) br.push([br[i][0] + side * (4 + Math.random() * 7), br[i][1] + 4 + Math.random() * 5]);
     glow(g, 0, -12, 50, '90,160,255', .4 * fl);
     for (const [w, c] of [[4.5, `rgba(60,130,255,${.4 * fl})`], [2, `rgba(110,180,255,${.95 * fl})`], [.8, `rgba(230,245,255,${fl})`]]) {
       g.strokeStyle = c; g.lineWidth = w;
@@ -400,8 +401,13 @@ function drawMjolnir(g, x, y, s, ang, gl) {
     g.save(); g.translate(x, y); g.rotate(ang || 0); g.scale(s, s);
     if (gl) glow(g, 0, -10, 52, '130,190,255', .45 * gl);
     drawFrame(g, 'items', 0, 0, 34, 58, false);
-    if (gl >= 1) hammerBolt(g, G.t, x * .013);
-    g.restore(); return;
+    g.restore();
+    if (gl >= 1) {
+      // the bolt is drawn upright around the head's centre, so it always strikes straight down
+      const a = ang || 0, hx = x + 12 * s * Math.sin(a), hy = y - 12 * s * Math.cos(a);
+      g.save(); g.translate(hx, hy + 12 * s); g.scale(s, s); hammerBolt(g, G.t, x * .013); g.restore();
+    }
+    return;
   }
   g.save(); g.translate(x, y); g.rotate(ang || 0); g.scale(s, s);
   if (gl) {
