@@ -53,3 +53,50 @@ im = im.crop(im.getbbox())
 im = im.resize((OUT, round(OUT * im.height / im.width)), Image.LANCZOS)
 im.save(ASSETS / 'valknut.webp', 'WEBP', quality=92, method=6)
 print('valknut:', im.size)
+
+
+# ---- the seal: the valknut inside a ring of the 24 runes of the elder futhark (the title emblem) ----
+# writes assets/valknut_ring.webp (the rune ring alone) and assets/valknut_seal.webp (ring and valknut together)
+import json
+RUNES = json.loads((pathlib.Path(__file__).resolve().parent / 'runes.json').read_text())
+FUTHARK = ['f', 'u', 'th', 'a', 'r', 'k', 'g', 'w', 'h', 'n', 'i', 'j', 'ei', 'p', 'z', 's', 't', 'b', 'e', 'm', 'l', 'ng', 'd', 'o']
+S2 = 2048
+seal = Image.new('RGBA', (S2, S2), (0, 0, 0, 0))
+cx = cy = S2 / 2
+ro, rr, ri = S2 * .49, S2 * .35, S2 * .335      # outer rim, rune band inner edge, inner rim
+yy, xx = np.mgrid[:S2, :S2]; dist = np.hypot(xx - cx, yy - cy)
+ringband = ((dist <= ro) & (dist >= ri)).astype(float)
+ang = np.arctan2(yy - cy, xx - cx)
+# polished gold ring: brighter towards the top left, with a soft bevel at both edges
+tband = np.clip((dist - ri) / (ro - ri), 0, 1)
+light = .55 + .45 * np.clip(-np.sin(ang + .6), -1, 1) * .5
+gold = np.stack([.96 * light + .1, .77 * light + .05, .38 * light], -1) * (1 - .25 * np.abs(tband - .5) * 2)[..., None]
+edge = (np.abs(dist - ro) < S2 * .008) | (np.abs(dist - ri) < S2 * .008) | (np.abs(dist - rr) < S2 * .005) | (np.abs(dist - (ro - S2 * .022)) < S2 * .003)
+rgb = np.clip(gold, 0, 1); rgb[edge] = [.10, .06, .04]
+arr = np.dstack([rgb * 255, ringband * 255]).astype(np.uint8)
+seal = Image.fromarray(arr)
+# the runes, carved into the band as dark grooves, upright and reading clockwise from the top
+dr = ImageDraw.Draw(seal)
+rmid, rh = (ro - S2 * .022 + rr) / 2, (ro - S2 * .022 - rr) * .74
+lw = round(S2 * .016)
+for n, key in enumerate(FUTHARK):
+    a = -math.pi / 2 + n * 2 * math.pi / len(FUTHARK)
+    ux, uy = math.cos(a), math.sin(a)          # outward
+    tx, ty = -uy, ux                            # clockwise tangent
+    for x0, y0, x1, y1 in RUNES[key]:
+        pts = []
+        for px, py in ((x0, y0), (x1, y1)):
+            # rune space: x across (0..~.6), y down (0 top .. 1 bottom); the rune's top points outwards
+            u = (px - .3) * rh; v = (.5 - py) * rh
+            pts.append((cx + ux * (rmid + v) + tx * u, cy + uy * (rmid + v) + ty * u))
+        dr.line(pts, fill=(24, 14, 8, 255), width=lw)
+        for p in pts: dr.ellipse([p[0] - lw / 2, p[1] - lw / 2, p[0] + lw / 2, p[1] + lw / 2], fill=(24, 14, 8, 255))
+# the ring alone (the title spins it slowly around the still valknut), then the whole seal
+seal.resize((512, 512), Image.LANCZOS).save(ASSETS / 'valknut_ring.webp', 'WEBP', quality=92, method=6)
+# the valknut in the middle
+vk = Image.open(ASSETS / 'valknut.webp').convert('RGBA')
+w = round(ri * 1.72); h = round(w * vk.height / vk.width)
+seal.alpha_composite(vk.resize((w, h), Image.LANCZOS), (round(cx - w / 2), round(cy - h * .56)))
+seal = seal.resize((512, 512), Image.LANCZOS)
+seal.save(ASSETS / 'valknut_seal.webp', 'WEBP', quality=92, method=6)
+print('valknut seal: 512x512')
