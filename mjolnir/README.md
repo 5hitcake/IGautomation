@@ -1,7 +1,7 @@
 # Mjölnir Lost
 
 A Mario-style Viking platformer. Loki has stolen Thor's hammer, and you chase him through eleven Norse realms:
-Midgard, Vanaheim, Jötunheim, Járnviðr (the Iron Wood), Niflheim, Muspelheim, Ægir's Sea, Svartalfheim, Alfheim, Helheim and Asgard, roughly from easiest to hardest, with 3 stages each (1-1 to 11-3). Stages 1-2 of a
+Midgard, Járnviðr (the Iron Wood), Jötunheim, Muspelheim, Svartalfheim, Ægir's Sea, Niflheim, Helheim, Vanaheim, Alfheim and Asgard, in the order of the story and roughly from easiest to hardest (each realm keeps its own layouts; a journey saved under the old order keeps its realm), with 3 stages each (1-1 to 11-3). Stages 1-2 of a
 realm end at a rune gate; in stage 3 Thor almost grabs Mjölnir, but Loki snatches it and flees to the next realm. In
 Asgard 11-3, Thor finally takes it back.
 

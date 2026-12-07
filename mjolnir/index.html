@@ -1944,10 +1944,10 @@ function makeTiles(th) {
    ============================================================ */
 const LEVELS = [
   {
-    name: 'Midgard', sub: 'The Fjord of Beginnings', theme: 'midgard', w: 205, tier: 0,
+    name: 'Midgard', sub: 'The Fjord of Beginnings', theme: 'midgard', w: 205, tier: 0, look: 0, seed: 0,
     intro: 'Loki has stolen Mjölnir! Chase the trickster across the fjords of Midgard.',
-    loki: 'Looking for this, brother? Catch me in Vanaheim!',
-    next: 'Loki fled into Vanaheim, the green realm of the Vanir gods.',
+    loki: 'Looking for this, brother? Catch me in the Iron Wood!',
+    next: 'Loki escaped into Járnviðr, the dark Iron Wood.',
     build(b) {
       b.start(3); b.floor(0, 36);
       b.sign(6, 'Hail, Thor! I am the Völva, seeress of Midgard. Run with ← → (A / D), jump with SPACE, W or ↑, hold SHIFT to sprint.');
@@ -1982,43 +1982,49 @@ const LEVELS = [
     },
   },
   {
-    name: 'Vanaheim', sub: 'The Golden Hills of the Vanir', theme: 'vanaheim', w: 210, tier: 1, seed: 9,
-    intro: 'Golden fields, standing stones and the great oak of the Vanir. Beautiful, but Loki’s friends are waiting.',
-    loki: 'The Vanir won’t help you either, brother! On to Jötunheim!',
+    name: 'Járnviðr', sub: 'The Iron Wood', theme: 'ironwood', w: 225, tier: 1, look: 3, seed: 2,
+    intro: 'The Iron Wood, where Fenrir’s kin hunt and Odin’s ravens keep watch.',
+    loki: 'Wolves, ravens, lightning… and still you come? On to Jötunheim!',
     next: 'Loki fled into Jötunheim, land of the frost giants.',
     build(b) {
-      b.start(3); b.floor(0, 34);
-      b.sign(6, 'Vanaheim, home of Freyr and Freyja! Even here Loki has friends. Keep your eyes open.');
-      b.sheep(12, 2); b.coins(14, 4, 4);
-      b.q(18, 6); b.brick(19, 6); b.q(20, 6, 'mead'); b.brick(21, 6); b.q(22, 6);
-      b.wolf(27); b.hill(30, 32, 4);
-      b.arc(35, 6, 3);
-      b.floor(38, 72);
-      b.check(40);
-      b.raven(46, 8); b.wolf(52); b.hill(56, 58, 4); b.hill(59, 61, 6); b.coins(59, 8, 3); b.wolf(66);
-      b.plank(75, 4, 2); b.plank(79, 5, 2); b.coins(75, 5, 2); b.coins(79, 6, 2);
-      b.floor(83, 120);
-      b.check(85);
-      b.storm(89, 6, 'sweepR', { interval: .5, pause: 1.6, warn: 1.05 }); b.coins(90, 4, 10);
-      b.sign(98, 'Freyja’s cats! They pull her chariot, and right now they are busy grooming. Come too close and they leap about in fright and scratch. Stomp them to knock them out.');
-      b.cats(101);
-      b.sheep(108, 1.5); b.brick(110, 8, 4); b.coins(110, 9, 4);
-      b.wolf(116);
-      b.floor(124, 160);
-      b.check(126);
-      b.raven(132, 7); b.spikes(138, 140); b.arc(137, 6, 5); b.wolf(146); b.raven(152, 8);
-      b.floor(164, 210);
+      b.start(3); b.floor(0, 28);
+      b.sign(6, 'Ravens dive when you walk below them. Watch for their red eye, then dodge or stomp!');
+      b.q(12, 6); b.q(13, 6, 'mead'); b.q(14, 6);
+      b.raven(17, 7);
+      b.wolf(22, true);
+      b.floor(32, 70);
+      b.hill(34, 36, 4);
+      b.raven(41, 8);
+      b.wolf(44, true); b.wolf(48);
+      b.plank(52, 6, 4); b.coins(52, 7, 4);
+      b.check(56);
+      b.storm(58, 5, 'rain', { interval: .95, warn: 1 });
+      b.arc(71, 7, 4);
+      b.floor(75, 112);
+      b.raven(80, 6); b.raven(90, 8);
+      b.brick(84, 6); b.q(85, 6); b.brick(86, 6); b.q(87, 6, 'mead'); b.brick(88, 6); b.coins(85, 10, 3);
+      b.wolf(94, true); b.draugr(99);
+      b.hill(104, 106, 5);
+      b.spikes(107, 109);
+      b.floor(116, 160);
+      b.check(118);
+      b.sign(120, 'This storm hunts you. Keep moving and never stand still!');
+      b.storm(124, 6, 'hunt', { interval: .85, warn: .9 });
+      b.sheep(140, 1.5); b.brick(143, 8, 4); b.coins(143, 9, 4);
+      b.raven(151, 7); b.draugr(155);
+      b.floor(164, 225);
       b.check(166);
-      b.storm(170, 6, 'checker', { interval: 1.3, warn: 1 }); b.brick(172, 5, 2); b.brick(176, 5, 2);
-      b.cats(183); b.stairs(190, 5);
-      b.goal(198);
+      b.storm(172, 7, 'pairs', { interval: .8, warn: .95 });
+      b.raven(178, 8);
+      b.stairs(190, 5);
+      b.goal(211);
     },
   },
   {
-    name: 'Jötunheim', sub: 'The Frost Giant Pass', theme: 'jotunheim', w: 215, tier: 1,
+    name: 'Jötunheim', sub: 'The Frost Giant Pass', theme: 'jotunheim', w: 215, tier: 1, look: 2, seed: 1,
     intro: 'Snow, ice and frost-wolves. The blue smoke of Loki leads through the land of the giants.',
-    loki: 'The frost giants send their regards! Follow me into the Iron Wood!',
-    next: 'Loki escaped into Járnviðr, the dark Iron Wood.',
+    loki: 'The frost giants send their regards! Let the fire giants of Muspelheim warm you up!',
+    next: 'Loki fled into Muspelheim, the burning realm of the fire giants.',
     build(b) {
       b.start(3); b.floor(0, 32);
       b.q(10, 6); b.brick(11, 6); b.q(12, 6);
@@ -2055,49 +2061,109 @@ const LEVELS = [
     },
   },
   {
-    name: 'Járnviðr', sub: 'The Iron Wood', theme: 'ironwood', w: 225, tier: 2,
-    intro: 'The Iron Wood, where Fenrir’s kin hunt and Odin’s ravens keep watch.',
-    loki: 'Wolves, ravens, lightning… and still you come? To Niflheim!',
-    next: 'Loki vanished into the endless storms of Niflheim.',
+    name: 'Muspelheim', sub: 'The Realm of Fire', theme: 'muspelheim', w: 230, tier: 2, look: 5, seed: 4,
+    intro: 'Rivers of lava and the fire giants of Surtr. Loki hides his trail in the smoke.',
+    loki: 'Too hot for you, brother? The dwarves forged your hammer. Let’s see if they can break it!',
+    next: 'Loki slipped down into Svartalfheim, the deep halls of the dwarves.',
     build(b) {
-      b.start(3); b.floor(0, 28);
-      b.sign(6, 'Ravens dive when you walk below them. Watch for their red eye, then dodge or stomp!');
-      b.q(12, 6); b.q(13, 6, 'mead'); b.q(14, 6);
-      b.raven(17, 7);
-      b.wolf(22, true);
-      b.floor(32, 70);
-      b.hill(34, 36, 4);
-      b.raven(41, 8);
-      b.wolf(44, true); b.wolf(48);
-      b.plank(52, 6, 4); b.coins(52, 7, 4);
-      b.check(56);
-      b.storm(58, 5, 'rain', { interval: .95, warn: 1 });
-      b.arc(71, 7, 4);
-      b.floor(75, 112);
-      b.raven(80, 6); b.raven(90, 8);
-      b.brick(84, 6); b.q(85, 6); b.brick(86, 6); b.q(87, 6, 'mead'); b.brick(88, 6); b.coins(85, 10, 3);
-      b.wolf(94, true); b.draugr(99);
-      b.hill(104, 106, 5);
-      b.spikes(107, 109);
-      b.floor(116, 160);
-      b.check(118);
-      b.sign(120, 'This storm hunts you. Keep moving and never stand still!');
-      b.storm(124, 6, 'hunt', { interval: .85, warn: .9 });
-      b.sheep(140, 1.5); b.brick(143, 8, 4); b.coins(143, 9, 4);
-      b.raven(151, 7); b.draugr(155);
-      b.floor(164, 225);
+      b.start(3); b.floor(0, 30);
+      b.sign(5, 'Muspelheim, realm of fire! Fire boars charge when they see you, and fire serpents snap at your feet. Jump, then stomp them!');
+      b.snake(15);
+      b.q(18, 6); b.brick(19, 6); b.q(20, 6, 'mead'); b.brick(21, 6); b.q(22, 6);
+      b.boar(27);
+      b.arc(31, 6, 3);
+      b.floor(34, 66);
+      b.check(36);
+      b.storm(40, 6, 'sweepR', { interval: .5, pause: 1.4, warn: 1 });
+      b.coins(41, 4, 10);
+      b.boar(56);
+      b.sign(64, 'The planks over the lava will not hold for long. Keep moving!');
+      b.plank(68, 4, 2); b.plank(72, 6, 2); b.plank(76, 5, 2); b.coins(68, 5, 2); b.coins(72, 7, 2); b.coins(76, 6, 2);
+      b.floor(80, 116);
+      b.check(82);
+      b.snake(88); b.hill(92, 94, 4); b.hill(95, 97, 6); b.coins(95, 8, 3); b.boar(102);
+      b.draugr(108); b.spikes(112, 114);
+      b.floor(120, 160);
+      b.check(122);
+      b.storm(126, 7, 'bounce', { interval: .48, warn: .95 });
+      b.brick(130, 5, 2);
+      b.raven(144, 7); b.boar(150);
+      b.sheep(154, 1.5); b.brick(157, 8, 3); b.coins(157, 9, 3);
+      b.floor(164, 230);
       b.check(166);
-      b.storm(172, 7, 'pairs', { interval: .8, warn: .95 });
-      b.raven(178, 8);
-      b.stairs(190, 5);
-      b.goal(211);
+      b.storm(172, 8, 'hunt', { interval: .75, warn: .9 });
+      b.snake(190); b.boar(198);
+      b.stairs(204, 5);
+      b.goal(216);
     },
   },
   {
-    name: 'Niflheim', sub: 'The Peaks of Endless Storm', theme: 'niflheim', w: 235, tier: 3,
+    name: 'Svartalfheim', sub: 'The Deep Halls of the Dwarves', theme: 'svartalfheim', w: 220, tier: 3, look: 7, seed: 7,
+    intro: 'Deep under the mountains the dwarves forged Mjölnir. Now they guard their halls from everyone. Mind the ceiling!',
+    loki: 'Even the dwarves can’t break it… Then I’ll sink it in the sea of Ægir!',
+    next: 'Loki stole a longship and fled across the stormy sea of Ægir.',
+    build(b) {
+      b.start(3); b.floor(0, 30);
+      b.sign(5, 'Svartalfheim! Little gnomes come running at you and the dwarves throw their axes at strangers. Jump over them, then stomp them. And watch the stalactites above!');
+      b.gnome(16); b.gnome(24);
+      b.q(19, 6); b.brick(20, 6); b.q(21, 6, 'mead'); b.brick(22, 6); b.q(23, 6);
+      b.stalactite(26);
+      b.arc(31, 6, 3);
+      b.floor(34, 70);
+      b.check(36);
+      b.stalactite(40); b.stalactite(44); b.stalactite(48);
+      b.coins(39, 4, 10);
+      b.dwarf(53); b.hill(60, 62, 4); b.hill(63, 65, 6); b.coins(63, 8, 3); b.gnome(57); b.gnome(68);
+      b.plank(73, 4, 2); b.plank(77, 5, 2); b.coins(73, 5, 2); b.coins(77, 6, 2);
+      b.floor(81, 118);
+      b.check(83);
+      b.draugr(88); b.gnome(91); b.stalactite(92); b.stalactite(95);
+      b.spikes(99, 101); b.arc(98, 6, 5);
+      b.dwarf(108); b.gnome(105); b.sheep(113, 1.5); b.brick(116, 8, 3); b.coins(116, 9, 3);
+      b.floor(122, 164);
+      b.check(124);
+      b.gnome(130); b.gnome(133); b.stalactite(134); b.dwarf(140); b.gnome(143);
+      b.stairs(146, 4, 1); b.stalactite(150); b.stairs(150, 4, -1);
+      b.gnome(157); b.gnome(160);
+      b.floor(168, 220);
+      b.check(170);
+      b.stalactite(176); b.stalactite(180); b.gnome(178); b.dwarf(186); b.gnome(191); b.gnome(194);
+      b.stairs(200, 5);
+      b.goal(208);
+    },
+  },
+  {
+    name: 'Ægir\u2019s Sea', sub: 'The Storm Between the Realms', theme: 'sea', w: 186, tier: 6, look: 6, seed: 6,
+    intro: 'Ægir, lord of the sea, is angry tonight. Take the longship and chase Loki through the storm!',
+    loki: 'Wet beard, brother? Up into the endless storms of Niflheim with you!',
+    next: 'Loki washed ashore and vanished into the endless storms of Niflheim.',
+    build(b) {
+      b.start(3); b.floor(0, 11);
+      b.sign(5, 'The sea of Ægir! Jump into the longship and sail on. Jump over the great waves, and watch out for leaping narwhals!');
+      b.boat(13);
+      b.arc(16, 5, 4);
+      b.wave(30);
+      b.q(36, 6); b.brick(37, 6); b.q(38, 6, 'mead'); b.brick(39, 6); b.q(40, 6);
+      b.narwhal(50);
+      b.check(58);
+      b.storm(62, 6, 'sweepR', { interval: .5, pause: 1.6, warn: 1.05 });
+      b.coins(63, 4, 10);
+      b.wave(84); b.wave(92);
+      b.raven(100, 8);
+      b.narwhal(108);
+      b.check(116);
+      b.arc(120, 5, 4); b.narwhal(126); b.wave(136);
+      b.q(144, 6); b.brick(145, 6); b.q(146, 6);
+      b.storm(152, 6, 'checker', { interval: 1.3, warn: 1 });
+      b.brick(156, 5, 2);
+      b.wave(172); b.narwhal(180);
+    },
+  },
+  {
+    name: 'Niflheim', sub: 'The Peaks of Endless Storm', theme: 'niflheim', w: 235, tier: 4, look: 4, seed: 3,
     intro: 'Without its master, Mjölnir’s thunder runs wild. Here the storm never ends.',
-    loki: 'Cold, isn’t it? Let me warm you up. Follow me into Muspelheim… if you dare!',
-    next: 'Loki fled into Muspelheim, the burning realm of the fire giants.',
+    loki: 'Cold, isn’t it? It only gets colder. Follow me down to Helheim… if you dare!',
+    next: 'Loki slipped down the roots of Yggdrasil into Helheim, the cold realm of the dead.',
     build(b) {
       b.start(3); b.floor(0, 26);
       b.sign(5, 'The storms of Niflheim never rest. Read the runes and find the rhythm.');
@@ -2133,144 +2199,10 @@ const LEVELS = [
     },
   },
   {
-    name: 'Muspelheim', sub: 'The Realm of Fire', theme: 'muspelheim', w: 230, tier: 4,
-    intro: 'Rivers of lava and the fire giants of Surtr. Loki hides his trail in the smoke.',
-    loki: 'Too hot for you, brother? The sea of Ægir will cool you down!',
-    next: 'Loki stole a longship and fled across the stormy sea of Ægir.',
-    build(b) {
-      b.start(3); b.floor(0, 30);
-      b.sign(5, 'Muspelheim, realm of fire! Fire boars charge when they see you, and fire serpents snap at your feet. Jump, then stomp them!');
-      b.snake(15);
-      b.q(18, 6); b.brick(19, 6); b.q(20, 6, 'mead'); b.brick(21, 6); b.q(22, 6);
-      b.boar(27);
-      b.arc(31, 6, 3);
-      b.floor(34, 66);
-      b.check(36);
-      b.storm(40, 6, 'sweepR', { interval: .5, pause: 1.4, warn: 1 });
-      b.coins(41, 4, 10);
-      b.boar(56);
-      b.sign(64, 'The planks over the lava will not hold for long. Keep moving!');
-      b.plank(68, 4, 2); b.plank(72, 6, 2); b.plank(76, 5, 2); b.coins(68, 5, 2); b.coins(72, 7, 2); b.coins(76, 6, 2);
-      b.floor(80, 116);
-      b.check(82);
-      b.snake(88); b.hill(92, 94, 4); b.hill(95, 97, 6); b.coins(95, 8, 3); b.boar(102);
-      b.draugr(108); b.spikes(112, 114);
-      b.floor(120, 160);
-      b.check(122);
-      b.storm(126, 7, 'bounce', { interval: .48, warn: .95 });
-      b.brick(130, 5, 2);
-      b.raven(144, 7); b.boar(150);
-      b.sheep(154, 1.5); b.brick(157, 8, 3); b.coins(157, 9, 3);
-      b.floor(164, 230);
-      b.check(166);
-      b.storm(172, 8, 'hunt', { interval: .75, warn: .9 });
-      b.snake(190); b.boar(198);
-      b.stairs(204, 5);
-      b.goal(216);
-    },
-  },
-  {
-    name: 'Ægir\u2019s Sea', sub: 'The Storm Between the Realms', theme: 'sea', w: 186, tier: 6,
-    intro: 'Ægir, lord of the sea, is angry tonight. Take the longship and chase Loki through the storm!',
-    loki: 'Wet beard, brother? The dwarves forged your hammer. Let’s see if they can break it!',
-    next: 'Loki washed ashore and slipped down into Svartalfheim, the deep halls of the dwarves.',
-    build(b) {
-      b.start(3); b.floor(0, 11);
-      b.sign(5, 'The sea of Ægir! Jump into the longship and sail on. Jump over the great waves, and watch out for leaping narwhals!');
-      b.boat(13);
-      b.arc(16, 5, 4);
-      b.wave(30);
-      b.q(36, 6); b.brick(37, 6); b.q(38, 6, 'mead'); b.brick(39, 6); b.q(40, 6);
-      b.narwhal(50);
-      b.check(58);
-      b.storm(62, 6, 'sweepR', { interval: .5, pause: 1.6, warn: 1.05 });
-      b.coins(63, 4, 10);
-      b.wave(84); b.wave(92);
-      b.raven(100, 8);
-      b.narwhal(108);
-      b.check(116);
-      b.arc(120, 5, 4); b.narwhal(126); b.wave(136);
-      b.q(144, 6); b.brick(145, 6); b.q(146, 6);
-      b.storm(152, 6, 'checker', { interval: 1.3, warn: 1 });
-      b.brick(156, 5, 2);
-      b.wave(172); b.narwhal(180);
-    },
-  },
-  {
-    name: 'Svartalfheim', sub: 'The Deep Halls of the Dwarves', theme: 'svartalfheim', w: 220, tier: 5, seed: 7,
-    intro: 'Deep under the mountains the dwarves forged Mjölnir. Now they guard their halls from everyone. Mind the ceiling!',
-    loki: 'Even the dwarves can’t break it… Maybe the light elves of Alfheim will hide it for me!',
-    next: 'Loki fled up into Alfheim, the shining forest of the light elves.',
-    build(b) {
-      b.start(3); b.floor(0, 30);
-      b.sign(5, 'Svartalfheim! Little gnomes come running at you and the dwarves throw their axes at strangers. Jump over them, then stomp them. And watch the stalactites above!');
-      b.gnome(16); b.gnome(24);
-      b.q(19, 6); b.brick(20, 6); b.q(21, 6, 'mead'); b.brick(22, 6); b.q(23, 6);
-      b.stalactite(26);
-      b.arc(31, 6, 3);
-      b.floor(34, 70);
-      b.check(36);
-      b.stalactite(40); b.stalactite(44); b.stalactite(48);
-      b.coins(39, 4, 10);
-      b.dwarf(53); b.hill(60, 62, 4); b.hill(63, 65, 6); b.coins(63, 8, 3); b.gnome(57); b.gnome(68);
-      b.plank(73, 4, 2); b.plank(77, 5, 2); b.coins(73, 5, 2); b.coins(77, 6, 2);
-      b.floor(81, 118);
-      b.check(83);
-      b.draugr(88); b.gnome(91); b.stalactite(92); b.stalactite(95);
-      b.spikes(99, 101); b.arc(98, 6, 5);
-      b.dwarf(108); b.gnome(105); b.sheep(113, 1.5); b.brick(116, 8, 3); b.coins(116, 9, 3);
-      b.floor(122, 164);
-      b.check(124);
-      b.gnome(130); b.gnome(133); b.stalactite(134); b.dwarf(140); b.gnome(143);
-      b.stairs(146, 4, 1); b.stalactite(150); b.stairs(150, 4, -1);
-      b.gnome(157); b.gnome(160);
-      b.floor(168, 220);
-      b.check(170);
-      b.stalactite(176); b.stalactite(180); b.gnome(178); b.dwarf(186); b.gnome(191); b.gnome(194);
-      b.stairs(200, 5);
-      b.goal(208);
-    },
-  },
-  {
-    name: 'Alfheim', sub: 'The Shining Forest of the Light Elves', theme: 'alfheim', w: 220, tier: 5, seed: 8,
-    intro: 'Silver trees, elven towers and lights that dance in the dark. In Alfheim even the lights play tricks.',
-    loki: 'Not even the elves would take it… Then I’ll hide it where no living god may walk. Helheim!',
-    next: 'Loki slipped down the roots of Yggdrasil into Helheim, the cold realm of the dead.',
-    build(b) {
-      b.start(3); b.floor(0, 30);
-      b.sign(5, 'Alfheim! Eagles circle above the trees, swoop down at you and drop stones from above, and the stags of Yggdrasil leap at you. Dodge them or stomp them!');
-      b.eagle(16, 6);
-      b.q(19, 6); b.brick(20, 6); b.q(21, 6, 'mead'); b.brick(22, 6); b.q(23, 6);
-      b.stag(27);
-      b.arc(31, 6, 3);
-      b.floor(34, 70);
-      b.check(36);
-      b.stag(44); b.eagle(48, 7); b.raven(52, 8);
-      b.hill(56, 58, 4); b.hill(59, 61, 6); b.coins(59, 8, 3); b.eagle(64, 6);
-      b.plank(73, 4, 2); b.plank(77, 5, 2); b.coins(73, 5, 2); b.coins(77, 6, 2);
-      b.floor(81, 118);
-      b.check(83);
-      b.storm(87, 6, 'rain', { interval: .9, warn: 1 }); b.coins(88, 4, 10);
-      b.eagle(102, 6); b.eagle(106, 8);
-      b.sheep(111, 1.5); b.brick(114, 8, 3); b.coins(114, 9, 3);
-      b.floor(122, 164);
-      b.check(124);
-      b.stag(130); b.eagle(134, 6); b.raven(140, 7);
-      b.spikes(146, 148); b.arc(145, 6, 5);
-      b.eagle(154, 5); b.eagle(158, 7);
-      b.floor(168, 220);
-      b.check(170);
-      b.storm(174, 7, 'pairs', { interval: .8, warn: .95 });
-      b.eagle(190, 6); b.stag(196);
-      b.stairs(200, 5);
-      b.goal(208);
-    },
-  },
-  {
-    name: 'Helheim', sub: 'The Cold Realm of the Dead', theme: 'helheim', w: 225, tier: 5, seed: 12,
+    name: 'Helheim', sub: 'The Cold Realm of the Dead', theme: 'helheim', w: 225, tier: 5, look: 9, seed: 12,
     intro: 'Mist, bones and the restless dead. Cross the river Gjöll before Hel herself notices you.',
-    loki: 'Hel says even you can’t stay here, brother. One realm left. Meet me at the gates of Asgard!',
-    next: 'Loki fled up from the dark and raced across the Bifröst toward Asgard itself.',
+    loki: 'Hel says even you can’t stay here, brother. The Vanir will hide me!',
+    next: 'Loki fled up from the dark into Vanaheim, the green realm of the Vanir gods.',
     build(b) {
       b.start(3); b.floor(0, 30);
       b.sign(5, 'Helheim! The dead walk here and the carrion eagles swoop from the mist. Keep moving, and stomp what rises against you!');
@@ -2302,7 +2234,75 @@ const LEVELS = [
     },
   },
   {
-    name: 'Asgard', sub: 'The Gates of the Gods', theme: 'asgard', w: 235, tier: 5, final: true,
+    name: 'Vanaheim', sub: 'The Golden Hills of the Vanir', theme: 'vanaheim', w: 210, tier: 5, look: 1, seed: 9,
+    intro: 'Golden fields, standing stones and the great oak of the Vanir. Beautiful, but Loki’s friends are waiting.',
+    loki: 'The Vanir won’t help you either, brother! Maybe the light elves of Alfheim will hide it for me!',
+    next: 'Loki fled up into Alfheim, the shining forest of the light elves.',
+    build(b) {
+      b.start(3); b.floor(0, 34);
+      b.sign(6, 'Vanaheim, home of Freyr and Freyja! Even here Loki has friends. Keep your eyes open.');
+      b.sheep(12, 2); b.coins(14, 4, 4);
+      b.q(18, 6); b.brick(19, 6); b.q(20, 6, 'mead'); b.brick(21, 6); b.q(22, 6);
+      b.wolf(27); b.hill(30, 32, 4);
+      b.arc(35, 6, 3);
+      b.floor(38, 72);
+      b.check(40);
+      b.raven(46, 8); b.wolf(52); b.hill(56, 58, 4); b.hill(59, 61, 6); b.coins(59, 8, 3); b.wolf(66);
+      b.plank(75, 4, 2); b.plank(79, 5, 2); b.coins(75, 5, 2); b.coins(79, 6, 2);
+      b.floor(83, 120);
+      b.check(85);
+      b.storm(89, 6, 'sweepR', { interval: .5, pause: 1.6, warn: 1.05 }); b.coins(90, 4, 10);
+      b.sign(98, 'Freyja’s cats! They pull her chariot, and right now they are busy grooming. Come too close and they leap about in fright and scratch. Stomp them to knock them out.');
+      b.cats(101);
+      b.sheep(108, 1.5); b.brick(110, 8, 4); b.coins(110, 9, 4);
+      b.wolf(116);
+      b.floor(124, 160);
+      b.check(126);
+      b.raven(132, 7); b.spikes(138, 140); b.arc(137, 6, 5); b.wolf(146); b.raven(152, 8);
+      b.floor(164, 210);
+      b.check(166);
+      b.storm(170, 6, 'checker', { interval: 1.3, warn: 1 }); b.brick(172, 5, 2); b.brick(176, 5, 2);
+      b.cats(183); b.stairs(190, 5);
+      b.goal(198);
+    },
+  },
+  {
+    name: 'Alfheim', sub: 'The Shining Forest of the Light Elves', theme: 'alfheim', w: 220, tier: 5, look: 8, seed: 8,
+    intro: 'Silver trees, elven towers and lights that dance in the dark. In Alfheim even the lights play tricks.',
+    loki: 'Not even the elves would take it… One realm left. Meet me at the gates of Asgard!',
+    next: 'Loki raced across the Bifröst toward Asgard itself.',
+    build(b) {
+      b.start(3); b.floor(0, 30);
+      b.sign(5, 'Alfheim! Eagles circle above the trees, swoop down at you and drop stones from above, and the stags of Yggdrasil leap at you. Dodge them or stomp them!');
+      b.eagle(16, 6);
+      b.q(19, 6); b.brick(20, 6); b.q(21, 6, 'mead'); b.brick(22, 6); b.q(23, 6);
+      b.stag(27);
+      b.arc(31, 6, 3);
+      b.floor(34, 70);
+      b.check(36);
+      b.stag(44); b.eagle(48, 7); b.raven(52, 8);
+      b.hill(56, 58, 4); b.hill(59, 61, 6); b.coins(59, 8, 3); b.eagle(64, 6);
+      b.plank(73, 4, 2); b.plank(77, 5, 2); b.coins(73, 5, 2); b.coins(77, 6, 2);
+      b.floor(81, 118);
+      b.check(83);
+      b.storm(87, 6, 'rain', { interval: .9, warn: 1 }); b.coins(88, 4, 10);
+      b.eagle(102, 6); b.eagle(106, 8);
+      b.sheep(111, 1.5); b.brick(114, 8, 3); b.coins(114, 9, 3);
+      b.floor(122, 164);
+      b.check(124);
+      b.stag(130); b.eagle(134, 6); b.raven(140, 7);
+      b.spikes(146, 148); b.arc(145, 6, 5);
+      b.eagle(154, 5); b.eagle(158, 7);
+      b.floor(168, 220);
+      b.check(170);
+      b.storm(174, 7, 'pairs', { interval: .8, warn: .95 });
+      b.eagle(190, 6); b.stag(196);
+      b.stairs(200, 5);
+      b.goal(208);
+    },
+  },
+  {
+    name: 'Asgard', sub: 'The Gates of the Gods', theme: 'asgard', w: 235, tier: 5, look: 10, seed: 5, final: true,
     intro: 'The Bifröst glows beneath your boots. Mjölnir is close. Take back what is yours!',
     build(b) {
       b.start(3); b.floor(0, 30);
@@ -3238,7 +3238,7 @@ function loadLevel(i, keepCheckpoint) {
     for (const k of G.taken) if (k[0] === 'q') L.grid[+k.slice(1)] = T.USED;
   }
   const th = L.theme;
-  if (!layers || layers.key !== realmDef(i).theme) { layers = makeLayers(th, i * 7 + 3); layers.key = realmDef(i).theme; tiles = makeTiles(th); }
+  if (!layers || layers.key !== realmDef(i).theme) { layers = makeLayers(th, (realmDef(i).look ?? i) * 7 + 3); layers.key = realmDef(i).theme; tiles = makeTiles(th); }
   if (!keepCheckpoint) G.checkpoint = -1;
   for (let k = 0; k <= G.checkpoint; k++) if (L.checks[k]) L.checks[k].on = true;
   parts = []; floats = []; fx = []; loki = null; G.cut = null; G.valk = null; Music.rate(1);
@@ -3254,13 +3254,19 @@ function startGame(realm, stage = 0) {
 }
 /* ---------- Saving a journey to finish later ---------- */
 // the save keeps the stage, the last checkpoint reached, score, treasure, lives and what was already collected
+// the realms were put into a new order (story order); a journey saved before keeps its realm: old index -> new index
+const REALM_REORDER = [0, 8, 2, 1, 6, 3, 5, 4, 9, 7, 10];
 function loadSave() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('mjolnir.save') || 'null');
+    if (raw && !raw.order2 && raw.level !== BONUS && REALM_REORDER[raw.level] != null) { raw.level = REALM_REORDER[raw.level]; raw.order2 = true; localStorage.setItem('mjolnir.save', JSON.stringify(raw)); }
+  } catch (e) { /* storage unavailable */ }
   try { const sv = JSON.parse(localStorage.getItem('mjolnir.save') || 'null'); return sv && (LEVELS[sv.level] || sv.level === BONUS) ? sv : null; } catch (e) { return null; }
 }
 function writeSave() {
   if (!L) return false;
   const sv = { level: G.level, stage: G.stage, checkpoint: G.checkpoint, score: G.score, coins: G.coins, lives: G.lives, lvlScore: G.lvlScore, lvlCoins: G.lvlCoins,
-    realmFull: G.realmFull, realmDied: G.realmDied, taken: [...G.taken] };
+    realmFull: G.realmFull, realmDied: G.realmDied, taken: [...G.taken], order2: true };
   try { localStorage.setItem('mjolnir.save', JSON.stringify(sv)); return true; } catch (e) { return false; }
 }
 function clearSave() { try { localStorage.removeItem('mjolnir.save'); } catch (e) { /* storage unavailable */ } }
@@ -5003,6 +5009,21 @@ const ES = {
   'The Fjord of Beginnings': 'El fiordo de los comienzos',
   'Loki has stolen Mjölnir! Chase the trickster across the fjords of Midgard.': '¡Loki robó a Mjölnir! Perseguí al embaucador por los fiordos de Midgard.',
   'Looking for this, brother? Catch me in Vanaheim!': '¿Buscás esto, hermano? ¡Atrapame en Vanaheim!',
+  // the lines of the realm order Midgard, Járnviðr, Jötunheim, Muspelheim, Svartalfheim, Ægir, Niflheim, Helheim, Vanaheim, Alfheim, Asgard
+  'Looking for this, brother? Catch me in the Iron Wood!': '¿Buscás esto, hermano? ¡Atrapame en el Bosque de Hierro!',
+  'Wolves, ravens, lightning… and still you come? On to Jötunheim!': 'Lobos, cuervos, rayos… ¿y todavía venís? ¡Me voy a Jötunheim!',
+  'The frost giants send their regards! Let the fire giants of Muspelheim warm you up!': '¡Saludos de los gigantes de escarcha! ¡Que los gigantes de fuego de Muspelheim te calienten!',
+  "Too hot for you, brother? The dwarves forged your hammer. Let's see if they can break it!": '¿Mucho calor, hermano? Los enanos forjaron tu martillo. ¡A ver si lo pueden romper!',
+  'Loki slipped down into Svartalfheim, the deep halls of the dwarves.': 'Loki bajó a Svartalfheim, las salas profundas de los enanos.',
+  "Even the dwarves can't break it… Then I'll sink it in the sea of Ægir!": 'Ni los enanos lo pueden romper… ¡Entonces lo hundo en el mar de Ægir!',
+  'Wet beard, brother? Up into the endless storms of Niflheim with you!': '¿Barba mojada, hermano? ¡Arriba, a las tormentas eternas de Niflheim!',
+  'Loki washed ashore and vanished into the endless storms of Niflheim.': 'Loki llegó a la orilla y desapareció entre las tormentas eternas de Niflheim.',
+  "Cold, isn't it? It only gets colder. Follow me down to Helheim… if you dare!": '¿Hace frío, no? Y se pone peor. Seguime hasta Helheim… ¡si te animás!',
+  "Hel says even you can't stay here, brother. The Vanir will hide me!": 'Hel dice que ni vos te podés quedar acá, hermano. ¡Los Vanir me van a esconder!',
+  'Loki fled up from the dark into Vanaheim, the green realm of the Vanir gods.': 'Loki salió de la oscuridad hacia Vanaheim, el reino verde de los dioses Vanir.',
+  "The Vanir won't help you either, brother! Maybe the light elves of Alfheim will hide it for me!": '¡Los Vanir tampoco te van a ayudar, hermano! ¡Quizás los elfos de la luz de Alfheim me lo escondan!',
+  "Not even the elves would take it… One realm left. Meet me at the gates of Asgard!": 'Ni los elfos lo quisieron… Queda un solo reino. ¡Te espero en las puertas de Asgard!',
+  'Loki raced across the Bifröst toward Asgard itself.': 'Loki cruzó el Bifröst a toda velocidad hacia el mismísimo Asgard.',
   'Loki fled into Vanaheim, the green realm of the Vanir gods.': 'Loki huyó a Vanaheim, el reino verde de los dioses Vanir.',
   'The Golden Hills of the Vanir': 'Las colinas doradas de los Vanir',
   "Golden fields, standing stones and the great oak of the Vanir. Beautiful, but Loki's friends are waiting.": 'Campos dorados, menhires y el gran roble de los Vanir. Precioso, pero los amigos de Loki te esperan.',
