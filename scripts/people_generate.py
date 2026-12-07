@@ -313,15 +313,16 @@ HAIR = {
         "a voluminous afro", "hair tucked under a beanie", "bangs and a ponytail",
     ],
     "man": [
+        # Nur offene, maennliche Frisuren - keine Zoepfe, Dutts oder zusammengebundenen Haare.
         "short cropped hair", "a shaved head", "messy medium-length hair", "tight curls",
-        "long hair tied back", "short dreadlocks", "a neat side part", "thinning hair",
-        "a high fade", "shoulder-length wavy hair", "hair under a baseball cap", "a man bun",
+        "a classic undercut", "short textured hair", "a neat side part", "thinning hair",
+        "a high fade", "a tousled quiff", "hair under a baseball cap", "slicked-back hair",
     ],
 }
 
 FACIAL_HAIR = [
     "clean-shaven", "light stubble", "a full beard", "a trimmed moustache", "a short boxed beard",
-    "a handlebar moustache", "a long braided beard", "mutton chops", "a goatee",
+    "a handlebar moustache", "a well-groomed full beard", "mutton chops", "a goatee",
 ]
 
 DETAILS = [

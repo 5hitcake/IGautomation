@@ -338,3 +338,9 @@ def test_attractive_only_for_younger_adults():
         if p["attractive"]:
             assert p["attractive"] in pg.ATTRACTIVE[p["gender"]]
             assert f"a {p['attractive']} {p['age']}-year-old" in pg.build_prompt(p)
+
+
+def test_men_have_open_masculine_hair():
+    banned = ("braid", "bun", "ponytail", "tied", "dreadlock", "plait")
+    for option in pg.HAIR["man"] + pg.FACIAL_HAIR:
+        assert not any(b in option for b in banned), option
