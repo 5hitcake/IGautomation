@@ -7,7 +7,7 @@
 <title>Mjölnir Lost</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Alegreya+Sans:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Cinzel+Decorative:wght@700&family=Alegreya+Sans:wght@500;800&display=swap">
 <style>
   /* Single-look game: iron night, gold trim, blood-red accents. */
   :root{--bg:#0d1016;--fg:#f3e7c9;--gold:#e0a93b;--iron:#141a24;color-scheme:dark}
@@ -367,11 +367,40 @@ function drawShield(g, x, y, r, full) {
 /* ============================================================
    Mjölnir
    ============================================================ */
+function hammerBolt(g, t, seed) {
+  // Thor's lightning: every so often (at uneven gaps of about one to four seconds) a blue bolt cracks through the
+  // hammer head, flickers for a moment and is gone; a faint crackle plays around the head in between
+  const slot = Math.floor(t * 1.1 + seed), rnd = k => { const v = Math.sin(slot * 127.1 + k * 311.7 + seed * 74.7) * 43758.5453; return v - Math.floor(v); };
+  const on = rnd(0) < .4, ph = t * 1.1 + seed - slot, live = on && ph < .2 + rnd(1) * .1;
+  g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; g.lineJoin = 'round';
+  // the ever-present crackle: two short sparks hopping round the head
+  g.strokeStyle = 'rgba(170,215,255,.55)'; g.lineWidth = 1;
+  for (let k = 0; k < 2; k++) {
+    const a0 = Math.random() * 7; let px = Math.cos(a0) * 22, py = -12 + Math.sin(a0) * 12; g.beginPath(); g.moveTo(px, py);
+    for (let i = 0; i < 3; i++) { px += (Math.random() - .5) * 9 + Math.cos(a0) * 4; py += (Math.random() - .5) * 8 + Math.sin(a0) * 3; g.lineTo(px, py); }
+    g.stroke();
+  }
+  if (live) {
+    // the strike: a jagged bolt through the head (from one side to the other, or down along the handle), with a
+    // branch, drawn in three passes (wide blue halo, blue body, white-hot core) and a flash on the head
+    const fl = .65 + Math.random() * .35, side = rnd(2) < .5 ? -1 : 1, down = rnd(3) < .3;
+    const pts = [], x0 = down ? (rnd(4) - .5) * 10 : -side * 34, y0 = down ? -30 : -12 + (rnd(4) - .5) * 14, x1 = down ? (rnd(5) - .5) * 8 : side * 34, y1 = down ? 36 : -12 + (rnd(5) - .5) * 14;
+    for (let i = 0; i <= 7; i++) { const q = i / 7; pts.push([x0 + (x1 - x0) * q + (i && i < 7 ? (Math.random() - .5) * 11 : 0), y0 + (y1 - y0) * q + (i && i < 7 ? (Math.random() - .5) * 11 : 0)]); }
+    const br = [pts[3]]; for (let i = 0; i < 3; i++) br.push([br[i][0] + (Math.random() - .3) * 10 * side, br[i][1] + 5 + Math.random() * 6]);
+    glow(g, 0, -12, 50, '90,160,255', .4 * fl);
+    for (const [w, c] of [[4.5, `rgba(60,130,255,${.4 * fl})`], [2, `rgba(110,180,255,${.95 * fl})`], [.8, `rgba(230,245,255,${fl})`]]) {
+      g.strokeStyle = c; g.lineWidth = w;
+      for (const line of [pts, br]) { g.beginPath(); line.forEach(([px, py], i) => i ? g.lineTo(px, py) : g.moveTo(px, py)); g.stroke(); }
+    }
+  }
+  g.restore();
+}
 function drawMjolnir(g, x, y, s, ang, gl) {
   if (imgReady('items')) {
     g.save(); g.translate(x, y); g.rotate(ang || 0); g.scale(s, s);
     if (gl) glow(g, 0, -10, 52, '130,190,255', .45 * gl);
     drawFrame(g, 'items', 0, 0, 34, 58, false);
+    if (gl >= 1) hammerBolt(g, G.t, x * .013);
     g.restore(); return;
   }
   g.save(); g.translate(x, y); g.rotate(ang || 0); g.scale(s, s);
@@ -5542,7 +5571,14 @@ function drawTitle(g) {
   const pulse = 1 + Math.sin(G.t * 2) * .012;
   g.save(); g.translate(cx, 150); g.scale(pulse, pulse);
   g.shadowColor = 'rgba(140,190,255,.7)'; g.shadowBlur = 24;
-  txt(g, 'MJÖLNIR', 0, 0, Math.min(96, VW / 8.5), '#f6ecd4', 'center', DISPLAY, 400, '#140a1e', 10);
+  {
+    // a true capital M (the uncial M looks like a small m), then the rest in the uncial display face
+    const fs = Math.min(96, VW / 8.5), MF = '"Cinzel Decorative", ' + DISPLAY;
+    g.font = `700 ${fs}px ${MF}`; const wm = g.measureText('M').width;
+    g.font = `400 ${fs}px ${DISPLAY}`; const wr = g.measureText('JÖLNIR').width, x0 = -(wm + wr) / 2;
+    txt(g, 'M', x0, 0, fs, '#f6ecd4', 'left', MF, 700, '#140a1e', 10);
+    txt(g, 'JÖLNIR', x0 + wm, 0, fs, '#f6ecd4', 'left', DISPLAY, 400, '#140a1e', 10);
+  }
   g.restore();
   txt(g, 'The Lost Hammer of Thor', cx, 214, 26, '#ffd88a', 'center', DISPLAY, 400, '#140a1e', 6);
   drawMjolnir(g, cx - Math.min(300, VW * .33), 160, 1.5, -.35, 1);
