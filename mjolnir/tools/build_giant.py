@@ -3,8 +3,9 @@
 Input (assets/raw/): giant_base.png, a FLUX.2 Flex painting (via Pollinations, in the style of Odin's sprite) of a
 jötunn holding an ice boulder over his head, and two FLUX.1 Kontext edits of it: giant_idle.png (empty fists) and
 giant_throw.png (arm flung forward after the throw). Each is keyed off its white background and all three are
-scaled alike and stood on one ground line. Frames: 0 idle, 1 lifting the boulder, 2 throwing, 3 the ice boulder
-alone (cut from the lifting pose), which the game throws. 'pts' (atlas px of frame 1) is where the boulder sits.
+scaled alike and stood on one ground line. Frames: 0 idle, 1 lifting (hands up, the boulder cut out), 2 throwing,
+3 the ice boulder alone, which the game draws in his hands and throws. 'pts' (atlas px of frame 1) is where the
+boulder sat.
 Usage: python3 mjolnir/tools/build_giant.py
 """
 import json
@@ -24,12 +25,17 @@ keyed = {n: key_white(Image.open(ASSETS / 'raw' / f'giant_{n}.png').convert('RGB
 # one scale for all poses: the feet-to-head height of the idle pose
 ib = keyed['idle'].getbbox(); s = H / (ib[3] - ib[1])
 frames, pieces = [], []
-for n in ('idle', 'base', 'throw'):
+# the lifting pose without its painted boulder: the game draws the same boulder there that it throws, so it is one size
+# everywhere (the oval matches the boulder cut below)
+from PIL import ImageDraw
+lift = keyed['base'].copy(); hole = Image.new('L', lift.size, 255); ImageDraw.Draw(hole).ellipse((146, 34, 540, 400), fill=0)
+lift.putalpha(Image.fromarray(np.minimum(np.asarray(lift.getchannel('A')), np.asarray(hole))))
+keyed['lift'] = lift
+for n in ('idle', 'lift', 'throw'):
     k = keyed[n]; b = k.getbbox(); k = k.crop(b)
     k = k.resize((round(k.width * s), round(k.height * s)), Image.LANCZOS)
     pieces.append((k, b))
 # the boulder: an oval around it in the source, which leaves out his hair spikes (his fingertips under it pass for ice)
-from PIL import ImageDraw
 mk = Image.new('L', keyed['base'].size, 0); md = ImageDraw.Draw(mk)
 md.ellipse((160, 48, 526, 372), fill=255)
 bsrc = keyed['base'].copy(); bsrc.putalpha(Image.fromarray(np.minimum(np.asarray(bsrc.getchannel('A')), np.asarray(mk))))
