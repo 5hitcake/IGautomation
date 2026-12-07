@@ -3224,6 +3224,15 @@ function resumeSave() {
   G.lvlScore = sv.lvlScore; G.lvlCoins = sv.lvlCoins;
   G.state = 'intro'; G.st = 0;
 }
+function newGame() {
+  // a clean slate, as on the very first start: progress, the saved journey, trophies, stats and victories (and with
+  // them Valhalla) are erased; only sound and language stay
+  for (const k of ['mjolnir.progress9', 'mjolnir.progress8', 'mjolnir.progress', 'mjolnir.realm', 'mjolnir.save', 'mjolnir.trophies', 'mjolnir.stats', 'mjolnir.won', 'mjolnir.wins']) {
+    try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ }
+  }
+  G.progress = 0; G.unlocked = 0; G.wins = 0; G.trophies = new Set(); G.stats = {}; G.taken = new Set(); G.checkpoint = -1; G.sel = 0;
+  startGame(0);
+}
 function saveAndQuit() {
   writeSave();
   G.paused = false; G.state = 'title'; G.sel = 0; G.titleMode = null; G.stage = 0; loadLevel(0, false);
@@ -4523,6 +4532,10 @@ function handleMenus() {
     if (input.down) G.mapSel = Math.min(max, G.mapSel + STAGES);
     if (input.back) G.titleMode = null;
     else if (input.confirm) startGame(Math.floor(G.mapSel / STAGES), G.mapSel % STAGES);
+  } else if (G.state === 'title' && G.titleMode === 'newgame') {
+    if (input.leftP || input.rightP || input.up || input.down) G.confirmSel = 1 - G.confirmSel;
+    if (input.back) G.titleMode = null;
+    else if (input.confirm) { if (G.confirmSel === 0) newGame(); else G.titleMode = null; }
   } else if (G.state === 'title' && G.titleMode === 'install') {
     if (input.back || input.confirm) G.titleMode = null;
   } else if (G.state === 'title' && G.titleMode === 'trophies') {
@@ -5028,7 +5041,8 @@ const ES = {
   '← → / A D run  ·  SPACE / W jump  ·  SHIFT sprint  ·  P pause  ·  M sound': '← → / A D correr  ·  ESPACIO / W saltar  ·  SHIFT acelerar  ·  P pausa  ·  M sonido',
   'Stomp wolves, ravens and draugar · bounce on sheep · read the runes before the lightning strikes': 'Pisá lobos, cuervos y draugar · rebotá en las ovejas · leé las runas antes de que caiga el rayo',
   'Begin the Quest': 'Comenzar la aventura', 'Realm map': 'Mapa de reinos', 'Valhalla  (bonus)': 'Valhalla  (bonus)',
-  'Back': 'Volver', '◀  Prev': '◀  Anterior', 'Next  ▶': 'Siguiente  ▶',
+  'Back': 'Volver', 'New game': 'Nuevo juego', 'Yes, start over': 'Sí, empezar de nuevo', 'Cancel': 'Cancelar',
+  'Start over from Midgard? All progress, the saved journey, every trophy and your victories (and with them Valhalla) will be erased.': '¿Empezar de nuevo desde Midgard? Se borrarán todo el progreso, la aventura guardada, todos los trofeos y tus victorias (y con ellas Valhalla).', '◀  Prev': '◀  Anterior', 'Next  ▶': 'Siguiente  ▶',
   'Trophy Hall unlocked!': '¡Salón de trofeos desbloqueado!', 'Trophy unlocked!': '¡Trofeo desbloqueado!',
   'Bonus realm': 'Reino bonus', 'Press JUMP to begin': 'Presioná saltar para empezar',
   'Mjölnir slipped away!': '¡Mjölnir se escapó!', 'Chase Loki  →': 'Perseguir a Loki  →', 'Stage cleared!': '¡Nivel superado!',
@@ -5366,6 +5380,18 @@ function installApp() {
   if (installPrompt) { const p = installPrompt; installPrompt = null; p.prompt(); return; }
   G.titleMode = 'install';
 }
+function drawNewGame(g) {
+  // are you sure? a new game wipes everything
+  g.fillStyle = 'rgba(6,4,16,.75)'; g.fillRect(0, 0, VW, VH);
+  const w = Math.min(600, VW - 16), h = 300, x = (VW - w) / 2, y = (VH - h) / 2;
+  panel(g, x, y, w, h);
+  txt(g, 'New game', VW / 2, y + 48, 30, '#f6ecd4', 'center', DISPLAY, 400, '#140a1e', 6);
+  g.font = `600 19px ${BODY}`;
+  wrapText(g, ('Start over from Midgard? All progress, the saved journey, every trophy and your victories (and with them Valhalla) will be erased.'), w - 90)
+    .forEach((l, i) => txt(g, l, VW / 2, y + 104 + i * 26, 19, '#e3d6bc', 'center', BODY, 600, null));
+  button(g, VW / 2 - 230, y + h - 72, 220, 46, 'Yes, start over', G.confirmSel === 0, () => newGame());
+  button(g, VW / 2 + 10, y + h - 72, 220, 46, 'Cancel', G.confirmSel === 1, () => { G.titleMode = null; });
+}
 function drawInstall(g) {
   g.fillStyle = 'rgba(6,4,16,.75)'; g.fillRect(0, 0, VW, VH);
   const w = Math.min(640, VW - 16), h = 400, x = (VW - w) / 2, y = (VH - h) / 2;
@@ -5388,7 +5414,14 @@ function drawInstall(g) {
 function titleItems() {
   const sv = loadSave(), items = [];
   if (sv) items.push([`Continue  ${sv.level === BONUS ? 'Valhalla' : `${LEVELS[sv.level].name} ${sv.level + 1}-${sv.stage + 1}`}`, resumeSave]);
-  items.push(['Begin the Quest', () => startGame(0)]);
+  // once there is anything to lose, the first run's 'Begin the Quest' becomes 'Continue' (where the journey stopped)
+  // and 'New game' (everything wiped, after asking)
+  const begun = G.progress > 0 || G.wins > 0 || G.trophies.size > 0;
+  if (!begun) items.push(['Begin the Quest', () => startGame(0)]);
+  else {
+    if (!sv) { const p = Math.min(G.progress, LEVELS.length * STAGES - 1); items.push([`Continue  ${LEVELS[Math.floor(p / STAGES)].name} ${Math.floor(p / STAGES) + 1}-${p % STAGES + 1}`, () => startGame(Math.floor(p / STAGES), p % STAGES)]); }
+    items.push(['New game', () => { G.titleMode = 'newgame'; G.confirmSel = 1; }]);
+  }
   if (G.progress > 0) items.push(['Realm map', () => { G.titleMode = 'map'; G.mapSel = G.progress; }]);
   if (G.wins >= 2) items.push(['Valhalla  (bonus)', startBonus]);
   if (canOfferInstall()) items.push(['Install as an app', installApp]);
@@ -5484,6 +5517,7 @@ function drawToast(g) {
 function drawTitle(g) {
   if (G.titleMode === 'trophies') { drawTrophies(g); return; }
   if (G.titleMode === 'install') { drawInstall(g); return; }
+  if (G.titleMode === 'newgame') { drawNewGame(g); return; }
   if (G.titleMode === 'map') { drawMap(g); return; }
   g.fillStyle = lgrad(g, 0, 0, 0, VH, ['rgba(6,4,16,.55)', 'rgba(6,4,16,.15)', 'rgba(6,4,16,.6)']); g.fillRect(0, 0, VW, VH);
   const cx = VW / 2;
@@ -5691,6 +5725,7 @@ requestAnimationFrame(frame);
 // small hook for automated checks
 window.__snd = Sound; window.__sfx = SFX; window.Music = Music; window.__musicSpecs = () => [TITLE_MUSIC, realmMusic(0), realmMusic(3)];
 window.__drawTrophyIcon = (...a) => drawTrophyIcon(...a);
+window.__titleItems = titleItems; window.__newGame = newGame;
 window.__mjolnir = { G, input, hitBlock, get L() { return L; }, get P() { return P; }, beginStage, startGame, drawGem, gemSheet, LEVELS, STAGES, IMG, filterPixels, realmMusic, tr, setLang, TROPHIES };
 })();
 </script>

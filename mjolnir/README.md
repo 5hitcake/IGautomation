@@ -149,3 +149,7 @@ The installable build shows "Install as an app" in the main menu: on Android and
 browser's install dialog, on iPhone it shows the three steps with the Share icon.
 
 Both embed the fonts, so nothing is loaded from the internet. Progress and trophies are kept per browser.
+
+Once a journey has begun, the title menu offers **Continue** (the saved journey, or the furthest stage reached) and
+**New game**, which after a confirmation wipes everything as on the very first start: progress, the saved journey,
+trophies, stats and victories (and with them Valhalla). Sound and language settings stay.
