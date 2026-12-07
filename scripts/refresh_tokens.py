@@ -26,7 +26,7 @@ import requests
 # Secret-Name -> Anzeigename
 INSTAGRAM_SECRETS = {
     "IG_ACCESS_TOKEN": "@mindset_und.motivation",
-    "JOTALABS_IG_ACCESS_TOKEN": "@jota_labsweb",
+    "JOTALABS_IG_ACCESS_TOKEN": "@stringart.daily (Fadenbilder)",
     "PTNE_API_TOKEN": "These people do not exist",
     "HORROR_IG_ACCESS_TOKEN": "Gruselgeschichten",
     "MYSTERY_IG_ACCESS_TOKEN": "Rätsel & Verschwörungen",

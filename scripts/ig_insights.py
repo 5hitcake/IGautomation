@@ -45,7 +45,7 @@ ACCOUNTS = [
     ("people", "@people.that.dont.exist", "PTNE_API_TOKEN"),
     ("horror", "@wahre_gruselgeschichten", "HORROR_IG_ACCESS_TOKEN"),
     ("mysteries", "@imysteryhistoryi", "MYSTERY_IG_ACCESS_TOKEN"),
-    ("jotalabs", "@jota_labsweb (Fadenbilder)", "JOTALABS_IG_ACCESS_TOKEN"),
+    ("jotalabs", "@stringart.daily (Fadenbilder)", "JOTALABS_IG_ACCESS_TOKEN"),
     ("poc", "@power_of.christ", "POWEROFCHRIST_ACCESS_TOKEN"),
 ]
 

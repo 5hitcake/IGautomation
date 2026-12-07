@@ -36,7 +36,7 @@ jobs:
           # (Token-Secret, ID-Secret, Account)
           pairs = [
               ("IG_ACCESS_TOKEN", "IG_ACCOUNT_ID", "@mindset_und.motivation"),
-              ("JOTALABS_IG_ACCESS_TOKEN", "JOTALABS_IG_ACCOUNT_ID", "@jota_labsweb"),
+              ("JOTALABS_IG_ACCESS_TOKEN", "JOTALABS_IG_ACCOUNT_ID", "@stringart.daily"),
               ("PTNE_API_TOKEN", "PTNE_ACCOUNT_TOKEN", "These People Do Not Exist"),
               ("HORROR_IG_ACCESS_TOKEN", "HORROR_IG_ACCOUNT_ID", "Gruselgeschichten"),
               ("MYSTERY_IG_ACCESS_TOKEN", "MYSTERY_IG_ACCOUNT_ID", "Raetsel & Verschwoerungen"),
