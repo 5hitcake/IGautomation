@@ -2574,6 +2574,46 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Tanganyika_laughter_epidemic",
       "generated": "2026-12-07"
+    },
+    {
+      "id": "cloomber",
+      "hook": {
+        "text": "Ein General wird 40 Jahre lang von seiner Vergangenheit verfolgt.",
+        "image": "old general sitting in a dark room with a clock ticking in the background"
+      },
+      "scenes": [
+        {
+          "text": "Der General hatte während des Ersten Anglo-Afghanischen Krieges eine Massaker angeführt.",
+          "image": "battle scene in the hindu kush mountains with british soldiers fighting against afghan warriors"
+        },
+        {
+          "text": "Er tötete einen buddhistischen Priester, der versuchte, das Massaker zu verhindern.",
+          "image": "old buddhist priest standing in front of a cave with a british soldier pointing a gun at him"
+        },
+        {
+          "text": "Die Schüler des Priesters schworen Rache und verfolgten den General 40 Jahre lang.",
+          "image": "three buddhist monks walking in the mountains with a determined look on their faces"
+        },
+        {
+          "text": "Jedes Jahr um den 5. Oktober herum erreichte die Angst des Generals ihren Höhepunkt.",
+          "image": "old general looking at a calendar with a look of fear on his face"
+        },
+        {
+          "text": "Drei buddhistische Mönche kamen nach Schottland und forderten den General heraus.",
+          "image": "three buddhist monks standing in front of a scottish mansion with a dark and ominous sky"
+        },
+        {
+          "text": "Der General und sein Freund Colonel Smith wurden in ein bodenloses Loch geworfen.",
+          "image": "old general and colonel smith standing at the edge of a deep pit with the three monks behind them"
+        }
+      ],
+      "question": "War es Mord oder Selbstmord?",
+      "tags": [
+        "#Cloomber",
+        "#HistorischerKriminalfall"
+      ],
+      "source": "https://en.wikipedia.org/wiki/The_Mystery_of_Cloomber",
+      "generated": "2026-12-08"
     }
   ]
 }
