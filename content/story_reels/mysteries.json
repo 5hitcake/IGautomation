@@ -2522,6 +2522,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Piltdown-Mensch",
       "generated": "2026-12-07"
+    },
+    {
+      "id": "turiner_grabtuch",
+      "hook": {
+        "text": "Ein 4,36 Meter langes Leinentuch zeigt ein *Ganzkörper-Bildnis*.",
+        "image": "a large piece of linen with a faint image of a man, dimly lit room"
+      },
+      "scenes": [
+        {
+          "text": "Das Tuch wird in der Grabtuchkapelle des Turiner Doms aufbewahrt.",
+          "image": "a beautiful chapel with a large glass case, soft natural light"
+        },
+        {
+          "text": "Die erste Erwähnung des Tuches stammt aus dem 14. Jahrhundert.",
+          "image": "an old manuscript with handwritten text, warm library atmosphere"
+        },
+        {
+          "text": "Es zeigt ein *riesiges Bildnis* von Vorder- und Rückseite eines Menschen.",
+          "image": "a close-up of the shroud with a detailed image of a man, dramatic lighting"
+        },
+        {
+          "text": "Die Authentizität des Grabtuches wird von vielen *Historikern* in Frage gestellt.",
+          "image": "a group of historians discussing the shroud, modern conference room"
+        },
+        {
+          "text": "Ein Bischof berichtete von einem *Skandal* in der Kirche in Lirey.",
+          "image": "a medieval church with a bishop speaking to a crowd, sunny day"
+        },
+        {
+          "text": "Das Tuch wurde von den jeweiligen Herrschern der Familie Savoyen als *Prestigeobjekt* auf ihren Reisen mitgeführt.",
+          "image": "a royal procession with the shroud being carried, historic cityscape"
+        }
+      ],
+      "question": "Ist es ein echtes Grabtuch?",
+      "tags": [
+        "#turiner_grabtuch",
+        "#archaeologie",
+        "#umstritten"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Turiner_Grabtuch",
+      "generated": "2026-12-08"
     }
   ]
 }
