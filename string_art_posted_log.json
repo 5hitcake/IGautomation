@@ -104,6 +104,11 @@
    "id": "darthvader",
    "date": "2026-12-08T09:52:56+00:00",
    "title": "Darth Vader"
+  },
+  {
+   "id": "joker",
+   "date": "2026-12-08T15:52:56+00:00",
+   "title": "Joker"
   }
  ],
  "skipped": [
@@ -114,6 +119,11 @@
   {
    "id": "trend_spider_man",
    "date": "2026-12-07T09:52:50+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "captainamerica",
+   "date": "2026-12-08T15:52:56+00:00",
    "reason": "quality"
   }
  ]
