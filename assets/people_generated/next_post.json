@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261208_1713_0102.mp4",
-  "caption": "This face belongs to no one.\n\nHow old is he? Guess in the comments before the end 👀\n\nPerson No. 0102 · \"Johan\"\n\nFind their real-life twin. Tag them in the comments 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n27\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #faces #peopleofinstagram #aiart #lookalike #digitalhuman #notreal",
+  "file": "reel_20261208_2343_0103.mp4",
+  "caption": "Say hi to someone who was never born.\n\nHow old is she? Guess in the comments before the end 👀\n\nPerson No. 0103 · \"Mai\"\n\nDo they look like someone you know? Tag them below 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n26\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #streetportrait #twinstranger #aiart #faces #portraitphotography #aiphotography",
   "model": "@cf/black-forest-labs/flux-2-klein-9b",
-  "prompt": "Close-up headshot photo of a 27-year-old young Northern European man with messy medium-length hair, a goatee and a slightly uneven skin tone, wearing a high-visibility work vest, a slight smirk, looking directly into the camera, in a snowy street, blue hour twilight, shot on Kodak Portra 400 film, 35mm, looks exactly 27 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 102,
-  "name": "Johan",
-  "age": 27,
-  "image": "assets/people_generated/person_20261208_1713_0102.jpg",
+  "prompt": "Close-up headshot photo of a 26-year-old young Southeast Asian woman with a sleek bob and a gap between the front teeth, wearing a puffer jacket, laughing naturally, looking directly into the camera, in a cozy living room, afternoon sunlight through a window, shot on Kodak Portra 400 film, 35mm, looks exactly 26 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 103,
+  "name": "Mai",
+  "age": 26,
+  "image": "assets/people_generated/person_20261208_2343_0103.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }
