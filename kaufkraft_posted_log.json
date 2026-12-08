@@ -22,7 +22,8 @@
     "cola",
     "zeitung",
     "doener",
-    "honig"
+    "honig",
+    "haehnchen"
   ],
   "inflation_index": 4,
   "history": [
@@ -160,6 +161,11 @@
       "date": "2026-12-07",
       "kind": "product",
       "what": "honig"
+    },
+    {
+      "date": "2026-12-08",
+      "kind": "product",
+      "what": "haehnchen"
     }
   ]
 }
