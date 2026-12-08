@@ -7,7 +7,9 @@ giant_throw.png (arm flung forward after the throw). Each is keyed off its white
 scaled alike and stood on one ground line. Frames: 0 idle, 1 lifting (hands up, the boulder cut out), 2 throwing,
 3 the ice boulder alone, which the game draws in his hands and throws. 'pts' (atlas px of frame 1) is where the
 boulder sat.
-Usage: python3 mjolnir/tools/build_giant.py
+The fire giants of Muspelheim (firegiant_*.png, Nano Banana 2 restylings of the same three poses into black basalt
+with lava cracks and a lava boulder) are built the same way into assets/firegiant.webp and the 'firegiant' entry.
+Usage: python3 mjolnir/tools/build_giant.py [giant|firegiant]
 """
 import json
 import pathlib
@@ -20,9 +22,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from prepare_sprite import key_white  # noqa: E402
 
 ASSETS = pathlib.Path(__file__).resolve().parent.parent / 'assets'
+NAME = sys.argv[1] if len(sys.argv) > 1 else 'giant'
 H = 300                                   # atlas height of the giant
 BOULDER = (150, 50, 535, 395)             # source box of the boulder in giant_base.png (left, top, right, bottom)
-keyed = {n: key_white(Image.open(ASSETS / 'raw' / f'giant_{n}.png').convert('RGB'), True) for n in ('idle', 'base', 'throw')}
+keyed = {n: key_white(Image.open(ASSETS / 'raw' / f'{NAME}_{n}.png').convert('RGB'), True) for n in ('idle', 'base', 'throw')}
 # one scale for all poses: the feet-to-head height of the idle pose
 ib = keyed['idle'].getbbox(); s = H / (ib[3] - ib[1])
 frames, pieces = [], []
@@ -56,10 +59,10 @@ atlas.paste(boulder, (x, 0)); frames.append([x, 0, boulder.width, boulder.height
 lb = pieces[1][1]
 bx = (BOULDER[0] + (bb[0] + bb[2]) / 2 - lb[0]) * s
 by = (BOULDER[1] + (bb[1] + bb[3]) / 2 - lb[1]) * s
-atlas.save(ASSETS / 'giant.webp', 'WEBP', quality=90, method=6)
+atlas.save(ASSETS / f'{NAME}.webp', 'WEBP', quality=90, method=6)
 meta = json.loads((ASSETS / 'sprites.json').read_text())
 PALM = (268, 372)   # source px: the hollow of the open palm the boulder rests in
 palm = [round((PALM[0] - lb[0]) * s, 1), round((PALM[1] - lb[1]) * s - pieces[1][0].height, 1)]
-meta['giant'] = {'frames': frames, 'h': AH, 'pts': {'boulder': [round(bx, 1), round(by - pieces[1][0].height, 1)], 'palm': palm}}
+meta[NAME] = {'frames': frames, 'h': AH, 'pts': {'boulder': [round(bx, 1), round(by - pieces[1][0].height, 1)], 'palm': palm}}
 (ASSETS / 'sprites.json').write_text(json.dumps(meta))
-print('giant:', meta['giant'])
+print(NAME + ':', meta[NAME])

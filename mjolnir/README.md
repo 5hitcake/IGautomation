@@ -71,6 +71,10 @@ stylesheet, and the game falls back to system fonts without it.)
 - **Járnviðr**: Fjalarr, the blood-red rooster of the Gallows Wood (Völuspá), perches on stumps and crows now and then
   (`assets/raw/fjalarr_0.png`/`_1.png`, cut with `tools/aligned_sprite.py`; crow generated with ElevenLabs sound effects via Pollinations,
   `assets/raw/sfx/rooster_crow_elevenlabs.mp3`). No draugar in Járnviðr, Jötunheim or Muspelheim; they first rise in Niflheim.
+- **Muspelheim**: the sons of Muspell, fire giants of black basalt with lava in their cracks (`assets/raw/firegiant_*.png`,
+  Nano Banana 2 restylings of the frost giant poses, built by `tools/build_giant.py firegiant`), stand their ground like the
+  frost giants and hurl glowing lava boulders. Surtr with his flaming sword towers in the haze of all three backdrops
+  (`assets/raw/bg_muspelheim*_surtr.png`).
 - **Alfheim**, the shining forest of the light elves: light elf archers shoot arrows of light once their bow glows and block stomps with their sun shields unless both hands are on the bow. The dark stags of Yggdrasil crouch and leap at you in big arcs: run under them
   or stomp them.
 - **Helheim**, the cold realm of the dead: misty barrows, the river Gjöll and Hel's hall Éljúðnir. Draugr rise in
