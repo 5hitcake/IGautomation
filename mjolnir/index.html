@@ -2106,7 +2106,8 @@ const LEVELS = [
       b.sign(40, 'This storm sweeps toward you! Step back, let it pass, then charge through.');
       b.storm(44, 6, 'sweepL', { interval: .5, pause: 2.8, warn: 1 });
       b.coins(45, 4, 10);
-      b.wolf(58);
+      b.sign(50, 'The eagles of Hræsvelgr, the giant in eagle’s shape whose wings make the winds! They circle above, swoop down at you and drop stones. Dodge them or stomp them!');
+      b.eagle(56, 7); b.wolf(60);
       b.floor(66, 100);
       b.brick(69, 6); b.q(70, 6, 'mead'); b.brick(71, 6);
       b.sign(73, 'Draugar! The restless dead need TWO stomps: one for the helmet, one to send them back to Hel.');
@@ -2122,12 +2123,12 @@ const LEVELS = [
       b.sign(124, 'This one bounces back and forth. Hide under the stone roof if you must!');
       b.storm(126, 7, 'bounce', { interval: .5, warn: .95 });
       b.brick(130, 5, 2);
-      b.draugr(144);
+      b.eagle(138, 7); b.draugr(144);
       b.floor(154, 163); b.floor(166, 215);
       b.check(156);
       b.stairs(159, 4, 1); b.stairs(166, 4, -1);
       b.storm(174, 6, 'checker', { interval: 1.2, warn: .95 });
-      b.wolf(180);
+      b.eagle(184, 6); b.wolf(180); b.eagle(192, 8);
       b.goal(201);
     },
   },
@@ -2345,29 +2346,29 @@ const LEVELS = [
     next: 'Loki raced across the Bifröst toward Asgard itself.',
     build(b) {
       b.start(3); b.floor(0, 30);
-      b.sign(5, 'Alfheim, the realm of the light elves, ruled by Freyr! The elf archers guard their shining forest and raise their sun shields when you jump at them. Wait until a bow glows: jump over the arrow of light and stomp the archer while both her hands are on the bow. Eagles drop stones from above and the stags of Yggdrasil leap at you!');
+      b.sign(5, 'Alfheim, the realm of the light elves, ruled by Freyr! The elf archers guard their shining forest and raise their sun shields when you jump at them. Wait until a bow glows: jump over the arrow of light and stomp the archer while both her hands are on the bow. And watch out, the stags of Yggdrasil leap at you!');
       b.lightelf(26);
       b.q(19, 6); b.brick(20, 6); b.q(21, 6, 'mead'); b.brick(22, 6); b.q(23, 6);
       b.arc(31, 6, 3);
       b.floor(34, 70);
       b.check(36);
-      b.stag(44); b.lightelf(52); b.eagle(48, 7);
-      b.hill(56, 58, 4); b.hill(59, 61, 6); b.coins(59, 8, 3); b.eagle(64, 6);
+      b.stag(44); b.lightelf(52);
+      b.hill(56, 58, 4); b.hill(59, 61, 6); b.coins(59, 8, 3); b.stag(66);
       b.plank(73, 4, 2); b.plank(77, 5, 2); b.coins(73, 5, 2); b.coins(77, 6, 2);
       b.floor(81, 118);
       b.check(83);
       b.storm(87, 6, 'rain', { interval: .9, warn: 1 }); b.coins(88, 4, 10);
-      b.lightelf(100); b.eagle(106, 8); b.lightelf(116);
+      b.lightelf(100); b.lightelf(116);
       b.sheep(111, 1.5); b.brick(114, 8, 3); b.coins(114, 9, 3);
       b.floor(122, 164);
       b.check(124);
-      b.lightelf(132); b.eagle(136, 6); b.stag(141);
+      b.lightelf(132); b.stag(141);
       b.spikes(146, 148); b.arc(145, 6, 5);
-      b.eagle(154, 5); b.lightelf(162);
+      b.lightelf(162);
       b.floor(168, 220);
       b.check(170);
       b.storm(174, 7, 'pairs', { interval: .8, warn: .95 });
-      b.lightelf(186); b.eagle(190, 6); b.lightelf(197);
+      b.lightelf(186); b.stag(191); b.lightelf(197);
       b.stairs(200, 5);
       b.goal(208);
     },
@@ -2451,12 +2452,12 @@ const GEN = {
   midgard: { chunks: { rest: 2, gap: 3, wolves: 3, blocks: 2, hills: 2, spikes: 1, sheepHigh: 1, stairs: 1, storm: 2, pit: 1 }, storms: ['sweepR', 'checker', 'sweepL'] },
   sea: { sea: true, chunks: { swell: 3, waves: 3, narwhal: 3, blocks: 2, storm: 2, raven: 1, gauntlet: 2 }, storms: ['sweepR', 'checker', 'sweepL', 'bounce'] },
   vanaheim: { chunks: { rest: 3, gap: 3, wolves: 2, cats: 2, raven: 2, blocks: 2, hills: 2, spikes: 1, sheepHigh: 2, stairs: 1, storm: 2, pit: 1 }, storms: ['sweepR', 'checker', 'sweepL'] },
-  jotunheim: { chunks: { rest: 2, gap: 3, wolves: 3, draugr: 2, giant: 2, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 2, pit: 2 }, storms: ['sweepL', 'bounce', 'checker', 'sweepR'] },
+  jotunheim: { chunks: { rest: 2, gap: 3, wolves: 3, draugr: 2, giant: 2, eagles: 2, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 2, pit: 2 }, storms: ['sweepL', 'bounce', 'checker', 'sweepR'] },
   ironwood: { chunks: { rest: 2, gap: 3, wolves: 3, draugr: 2, raven: 2, blocks: 2, hills: 2, spikes: 1, sheepHigh: 1, stairs: 1, storm: 2, pit: 1 }, storms: ['rain', 'hunt', 'pairs', 'bounce'] },
   niflheim: { chunks: { rest: 2, gap: 3, wolves: 2, draugr: 3, raven: 2, blocks: 1, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 3, pit: 2 }, storms: ['double', 'bounce', 'hunt', 'rain', 'checker', 'pairs'] },
   muspelheim: { chunks: { rest: 2, gap: 3, boar: 5, snake: 4, raven: 1, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 2, pit: 3 }, storms: ['sweepR', 'bounce', 'hunt', 'pairs', 'double'] },
   svartalfheim: { chunks: { rest: 2, gap: 3, dwarves: 6, falls: 3, forges: 3, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, pit: 2 }, storms: [] },
-  alfheim: { chunks: { rest: 2, gap: 3, elves: 5, eagles: 3, stags: 2, raven: 1, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 2, pit: 2 }, storms: ['rain', 'pairs', 'bounce', 'checker'] },
+  alfheim: { chunks: { rest: 2, gap: 3, elves: 5, stags: 3, raven: 1, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 2, pit: 2 }, storms: ['rain', 'pairs', 'bounce', 'checker'] },
   helheim: { chunks: { rest: 2, gap: 3, draugr: 4, wolves: 1, eagles: 3, raven: 2, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 2, pit: 2 }, storms: ['hunt', 'double', 'rain', 'checker'] },
   asgard: { chunks: { rest: 2, gap: 3, wolves: 3, draugr: 2, raven: 2, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 3, pit: 2 }, storms: ['pairs', 'bounce', 'hunt', 'double', 'checker', 'sweepL'] },
 };
@@ -5318,7 +5319,8 @@ const ES = {
   'The sea of Ægir! Jump into the longship and sail on. Jump over the great waves, and watch out for leaping narwhals!': '¡El mar de Ægir! Subí al drakkar y navegá. Saltá las olas gigantes y ojo con los narvales que saltan.',
   "Freyja's cats! They pull her chariot, and right now they are busy grooming. Come too close and they leap about in fright and scratch. Stomp them to knock them out.": '¡Los gatos de Freyja! Tiran de su carro y ahora están ocupados lamiéndose. Si te acercás demasiado, saltan asustados para todos lados y arañan. Pisalos para noquearlos.',
   'Svartalfheim, also called Niðavellir! Here the dwarf brothers Brokkr and Sindri forged Mjölnir in their furnaces. Dark elves rush at you and the dwarves throw their axes: jump over them, then stomp them. Mind the stalactites, and keep away from the anvils when they spray sparks!': '¡Svartalfheim, también llamado Niðavellir! Aquí los hermanos enanos Brokkr y Sindri forjaron a Mjölnir en sus hornos. Los elfos oscuros corren hacia vos y los enanos tiran sus hachas: saltalos y después pisalos. ¡Cuidado con las estalactitas y alejate de los yunques cuando echan chispas!',
-  'Alfheim, the realm of the light elves, ruled by Freyr! The elf archers guard their shining forest and raise their sun shields when you jump at them. Wait until a bow glows: jump over the arrow of light and stomp the archer while both her hands are on the bow. Eagles drop stones from above and the stags of Yggdrasil leap at you!': '¡Alfheim, el reino de los elfos de la luz, gobernado por Freyr! Las elfas arqueras custodian su bosque resplandeciente y levantan sus escudos de sol cuando les saltás encima. Esperá a que brille un arco: saltá la flecha de luz y pisá a la arquera mientras tiene las dos manos en el arco. ¡Las águilas tiran piedras desde arriba y los ciervos de Yggdrasil te saltan encima!',
+  'The eagles of Hræsvelgr, the giant in eagle’s shape whose wings make the winds! They circle above, swoop down at you and drop stones. Dodge them or stomp them!': '¡Las águilas de Hræsvelgr, el gigante con forma de águila cuyas alas hacen los vientos! Vuelan en círculos, se lanzan sobre vos y tiran piedras. ¡Esquivalas o pisalas!',
+  'Alfheim, the realm of the light elves, ruled by Freyr! The elf archers guard their shining forest and raise their sun shields when you jump at them. Wait until a bow glows: jump over the arrow of light and stomp the archer while both her hands are on the bow. And watch out, the stags of Yggdrasil leap at you!': '¡Alfheim, el reino de los elfos de la luz, gobernado por Freyr! Las elfas arqueras custodian su bosque resplandeciente y levantan sus escudos de sol cuando les saltás encima. Esperá a que brille un arco: saltá la flecha de luz y pisá a la arquera mientras tiene las dos manos en el arco. ¡Y cuidado, los ciervos de Yggdrasil te saltan encima!',
   'BLOCKED!': '¡BLOQUEADO!',
   'Helheim! The dead walk here and the carrion eagles swoop from the mist. Keep moving, and stomp what rises against you!': '¡Helheim! Acá caminan los muertos y las águilas carroñeras bajan de la niebla. ¡Seguí avanzando y pisá todo lo que se te ponga enfrente!',
   'Asgard! Mjölnir is near. You can feel it humming in your beard.': '¡Asgard! Mjölnir está cerca. Lo sentís vibrar en la barba.',
