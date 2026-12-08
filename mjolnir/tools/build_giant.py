@@ -1,7 +1,8 @@
 """Build the frost-giant atlas for Jötunheim: assets/giant.webp and the 'giant' entry of assets/sprites.json.
 
 Input (assets/raw/): giant_base.png, a FLUX.2 Flex painting (via Pollinations, in the style of Odin's sprite) of a
-jötunn holding an ice boulder over his head, and two FLUX.1 Kontext edits of it: giant_idle.png (empty fists) and
+jötunn holding an ice boulder over his head, re-haired by Nano Banana 2 with a Viking cut (shaved sides, one long
+leather-wrapped braid), and two FLUX.1 Kontext edits of it with the same hair: giant_idle.png (empty fists) and
 giant_throw.png (arm flung forward after the throw). Each is keyed off its white background and all three are
 scaled alike and stood on one ground line. Frames: 0 idle, 1 lifting (hands up, the boulder cut out), 2 throwing,
 3 the ice boulder alone, which the game draws in his hands and throws. 'pts' (atlas px of frame 1) is where the
