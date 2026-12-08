@@ -62,7 +62,7 @@ stylesheet, and the game falls back to system fonts without it.)
 - **Ægir's Sea** is a water realm: at the start of each stage Thor jumps into a Viking longship and sails the whole
   stage through a storm. The boat jumps with him. Great waves roll in and must be jumped, narwhals leap out of the
   water (stomp them or stay clear), and lightning, ravens and floating rune blocks wait above the waves.
-- **Svartalfheim**, the deep halls of the dwarves: plenty of little red-capped gnomes (tomtes), often in pairs, dash at you as soon as they see you, and Viking dwarves
+- **Svartalfheim**, the deep halls of the dwarves: plenty of dark elves, often in pairs, rush at you as soon as they see you, and Viking dwarves
   march along and hurl their axes in spinning arcs (walking empty-handed until they fetch another)
   (dodge, then stomp them), and stalactites tremble and fall when you walk below them, (a painted dripstone turning into amethyst, `assets/raw/stalactite_ext.jpg`) their crystal tips glowing as a
   warning.
@@ -166,3 +166,8 @@ high arc. They cannot be beaten, only dodged (painted via Pollinations, FLUX.2 F
 In the hidden Valhalla realm Odin's ravens Huginn and Muninn (the raven sprite with golden eyes, `tools/raven_gold.py`) wait
 beside the völva, fly ahead over the next gems to show Thor the way and, when the Allfather rides in, settle at his
 shoulders and turn to watch Thor.
+
+Svartalfheim (Niðavellir): the völva tells of the dwarf brothers Brokkr and Sindri who forged Mjölnir here. Dark elves
+(dökkálfar, seiðr fire in hand; painted via Pollinations, Nano Banana 2 and FLUX.1 Kontext, `assets/raw/darkelf.png`)
+rush at Thor in place of the old gnomes, there are no draugar, and dwarven forge anvils (`assets/raw/anvil.png`) clang,
+glow and then spray a fountain of sparks that hurts.
