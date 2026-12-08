@@ -2563,6 +2563,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Turiner_Grabtuch",
       "generated": "2026-12-08"
+    },
+    {
+      "id": "vinland_karte",
+      "hook": {
+        "text": "Eine mittelalterliche Karte enthüllt *Amerika* vor Kolumbus.",
+        "image": "old parchment map with america visible, warm light"
+      },
+      "scenes": [
+        {
+          "text": "Die Vinland-Karte zeigt den Küstenabschnitt Nordamerikas und die Inseln Island und Grönland.",
+          "image": "close-up of north america on the vinland map, soft focus"
+        },
+        {
+          "text": "Sie nennt *Bjarni* und *Leif* als Entdecker Vinlands und damit Amerikas.",
+          "image": "viking ships sailing to the new world, dramatic sky"
+        },
+        {
+          "text": "Die Karte ist auf echtem Pergament aus dem 15. Jahrhundert, aber die Tinte ist verdächtig.",
+          "image": "pergament texture, leather-bound book in the background"
+        },
+        {
+          "text": "Forscher fanden *Titanpigmente* in der Tinte, die erst im 20. Jahrhundert verwendet wurden.",
+          "image": "magnified view of ink on parchment, laboratory setting"
+        },
+        {
+          "text": "Eine manipulierte Inschrift auf der Rückseite unterstützt die Fälschungstheorie.",
+          "image": "back of the parchment with faint writing, detective-style lighting"
+        },
+        {
+          "text": "Die Vinland-Karte ist somit eine moderne *Fälschung*, die die Geschichte Amerikas verändern wollte.",
+          "image": "vinland map with a big x marked through it, dark background"
+        }
+      ],
+      "question": "Fälschung oder historische Entdeckung?",
+      "tags": [
+        "#vinland_karte",
+        "#fälschung",
+        "#mittelalter"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Vinland-Karte",
+      "generated": "2026-12-08"
     }
   ]
 }
