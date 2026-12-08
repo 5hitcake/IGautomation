@@ -172,7 +172,7 @@ Svartalfheim (Niðavellir): the völva tells of the dwarf brothers Brokkr and Si
 rush at Thor in place of the old gnomes, there are no draugar, and dwarven forge anvils (`assets/raw/anvil.png`) clang,
 glow and then spray a fountain of sparks that hurts.
 
-Alfheim: the völva names Freyr as lord of the light elves. Light elf archers (ljósálfar, female, Viking braids, blue eyes, a robe of icy blue and teal with aurora-shimmer hems, with a
+Alfheim: the völva names Freyr as lord of the light elves. Light elf archers (ljósálfar, female, Viking braids, blue eyes, a silver circlet, a white Norse apron dress with oval brooches, glass beads, tablet-woven knotwork trim in northern-lights colours, a fur cape and leg wraps, with a
 sun shield on her back; painted via Pollinations Nano Banana 2, `assets/raw/lightelf.png`, built by `tools/build_lightelf.py`
 which keeps her glowing eyes) stand their ground, turn to Thor, draw their bow while the arrow tip glows (0.7 s) and loose
 a straight arrow of light at chest height: jump over it, then stomp the archer. They replace most of the stags and eagles.
