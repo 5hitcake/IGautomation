@@ -162,3 +162,7 @@ On the title screen it sits inside a gold ring of the 24 runes of the elder futh
 Jötunheim has its frost giants: one to three jötnar per stage stand their ground and hurl ice boulders at Thor in a
 high arc. They cannot be beaten, only dodged (painted via Pollinations, FLUX.2 Flex and FLUX.1 Kontext; atlas by
 `tools/build_giant.py`).
+
+In the hidden Valhalla realm Odin's ravens Huginn and Muninn (the raven sprite with golden eyes, `tools/raven_gold.py`) wait
+beside the völva, fly ahead over the next gems to show Thor the way and, when the Allfather rides in, settle at his
+shoulders and turn to watch Thor.
