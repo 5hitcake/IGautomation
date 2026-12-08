@@ -14,7 +14,8 @@
   "Psalm 121,7-8",
   "Sprüche 11,25",
   "Psalm 18,3",
-  "Matthäus 5,5"
+  "Matthäus 5,5",
+  "Micha 7,7"
  ],
  "stories": [
   "Daniel 6",
@@ -178,6 +179,11 @@
    "time": "2026-12-07T06:54+01:00",
    "kind": "verse",
    "id": "Matthäus 5,5"
+  },
+  {
+   "time": "2026-12-08T06:55+01:00",
+   "kind": "verse",
+   "id": "Micha 7,7"
   }
  ]
 }
