@@ -68,6 +68,9 @@ stylesheet, and the game falls back to system fonts without it.)
   warning.
 - **Jötunheim**, the frost giant pass: the eagles of Hræsvelgr (the giant in eagle's shape) circle above, follow you, screech and swoop
   down in a long arc, or drop a stone when they are right above you; stomp them. Frost giants hurl ice boulders and cannot be beaten.
+- **Járnviðr**: Fjalarr, the blood-red rooster of the Gallows Wood (Völuspá), perches on stumps and crows now and then
+  (`assets/raw/fjalarr_0.png`/`_1.png`, cut with `tools/aligned_sprite.py`; crow generated with ElevenLabs sound effects via Pollinations,
+  `assets/raw/sfx/rooster_crow_elevenlabs.mp3`). No draugar in Járnviðr, Jötunheim or Muspelheim; they first rise in Niflheim.
 - **Alfheim**, the shining forest of the light elves: light elf archers shoot arrows of light once their bow glows and block stomps with their sun shields unless both hands are on the bow. The dark stags of Yggdrasil crouch and leap at you in big arcs: run under them
   or stomp them.
 - **Helheim**, the cold realm of the dead: misty barrows, the river Gjöll and Hel's hall Éljúðnir. Draugr rise in
