@@ -1,7 +1,7 @@
 """Light elf archer of Alfheim: keys the white background like prepare_sprite,
 but brings back the small white islands (her glowing eyes) that the island
 removal would cut out, while the big gaps (bow and string, hair) stay clear.
-usage: python3 tools/build_lightelf.py   (reads assets/raw/lightelf.png, 4 poses: ready, aim, shot, ko)"""
+usage: python3 tools/build_lightelf.py   (reads assets/raw/lightelf.png, 5 poses: ready, aim, shot, ko, shield raised)"""
 import subprocess, sys, os, shutil
 import numpy as np
 from PIL import Image
@@ -9,7 +9,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, 'assets', 'lightelf.webp')
 run = lambda *extra: subprocess.check_call([sys.executable, os.path.join(HERE, 'prepare_sprite.py'), 'lightelf',
-                                            os.path.join(ROOT, 'assets/raw/lightelf.png'), '--frames', '4', '--height', '160', *extra])
+                                            os.path.join(ROOT, 'assets/raw/lightelf.png'), '--frames', '5', '--height', '160', *extra])
 run('--keep-islands'); keep = np.array(Image.open(OUT).convert('RGBA'))
 run(); cut = np.array(Image.open(OUT).convert('RGBA'))
 diff = (keep[..., 3] > 128) & (cut[..., 3] < 128)

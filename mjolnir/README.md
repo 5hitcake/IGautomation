@@ -66,7 +66,7 @@ stylesheet, and the game falls back to system fonts without it.)
   march along and hurl their axes in spinning arcs (walking empty-handed until they fetch another)
   (dodge, then stomp them), and stalactites tremble and fall when you walk below them, (a painted dripstone turning into amethyst, `assets/raw/stalactite_ext.jpg`) their crystal tips glowing as a
   warning.
-- **Alfheim**, the shining forest of the light elves: light elf archers shoot arrows of light once their bow glows; sea eagles circle above the trees, follow you, screech and swoop
+- **Alfheim**, the shining forest of the light elves: light elf archers shoot arrows of light once their bow glows and block stomps with their sun shields unless both hands are on the bow; sea eagles circle above the trees, follow you, screech and swoop
   down in a long arc, or drop a stone when they are right above you; stomp them. The dark stags of Yggdrasil crouch and leap at you in big arcs: run under them
   or stomp them.
 - **Helheim**, the cold realm of the dead: misty barrows, the river Gjöll and Hel's hall Éljúðnir. Draugr rise in
@@ -176,3 +176,5 @@ Alfheim: the völva names Freyr as lord of the light elves. Light elf archers (l
 sun shield on her back; painted via Pollinations Nano Banana 2, `assets/raw/lightelf.png`, built by `tools/build_lightelf.py`
 which keeps her glowing eyes) stand their ground, turn to Thor, draw their bow while the arrow tip glows (0.7 s) and loose
 a straight arrow of light at chest height: jump over it, then stomp the archer. They replace most of the stags and eagles.
+When Thor drops on her while her hands are free she throws her sun shield up over her head (fifth pose): he bounces off
+unhurt with a clang ("BLOCKED!"); she can only be stomped while drawing or just after loosing an arrow.
