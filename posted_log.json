@@ -32,7 +32,8 @@
     18,
     16,
     56,
-    8
+    8,
+    45
   ],
   "posted_reel_ids": [
     5,
@@ -73,6 +74,9 @@
     "city": [
       "reel_03_city_timelapse.mp4",
       "bg_03_city_night.png"
+    ],
+    "nature": [
+      "bg_08_forest.png"
     ]
   }
 }
