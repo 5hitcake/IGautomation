@@ -174,7 +174,7 @@ glow and then spray a fountain of sparks that hurts.
 
 Alfheim: the völva names Freyr as lord of the light elves. Light elf archers (ljósálfar, female, Viking braids, blue eyes, a silver circlet, a white Norse apron dress with oval brooches, glass beads, tablet-woven knotwork trim in northern-lights colours, a fur cape and leg wraps, with a
 sun shield on her back; painted via Pollinations Nano Banana 2, `assets/raw/lightelf.png`, built by `tools/build_lightelf.py`
-which keeps her glowing eyes) stand their ground, turn to Thor, draw their bow while the arrow tip glows (0.7 s) and loose
+which keys out the white gaps between her hair strands but keeps the whites of her eyes) stand their ground, turn to Thor, draw their bow while the arrow tip glows (0.7 s) and loose
 a straight arrow of light at chest height: jump over it, then stomp the archer. They replace most of the stags and eagles.
 When Thor drops on her while her hands are free she throws her sun shield up over her head (fifth pose): he bounces off
 unhurt with a clang ("BLOCKED!"); she can only be stomped while drawing or just after loosing an arrow.
