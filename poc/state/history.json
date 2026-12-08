@@ -31,9 +31,10 @@
   "1. Mose 18-19",
   "Matthäus 2,1-12",
   "1. Mose 22",
-  "Matthäus 14,22-33"
+  "Matthäus 14,22-33",
+  "Henoch 93; 91,12-17"
  ],
- "story_count": 14,
+ "story_count": 15,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -184,6 +185,11 @@
    "time": "2026-12-08T06:55+01:00",
    "kind": "verse",
    "id": "Micha 7,7"
+  },
+  {
+   "time": "2026-12-08T16:28+01:00",
+   "kind": "story",
+   "id": "Henoch 93; 91,12-17"
   }
  ]
 }
