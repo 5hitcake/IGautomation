@@ -23,8 +23,8 @@ Svartalfheim), each realm playing its track a touch faster or slower, and a fast
 Thor's goat chariot, drawn by Tanngrisnir and Tanngnjóstr (two chubby, fluffy white goats with pointed dark patches around their
 angry red eyes and a different pair of horns each, a Z-Image Turbo painting cut by `tools/build_goatcart.py` from `assets/raw/goatcart.png`, with the team's faces, horns and
 gallop and standing poses from Nano Banana 2 and FLUX.1 Kontext edits via Pollinations, `assets/raw/goatcart_team_*.png`), fetches him at the end of every
-realm: it rumbles down out of the clouds, he hops in and the goats pull him off into the sky. In Járnviðr he rides it through
-the whole stage (the stages are unchanged) and leaves it parked at the goal. Sleipnir now carries Odin: at the end of the hidden
+realm: it rumbles down out of the clouds, he hops in and the goats pull him off into the sky. It never appears inside a stage,
+only after the third stage of a realm. Sleipnir now carries Odin: at the end of the hidden
 Valhalla realm the Allfather swoops down on him (two painted riding frames, `assets/raw/odin_sleipnir.png`, FLUX.2 Flex via
 Pollinations), hops out of the saddle and the feast begins.
 Rows of coins that used to hover at Thor's head height are spread out when a level is built: some at running height, some high
@@ -75,6 +75,8 @@ stylesheet, and the game falls back to system fonts without it.)
   Nano Banana 2 restylings of the frost giant poses, built by `tools/build_giant.py firegiant`), stand their ground like the
   frost giants and hurl glowing lava boulders. Surtr with his flaming sword towers in the haze of all three backdrops
   (`assets/raw/bg_muspelheim*_surtr.png`).
+- **Svartalfheim**: forge flies (a Z-Image Turbo painting via Hugging Face, `assets/raw/forgefly_0.png`, the second frame
+  with motion-blurred wings) hover in the halls and buzz at Thor in a zigzag; stomp them.
 - **Alfheim**, the shining forest of the light elves: light elf archers shoot arrows of light once their bow glows and block stomps with their sun shields unless both hands are on the bow. The dark stags of Yggdrasil crouch and leap at you in big arcs: run under them
   or stomp them.
 - **Helheim**, the cold realm of the dead: misty barrows, the river Gjöll and Hel's hall Éljúðnir. Draugr rise in

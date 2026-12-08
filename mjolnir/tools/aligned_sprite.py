@@ -1,5 +1,5 @@
 """Poses that share one framing (e.g. a decoration whose base must not move between frames): each raw image is
-keyed like prepare_sprite does, all frames are cropped to the same union box, scaled so that box is HEIGHT px tall,
+keyed like prepare_sprite does (or used as is when already transparent), all frames are cropped to the same union box, scaled so that box is HEIGHT px tall,
 and written as an atlas with one shared anchor (the base centre of the first frame) to assets/NAME.webp and sprites.json.
 usage: python3 tools/aligned_sprite.py NAME raw0.png raw1.png ... [--height 160] [--keep-islands]"""
 import argparse, json, pathlib, sys
@@ -10,7 +10,11 @@ from prepare_sprite import key_white, ASSETS
 ap = argparse.ArgumentParser(); ap.add_argument('name'); ap.add_argument('raws', nargs='+')
 ap.add_argument('--height', type=int, default=160); ap.add_argument('--keep-islands', action='store_true')
 a = ap.parse_args()
-frames = [key_white(Image.open(r).convert('RGB').resize((1024, 1024)), not a.keep_islands) for r in a.raws]
+def load(r):
+    im = Image.open(r)
+    if im.mode == 'RGBA' and im.getchannel('A').getextrema()[0] < 10: return im.resize((1024, 1024), Image.LANCZOS)   # already cut out
+    return key_white(im.convert('RGB').resize((1024, 1024)), not a.keep_islands)
+frames = [load(r) for r in a.raws]
 boxes = [f.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox() for f in frames]
 box = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
 sc = a.height / (box[3] - box[1])
