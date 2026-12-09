@@ -807,6 +807,30 @@ function drawRavenDrawn(g, e, t) {
 }
 
 const DARK_SHEEP = new Set(['ironwood', 'muspelheim', 'svartalfheim', 'niflheim', 'helheim']), BLACK_SHEEP = 'grayscale(1) brightness(.42) contrast(1.35)';
+// Valhalla's roof is thatched with golden shields (Grímnismál 9): its falling boards are round shields lying flat,
+// seen a little from above: a golden face with painted quarters and a boss, and the rim's thickness below
+const SHIELD_TILES = [];
+const SHIELD_PAINT = [['#8e2a22', '#e6d6b0'], ['#284a86', '#e8c45a'], ['#2f5a3a', '#e6d6b0'], ['#e6d6b0', '#7a2a5a']];
+function shieldTile(tx) {
+  const v = ((tx * 7) % 4 + 4) % 4;
+  if (SHIELD_TILES[v]) return SHIELD_TILES[v];
+  const c = document.createElement('canvas'); c.width = TS; c.height = 30; const g = c.getContext('2d');
+  const cx = TS / 2, rx = TS / 2 - 1, ry = 9.5, fy = 9.5;
+  g.beginPath(); g.ellipse(cx, fy + 5, rx, ry, 0, 0, 7); g.fillStyle = '#6a4614'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = OL; g.stroke();
+  g.fillStyle = '#6a4614'; g.fillRect(cx - rx, fy, rx * 2, 5);
+  g.beginPath(); g.ellipse(cx, fy, rx, ry, 0, 0, 7); g.fillStyle = lgrad(g, 0, fy - ry, 0, fy + ry, ['#ffe9a0', '#e0b04a', '#a8761e']); g.fill(); g.stroke();
+  // the painted boards inside the golden rim
+  g.save(); g.beginPath(); g.ellipse(cx, fy, rx - 4, ry - 2.2, 0, 0, 7); g.clip();
+  const [a, b] = SHIELD_PAINT[v];
+  for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(cx, fy); g.ellipse(cx, fy, rx, ry, 0, k * Math.PI / 2 + .3, (k + 1) * Math.PI / 2 + .3); g.closePath(); g.fillStyle = k % 2 ? a : b; g.fill(); }
+  g.strokeStyle = 'rgba(40,24,10,.35)'; g.lineWidth = 1; for (let k = -3; k <= 3; k++) { g.beginPath(); g.moveTo(cx + k * 6, fy - ry); g.lineTo(cx + k * 6, fy + ry); g.stroke(); }
+  g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.ellipse(cx - 6, fy - 3, rx * .55, ry * .35, -.1, 0, 7); g.fill();
+  g.restore();
+  g.beginPath(); g.ellipse(cx, fy, rx - 4, ry - 2.2, 0, 0, 7); g.strokeStyle = 'rgba(90,60,18,.8)'; g.lineWidth = 1.2; g.stroke();
+  // the golden boss
+  g.beginPath(); g.ellipse(cx, fy - .5, 6, 3, 0, 0, 7); g.fillStyle = rgrad(g, cx - 2, fy - 2, 0, 7, ['#fff6c8', '#e8b84a', '#8a5a14']); g.fill(); g.strokeStyle = OL; g.lineWidth = 1.2; g.stroke();
+  return (SHIELD_TILES[v] = c);
+}
 function drawSheep(g, e, t) {
   if (imgReady('critters')) {
     const graze = e.graze > 0, sq = e.squish > 0 ? e.squish * .9 : 0, bob = e.moving ? -Math.abs(Math.sin(e.ph)) * 1.5 : 0;
@@ -2437,10 +2461,10 @@ const LEVELS = [
 const BONUS = 99;
 const VALHALLA = {
   name: 'Valhalla', sub: 'The Hall of the Fallen', theme: 'asgard', w: 460, tier: 5, seed: 11, bonus: true,
-  intro: 'Mjölnir in hand, Thor is called to Valhalla. Only gems here, and boards that fall the moment you touch them. Keep jumping!',
+  intro: 'Mjölnir in hand, Thor is called to Valhalla. Only gems here, and the golden shields of its roof, which fall the moment you touch them. Keep jumping!',
   build(b) {
     b.start(3); b.floor(0, 11);
-    b.sign(5, 'Valhalla! The boards fall as soon as you land. Jump, jump, jump, and gather every gem on the way to Odin! Huginn and Muninn, his ravens, will guide you.');
+    b.sign(5, 'Valhalla! Its roof is thatched with golden shields, and they fall as soon as you land. Jump, jump, jump, and gather every gem on the way to Odin! Huginn and Muninn, his ravens, will guide you.');
     b.huginn(5);
     // one long unbroken run of falling boards from the first jump to Odin: no banners, no resting stones.
     // It gets trickier as it goes: more single boards, steeper steps, and wide gaps only on the way down
@@ -5114,7 +5138,7 @@ function drawTiles(g, cx) {
       case T.USED: g.drawImage(tiles.used, px, py); break;
       case T.PLANK: {
         const pt = L.plankT.get(i), sh = pt != null ? Math.sin(G.t * 70 + tx) * 2.5 * (1 - pt / PLANK_HOLD + .2) : 0;
-        g.drawImage(tiles.plank, px + sh, py + (pt != null ? (1 - pt / PLANK_HOLD) * 3 : 0)); break;
+        g.drawImage(L.def.bonus ? shieldTile(tx) : tiles.plank, px + sh, py + (pt != null ? (1 - pt / PLANK_HOLD) * 3 : 0)); break;
       }
       case T.SPIKE: g.drawImage(tiles.spike, px, py); break;
     }
@@ -5423,6 +5447,8 @@ const ES = {
   'Wet beard, Thunderer? Off into the mists of Niflheim with you!': '¿Barba mojada, Tronador? ¡Andá a las nieblas de Niflheim!',
   'Loki washed ashore and vanished into the icy mists of Niflheim.': 'Loki llegó a la orilla y desapareció entre las nieblas heladas de Niflheim.',
   'Golden fields, standing stones and the great oak of the Vanir. Beautiful, but without Mjölnir even Freyja\'s golden boars charge at you.': 'Campos dorados, piedras erguidas y el gran roble de los Vanir. Hermoso, pero sin Mjölnir hasta los jabalíes dorados de Freyja te embisten.',
+  'Mjölnir in hand, Thor is called to Valhalla. Only gems here, and the golden shields of its roof, which fall the moment you touch them. Keep jumping!': 'Con Mjölnir en la mano, Thor es llamado al Valhalla. Acá solo hay gemas y los escudos dorados de su techo, que caen apenas los tocás. ¡Seguí saltando!',
+  'Valhalla! Its roof is thatched with golden shields, and they fall as soon as you land. Jump, jump, jump, and gather every gem on the way to Odin! Huginn and Muninn, his ravens, will guide you.': '¡Valhalla! Su techo está cubierto de escudos dorados, y caen apenas aterrizás. ¡Saltá, saltá, saltá y juntá todas las gemas camino a Odín! Huginn y Muninn, sus cuervos, te van a guiar.',
   'Alfheim, the realm of the light elves, ruled by Freyr! The elf archers guard their shining forest and raise their sun shields when you jump at them. Wait until a bow glows: jump over the arrow of light and stomp the archer while both her hands are on the bow. And watch out, the stags of Yggdrasil leap at you!': '¡Alfheim, el reino de los elfos de la luz, gobernado por Freyr! Las elfas arqueras custodian su bosque resplandeciente y levantan sus escudos de sol cuando les saltás encima. Esperá a que brille un arco: saltá la flecha de luz y pisá a la arquera mientras tiene las dos manos en el arco. ¡Y cuidado, los ciervos de Yggdrasil te saltan encima!',
   'BLOCKED!': '¡BLOQUEADO!',
   'Helheim! The dead walk here, the carrion eagles swoop from the mist, and the hellhounds of Garmr, the blood-stained hound of Gnipahellir, hunt by the river Gjöll. Keep moving, and stomp what rises against you!': '¡Helheim! Acá caminan los muertos, las águilas carroñeras bajan de la niebla y los perros infernales de Garmr, el sabueso ensangrentado de Gnipahellir, cazan junto al río Gjöll. ¡Seguí avanzando y pisá lo que se levante contra vos!',
@@ -5606,7 +5632,7 @@ function drawEntity(g, e) {
     case 'narwhal': drawNarwhal(g, e); break;
     case 'sheep': drawSheep(g, e, G.t); break;
     case 'mug': drawMug(g, e.x + 16, e.y + 30, 1, Math.sin(e.ph * 2) * .1, true); break;
-    case 'fallplank': g.save(); g.translate(e.x + TS / 2, e.y + 8); g.rotate(e.rot); g.drawImage(tiles.plank, -TS / 2, -8); g.restore(); break;
+    case 'fallplank': g.save(); g.translate(e.x + TS / 2, e.y + 8); g.rotate(e.rot); g.drawImage(L.def.bonus ? shieldTile(Math.round(e.x / TS)) : tiles.plank, -TS / 2, -8); g.restore(); break;
     case 'draugr':
       if (imgReady('draugr')) {
         const fi = (e.hp > 1 ? 0 : 2) + (Math.floor(e.ph / 1.6) % 2), st = e.stun > 0 ? Math.sin(G.t * 40) * 1.5 : 0;
