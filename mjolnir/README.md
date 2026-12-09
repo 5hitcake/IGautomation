@@ -80,6 +80,10 @@ stylesheet, and the game falls back to system fonts without it.)
 - **Niflheim**, the world of mist and ice: snow and drifting banks of fog; one backdrop now shows the dragon Níðhöggr
   gnawing the root of Yggdrasil (FLUX.1 Kontext dev on Hugging Face, `assets/raw/bg_niflheim_nidhogg.png`), another the
   steaming spring Hvergelmir in its ice cave. The völva tells of both.
+- **Helheim**: the wolves are the hellhounds of Garmr, black and blood-stained with a broken chain (FLUX.1 Kontext dev
+  edits of the wolf sheets, `assets/raw/garm.png`, `assets/raw/garm2.png`).
+- The bounce sheep are white in the bright realms and black sheep in the dark ones (Járnviðr, Muspelheim, Svartalfheim,
+  Niflheim, Helheim).
 - **Alfheim**, the shining forest of the light elves: light elf archers shoot arrows of light once their bow glows and block stomps with their sun shields unless both hands are on the bow. The dark stags of Yggdrasil crouch and leap at you in big arcs: run under them
   or stomp them.
 - **Helheim**, the cold realm of the dead: misty barrows, the river Gjöll and Hel's hall Éljúðnir. Draugr rise in
