@@ -15,7 +15,8 @@
   "Sprüche 11,25",
   "Psalm 18,3",
   "Matthäus 5,5",
-  "Micha 7,7"
+  "Micha 7,7",
+  "Sprüche 3,5-6"
  ],
  "stories": [
   "Daniel 6",
@@ -190,6 +191,11 @@
    "time": "2026-12-08T16:28+01:00",
    "kind": "story",
    "id": "Henoch 93; 91,12-17"
+  },
+  {
+   "time": "2026-12-09T06:54+01:00",
+   "kind": "verse",
+   "id": "Sprüche 3,5-6"
   }
  ]
 }
