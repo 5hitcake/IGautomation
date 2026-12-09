@@ -23,7 +23,8 @@
     "zeitung",
     "doener",
     "honig",
-    "haehnchen"
+    "haehnchen",
+    "waschmittel"
   ],
   "inflation_index": 4,
   "history": [
@@ -166,6 +167,11 @@
       "date": "2026-12-08",
       "kind": "product",
       "what": "haehnchen"
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "product",
+      "what": "waschmittel"
     }
   ]
 }
