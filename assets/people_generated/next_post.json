@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261209_1713_0105.mp4",
-  "caption": "Say hi to someone who was never born.\n\nHow old is he? Guess in the comments before the end 👀\n\nPerson No. 0105 · \"Chidi\"\n\nFind their real-life twin. Tag them in the comments 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n39\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #lookalike #streetportrait #peopleofinstagram #twinstranger #fluxai #fakeface",
+  "file": "reel_20261209_2343_0106.mp4",
+  "caption": "Nobody has ever met this person. Nobody ever will.\n\nHow old is she? Guess in the comments before the end 👀\n\nPerson No. 0106 · \"Anouk\"\n\nDoes this face remind you of someone? Tell us who 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n23\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #portraitphotography #generativeai #aiphotography #twinstranger #aiart #fakeface",
   "model": "@cf/black-forest-labs/flux-2-klein-9b",
-  "prompt": "Close-up headshot photo of a good-looking 39-year-old West African man with a neat side part dyed platinum blonde, light stubble and a single small mole on the cheek, wearing a puffer jacket, laughing naturally, looking directly into the camera, at an outdoor market, blue hour twilight, shot on iPhone, candid snapshot, looks exactly 39 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 105,
-  "name": "Chidi",
-  "age": 39,
-  "image": "assets/people_generated/person_20261209_1713_0105.jpg",
+  "prompt": "Head and shoulders portrait photo of a 23-year-old young Dutch woman with box braids, a large floral tattoo covering the neck and slightly sunburned nose, wearing denim overalls over a t-shirt, a calm neutral expression, looking directly into the camera, in a park in autumn, blue hour twilight, shot on Canon EOS R5, 85mm f/1.4, looks exactly 23 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 106,
+  "name": "Anouk",
+  "age": 23,
+  "image": "assets/people_generated/person_20261209_2343_0106.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }
