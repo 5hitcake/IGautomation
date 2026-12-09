@@ -114,6 +114,11 @@
    "id": "trend_grand_theft_auto_vi",
    "date": "2026-12-09T09:52:58+00:00",
    "title": "Grand Theft Auto VI"
+  },
+  {
+   "id": "sphere",
+   "date": "2026-12-09T15:52:58+00:00",
+   "title": "3D Sphere"
   }
  ],
  "skipped": [
@@ -129,6 +134,11 @@
   {
    "id": "captainamerica",
    "date": "2026-12-08T15:52:56+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_dune_part_three",
+   "date": "2026-12-09T15:52:58+00:00",
    "reason": "quality"
   }
  ]
