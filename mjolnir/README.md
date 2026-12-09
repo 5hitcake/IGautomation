@@ -77,6 +77,9 @@ stylesheet, and the game falls back to system fonts without it.)
   (`assets/raw/bg_muspelheim*_surtr.png`).
 - **Svartalfheim**: forge flies (a Z-Image Turbo painting via Hugging Face, `assets/raw/forgefly_0.png`, the second frame
   with motion-blurred wings) hover in the halls and buzz at Thor in a zigzag; stomp them.
+- **Niflheim**, the world of mist and ice: snow and drifting banks of fog; one backdrop now shows the dragon Níðhöggr
+  gnawing the root of Yggdrasil (FLUX.1 Kontext dev on Hugging Face, `assets/raw/bg_niflheim_nidhogg.png`), another the
+  steaming spring Hvergelmir in its ice cave. The völva tells of both.
 - **Alfheim**, the shining forest of the light elves: light elf archers shoot arrows of light once their bow glows and block stomps with their sun shields unless both hands are on the bow. The dark stags of Yggdrasil crouch and leap at you in big arcs: run under them
   or stomp them.
 - **Helheim**, the cold realm of the dead: misty barrows, the river Gjöll and Hel's hall Éljúðnir. Draugr rise in
