@@ -2614,6 +2614,86 @@
       ],
       "source": "https://en.wikipedia.org/wiki/The_Mystery_of_Cloomber",
       "generated": "2026-12-08"
+    },
+    {
+      "id": "joshua_guimond",
+      "hook": {
+        "text": "Ein Student verschwand auf dem Campus, ohne eine Spur zu hinterlassen.",
+        "image": "dark college campus at night with trees and buildings, foggy atmosphere"
+      },
+      "scenes": [
+        {
+          "text": "Joshua Guimond, 20 Jahre alt, feierte am 9. November 2002 mit Freunden in einem Apartment.",
+          "image": "college students partying in a dorm room, music and laughter"
+        },
+        {
+          "text": "Gegen 23:45 Uhr verließ er das Apartment, ohne etwas zu sagen, und ließ seine Freunde zurück.",
+          "image": "empty dorm room with chairs and tables, dim light"
+        },
+        {
+          "text": "Zwei Personen behaupten, ihn gegen 0:15 Uhr auf einer Brücke nahe dem Stumpf Lake gesehen zu haben.",
+          "image": "bridge over a lake at night, trees and fog, misty atmosphere"
+        },
+        {
+          "text": "Die Ermittler suchten den Campus und die umliegenden Seen, aber Guimonds Leiche wurde nie gefunden.",
+          "image": "police searching the campus with flashlights, dark and foggy"
+        },
+        {
+          "text": "Es gibt Theorien, dass er entführt oder von einem Fahrer auf der Brücke mitgenommen wurde.",
+          "image": "police car at night, lights flashing, dark road"
+        },
+        {
+          "text": "Der Fall bleibt ungelöst, und die Polizei bittet weiterhin um Informationen.",
+          "image": "missing person poster with Joshua Guimonds picture, dark background"
+        }
+      ],
+      "question": "Entführung oder Unfall?",
+      "tags": [
+        "#joshuaguimond",
+        "#vermisst"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Disappearance_of_Joshua_Guimond",
+      "generated": "2026-12-09"
+    },
+    {
+      "id": "herb_baumeister",
+      "hook": {
+        "text": "Ein erfolgreicher Geschäftsmann, der *mehrere Morde* verübte.",
+        "image": "aerial view of a suburban neighborhood with a large house and woods"
+      },
+      "scenes": [
+        {
+          "text": "Herbert Richard Baumeister, ein Geschäftsmann aus Indiana, wurde verdächtigt, über ein Dutzend Männer getötet zu haben.",
+          "image": "police investigation at a crime scene with yellow tape"
+        },
+        {
+          "text": "Die meisten Opfer wurden in Schwulenbars in Zentral-Indiana zuletzt gesehen.",
+          "image": "nighttime exterior of a gay bar with neon lights"
+        },
+        {
+          "text": "Die Polizei fand die Überreste von 11 Männern auf Baumeisters Grundstück.",
+          "image": "forensic investigators searching for evidence in a wooded area"
+        },
+        {
+          "text": "Baumeister starb durch Suizid, nachdem ein Haftbefehl gegen ihn erlassen wurde.",
+          "image": "police car with flashing lights at a rural road"
+        },
+        {
+          "text": "Er wurde verdächtigt, weitere 12 Morde entlang der Interstate 70 in Indiana und Ohio verübt zu haben.",
+          "image": "map of Indiana and Ohio with red pins and strings"
+        },
+        {
+          "text": "Die Morde fanden zwischen 1980 und 1991 statt, die Opfer wurden stranguliert und oft in Flüssen und Gräben gefunden.",
+          "image": "rural landscape with a river and trees"
+        }
+      ],
+      "question": "War Baumeister der I-70-Würger?",
+      "tags": [
+        "#herb_baumeister",
+        "#kriminalfall"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Herb_Baumeister",
+      "generated": "2026-12-09"
     }
   ]
 }
