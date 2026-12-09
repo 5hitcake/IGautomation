@@ -84,8 +84,9 @@ stylesheet, and the game falls back to system fonts without it.)
   edits of the wolf sheets, `assets/raw/garm.png`, `assets/raw/garm2.png`).
 - The bounce sheep are white in the bright realms and black sheep in the dark ones (Járnviðr, Muspelheim, Svartalfheim,
   Niflheim, Helheim).
-- **Vanaheim**: the main enemies are Freyja's golden-bristled battle boars, Hildisvíni and its kin (the fire boar sheet
-  recoloured gold, `assets/hildisvini.webp`): they paw the ground and charge, but spit no fire.
+- **Vanaheim**: the main enemies are Freyja's golden-bristled battle boars, Hildisvíni and its kin (redrawn by Nano Banana 2 via
+  Pollinations from the fire boar's four poses: golden bristles, ivory tusks and a small golden war helmet with knotwork,
+  `assets/raw/hildisvini.png`): they paw the ground and charge, but spit no fire.
 - **Valhalla**: the falling boards are the golden shields of its roof (Grímnismál 9), drawn in code as round shields lying
   flat and seen slightly from above, with painted quarters and a golden boss (`shieldTile`).
 - **Alfheim**, the shining forest of the light elves: light elf archers shoot arrows of light once their bow glows and block stomps with their sun shields unless both hands are on the bow. The dark stags of Yggdrasil crouch and leap at you in big arcs: run under them
