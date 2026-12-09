@@ -2694,6 +2694,47 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Herb_Baumeister",
       "generated": "2026-12-09"
+    },
+    {
+      "id": "liesel_deidesheimer",
+      "hook": {
+        "text": "Eine Ärztin weigerte sich, Kinder zu töten.",
+        "image": "a doctor in a hospital room with a child, soft light and shadows"
+      },
+      "scenes": [
+        {
+          "text": "Liesel Deidesheimer war Kinderärztin im Kinderkrankenhaus Rothenburgsort.",
+          "image": "a hospital building in Hamburg, Germany, with a sign reading Rothenburgsort"
+        },
+        {
+          "text": "Dort wurden Kinder mit *unwertem Leben* getötet.",
+          "image": "a hospital room with empty beds, a sense of sadness and abandonment"
+        },
+        {
+          "text": "Liesel Deidesheimer weigerte sich, an den Morden teilzunehmen.",
+          "image": "a doctor standing alone in a hospital corridor, looking determined"
+        },
+        {
+          "text": "Sie wurde bestraft und nach Aussig an der Elbe versetzt.",
+          "image": "a small town in Czech Republic, with a river and a church, a sense of isolation"
+        },
+        {
+          "text": "Nach ihrer Rückkehr nach Hamburg half sie weiterhin behinderten Kindern.",
+          "image": "a doctor visiting a family in a small apartment, with a child in a wheelchair"
+        },
+        {
+          "text": "Ihre Selbstlosigkeit und ihr Mut wurden erst nach ihrem Tod anerkannt.",
+          "image": "a memorial plaque on a wall, with a photo of Liesel Deidesheimer, and a bouquet of flowers"
+        }
+      ],
+      "question": "Hättest du dich auch geweigert?",
+      "tags": [
+        "#LieselDeidesheimer",
+        "#KinderkrankenhausRothenburgsort",
+        "#Widerstand"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Liesel_Deidesheimer",
+      "generated": "2026-12-09"
     }
   ]
 }
