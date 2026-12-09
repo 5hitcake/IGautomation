@@ -1,0 +1,35 @@
+{
+  "slot": "11:13",
+  "rejected": false,
+  "persona": {
+    "gender": "man",
+    "age": 26,
+    "age_range": [
+      20,
+      29
+    ],
+    "heritage": [
+      "Brazilian",
+      "brazilian"
+    ],
+    "name": "João",
+    "hair": "a neat side part dyed copper red",
+    "facial_hair": "a full beard",
+    "detail": "light freckles",
+    "clothing": "a chef's white jacket",
+    "setting": "in a sunflower field",
+    "lighting": "warm evening light",
+    "camera": "shot on Kodak Portra 400 film, 35mm",
+    "framing": "head and shoulders portrait",
+    "expression": "a slight smirk, looking directly into the camera",
+    "attractive": "good-looking",
+    "traits": [
+      "colorful sleeve tattoos on both arms"
+    ],
+    "bold": true
+  },
+  "prompt": "Head and shoulders portrait photo of a good-looking 26-year-old young Brazilian man with a neat side part dyed copper red, a full beard, colorful sleeve tattoos on both arms and light freckles, wearing a chef's white jacket, a slight smirk, looking directly into the camera, in a sunflower field, warm evening light, shot on Kodak Portra 400 film, 35mm, looks exactly 26 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "model": "@cf/black-forest-labs/flux-2-klein-9b",
+  "reserve": null,
+  "caption": "Look closely. This person isn't real.\n\nHow old is he? Guess in the comments before the end 👀\n\nPerson No. 0104 · \"João\"\n\nDoes this face remind you of someone? Tell us who 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n26\n\n#thispersondoesnotexist #aiportrait #aigenerated #doppelganger #streetportrait #artificialintelligence #aiart #generativeai #portraitphotography #twinstranger"
+}
