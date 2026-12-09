@@ -2645,6 +2645,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Lykurgos-Becher",
       "generated": "2026-12-09"
+    },
+    {
+      "id": "damaszener_stahl",
+      "hook": {
+        "text": "Ein Schwert aus *Damaszener-Stahl* ist fast unzerbrechlich.",
+        "image": "ancient sword with intricate pattern, dimly lit"
+      },
+      "scenes": [
+        {
+          "text": "Der *Damaszener-Stahl* stammt ursprünglich aus dem indisch-persischen Raum.",
+          "image": "map of ancient india and persia, with trade routes"
+        },
+        {
+          "text": "Seine Herstellung ist ein komplexer Prozess mit *Falten* und *Feuerschweißen*.",
+          "image": "blacksmith folding and hammering hot steel, sparks flying"
+        },
+        {
+          "text": "Das Ergebnis ist ein Stahl mit einer einzigartigen *Musterung*.",
+          "image": "close-up of damascus steel pattern, with light reflection"
+        },
+        {
+          "text": "Die *Härtbarkeit* des Stahls macht ihn besonders wertvoll für Waffen.",
+          "image": "sword being quenched in water, steam rising"
+        },
+        {
+          "text": "Aber die Herstellung ist nicht ohne Risiko: *Korrosion* und *Glühen* können den Stahl zerstören.",
+          "image": "corroded sword, with rust and decay"
+        },
+        {
+          "text": "Trotzdem bleibt der *Damaszener-Stahl* ein begehrtes Material für Sammler und Historiker.",
+          "image": "collector holding an ancient damascus steel sword, with a proud smile"
+        }
+      ],
+      "question": "Kunst oder Zufall?",
+      "tags": [
+        "#DamaszenerStahl",
+        "#Schwert",
+        "#Stahl"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Damaszener_Stahl",
+      "generated": "2026-12-09"
     }
   ]
 }
