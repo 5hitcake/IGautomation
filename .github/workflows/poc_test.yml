@@ -32,6 +32,11 @@ jobs:
         run: |
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           pip install requests Pillow pyyaml "edge-tts>=7.3.1"
+      - name: Pollinations prüfen
+        if: matrix.kind == 'verse'
+        env:
+          POLLINATIONS_API_KEY: ${{ secrets.POLLI_TOKEN }}
+        run: python poc/tools/diag_pollinations.py || true
       - name: Reel bauen
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
