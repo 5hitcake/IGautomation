@@ -124,6 +124,11 @@
    "id": "tiger",
    "date": "2026-12-10T09:52:51+00:00",
    "title": "Tiger"
+  },
+  {
+   "id": "wormhole",
+   "date": "2026-12-10T15:52:56+00:00",
+   "title": "Wormhole"
   }
  ],
  "skipped": [
@@ -144,6 +149,11 @@
   {
    "id": "trend_dune_part_three",
    "date": "2026-12-09T15:52:58+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_godzilla_x_kong_supernova",
+   "date": "2026-12-10T15:52:56+00:00",
    "reason": "quality"
   }
  ]
