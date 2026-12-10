@@ -1,15 +1,21 @@
 {
   "type": "reel",
-  "file": "reel_sphere_20261209_1554.mp4",
+  "file": "reel_tiger_20261210_0953.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Only straight threads – and your brain still sees 3D 🤯\n\n240 nails · 2160 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #nailart #satisfying #oddlysatisfying #art #diy #artwork #portrait #asmr #customportrait #illusion #opticalillusion #3d",
-  "motif": "sphere",
-  "kind": "illusion",
-  "title": "3D Sphere",
-  "template_source": null,
-  "nails": 240,
-  "threads": 2160,
-  "quality": null,
-  "created_at": "2026-12-09T15:57:09+00:00"
+  "caption": "Hard to believe this is just thread. Tiger 🔨🧵\n\n360 nails · 5810 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #nailart #satisfying #oddlysatisfying #art #diy #artwork #portrait #asmr #customportrait #tiger #animals",
+  "motif": "tiger",
+  "kind": "animal",
+  "title": "Tiger",
+  "template_source": "cloudflare:klein",
+  "nails": 360,
+  "threads": 5810,
+  "quality": {
+    "seen": "a lion's face",
+    "score": 8.0,
+    "problem": "",
+    "ok": true,
+    "by": "cloudflare"
+  },
+  "created_at": "2026-12-10T09:55:44+00:00"
 }
