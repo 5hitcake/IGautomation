@@ -316,3 +316,21 @@ def test_original_license_filter(monkeypatch):
     assert oi.fetch_original("de", "T")["author"] == "Hans"
     fake_get.lic = "Fair use"
     assert oi.fetch_original("de", "T") is None
+
+
+def test_horror_skips_photos_of_people(monkeypatch):
+    import original_image as oi
+
+    def fake_get(url, params, retries=4):
+        if "wikipedia" in url:
+            return {"query": {"pages": [{"pageimage": "X.jpg"}]}}
+        return {"query": {"pages": [{"categories": [{"title": fake_get.cat}], "imageinfo": [{
+            "url": "u", "thumburl": "t", "mime": "image/jpeg", "descriptionurl": "d",
+            "extmetadata": {"LicenseShortName": {"value": "Public domain"}}}]}]}}  # fmt: skip
+
+    monkeypatch.setattr(oi, "_get", fake_get)
+    fake_get.cat = "Category:Portrait photographs of women"
+    assert oi.fetch_original("de", "T", avoid_people=True) is None
+    assert oi.fetch_original("de", "T") is not None
+    fake_get.cat = "Category:Mountain passes in Russia"
+    assert oi.fetch_original("de", "T", avoid_people=True) is not None

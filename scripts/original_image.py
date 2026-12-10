@@ -19,16 +19,85 @@ HTTP.headers["User-Agent"] = USER_AGENT
 FREE_LICENSE = re.compile(r"public domain|gemeinfrei|\bpd\b|cc0|cc[ -]by", re.I)
 NON_FREE = re.compile(r"fair use|non-free|nicht frei|copyrighted", re.I)
 THUMB_WIDTH = 1600
+# Fuer Grusel: keine Fotos von Menschen (Opfer, Taeter, Portraets) und keine Leichen/Tatortfotos.
+PEOPLE = re.compile(
+    r"portrait|people|\bmen\b|women|victim|corpse|dead bod|body of|mug ?shot|murderer|criminal|"
+    r"person|selfie|opfer|leiche|t[äa]ter|bildnis|crime scene|autopsy|funeral|grave of|tomb of",
+    re.I,
+)
 
 # Woerter, die in Bildbeschreibungen keine Aussage ueber den Hauptgegenstand machen.
 GENERIC = {
-    "with", "the", "and", "for", "its", "his", "her", "are", "was", "one", "two", "from", "into",
-    "over", "under", "near", "view", "close", "detailed", "detail",
-    "dark", "light", "lit", "night", "background", "foreground", "scene", "image", "photo", "people",
-    "person", "figure", "silhouette", "shadow", "shadows", "room", "dramatic", "eerie", "old", "ancient",
-    "glowing", "inside", "outside", "front", "side", "top", "showing", "shining", "color", "colour",
-    "similar", "display", "museum", "case", "highlighted", "cinematic", "atmosphere", "misty", "foggy",
-    "man", "men", "woman", "red", "blue", "new", "like", "design", "working", "table", "wall",
+    "with",
+    "the",
+    "and",
+    "for",
+    "its",
+    "his",
+    "her",
+    "are",
+    "was",
+    "one",
+    "two",
+    "from",
+    "into",
+    "over",
+    "under",
+    "near",
+    "view",
+    "close",
+    "detailed",
+    "detail",
+    "dark",
+    "light",
+    "lit",
+    "night",
+    "background",
+    "foreground",
+    "scene",
+    "image",
+    "photo",
+    "people",
+    "person",
+    "figure",
+    "silhouette",
+    "shadow",
+    "shadows",
+    "room",
+    "dramatic",
+    "eerie",
+    "old",
+    "ancient",
+    "glowing",
+    "inside",
+    "outside",
+    "front",
+    "side",
+    "top",
+    "showing",
+    "shining",
+    "color",
+    "colour",
+    "similar",
+    "display",
+    "museum",
+    "case",
+    "highlighted",
+    "cinematic",
+    "atmosphere",
+    "misty",
+    "foggy",
+    "man",
+    "men",
+    "woman",
+    "red",
+    "blue",
+    "new",
+    "like",
+    "design",
+    "working",
+    "table",
+    "wall",
 }
 
 
@@ -61,8 +130,9 @@ def download(url):
     return resp.content
 
 
-def fetch_original(lang, title):
-    """Gibt {url, file, author, license, description, page} zurueck oder None."""
+def fetch_original(lang, title, avoid_people=False):
+    """Gibt {url, file, author, license, description, page} zurueck oder None.
+    avoid_people: Foto verwerfen, wenn Kategorien/Beschreibung auf Menschen, Opfer oder Leichen deuten."""
     if not lang or not title:
         return None
     data = _get(
@@ -78,7 +148,8 @@ def fetch_original(lang, title):
         {
             "action": "query",
             "titles": f"File:{name}",
-            "prop": "imageinfo",
+            "prop": "imageinfo|categories",
+            "cllimit": 50,
             "iiprop": "url|extmetadata|mime",
             "iiurlwidth": THUMB_WIDTH,
         },
@@ -94,14 +165,22 @@ def fetch_original(lang, title):
     usage = _strip_html(meta.get("UsageTerms", {}).get("value"))
     if not FREE_LICENSE.search(f"{lic} {usage}") or NON_FREE.search(f"{lic} {usage}"):
         return None
+    description = _strip_html(meta.get("ImageDescription", {}).get("value"))
+    if avoid_people:
+        cats = " ".join(c.get("title", "") for c in pages[0].get("categories", []))
+        cats += " " + _strip_html(meta.get("Categories", {}).get("value"))
+        if PEOPLE.search(f"{cats} {description} {name}"):
+            return None
     author = _strip_html(meta.get("Artist", {}).get("value")) or "unbekannt"
     return {
         "url": ii.get("thumburl") or ii["url"],
         "file": name,
         "author": author[:80],
         "license": lic or usage,
-        "description": _strip_html(meta.get("ImageDescription", {}).get("value"))[:300],
-        "page": ii.get("descriptionurl", f"https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(name)}"),
+        "description": description[:300],
+        "page": ii.get(
+            "descriptionurl", f"https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(name)}"
+        ),
     }
 
 

@@ -549,14 +549,15 @@ def prepare_base(img, grade):
 
 def find_original(account_cfg, story):
     """Echtes Foto zur Geschichte. "real_photos" im Account: "auto" = Titelbild des Wikipedia-Artikels
-    holen, "writer" = nur ein vom Writer geprueftes Foto (story["original"]), sonst keins."""
+    holen, "auto_safe" = ebenso, aber keine Fotos von Menschen/Opfern/Leichen (Grusel),
+    "writer" = nur ein vom Writer geprueftes Foto (story["original"]), sonst keins."""
     mode = account_cfg.get("real_photos", "")
-    if story.get("original") and mode in ("auto", "writer"):
+    if story.get("original") and mode in ("auto", "auto_safe", "writer"):
         return story["original"]
-    if mode != "auto" or not story.get("source"):
+    if mode not in ("auto", "auto_safe") or not story.get("source"):
         return None
     try:
-        return oi.fetch_original(*oi.page_from_source(story["source"]))
+        return oi.fetch_original(*oi.page_from_source(story["source"]), avoid_people=mode == "auto_safe")
     except Exception as exc:  # noqa: BLE001 - ohne echtes Foto weitermachen
         print(f"  Echtes Foto nicht gefunden: {exc}")
         return None

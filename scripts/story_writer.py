@@ -419,7 +419,9 @@ def generate(account, count, dry_run=False, rng=None):
             continue
         try:
             try:
-                original = oi.fetch_original(*split_lang(key))
+                original = oi.fetch_original(
+                    *split_lang(key), avoid_people=account_cfg.get("real_photos") == "auto_safe"
+                )
             except Exception as exc:  # noqa: BLE001 - dann ohne echtes Foto
                 print(f"  (kein echtes Foto: {exc})")
                 original = None
