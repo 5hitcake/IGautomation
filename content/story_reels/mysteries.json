@@ -2522,6 +2522,252 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Piltdown-Mensch",
       "generated": "2026-12-07"
+    },
+    {
+      "id": "turiner_grabtuch",
+      "hook": {
+        "text": "Ein 4,36 Meter langes Leinentuch zeigt ein *Ganzkörper-Bildnis*.",
+        "image": "a large piece of linen with a faint image of a man, dimly lit room"
+      },
+      "scenes": [
+        {
+          "text": "Das Tuch wird in der Grabtuchkapelle des Turiner Doms aufbewahrt.",
+          "image": "a beautiful chapel with a large glass case, soft natural light"
+        },
+        {
+          "text": "Die erste Erwähnung des Tuches stammt aus dem 14. Jahrhundert.",
+          "image": "an old manuscript with handwritten text, warm library atmosphere"
+        },
+        {
+          "text": "Es zeigt ein *riesiges Bildnis* von Vorder- und Rückseite eines Menschen.",
+          "image": "a close-up of the shroud with a detailed image of a man, dramatic lighting"
+        },
+        {
+          "text": "Die Authentizität des Grabtuches wird von vielen *Historikern* in Frage gestellt.",
+          "image": "a group of historians discussing the shroud, modern conference room"
+        },
+        {
+          "text": "Ein Bischof berichtete von einem *Skandal* in der Kirche in Lirey.",
+          "image": "a medieval church with a bishop speaking to a crowd, sunny day"
+        },
+        {
+          "text": "Das Tuch wurde von den jeweiligen Herrschern der Familie Savoyen als *Prestigeobjekt* auf ihren Reisen mitgeführt.",
+          "image": "a royal procession with the shroud being carried, historic cityscape"
+        }
+      ],
+      "question": "Ist es ein echtes Grabtuch?",
+      "tags": [
+        "#turiner_grabtuch",
+        "#archaeologie",
+        "#umstritten"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Turiner_Grabtuch",
+      "generated": "2026-12-08"
+    },
+    {
+      "id": "vinland_karte",
+      "hook": {
+        "text": "Eine mittelalterliche Karte enthüllt *Amerika* vor Kolumbus.",
+        "image": "old parchment map with america visible, warm light"
+      },
+      "scenes": [
+        {
+          "text": "Die Vinland-Karte zeigt den Küstenabschnitt Nordamerikas und die Inseln Island und Grönland.",
+          "image": "close-up of north america on the vinland map, soft focus"
+        },
+        {
+          "text": "Sie nennt *Bjarni* und *Leif* als Entdecker Vinlands und damit Amerikas.",
+          "image": "viking ships sailing to the new world, dramatic sky"
+        },
+        {
+          "text": "Die Karte ist auf echtem Pergament aus dem 15. Jahrhundert, aber die Tinte ist verdächtig.",
+          "image": "pergament texture, leather-bound book in the background"
+        },
+        {
+          "text": "Forscher fanden *Titanpigmente* in der Tinte, die erst im 20. Jahrhundert verwendet wurden.",
+          "image": "magnified view of ink on parchment, laboratory setting"
+        },
+        {
+          "text": "Eine manipulierte Inschrift auf der Rückseite unterstützt die Fälschungstheorie.",
+          "image": "back of the parchment with faint writing, detective-style lighting"
+        },
+        {
+          "text": "Die Vinland-Karte ist somit eine moderne *Fälschung*, die die Geschichte Amerikas verändern wollte.",
+          "image": "vinland map with a big x marked through it, dark background"
+        }
+      ],
+      "question": "Fälschung oder historische Entdeckung?",
+      "tags": [
+        "#vinland_karte",
+        "#fälschung",
+        "#mittelalter"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Vinland-Karte",
+      "generated": "2026-12-08"
+    },
+    {
+      "id": "lykurgos_becher",
+      "hook": {
+        "text": "Ein 1.700 Jahre alter Becher zeigt ein *mythisches* Duell.",
+        "image": "ancient roman diatret glass cup with intricate designs and figures, dimly lit"
+      },
+      "scenes": [
+        {
+          "text": "Der Lykurgos-Becher ist ein fast vollständig erhaltener römischer Diatretbecher.",
+          "image": "roman glass cup with net-like design, close-up"
+        },
+        {
+          "text": "Er zeigt den Kampf des mythischen Königs Lykurgos mit dem Weingott Dionysos.",
+          "image": "figure of Lykurgos and Dionysos on the glass cup, highlighted"
+        },
+        {
+          "text": "Die Szene ist dreidimensional gestaltet und vollplastisch gearbeitet.",
+          "image": "detailed view of the figures on the glass cup, with light shining through"
+        },
+        {
+          "text": "Der Becher hat eine dichroitische Wirkung: olivgrün von vorne, rubinrot von innen beleuchtet.",
+          "image": "glass cup lit from inside, showing red color, with a dark background"
+        },
+        {
+          "text": "Die Herstellung des Bechers ist noch nicht vollständig geklärt.",
+          "image": "glassmaker working on a similar cup, with a furnace in the background"
+        },
+        {
+          "text": "Der Lykurgos-Becher ist eines der bedeutendsten erhaltenen Erzeugnisse der antiken Glasindustrie.",
+          "image": "museum display case with the Lykurgos-Becher, with people in the background"
+        }
+      ],
+      "question": "Kunst oder Zauberei?",
+      "tags": [
+        "#roemischeKunst",
+        "#Glasindustrie",
+        "#Mythologie"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Lykurgos-Becher",
+      "generated": "2026-12-09"
+    },
+    {
+      "id": "damaszener_stahl",
+      "hook": {
+        "text": "Ein Schwert aus *Damaszener-Stahl* ist fast unzerbrechlich.",
+        "image": "ancient sword with intricate pattern, dimly lit"
+      },
+      "scenes": [
+        {
+          "text": "Der *Damaszener-Stahl* stammt ursprünglich aus dem indisch-persischen Raum.",
+          "image": "map of ancient india and persia, with trade routes"
+        },
+        {
+          "text": "Seine Herstellung ist ein komplexer Prozess mit *Falten* und *Feuerschweißen*.",
+          "image": "blacksmith folding and hammering hot steel, sparks flying"
+        },
+        {
+          "text": "Das Ergebnis ist ein Stahl mit einer einzigartigen *Musterung*.",
+          "image": "close-up of damascus steel pattern, with light reflection"
+        },
+        {
+          "text": "Die *Härtbarkeit* des Stahls macht ihn besonders wertvoll für Waffen.",
+          "image": "sword being quenched in water, steam rising"
+        },
+        {
+          "text": "Aber die Herstellung ist nicht ohne Risiko: *Korrosion* und *Glühen* können den Stahl zerstören.",
+          "image": "corroded sword, with rust and decay"
+        },
+        {
+          "text": "Trotzdem bleibt der *Damaszener-Stahl* ein begehrtes Material für Sammler und Historiker.",
+          "image": "collector holding an ancient damascus steel sword, with a proud smile"
+        }
+      ],
+      "question": "Kunst oder Zufall?",
+      "tags": [
+        "#DamaszenerStahl",
+        "#Schwert",
+        "#Stahl"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Damaszener_Stahl",
+      "generated": "2026-12-09"
+    },
+    {
+      "id": "griechisches_feuer",
+      "hook": {
+        "text": "Byzantinische Kriegsschiffe setzten eine geheime Waffe ein.",
+        "image": "byzantine warship with a siphon on the bow, sunset on the sea"
+      },
+      "scenes": [
+        {
+          "text": "Das *Griechische Feuer* war eine militärische Brandwaffe.",
+          "image": "flames engulfing a ship, dark smoke rising"
+        },
+        {
+          "text": "Es wurde im 7. Jahrhundert n. Chr. entwickelt.",
+          "image": "byzantine emperor and inventors discussing the new weapon, candlelight"
+        },
+        {
+          "text": "Die Waffe bestand aus einer brennbaren Flüssigkeit und einem *Siphon*.",
+          "image": "close-up of a siphon, flames burning in the background"
+        },
+        {
+          "text": "Der Siphon wurde von unten befeuert und hatte eine Düse.",
+          "image": "byzantine soldiers operating the siphon, flames shooting out"
+        },
+        {
+          "text": "Das Griechische Feuer war sehr effektiv im Seekrieg und *psychologisch* einflussreich.",
+          "image": "byzantine warship attacking an enemy ship with Greek fire, explosion"
+        },
+        {
+          "text": "Die genaue Zusammensetzung der Flüssigkeit ist jedoch *verloren* gegangen.",
+          "image": "ancient manuscript with a recipe, parchment and quill"
+        }
+      ],
+      "question": "Kriegswaffe oder Naturphänomen?",
+      "tags": [
+        "#griechisches_feuer",
+        "#byzantinisches_reich",
+        "#seekrieg"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Griechisches_Feuer",
+      "generated": "2026-12-10"
+    },
+    {
+      "id": "karahan_tepe",
+      "hook": {
+        "text": "Ein Team entdeckt *250 T-Pfeiler* in der Türkei.",
+        "image": "ancient T-piller in the desert, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Karahan Tepe liegt 60 Kilometer südöstlich von Göbekli Tepe.",
+          "image": "vast desert landscape with hills in the background, cloudy sky"
+        },
+        {
+          "text": "Die Stätte ist Teil des Göbeklitepe-Kultur- und Karahantepe-Ausgrabungsprojekts.",
+          "image": "archaeologists excavating the site, wide aerial view"
+        },
+        {
+          "text": "Es wurden über 600 kleine Funde gemacht, darunter *Steinwerkzeuge* und Pfeilspitzen.",
+          "image": "small stone tools and arrowheads on a table, close-up"
+        },
+        {
+          "text": "Die Funde zeigen, dass Karahan Tepe nur während des *Präkeramischen Neolithikums* bewohnt war.",
+          "image": "ancient stone structures in the desert, sunset"
+        },
+        {
+          "text": "Ein T-Pfeiler mit einer *eingravierter Schlange* und ein anderer mit einer *Tierfigur* wurden gefunden.",
+          "image": "T-piller with a carved snake and a animal figure, aerial view"
+        },
+        {
+          "text": "Im September 2023 wurden weitere Skulpturen, darunter eine *2,3 Meter hohe Statue*, entdeckt.",
+          "image": "naked statue with a phallus, close-up, dramatic lighting"
+        }
+      ],
+      "question": "Rituelle Stätte oder Wohnort?",
+      "tags": [
+        "#karahan_tepe",
+        "#archäologie",
+        "#türkei"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Karahan_Tepe",
+      "generated": "2026-12-10"
     }
   ]
 }

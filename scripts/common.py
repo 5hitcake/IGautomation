@@ -124,8 +124,9 @@ def build_caption(quote_text, category):
     category_tags = hashtag_data["by_category"].get(category, [])
     general_tags = hashtag_data["general"]
 
-    chosen_category = random.sample(category_tags, min(3, len(category_tags)))
-    chosen_general = random.sample(general_tags, min(4, len(general_tags)))
+    # Instagram erlaubt seit Dez. 2025 hoechstens 5 Hashtags pro Post.
+    chosen_category = random.sample(category_tags, min(2, len(category_tags)))
+    chosen_general = random.sample(general_tags, min(3, len(general_tags)))
     tags = chosen_category + chosen_general
     random.shuffle(tags)
 

@@ -305,15 +305,16 @@ def caption_for(m, spec):
     if m["kind"] == "illusion":
         hook = rng_choice(["Only straight threads – and your brain still sees 3D 🤯",
                            f"{n_threads} straight lines. Not a single curve. 🌀"])
-    tags = ["#stringart", "#threadart", "#nailart", "#satisfying", "#oddlysatisfying", "#art", "#diy",
-            "#artwork", "#portrait", "#asmr", "#customportrait"] + [f"#{t}" for t in m.get("tags", [])]
+    # Instagram erlaubt seit Dez. 2025 hoechstens 5 Hashtags: Motiv-Tags zwischen die festen.
+    tags = (["#stringart", "#threadart"] + [f"#{t}" for t in m.get("tags", [])][:2]
+            + ["#satisfying", "#oddlysatisfying", "#art"])
     from common import support_line
 
     support = support_line("string_art")
     return (f"{hook}\n\n{n_nails} nails · {n_threads} lines of thread · calculated line by line.\n\n"
             f"Who or what should I make next? Tell me in the comments 👇\n\n"
             + (f"{support}\n\n" if support else "")
-            + " ".join(dict.fromkeys(tags)))
+            + " ".join(list(dict.fromkeys(tags))[:5]))
 
 
 _rng = random.Random()

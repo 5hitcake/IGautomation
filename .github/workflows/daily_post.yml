@@ -1,10 +1,14 @@
 name: Daily Quote Post
 
+# Gestartet taeglich um 20:52 deutscher Zeit vom Cloudflare-Zeitgeber (cloudflare/people_scheduler,
+# MINDSET_SLOT) per workflow_dispatch mit slot=mindset. Der fruehere GitHub-Cron (12:37) kam
+# 8-14 Stunden zu spaet; abends 20-22 Uhr laufen die Reels ohnehin am besten.
 on:
-  schedule:
-    - cron: "37 10 * * *"  # ~12:37 deutsche Sommerzeit (MESZ, UTC+2)
-    - cron: "37 11 * * *"  # ~12:37 deutsche Winterzeit (MEZ, UTC+1)
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Nur für den Zeitgeber - leer lassen"
+        default: ""
 
 permissions:
   contents: write
@@ -17,17 +21,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Nur einmal taeglich ab 12 Uhr (mittags) deutscher Zeit posten
+      - name: Zeitgeber-Lauf nur einmal taeglich posten
         id: gate
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          hour="$(TZ="Europe/Berlin" date +%H)"
-          if [ "$hour" -lt 12 ]; then
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Ueberspringe: erst $hour Uhr deutscher Zeit, noch vor 12 Uhr."
+          if [ -z "${{ github.event.inputs.slot }}" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"  # manuell gestartet: immer posten
             exit 0
           fi
           today="$(date -u +%Y-%m-%d)"

@@ -635,7 +635,7 @@ def guess_prompt(p):
 
 
 def build_caption(p, number, rng=random):
-    tags = HASHTAGS_CORE + rng.sample(HASHTAGS_POOL, 6)
+    tags = HASHTAGS_CORE[:3] + rng.sample(HASHTAGS_POOL, 2)  # Instagram: max. 5 Hashtags
     return (
         f"{rng.choice(HOOKS)}\n\n"
         f"{guess_prompt(p)}\n\n"

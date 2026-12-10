@@ -99,6 +99,36 @@
    "id": "einstein",
    "date": "2026-12-07T15:53:31+00:00",
    "title": "Albert Einstein"
+  },
+  {
+   "id": "darthvader",
+   "date": "2026-12-08T09:52:56+00:00",
+   "title": "Darth Vader"
+  },
+  {
+   "id": "joker",
+   "date": "2026-12-08T15:52:56+00:00",
+   "title": "Joker"
+  },
+  {
+   "id": "trend_grand_theft_auto_vi",
+   "date": "2026-12-09T09:52:58+00:00",
+   "title": "Grand Theft Auto VI"
+  },
+  {
+   "id": "sphere",
+   "date": "2026-12-09T15:52:58+00:00",
+   "title": "3D Sphere"
+  },
+  {
+   "id": "tiger",
+   "date": "2026-12-10T09:52:51+00:00",
+   "title": "Tiger"
+  },
+  {
+   "id": "wormhole",
+   "date": "2026-12-10T15:52:56+00:00",
+   "title": "Wormhole"
   }
  ],
  "skipped": [
@@ -109,6 +139,21 @@
   {
    "id": "trend_spider_man",
    "date": "2026-12-07T09:52:50+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "captainamerica",
+   "date": "2026-12-08T15:52:56+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_dune_part_three",
+   "date": "2026-12-09T15:52:58+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_godzilla_x_kong_supernova",
+   "date": "2026-12-10T15:52:56+00:00",
    "reason": "quality"
   }
  ]

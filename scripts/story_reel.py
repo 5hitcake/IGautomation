@@ -318,7 +318,7 @@ def comment_cta(account_cfg, story, rng=random):
 
 
 def build_caption(account_cfg, story, rng=random):
-    tags = list(dict.fromkeys(story.get("tags", []) + account_cfg["hashtags"]))[:15]
+    tags = list(dict.fromkeys(story.get("tags", []) + account_cfg["hashtags"]))[:5]  # Instagram: max. 5
     teaser = strip_marks(story["scenes"][0]["text"])
     return (
         f"{strip_marks(story['hook']['text'])}\n\n"

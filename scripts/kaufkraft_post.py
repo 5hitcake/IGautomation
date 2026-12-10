@@ -86,8 +86,9 @@ def pick_product(products, state, rng=random):
 
 
 def hashtags(rng=random, extra=()):
-    tags = list(HASHTAGS["core"]) + rng.sample(HASHTAGS["extra"], 6) + list(extra)
-    return " ".join(dict.fromkeys(tags))
+    # Instagram erlaubt seit Dez. 2025 hoechstens 5 Hashtags pro Post: spezifische zuerst.
+    tags = list(extra)[:2] + HASHTAGS["core"][:3] + rng.sample(HASHTAGS["extra"], 2)
+    return " ".join(list(dict.fromkeys(tags))[:5])
 
 
 def ensure_photo(product):

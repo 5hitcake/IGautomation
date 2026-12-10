@@ -463,8 +463,8 @@ Zwei Themen-Accounts, **täglich je zwei Reels**, komplett automatisch und **kos
 
 | Account | Instagram | Inhalt | Uhrzeiten (DE, Winter) | Status |
 |---|---|---|---|---|
-| `horror` | @wahre_gruselgeschichten | Wahre Gruselgeschichten, Paranormales, Kriminalfälle, Unglücke | 14:07 + 20:07 | aktiv |
-| `mysteries` | @imysteryhistoryi | Verschwörungen mit wahrem Kern, Ancient Aliens, Rätsel, Weltraum | 15:37 + 21:37 | aktiv |
+| `horror` | @wahre_gruselgeschichten | Wahre Gruselgeschichten, Paranormales, Kriminalfälle, Unglücke | 16:37 + 20:07 | aktiv |
+| `mysteries` | @imysteryhistoryi | Verschwörungen mit wahrem Kern, Ancient Aliens, Rätsel, Weltraum | 15:07 + 21:37 | aktiv |
 
 **Account ein-/ausschalten**: In `.github/workflows/story_reels.yml` **und**
 `.github/workflows/story_health.yml` die Zeile `STORY_ENABLED_ACCOUNTS: "horror"` anpassen,
