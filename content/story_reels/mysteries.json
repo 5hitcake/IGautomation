@@ -2686,6 +2686,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Damaszener_Stahl",
       "generated": "2026-12-09"
+    },
+    {
+      "id": "griechisches_feuer",
+      "hook": {
+        "text": "Byzantinische Kriegsschiffe setzten eine geheime Waffe ein.",
+        "image": "byzantine warship with a siphon on the bow, sunset on the sea"
+      },
+      "scenes": [
+        {
+          "text": "Das *Griechische Feuer* war eine militärische Brandwaffe.",
+          "image": "flames engulfing a ship, dark smoke rising"
+        },
+        {
+          "text": "Es wurde im 7. Jahrhundert n. Chr. entwickelt.",
+          "image": "byzantine emperor and inventors discussing the new weapon, candlelight"
+        },
+        {
+          "text": "Die Waffe bestand aus einer brennbaren Flüssigkeit und einem *Siphon*.",
+          "image": "close-up of a siphon, flames burning in the background"
+        },
+        {
+          "text": "Der Siphon wurde von unten befeuert und hatte eine Düse.",
+          "image": "byzantine soldiers operating the siphon, flames shooting out"
+        },
+        {
+          "text": "Das Griechische Feuer war sehr effektiv im Seekrieg und *psychologisch* einflussreich.",
+          "image": "byzantine warship attacking an enemy ship with Greek fire, explosion"
+        },
+        {
+          "text": "Die genaue Zusammensetzung der Flüssigkeit ist jedoch *verloren* gegangen.",
+          "image": "ancient manuscript with a recipe, parchment and quill"
+        }
+      ],
+      "question": "Kriegswaffe oder Naturphänomen?",
+      "tags": [
+        "#griechisches_feuer",
+        "#byzantinisches_reich",
+        "#seekrieg"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Griechisches_Feuer",
+      "generated": "2026-12-10"
     }
   ]
 }
