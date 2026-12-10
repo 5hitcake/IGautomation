@@ -2727,6 +2727,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Griechisches_Feuer",
       "generated": "2026-12-10"
+    },
+    {
+      "id": "karahan_tepe",
+      "hook": {
+        "text": "Ein Team entdeckt *250 T-Pfeiler* in der Türkei.",
+        "image": "ancient T-piller in the desert, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Karahan Tepe liegt 60 Kilometer südöstlich von Göbekli Tepe.",
+          "image": "vast desert landscape with hills in the background, cloudy sky"
+        },
+        {
+          "text": "Die Stätte ist Teil des Göbeklitepe-Kultur- und Karahantepe-Ausgrabungsprojekts.",
+          "image": "archaeologists excavating the site, wide aerial view"
+        },
+        {
+          "text": "Es wurden über 600 kleine Funde gemacht, darunter *Steinwerkzeuge* und Pfeilspitzen.",
+          "image": "small stone tools and arrowheads on a table, close-up"
+        },
+        {
+          "text": "Die Funde zeigen, dass Karahan Tepe nur während des *Präkeramischen Neolithikums* bewohnt war.",
+          "image": "ancient stone structures in the desert, sunset"
+        },
+        {
+          "text": "Ein T-Pfeiler mit einer *eingravierter Schlange* und ein anderer mit einer *Tierfigur* wurden gefunden.",
+          "image": "T-piller with a carved snake and a animal figure, aerial view"
+        },
+        {
+          "text": "Im September 2023 wurden weitere Skulpturen, darunter eine *2,3 Meter hohe Statue*, entdeckt.",
+          "image": "naked statue with a phallus, close-up, dramatic lighting"
+        }
+      ],
+      "question": "Rituelle Stätte oder Wohnort?",
+      "tags": [
+        "#karahan_tepe",
+        "#archäologie",
+        "#türkei"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Karahan_Tepe",
+      "generated": "2026-12-10"
     }
   ]
 }
