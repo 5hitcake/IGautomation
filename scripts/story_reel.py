@@ -43,6 +43,7 @@ import time
 import urllib.parse
 from datetime import datetime, timezone
 
+import original_image as oi
 import requests
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
@@ -327,6 +328,7 @@ def build_caption(account_cfg, story, rng=random):
         + ("" if is_cliffhanger_part(story) else f"Folge {account_cfg['handle']} für mehr.\n")
         + "\n"
         + (f"{account_cfg['support_line']}\n\n" if account_cfg.get("support_line") else "")
+        + (f"{oi.credit_line(story['_original'])}\n\n" if story.get("_original") else "")
         + f"{' '.join(tags)}"
     )
 
@@ -340,7 +342,8 @@ def build_tiktok_caption(account_cfg, story, rng=random):
         f"{strip_marks(story['hook']['text'])}\n\n"
         f"{teaser} …\n\n"
         f"{comment_cta(account_cfg, story, rng)}\n\n"
-        f"{' '.join(tags)}"
+        + (f"{oi.credit_line(story['_original'])}\n\n" if story.get("_original") else "")
+        + f"{' '.join(tags)}"
     )[:2200]
 
 
@@ -356,7 +359,12 @@ def image_prompts(story):
 def build_segments(account_cfg, story, rng=random):
     """Hook (Bild 0) -> eine Szene pro Bild -> Folge-Aufruf (zurueck zu Bild 0 = Loop)."""
     part, total = series_info(story)
-    kicker = story.get("kicker") or (f"Teil {part}" if part else rng.choice(account_cfg["kickers"]))
+    if story.get("kicker"):
+        kicker = story["kicker"]
+    elif part:
+        kicker = f"Teil {part}"
+    else:
+        kicker = "Echtes Foto" if story.get("_original") else rng.choice(account_cfg["kickers"])
     segs = [{"kind": "hook", "text": story["hook"]["text"], "kicker": kicker, "image": 0}]
     for i, scene in enumerate(story["scenes"]):
         segs.append({"kind": "scene", "text": scene["text"], "image": i + 1})
@@ -414,11 +422,17 @@ def generate_cloudflare(model, prompt, account_id, api_token, retries=3, seed=No
     raise RuntimeError("unerreichbar")
 
 
-def generate_pollinations(prompt, seed, api_key="", retries=3):
-    """Reserve-Anbieter (FLUX ueber pollinations.ai). Braucht einen kostenlosen Schluessel
-    von enter.pollinations.ai (Secret POLLINATIONS_API_KEY)."""
+REF_MODEL = "black-forest-labs/flux-3-image-klein"  # kann ein Referenzfoto als Vorlage nutzen
+
+
+def generate_pollinations(prompt, seed, api_key="", retries=3, ref_url=None):
+    """FLUX ueber pollinations.ai (Secret POLLI_TOKEN). Mit ref_url wird das echte Foto als
+    Vorlage mitgeschickt, damit der Gegenstand in allen Bildern gleich aussieht."""
     url = POLLINATIONS_URL.format(prompt=urllib.parse.quote(prompt[:1500], safe=""))
     params = {"width": GEN_W, "height": GEN_H, "model": "flux", "seed": seed, "nologo": "true"}
+    if ref_url:
+        params.update(model=REF_MODEL, image=ref_url)
+        params.pop("seed")
     headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
     for attempt in range(retries):
         resp = requests.get(url, params=params, headers=headers, timeout=180)
@@ -451,9 +465,24 @@ class ImageMaker:
         self.dead = set()
         self.errors = set()
 
-    def make(self, prompt, seed):
+    def make(self, prompt, seed, ref_url=None):
         if self.dry_run:
             return None, "fallback"
+        if ref_url and self.pollinations_on and "pollinations-ref" not in self.dead:
+            try:
+                ref_prompt = (
+                    f"{prompt}. The reference photo shows the real object/place: keep its exact shape, "
+                    "material, colors and details, but create a NEW composition with the camera angle, "
+                    "framing, lighting and surroundings described above - do not copy the reference framing."
+                )
+                raw = generate_pollinations(
+                    ref_prompt, seed, self.pollinations_key, retries=2, ref_url=ref_url
+                )
+                return Image.open(io.BytesIO(raw)).convert("RGB"), "pollinations+original"
+            except Exception as exc:  # noqa: BLE001 - dann ohne Vorlage
+                print(f"  Pollinations mit Vorlage fehlgeschlagen: {exc}")
+                self.errors.add(f"Pollinations-Vorlage: {str(exc)[:80]}")
+                self.dead.add("pollinations-ref")
         if self.pollinations_on and "pollinations" not in self.dead:
             try:
                 raw = generate_pollinations(prompt, seed, self.pollinations_key)
@@ -518,17 +547,64 @@ def prepare_base(img, grade):
     return color_grade(img, grade)
 
 
+def find_original(account_cfg, story):
+    """Echtes Foto zur Geschichte. "real_photos" im Account: "auto" = Titelbild des Wikipedia-Artikels
+    holen, "auto_safe" = ebenso, aber keine Fotos von Menschen/Opfern/Leichen (Grusel),
+    "writer" = nur ein vom Writer geprueftes Foto (story["original"]), sonst keins."""
+    mode = account_cfg.get("real_photos", "")
+    if story.get("original") and mode in ("auto", "auto_safe", "writer"):
+        return story["original"]
+    if mode not in ("auto", "auto_safe") or not story.get("source"):
+        return None
+    try:
+        return oi.fetch_original(*oi.page_from_source(story["source"]), avoid_people=mode == "auto_safe")
+    except Exception as exc:  # noqa: BLE001 - ohne echtes Foto weitermachen
+        print(f"  Echtes Foto nicht gefunden: {exc}")
+        return None
+
+
+def compose_original(photo):
+    """Echtes Foto (meist quer) ins Hochformat: unscharfer, abgedunkelter Hintergrund aus dem Foto,
+    darauf das ganze Foto - nichts Wichtiges wird abgeschnitten."""
+    photo = photo.convert("RGB")
+    bg = photo.copy()
+    scale = max(GEN_W / bg.width, GEN_H / bg.height)
+    bg = bg.resize((round(bg.width * scale) + 1, round(bg.height * scale) + 1), Image.LANCZOS)
+    left, top = (bg.width - GEN_W) // 2, (bg.height - GEN_H) // 2
+    bg = bg.crop((left, top, left + GEN_W, top + GEN_H)).filter(ImageFilter.GaussianBlur(28))
+    bg = ImageEnhance.Brightness(bg).enhance(0.45)
+    # oberes Drittel: darunter steht der Hook-Text; Rand lassen fuer den langsamen Zoom
+    fit = min(GEN_W * 0.84 / photo.width, GEN_H * 0.44 / photo.height)
+    fg = photo.resize((round(photo.width * fit), round(photo.height * fit)), Image.LANCZOS)
+    bg.paste(fg, ((GEN_W - fg.width) // 2, round(GEN_H * 0.30 - fg.height / 2)))
+    return bg
+
+
 def get_images(account_cfg, story, out_dir, dry_run, seed):
     """Ein Bild pro Szene (Cache in out_dir, damit ein abgebrochener Lauf nichts doppelt kostet)."""
     maker = ImageMaker(dry_run)
     images, sources = [], []
+    original = None if dry_run else story.get("_original")
+    ref_scenes = set(oi.scenes_with_original(story, original)) if original else set()
     for i, prompt in enumerate(image_prompts(story)):
         cache = os.path.join(out_dir, f"img_{story['id']}_{i}.jpg")
         if os.path.exists(cache):
             images.append(Image.open(cache).convert("RGB"))
             sources.append("cache")
             continue
-        img, source = maker.make(f"{prompt}, {account_cfg['image_style']}", seed + i)
+        if i == 0 and original:
+            try:
+                img = compose_original(Image.open(io.BytesIO(oi.download(original["url"]))))
+                img.save(cache, quality=92)
+                images.append(img)
+                sources.append("original")
+                print(f"  Bild 1: echtes Foto ({original['file']})")
+                continue
+            except Exception as exc:  # noqa: BLE001 - dann KI-Bild
+                print(f"  Echtes Foto nicht ladbar ({exc}) - nutze KI-Bild.")
+                original, ref_scenes = None, set()
+        ref = original["url"] if original and (i - 1) in ref_scenes else None
+        img, source = maker.make(f"{prompt}, {account_cfg['image_style']}", seed + i, ref_url=ref)
         if img is None:
             if not dry_run:
                 print(f"::warning::Bild {i + 1} konnte nicht erzeugt werden - nutze Ersatzhintergrund.")
@@ -1016,6 +1092,11 @@ def make_reel(account, story_id=None, dry_run=False, preview=False, rng=None, vo
     out_dir = os.path.join(OUT_ROOT, account)
     os.makedirs(out_dir, exist_ok=True)
     print(f"[{account}] Story: {story['id']} ({len(story['scenes'])} Szenen)")
+    story = dict(story)
+    if not dry_run:
+        story["_original"] = find_original(account_cfg, story)
+        if not story["_original"]:
+            story.pop("_original")
 
     images, sources = get_images(account_cfg, story, out_dir, dry_run, seed)
     bases = [prepare_base(img, account_cfg.get("grade", "cold")) for img in images]
