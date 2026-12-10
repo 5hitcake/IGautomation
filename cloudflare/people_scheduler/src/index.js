@@ -14,8 +14,8 @@ export const SCHEDULE = {
 // Cron-Trigger (Gratis-Tarif: max. 5 pro Konto). Der Worker schaut auf die Uhrzeit und startet
 // nur zu den Zeiten in STORY_SLOTS (UTC) bzw. KAUFKRAFT_SLOTS (deutsche Zeit).
 // Stunden 8,9,16,17 decken die Kaufkraft-Termine in Sommer- und Winterzeit ab,
-// Stunden 4,5,14,15 die Power-of-Christ-Termine (POC_SLOTS).
-export const STORY_CRON = "22,52 4,5,8,9,10,11,12,13,14,15,16,17,18,19 * * *";
+// Stunden 0,1,4,5,14,15 die Power-of-Christ-Termine (POC_SLOTS).
+export const STORY_CRON = "22,52 0,1,4,5,8,9,10,11,12,13,14,15,16,17,18,19 * * *";
 export const STORY_WORKFLOW = "story_reels.yml";
 export const STORY_SLOTS = {
   "11:52": { slot: "52 11 * * *", account: "horror" },
@@ -49,6 +49,7 @@ export const KAUFKRAFT_SLOTS = {
 // 06:52 = 05:52 UTC (Winter) / 04:52 UTC (Sommer); 16:22 = 15:22 / 14:22 UTC.
 export const POC_WORKFLOW = "poc_post.yml";
 export const POC_SLOTS = {
+  "02:22": "poc-prep", // Vorproduktion beider Reels (frische Gratis-Kontingente nach 00:00 UTC)
   "06:52": "poc-verse", // Vers-Reel, online ca. 07:00
   "16:22": "poc-story", // Bibelgeschichte, online ca. 16:35
 };
@@ -198,10 +199,10 @@ export function jobsFor(cron, scheduledTime, times = null) {
     }
     const poc = pocSlot(scheduledTime);
     if (poc) {
-      const kind = poc === "poc-verse" ? "verse" : "story";
+      const kind = { "poc-verse": "verse", "poc-story": "story", "poc-prep": "prep" }[poc];
       jobs.push({
         label: `Power of Christ ${kind}`,
-        inputs: { kind, publish: "true", slot: poc },
+        inputs: { kind, publish: kind === "prep" ? "false" : "true", slot: poc },
         workflow: POC_WORKFLOW,
       });
     }
