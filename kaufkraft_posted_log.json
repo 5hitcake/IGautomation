@@ -24,7 +24,8 @@
     "doener",
     "honig",
     "haehnchen",
-    "waschmittel"
+    "waschmittel",
+    "nudeln"
   ],
   "inflation_index": 4,
   "history": [
@@ -172,6 +173,11 @@
       "date": "2026-12-09",
       "kind": "product",
       "what": "waschmittel"
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "product",
+      "what": "nudeln"
     }
   ]
 }
