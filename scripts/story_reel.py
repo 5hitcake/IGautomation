@@ -471,8 +471,9 @@ class ImageMaker:
         if ref_url and self.pollinations_on and "pollinations-ref" not in self.dead:
             try:
                 ref_prompt = (
-                    f"{prompt}. Show exactly the same object/place as in the reference photo "
-                    "(same shape, material, colors and details), in the described scene."
+                    f"{prompt}. The reference photo shows the real object/place: keep its exact shape, "
+                    "material, colors and details, but create a NEW composition with the camera angle, "
+                    "framing, lighting and surroundings described above - do not copy the reference framing."
                 )
                 raw = generate_pollinations(
                     ref_prompt, seed, self.pollinations_key, retries=2, ref_url=ref_url
@@ -572,9 +573,9 @@ def compose_original(photo):
     bg = bg.crop((left, top, left + GEN_W, top + GEN_H)).filter(ImageFilter.GaussianBlur(28))
     bg = ImageEnhance.Brightness(bg).enhance(0.45)
     # oberes Drittel: darunter steht der Hook-Text; Rand lassen fuer den langsamen Zoom
-    fit = min(GEN_W * 0.80 / photo.width, GEN_H * 0.36 / photo.height)
+    fit = min(GEN_W * 0.84 / photo.width, GEN_H * 0.44 / photo.height)
     fg = photo.resize((round(photo.width * fit), round(photo.height * fit)), Image.LANCZOS)
-    bg.paste(fg, ((GEN_W - fg.width) // 2, round(GEN_H * 0.29 - fg.height / 2)))
+    bg.paste(fg, ((GEN_W - fg.width) // 2, round(GEN_H * 0.30 - fg.height / 2)))
     return bg
 
 

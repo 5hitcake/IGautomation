@@ -1,4 +1,4 @@
-name: Vorschau-Test echtes Foto (temporaer)
+name: Vorschau-Test echtes Foto (temporaer, Runde 2)
 on:
   push:
     branches: [claude/instagram-reels-automation-koceqs]

@@ -22,11 +22,13 @@ THUMB_WIDTH = 1600
 
 # Woerter, die in Bildbeschreibungen keine Aussage ueber den Hauptgegenstand machen.
 GENERIC = {
-    "with", "the", "and", "from", "into", "over", "under", "near", "view", "close", "detailed", "detail",
+    "with", "the", "and", "for", "its", "his", "her", "are", "was", "one", "two", "from", "into",
+    "over", "under", "near", "view", "close", "detailed", "detail",
     "dark", "light", "lit", "night", "background", "foreground", "scene", "image", "photo", "people",
     "person", "figure", "silhouette", "shadow", "shadows", "room", "dramatic", "eerie", "old", "ancient",
     "glowing", "inside", "outside", "front", "side", "top", "showing", "shining", "color", "colour",
     "similar", "display", "museum", "case", "highlighted", "cinematic", "atmosphere", "misty", "foggy",
+    "man", "men", "woman", "red", "blue", "new", "like", "design", "working", "table", "wall",
 }
 
 
@@ -108,7 +110,10 @@ def credit_line(original):
 
 
 def _keywords(text):
-    return {w for w in re.findall(r"[a-z]{4,}", (text or "").lower()) if w not in GENERIC}
+    """Inhaltswoerter, vereinheitlicht (k->c, y->i) und auf 6 Zeichen gekuerzt, damit z.B.
+    'Lykurgos-Becher' und 'Lycurgus Cup' denselben Namen treffen."""
+    words = {w for w in re.findall(r"[a-z]{3,}", (text or "").lower()) if w not in GENERIC}
+    return {w.replace("k", "c").replace("y", "i")[:6] for w in words}
 
 
 def scenes_with_original(story, original):
