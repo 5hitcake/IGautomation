@@ -118,11 +118,18 @@ def _pollinations_text(system, prompt, model):
               "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}]},
     )
     if not r.ok:
+        if r.status_code == 402:
+            _POLLI_DEAD[0] = True
         raise RuntimeError(f"Pollinations {model}: HTTP {r.status_code} {r.text[:200]}")
-    return r.json()["choices"][0]["message"]["content"] or ""
+    content = r.json()["choices"][0]["message"]["content"] or ""
+    if "{" not in content and re.search(r"balance|Guthaben|Quest|paid", content, re.I):
+        _POLLI_DEAD[0] = True  # Pollinations antwortet bei leerem Guthaben mit HTTP 200 + Hinweistext
+        raise RuntimeError(f"Pollinations-Guthaben leer: {content[:120]}")
+    return content
 
 
 POLLI_TEXT_MODELS = ["openai", "mistral"]
+_POLLI_DEAD = [False]  # einmal "Guthaben leer" -> in diesem Lauf nicht mehr bei Pollinations anfragen
 
 
 def llm_json(system, prompt, check=None):
@@ -144,6 +151,8 @@ def llm_json(system, prompt, check=None):
     for name, _ in backends_for(prompt):
         if cf_dead and name.startswith("@cf/"):
             continue
+        if _POLLI_DEAD[0] and name.startswith("pollinations/"):
+            continue
         pr = prompt
         for _ in range(3):
             call = dict(backends_for(pr))[name]
@@ -161,6 +170,7 @@ def llm_json(system, prompt, check=None):
                 errors.append(f"{name}: {e}")
             except Exception as e:  # noqa: BLE001
                 errors.append(f"{name}: {e}")
+                log("Text-KI-Fehler", name, str(e)[:160])
                 if "daily free allocation" in str(e):
                     cf_dead = True
                 break
@@ -208,12 +218,16 @@ def generate_image(prompt, path, style, seed=None, retries=6):
         wait = 47 - (time.time() - _last_image[0])
         if wait > 0:
             time.sleep(wait)
-    for attempt in range(retries):
+    for attempt in range(0 if _POLLI_DEAD[0] else retries):
         try:
             r = requests.get(url, params=params, headers=headers, timeout=240)
             _last_image[0] = time.time()
             if r.ok and r.headers.get("content-type", "").startswith("image"):
                 return _fit_and_clean(r.content, path, ic["width"], ic["height"])
+            if r.status_code == 402:  # Guthaben leer: nicht weiter warten
+                _POLLI_DEAD[0] = True
+                log("Pollinations-Guthaben leer – nutze Cloudflare FLUX")
+                break
             m = re.search(r"Retry after (\d+)s", r.text)
             delay = int(m.group(1)) + 3 if m else 15 * (attempt + 1)
             log("Bild-Fehler", r.status_code, r.text[:160], f"– neuer Versuch in {delay}s")
@@ -221,7 +235,8 @@ def generate_image(prompt, path, style, seed=None, retries=6):
             delay = 15 * (attempt + 1)
             log("Bild-Fehler", e)
         time.sleep(delay)
-    log("Pollinations nicht erreichbar – versuche Cloudflare FLUX")
+    if not _POLLI_DEAD[0]:
+        log("Pollinations nicht erreichbar – versuche Cloudflare FLUX")
     return _cloudflare_image(full, path, ic["width"], ic["height"])
 
 
