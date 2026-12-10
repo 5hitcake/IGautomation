@@ -86,7 +86,7 @@ def test_prompt_and_caption():
     assert pg.DISCLOSURE in caption
     assert "#thispersondoesnotexist" in caption
     assert len(caption) < 2200  # Instagram-Limit
-    assert caption.count("#") <= 30
+    assert caption.count("#") <= 5
 
 
 def test_instagram_jpeg_is_4_by_5():

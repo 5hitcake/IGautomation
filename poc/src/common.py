@@ -311,11 +311,12 @@ def music_gain(path):
 
 
 def hashtags(extra=()):
-    tags = list(CFG["hashtags"]["base"]) + list(extra)
+    # Instagram erlaubt seit Dez. 2025 hoechstens 5 Hashtags: 3 passende zum Inhalt + Basis.
+    tags = list(extra)[:3] + list(CFG["hashtags"]["base"])
     seen, out = set(), []
     for t in tags:
         t = t if t.startswith("#") else "#" + t
         if t.lower() not in seen:
             seen.add(t.lower())
             out.append(t)
-    return " ".join(out[:15])
+    return " ".join(out[:5])

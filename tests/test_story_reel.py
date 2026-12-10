@@ -74,7 +74,7 @@ def test_segments_one_image_per_scene_and_caption():
     assert len(sr.image_prompts(story)) == len(story["scenes"]) + 1
     caption = sr.build_caption(cfg, story, random.Random(1))
     assert "*" not in caption and cfg["handle"] in caption
-    assert caption.count("#") <= 15
+    assert caption.count("#") <= 5
 
 
 def test_map_word_times():
