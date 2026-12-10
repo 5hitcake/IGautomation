@@ -1,0 +1,9 @@
+[mysteries] Story: lykurgos_becher (6 Szenen)
+  Bild 1: echtes Foto (Dionysus,_Lycurgus_Cup_(British_Museum).jpg)
+  Bild 2: pollinations+original
+  Bild 3: pollinations+original
+  Bild 4: pollinations+original
+  Bild 5: pollinations+original
+  Bild 6: pollinations+original
+  Bild 7: pollinations+original
+Reel fertig: /home/runner/work/IGautomation/IGautomation/assets/story_reels/mysteries/reel_lykurgos_becher.mp4 (47.3 s, Stimme: ja, Musik: theme.mp3)
