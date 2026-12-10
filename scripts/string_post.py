@@ -474,7 +474,9 @@ def main():
             left = max(1, int((deadline - datetime.now(timezone.utc)).total_seconds() // 60))
             import string_quality as sq
             check = (sq.summary(post["quality"]) + "\n") if post.get("quality") else ""
-            msg = tg.send_video(video, f"🧵 Fadenbild: {m['title']} – postet automatisch in ~{left} Min.\n"
+            when = (f"Rätsel-Story in ~{left} Min., Auflösung als Reel beim nächsten Termin"
+                    if os.environ.get("STRINGART_QUEUE") == "1" else f"postet automatisch in ~{left} Min.")
+            msg = tg.send_video(video, f"🧵 Fadenbild: {m['title']} – {when}\n"
                                        f"{check}\n{post['caption']}", tok)
             decision = tg.wait_for_decision(tok, deadline) or pr.APPROVE
             tg.set_status(msg, {pr.APPROVE: "✅ Wird gepostet", pr.REROLL: "🔄 Anderes Motiv kommt",
