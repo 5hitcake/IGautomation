@@ -334,3 +334,23 @@ def test_horror_skips_photos_of_people(monkeypatch):
     assert oi.fetch_original("de", "T") is not None
     fake_get.cat = "Category:Mountain passes in Russia"
     assert oi.fetch_original("de", "T", avoid_people=True) is not None
+
+
+def test_female_protagonist_is_not_drawn_as_man():
+    story = {
+        "hook": {
+            "text": "Eine Ärztin weigerte sich, Kinder zu töten.",
+            "image": "a doctor in a hospital room",
+        },
+        "scenes": [
+            {"text": "Liesel Deidesheimer blieb standhaft.", "image": "a doctor alone in a corridor, 1940s"},
+            {"text": "Einer Frau fehlte die Zunge.", "image": "old soviet investigator in a dim room"},
+            {"text": "Die Studentin Elisa reiste allein.", "image": "young traveler with a backpack"},
+        ],
+    }
+    prompts = sr.image_prompts(story)
+    assert prompts[0] == "a female doctor in a hospital room"
+    assert prompts[1].startswith("a female doctor")
+    assert prompts[2] == "old soviet investigator in a dim room"  # Ermittler bleibt unverändert
+    assert prompts[3] == "young female traveler with a backpack"
+    assert any("woman" in p for p in sr.validate_story({"id": "abc", **story}))
