@@ -17,7 +17,8 @@
   "Matthäus 5,5",
   "Micha 7,7",
   "Sprüche 3,5-6",
-  "Psalm 127,1"
+  "Psalm 127,1",
+  "Jesaja 9,5"
  ],
  "stories": [
   "Daniel 6",
@@ -202,6 +203,11 @@
    "time": "2026-12-10T06:59+01:00",
    "kind": "verse",
    "id": "Psalm 127,1"
+  },
+  {
+   "time": "2026-12-11T06:54+01:00",
+   "kind": "verse",
+   "id": "Jesaja 9,5"
   }
  ]
 }
