@@ -43,6 +43,7 @@ import time
 import urllib.parse
 from datetime import datetime, timezone
 
+import original_image as oi
 import requests
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
@@ -248,6 +249,11 @@ def validate_story(story):
         words = sum(len(strip_marks(t).split()) for t in texts)
         if not 60 <= words <= 170:
             problems.append(f"{words} Woerter (Ziel 65-95 fuer ~45 Sekunden)")
+        for i in gender_mismatches(story):
+            problems.append(
+                f"Bild {i + 1}: Im Text geht es um eine Frau - im englischen image ausdruecklich "
+                "'woman'/'female' schreiben (z.B. 'a female doctor')"
+            )
         question = story.get("question")
         if question is not None and (not str(question).endswith("?") or len(str(question).split()) > 12):
             problems.append("question: kurze Frage mit ? am Ende (max. 12 Woerter)")
@@ -318,7 +324,7 @@ def comment_cta(account_cfg, story, rng=random):
 
 
 def build_caption(account_cfg, story, rng=random):
-    tags = list(dict.fromkeys(story.get("tags", []) + account_cfg["hashtags"]))[:15]
+    tags = list(dict.fromkeys(story.get("tags", []) + account_cfg["hashtags"]))[:5]  # Instagram: max. 5
     teaser = strip_marks(story["scenes"][0]["text"])
     return (
         f"{strip_marks(story['hook']['text'])}\n\n"
@@ -327,6 +333,7 @@ def build_caption(account_cfg, story, rng=random):
         + ("" if is_cliffhanger_part(story) else f"Folge {account_cfg['handle']} für mehr.\n")
         + "\n"
         + (f"{account_cfg['support_line']}\n\n" if account_cfg.get("support_line") else "")
+        + (f"{oi.credit_line(story['_original'])}\n\n" if story.get("_original") else "")
         + f"{' '.join(tags)}"
     )
 
@@ -340,7 +347,8 @@ def build_tiktok_caption(account_cfg, story, rng=random):
         f"{strip_marks(story['hook']['text'])}\n\n"
         f"{teaser} …\n\n"
         f"{comment_cta(account_cfg, story, rng)}\n\n"
-        f"{' '.join(tags)}"
+        + (f"{oi.credit_line(story['_original'])}\n\n" if story.get("_original") else "")
+        + f"{' '.join(tags)}"
     )[:2200]
 
 
@@ -349,14 +357,94 @@ def reading_seconds(text):
     return max(3.0, min(8.5, 1.3 + words / WORDS_PER_SECOND))
 
 
+FEMALE_DE = re.compile(
+    r"\b(frau|frauen|mädchen|tochter|mutter|großmutter|schwester|nonne|königin|witwe|ehefrau|braut|hexe|"
+    r"prinzessin|gräfin|herzogin|fürstin|magd|zofe|\w*ärztin|\w+(?:erin|istin|antin|entin|eurin|orin))\b",
+    re.I,
+)
+PERSON_EN = re.compile(
+    r"\b(doctor|physician|pediatrician|surgeon|nurse|scientist|researcher|chemist|teacher|worker|agent|"
+    r"pilot|aviator|officer|detective|investigator|soldier|patient|survivor|explorer|journalist|reporter|"
+    r"spy|astronaut|student|traveler|traveller|passenger|figure|person|silhouette)\b",
+    re.I,
+)
+GENERIC_PERSON_EN = re.compile(
+    r"\b(figure|person|silhouette|traveler|traveller|passenger|student|patient|survivor|spy)\b", re.I
+)
+FEMALE_EN = re.compile(
+    r"\b(woman|women|female|girl|lady|ladies|mother|nun|queen|widow|wife|daughter|her|she)\b", re.I
+)
+MALE_EN = re.compile(r"\b(man|men|male|boy|father|king|husband|monk|priest|his|he)\b", re.I)
+NOT_FEMININE = {"medizin", "berlin", "termin", "benzin", "magazin", "rubin", "kamin", "vitamin", "disziplin"}
+
+
+def _female_in(text):
+    return any(m.group(0).lower() not in NOT_FEMININE for m in FEMALE_DE.finditer(strip_marks(text)))
+
+
+FEMALE_ROLES = {
+    "ärztin": "doctor|physician|pediatrician|surgeon",
+    "krankenschwester": "nurse",
+    "lehrerin": "teacher",
+    "forscherin": "researcher|scientist",
+    "wissenschaftlerin": "scientist|researcher",
+    "chemikerin": "chemist|scientist",
+    "agentin": "agent|spy",
+    "spionin": "spy|agent",
+    "pilotin": "pilot|aviator",
+    "fliegerin": "pilot|aviator",
+    "journalistin": "journalist|reporter",
+    "studentin": "student",
+    "astronautin": "astronaut",
+    "polizistin": "officer|police",
+    "ermittlerin": "investigator|detective",
+}
+
+
+def gender_mismatches(story):
+    """Indizes der Bilder (0 = Hook), die eine Frau aus dem Text als geschlechtslose Person zeigen
+    ("a doctor") - die Bild-KI macht daraus sonst meist einen Mann."""
+    parts = [story["hook"]] + list(story["scenes"])
+    all_text = " ".join(strip_marks(p.get("text", "")) for p in parts).lower()
+    roles = "|".join(en for de, en in FEMALE_ROLES.items() if re.search(rf"\w*{de}\b", all_text))
+    role_re = re.compile(rf"\b({roles})s?\b", re.I) if roles else None
+    bad = []
+    for i, part in enumerate(parts):
+        text, image = strip_marks(part.get("text", "")), part.get("image", "")
+        if FEMALE_EN.search(image) or MALE_EN.search(image) or not PERSON_EN.search(image):
+            continue
+        # Allgemeine Personen ("a traveler") werden zur Frau, wenn der Szenentext von einer Frau spricht;
+        # Berufe ("an investigator") nur, wenn im Text genau diese Berufsbezeichnung weiblich vorkommt.
+        if (_female_in(text) and GENERIC_PERSON_EN.search(image)) or (role_re and role_re.search(image)):
+            bad.append(i)
+    return bad
+
+
+def align_people(story):
+    """Bildbeschreibungen an das Geschlecht im Text anpassen ("a doctor" -> "a female doctor")."""
+    prompts = [story["hook"]["image"]] + [s["image"] for s in story["scenes"]]
+    for i in gender_mismatches(story):
+        prompts[i] = PERSON_EN.sub(
+            lambda m: "woman" if m.group(0).lower() in ("person", "figure") else f"female {m.group(0)}",
+            prompts[i],
+            count=1,
+        )
+    return prompts
+
+
 def image_prompts(story):
-    return [story["hook"]["image"]] + [s["image"] for s in story["scenes"]]
+    return align_people(story)
 
 
 def build_segments(account_cfg, story, rng=random):
     """Hook (Bild 0) -> eine Szene pro Bild -> Folge-Aufruf (zurueck zu Bild 0 = Loop)."""
     part, total = series_info(story)
-    kicker = story.get("kicker") or (f"Teil {part}" if part else rng.choice(account_cfg["kickers"]))
+    if story.get("kicker"):
+        kicker = story["kicker"]
+    elif part:
+        kicker = f"Teil {part}"
+    else:
+        kicker = "Echtes Foto" if story.get("_original") else rng.choice(account_cfg["kickers"])
     segs = [{"kind": "hook", "text": story["hook"]["text"], "kicker": kicker, "image": 0}]
     for i, scene in enumerate(story["scenes"]):
         segs.append({"kind": "scene", "text": scene["text"], "image": i + 1})
@@ -414,11 +502,17 @@ def generate_cloudflare(model, prompt, account_id, api_token, retries=3, seed=No
     raise RuntimeError("unerreichbar")
 
 
-def generate_pollinations(prompt, seed, api_key="", retries=3):
-    """Reserve-Anbieter (FLUX ueber pollinations.ai). Braucht einen kostenlosen Schluessel
-    von enter.pollinations.ai (Secret POLLINATIONS_API_KEY)."""
+REF_MODEL = "black-forest-labs/flux-3-image-klein"  # kann ein Referenzfoto als Vorlage nutzen
+
+
+def generate_pollinations(prompt, seed, api_key="", retries=3, ref_url=None):
+    """FLUX ueber pollinations.ai (Secret POLLI_TOKEN). Mit ref_url wird das echte Foto als
+    Vorlage mitgeschickt, damit der Gegenstand in allen Bildern gleich aussieht."""
     url = POLLINATIONS_URL.format(prompt=urllib.parse.quote(prompt[:1500], safe=""))
     params = {"width": GEN_W, "height": GEN_H, "model": "flux", "seed": seed, "nologo": "true"}
+    if ref_url:
+        params.update(model=REF_MODEL, image=ref_url)
+        params.pop("seed")
     headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
     for attempt in range(retries):
         resp = requests.get(url, params=params, headers=headers, timeout=180)
@@ -451,9 +545,24 @@ class ImageMaker:
         self.dead = set()
         self.errors = set()
 
-    def make(self, prompt, seed):
+    def make(self, prompt, seed, ref_url=None):
         if self.dry_run:
             return None, "fallback"
+        if ref_url and self.pollinations_on and "pollinations-ref" not in self.dead:
+            try:
+                ref_prompt = (
+                    f"{prompt}. The reference photo shows the real object/place: keep its exact shape, "
+                    "material, colors and details, but create a NEW composition with the camera angle, "
+                    "framing, lighting and surroundings described above - do not copy the reference framing."
+                )
+                raw = generate_pollinations(
+                    ref_prompt, seed, self.pollinations_key, retries=2, ref_url=ref_url
+                )
+                return Image.open(io.BytesIO(raw)).convert("RGB"), "pollinations+original"
+            except Exception as exc:  # noqa: BLE001 - dann ohne Vorlage
+                print(f"  Pollinations mit Vorlage fehlgeschlagen: {exc}")
+                self.errors.add(f"Pollinations-Vorlage: {str(exc)[:80]}")
+                self.dead.add("pollinations-ref")
         if self.pollinations_on and "pollinations" not in self.dead:
             try:
                 raw = generate_pollinations(prompt, seed, self.pollinations_key)
@@ -518,17 +627,64 @@ def prepare_base(img, grade):
     return color_grade(img, grade)
 
 
+def find_original(account_cfg, story):
+    """Echtes Foto zur Geschichte. "real_photos" im Account: "auto" = Titelbild des Wikipedia-Artikels
+    holen, "auto_safe" = ebenso, aber keine Fotos von Menschen/Opfern/Leichen (Grusel),
+    "writer" = nur ein vom Writer geprueftes Foto (story["original"]), sonst keins."""
+    mode = account_cfg.get("real_photos", "")
+    if story.get("original") and mode in ("auto", "auto_safe", "writer"):
+        return story["original"]
+    if mode not in ("auto", "auto_safe") or not story.get("source"):
+        return None
+    try:
+        return oi.fetch_original(*oi.page_from_source(story["source"]), avoid_people=mode == "auto_safe")
+    except Exception as exc:  # noqa: BLE001 - ohne echtes Foto weitermachen
+        print(f"  Echtes Foto nicht gefunden: {exc}")
+        return None
+
+
+def compose_original(photo):
+    """Echtes Foto (meist quer) ins Hochformat: unscharfer, abgedunkelter Hintergrund aus dem Foto,
+    darauf das ganze Foto - nichts Wichtiges wird abgeschnitten."""
+    photo = photo.convert("RGB")
+    bg = photo.copy()
+    scale = max(GEN_W / bg.width, GEN_H / bg.height)
+    bg = bg.resize((round(bg.width * scale) + 1, round(bg.height * scale) + 1), Image.LANCZOS)
+    left, top = (bg.width - GEN_W) // 2, (bg.height - GEN_H) // 2
+    bg = bg.crop((left, top, left + GEN_W, top + GEN_H)).filter(ImageFilter.GaussianBlur(28))
+    bg = ImageEnhance.Brightness(bg).enhance(0.45)
+    # oberes Drittel: darunter steht der Hook-Text; Rand lassen fuer den langsamen Zoom
+    fit = min(GEN_W * 0.84 / photo.width, GEN_H * 0.44 / photo.height)
+    fg = photo.resize((round(photo.width * fit), round(photo.height * fit)), Image.LANCZOS)
+    bg.paste(fg, ((GEN_W - fg.width) // 2, round(GEN_H * 0.30 - fg.height / 2)))
+    return bg
+
+
 def get_images(account_cfg, story, out_dir, dry_run, seed):
     """Ein Bild pro Szene (Cache in out_dir, damit ein abgebrochener Lauf nichts doppelt kostet)."""
     maker = ImageMaker(dry_run)
     images, sources = [], []
+    original = None if dry_run else story.get("_original")
+    ref_scenes = set(oi.scenes_with_original(story, original)) if original else set()
     for i, prompt in enumerate(image_prompts(story)):
         cache = os.path.join(out_dir, f"img_{story['id']}_{i}.jpg")
         if os.path.exists(cache):
             images.append(Image.open(cache).convert("RGB"))
             sources.append("cache")
             continue
-        img, source = maker.make(f"{prompt}, {account_cfg['image_style']}", seed + i)
+        if i == 0 and original:
+            try:
+                img = compose_original(Image.open(io.BytesIO(oi.download(original["url"]))))
+                img.save(cache, quality=92)
+                images.append(img)
+                sources.append("original")
+                print(f"  Bild 1: echtes Foto ({original['file']})")
+                continue
+            except Exception as exc:  # noqa: BLE001 - dann KI-Bild
+                print(f"  Echtes Foto nicht ladbar ({exc}) - nutze KI-Bild.")
+                original, ref_scenes = None, set()
+        ref = original["url"] if original and (i - 1) in ref_scenes else None
+        img, source = maker.make(f"{prompt}, {account_cfg['image_style']}", seed + i, ref_url=ref)
         if img is None:
             if not dry_run:
                 print(f"::warning::Bild {i + 1} konnte nicht erzeugt werden - nutze Ersatzhintergrund.")
@@ -1016,6 +1172,11 @@ def make_reel(account, story_id=None, dry_run=False, preview=False, rng=None, vo
     out_dir = os.path.join(OUT_ROOT, account)
     os.makedirs(out_dir, exist_ok=True)
     print(f"[{account}] Story: {story['id']} ({len(story['scenes'])} Szenen)")
+    story = dict(story)
+    if not dry_run:
+        story["_original"] = find_original(account_cfg, story)
+        if not story["_original"]:
+            story.pop("_original")
 
     images, sources = get_images(account_cfg, story, out_dir, dry_run, seed)
     bases = [prepare_base(img, account_cfg.get("grade", "cold")) for img in images]

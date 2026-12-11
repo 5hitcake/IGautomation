@@ -30,6 +30,7 @@ from datetime import datetime, timezone
 import kaufkraft_data as kd
 import kaufkraft_inflation_reel as kinfl
 import kaufkraft_photos as kph
+import kaufkraft_quiz_reel as kquiz
 import kaufkraft_reel as kreel
 import kaufkraft_render as kr
 from common import support_line
@@ -85,8 +86,9 @@ def pick_product(products, state, rng=random):
 
 
 def hashtags(rng=random, extra=()):
-    tags = list(HASHTAGS["core"]) + rng.sample(HASHTAGS["extra"], 6) + list(extra)
-    return " ".join(dict.fromkeys(tags))
+    # Instagram erlaubt seit Dez. 2025 hoechstens 5 Hashtags pro Post: spezifische zuerst.
+    tags = list(extra)[:2] + HASHTAGS["core"][:3] + rng.sample(HASHTAGS["extra"], 2)
+    return " ".join(list(dict.fromkeys(tags))[:5])
 
 
 def ensure_photo(product):
@@ -98,10 +100,17 @@ def photo_credit(product):
     return kph.credit_line(kph.load_credits(PHOTOS_DIR).get(product["id"]))
 
 
-def product_caption(product, prices, rng=random, credit=None):
+def product_caption(product, prices, rng=random, credit=None, quiz=False):
     name = f"{product['name']} ({product['amount']})"
     stand = kd.period_label(prices["latest_period"])
-    lines = [f"{name}: Was hat das früher gekostet? 💶", ""]
+    if quiz and prices.get("2001"):
+        opts = "   ".join(f"{kquiz.LETTERS[i]}) {kd.fmt_eur(p)}"
+                         for i, (p, _) in enumerate(kquiz.quiz_options(product["id"], prices["2001"])))
+        lines = [f"Rate mal: Was kostete {name} im Jahr 2001? 🤔", "", opts, "",
+                 "Schreib deinen Tipp (A, B oder C) in die Kommentare, bevor du weiterliest 👇",
+                 "", ".", ".", ".", "⬇️ Auflösung ⬇️", ""]
+    else:
+        lines = [f"{name}: Was hat das früher gekostet? 💶", ""]
     if prices.get("2001"):
         lines.append(f"2001: {kd.fmt_eur(prices['2001'])}")
     if prices.get("2010"):
@@ -112,7 +121,9 @@ def product_caption(product, prices, rng=random, credit=None):
         lines.append(f"📈 {kd.fmt_pct(prices['pct_2001'])} seit 2001")
     if prices.get("pct_2010") is not None:
         lines.append(f"📈 {kd.fmt_pct(prices['pct_2010'])} seit 2010")
-    lines += ["", "Hättest du gedacht, dass es so viel ist? Schreib's in die Kommentare 👇", "",
+    ask = ("Hast du richtig getippt? 👇" if quiz
+           else "Hättest du gedacht, dass es so viel ist? Schreib's in die Kommentare 👇")
+    lines += ["", ask, "",
               "Folge @kaufkraft.check für täglich einen Preis-Check.", "",
               f"ℹ️ {DISCLAIMER}" if prices.get("method") != "known"
               else f"ℹ️ Quelle 2001/2010: {product['known_prices']['source']}. Heute: Eurostat HVPI.",
@@ -125,14 +136,19 @@ def product_caption(product, prices, rng=random, credit=None):
     return "\n".join(lines)
 
 
-def tiktok_caption(product, prices):
+def tiktok_caption(product, prices, quiz=False):
     """Kurz und knackig fuer TikTok (die lange Instagram-Caption liest dort niemand)."""
+    tags = "#kaufkraft #inflation #preise #früherwaralles #sparen #geld #deutschland #quiz"
+    if quiz and prices.get("2001"):
+        return (f"Rate mal: Was kostete {product['name']} ({product['amount']}) 2001? A, B oder C? 🤔👇\n\n"
+                f"Daten: Eurostat-Preisindex, Ladenpreise können abweichen.\n\n"
+                f"{tags} #{product['id'].replace('_', '')}")
     line = f"{product['name']} ({product['amount']})"
     if prices.get("2001"):
         line += f": 2001 {kd.fmt_eur(prices['2001'])} → heute {kd.fmt_eur(prices['today'])}"
     if prices.get("pct_2001") is not None:
         line += f" ({kd.fmt_pct(prices['pct_2001'])})"
-    tags = "#kaufkraft #inflation #preise #früherwaralles #sparen #geld #deutschland"
+    tags = tags.replace(" #quiz", "")
     return (f"{line} 😳 Hättest du das gedacht? 👇\n\n"
             f"Daten: Eurostat-Preisindex, Ladenpreise können abweichen.\n\n"
             f"{tags} #{product['id'].replace('_', '')}")
@@ -213,20 +229,20 @@ def prune(directory, keep=KEEP_IMAGES):
         os.remove(os.path.join(directory, old))
 
 
-def write_post(path, caption, reel=None, tiktok=None):
+def write_post(path, caption, reel=None, tiktok=None, thumb=None):
     rel = os.path.relpath(path, ROOT).replace("\\", "/")
     post = {"type": "image", "file": rel, "caption": caption}
     if reel:
         # Das Video liegt auf dem Medien-Branch im Wurzelverzeichnis; die Grafik bleibt fuer die Story.
         post = {"type": "reel", "file": os.path.basename(reel), "branch": kreel.MEDIA_BRANCH,
-                "thumb_offset": kreel.THUMB_OFFSET_MS, "card": rel, "caption": caption}
+                "thumb_offset": thumb or kreel.THUMB_OFFSET_MS, "card": rel, "caption": caption}
         if tiktok:
             post["tiktok_caption"] = tiktok
     with open(os.path.join(GENERATED_DIR, "next_post.json"), "w", encoding="utf-8") as f:
         json.dump(post, f, ensure_ascii=False, indent=2)
 
 
-def make_product_post(products, state, product_id=None, out_dir=GENERATED_DIR, reel=False):
+def make_product_post(products, state, product_id=None, out_dir=GENERATED_DIR, reel=False, quiz=True):
     """Rueckgabe: (Grafik, Caption, Produkt-ID, Reel-Pfad oder None)."""
     if product_id:
         product = next(p for p in products if p["id"] == product_id)
@@ -242,12 +258,17 @@ def make_product_post(products, state, product_id=None, out_dir=GENERATED_DIR, r
     reel_path = None
     if reel:
         reel_path = os.path.join(out_dir, f"reel_{stamp}_{product['id']}.mp4")
-        kreel.render_reel(product, prices, photo, reel_path, kd.fmt_eur, kd.fmt_pct, kreel.find_theme())
+        quiz = quiz and bool(prices.get("2001"))
+        render = kquiz.render_quiz_reel if quiz else kreel.render_reel
+        render(product, prices, photo, reel_path, kd.fmt_eur, kd.fmt_pct, kreel.find_theme())
+        state["_thumb"] = kquiz.THUMB_OFFSET_MS if quiz else kreel.THUMB_OFFSET_MS
+    else:
+        quiz = False
     if product["id"] not in state.setdefault("posted_products", []):
         state["posted_products"].append(product["id"])
     state.pop("next_product", None)
-    state["_tiktok_caption"] = tiktok_caption(product, prices)
-    return out, product_caption(product, prices, credit=credit), product["id"], reel_path
+    state["_tiktok_caption"] = tiktok_caption(product, prices, quiz)
+    return out, product_caption(product, prices, credit=credit, quiz=quiz), product["id"], reel_path
 
 
 def inflation_tiktok_caption(kind, data):
@@ -283,6 +304,8 @@ def main():
                         help="Alle 4 Wochen-Formate + einige Produkte in ORDNER rendern (ohne Log)")
     parser.add_argument("--format", choices=["reel", "image"], default="reel",
                         help="Posts als Reel (Standard) oder als Bild")
+    parser.add_argument("--style", choices=["quiz", "classic"], default="quiz",
+                        help="Produkt-Reel als 'Rate den Preis'-Quiz (Standard) oder klassisch")
     parser.add_argument("--test-reel", metavar="DATEI",
                         help="Reel fuer das naechste Produkt rendern und es vormerken (postet nichts)")
     args = parser.parse_args()
@@ -297,7 +320,8 @@ def main():
         save_state(state)
         prices = kd.product_prices(product, kd.fetch_indices(kd.needed_codes([product])))
         photo = ensure_photo(product)
-        kreel.render_reel(product, prices, photo, args.test_reel, kd.fmt_eur, kd.fmt_pct, kreel.find_theme())
+        render = kquiz.render_quiz_reel if args.style == "quiz" and prices.get("2001") else kreel.render_reel
+        render(product, prices, photo, args.test_reel, kd.fmt_eur, kd.fmt_pct, kreel.find_theme())
         print(f"Test-Reel: {args.test_reel} ({product['name']}, vorgemerkt fuer den naechsten Post)")
         return
 
@@ -333,9 +357,9 @@ def main():
                                                         reel=args.format == "reel")
     else:
         path, caption, what, reel = make_product_post(products, state, args.product,
-                                                      reel=args.format == "reel")
+                                                      reel=args.format == "reel", quiz=args.style == "quiz")
 
-    write_post(path, caption, reel, state.pop("_tiktok_caption", None))
+    write_post(path, caption, reel, state.pop("_tiktok_caption", None), state.pop("_thumb", None))
     state.setdefault("history", []).append(
         {"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "kind": kind, "what": what})
     state["history"] = state["history"][-100:]

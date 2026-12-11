@@ -118,3 +118,16 @@ def test_trend_names_reach_the_image_prompt(monkeypatch):
     assert rock["kind"] == "trending" and "Dwayne Johnson" in sp.prompt_for(rock)  # Name, nicht nur Aussehen
     assert shrek["kind"] == "superhero" and sp.prompt_for(shrek).count("Shrek") == 1
     assert leo["subject"] == "a snow leopard"
+
+
+def test_prompts_demand_3d_depth_not_cartoons():
+    for kind in ("superhero", "game", "animal", "icon", "trending"):
+        p = sp.prompt_for({"kind": kind, "subject": "X"})
+        assert "three-dimensional depth" in p and "not a cartoon" in p, kind
+    assert "live-action" in sp.TREND_PROMPT and "flat 2D cartoons" in sp.TREND_PROMPT
+    assert "actors" in sp.TREND_PROMPT  # echte Personen bleiben erlaubt
+
+
+def test_quality_bar_is_seven():
+    import string_quality as sq
+    assert sq.MIN_SCORE == 7 and sp.TEMPLATE_TRIES == 3

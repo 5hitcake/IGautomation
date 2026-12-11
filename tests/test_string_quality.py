@@ -71,9 +71,9 @@ def test_bad_template_is_replaced(monkeypatch, tmp_path):
 
 
 def test_unrecognisable_motif_raises_for_next_motif(monkeypatch, tmp_path):
-    calls = _patch(monkeypatch, tmp_path, [2, 4])
+    calls = _patch(monkeypatch, tmp_path, [2, 4, 6])
     m = {"id": "eagle", "title": "Eagle", "kind": "animal"}
-    with pytest.raises(sp.QualityError, match="4/10"):
+    with pytest.raises(sp.QualityError, match="6/10"):
         sp.quality_checked_spec(m, random.Random(1), str(tmp_path), calls["notes"].append)
     assert calls["templates"] == sp.TEMPLATE_TRIES and "anderes Motiv" in calls["notes"][-1]
 

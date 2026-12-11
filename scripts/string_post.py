@@ -43,23 +43,31 @@ CONFIG = os.path.join(ROOT, "content", "string_art", "motifs.json")
 LOG = os.path.join(ROOT, "string_art_posted_log.json")
 OUT = os.path.join(ROOT, "assets", "string_art", "out")
 MEDIA_BRANCH = "string-art-media"
-MAX_REROLLS = 2
+MAX_REROLLS = 3
 NO_REPEAT_DAYS = 30
 UA = {"User-Agent": "IGautomation-stringart/1.0 (GitHub Actions)"}
+
+# Fadenbilder brauchen Tiefe (Licht und Schatten auf einer 3D-Form). Flache 2D-/Comic-Bilder
+# werden zu unerkennbaren Flecken (Sonic 11.12.) -> immer fotorealistisch und plastisch verlangen.
+DEPTH = ("photorealistic with real three-dimensional depth and volume, strong light and shadow "
+         "modelling, not a cartoon, not a drawing, not anime, not flat 2D")
 
 PORTRAIT_PROMPT = (
     "{subject}, photorealistic cinematic close-up portrait, head and shoulders, the face fills most of "
     "the frame and is centered, dramatic high-contrast black and white photograph, strong soft key light "
-    "from the side, deep shadows, crisp details, plain pure white seamless studio background, no text"
+    "from the side, deep shadows, crisp details, plain pure white seamless studio background, no text, "
+    + DEPTH
 )
 SUPERHERO_PROMPT = (
     "realistic live-action movie still of {subject}, photorealistic close-up portrait, head and shoulders "
     "centered and filling most of the frame, dramatic high-contrast black and white photograph, strong key "
-    "light, deep shadows, crisp details, plain pure white seamless studio background, no text, no logo"
+    "light, deep shadows, crisp details, plain pure white seamless studio background, no text, no logo, "
+    + DEPTH
 )
 ANIMAL_PROMPT = (
     "{subject}, photorealistic close-up wildlife portrait, the head fills most of the frame and is centered, "
-    "dramatic high-contrast black and white photograph, crisp fur details, plain pure white background"
+    "dramatic high-contrast black and white photograph, crisp fur details, plain pure white background, "
+    + DEPTH
 )
 BUILDING_PROMPT = (
     "{subject}, dramatic high-contrast black and white photograph, centered, crisp architectural details, "
@@ -132,11 +140,16 @@ TREND_PROMPT = """Here are yesterday's most viewed Wikipedia articles:
 
 Pick up to 4 that would make a striking black-and-white string-art PORTRAIT for Instagram and that
 people currently care about. Allowed: actors, musicians, athletes, other pop-culture celebrities,
-fictional characters (movies, series, games, comics), animals, famous landmarks.
+fictional characters that exist in a photorealistic live-action or 3D movie version, animals,
+famous landmarks.
 NOT allowed: politicians, people known for crimes, victims, people in the news because of death,
-illness or scandal, minors, private persons, events, lists, countries, abstract topics.
+illness or scandal, minors, private persons, events, lists, countries, abstract topics, and
+characters that only exist as flat 2D cartoons, anime or comic drawings (string art needs real
+depth, light and shadow - flat drawings turn into unrecognisable blobs).
 For each pick give a short English visual description of the subject's typical look (hair, beard,
-glasses, costume...) without inventing details you are unsure about.
+glasses, costume...) without inventing details you are unsure about. For characters ALWAYS describe
+the photorealistic live-action / 3D movie version (e.g. Sonic as in the live-action Sonic movies with
+realistic fur and 3D shading), never the 2D cartoon look.
 Answer ONLY with JSON: {{"picks": [{{"title": "...", "kind": "person|character|animal|building",
 "subject_en": "...", "title_en": "..."}}]}}"""
 
@@ -304,15 +317,16 @@ def caption_for(m, spec):
     if m["kind"] == "illusion":
         hook = rng_choice(["Only straight threads – and your brain still sees 3D 🤯",
                            f"{n_threads} straight lines. Not a single curve. 🌀"])
-    tags = ["#stringart", "#threadart", "#nailart", "#satisfying", "#oddlysatisfying", "#art", "#diy",
-            "#artwork", "#portrait", "#asmr", "#customportrait"] + [f"#{t}" for t in m.get("tags", [])]
+    # Instagram erlaubt seit Dez. 2025 hoechstens 5 Hashtags: Motiv-Tags zwischen die festen.
+    tags = (["#stringart", "#threadart"] + [f"#{t}" for t in m.get("tags", [])][:2]
+            + ["#satisfying", "#oddlysatisfying", "#art"])
     from common import support_line
 
     support = support_line("string_art")
     return (f"{hook}\n\n{n_nails} nails · {n_threads} lines of thread · calculated line by line.\n\n"
             f"Who or what should I make next? Tell me in the comments 👇\n\n"
             + (f"{support}\n\n" if support else "")
-            + " ".join(dict.fromkeys(tags)))
+            + " ".join(list(dict.fromkeys(tags))[:5]))
 
 
 _rng = random.Random()
@@ -322,7 +336,7 @@ def rng_choice(xs):
     return _rng.choice(xs)
 
 
-TEMPLATE_TRIES = 2  # neue Vorlagen je Motiv, wenn der Qualitaetscheck durchfaellt
+TEMPLATE_TRIES = 3  # neue Vorlagen je Motiv, wenn der Qualitaetscheck durchfaellt
 
 
 class QualityError(RuntimeError):
@@ -472,7 +486,9 @@ def main():
             left = max(1, int((deadline - datetime.now(timezone.utc)).total_seconds() // 60))
             import string_quality as sq
             check = (sq.summary(post["quality"]) + "\n") if post.get("quality") else ""
-            msg = tg.send_video(video, f"🧵 Fadenbild: {m['title']} – postet automatisch in ~{left} Min.\n"
+            when = (f"Rätsel-Story in ~{left} Min., Auflösung als Reel beim nächsten Termin"
+                    if os.environ.get("STRINGART_QUEUE") == "1" else f"postet automatisch in ~{left} Min.")
+            msg = tg.send_video(video, f"🧵 Fadenbild: {m['title']} – {when}\n"
                                        f"{check}\n{post['caption']}", tok)
             decision = tg.wait_for_decision(tok, deadline) or pr.APPROVE
             tg.set_status(msg, {pr.APPROVE: "✅ Wird gepostet", pr.REROLL: "🔄 Anderes Motiv kommt",

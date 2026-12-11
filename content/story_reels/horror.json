@@ -162,7 +162,8 @@
       "#wahregeschichte",
       "#fürdich"
     ],
-    "key": "horror"
+    "key": "horror",
+    "real_photos": "auto_safe"
   },
   "stories": [
     {
@@ -264,7 +265,7 @@
       "scenes": [
         {
           "text": "Januar 2013. Die kanadische Studentin Elisa Lam reist allein durch Kalifornien.",
-          "image": "young traveler with a backpack walking alone on a Los Angeles street at dusk, seen from behind"
+          "image": "young female traveler with a backpack walking alone on a Los Angeles street at dusk, seen from behind"
         },
         {
           "text": "Sie checkt im Cecil Hotel in Los Angeles ein. Ein Haus mit *dunkler Geschichte*.",
@@ -468,7 +469,7 @@
         },
         {
           "text": "Spionin? Geschäftsfrau? Opfer? Die Theorien reichen bis zum Kalten Krieg.",
-          "image": "1970s cold war spy silhouette on a foggy European street at night"
+          "image": "1970s cold war female spy silhouette on a foggy European street at night"
         },
         {
           "text": "2017 zeigte eine Analyse ihrer Zähne: Sie wurde wohl um 1930 nahe *Nürnberg* geboren. Ihren Namen kennt bis heute niemand.",
@@ -2454,6 +2455,390 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Jersey_Devil",
       "generated": "2026-12-06"
+    },
+    {
+      "id": "karl_erivan_haub",
+      "hook": {
+        "text": "Ein Milliardär verschwindet während eines Skirennens.",
+        "image": "ski resort in the swiss alps with a skier in the distance, snowy mountains"
+      },
+      "scenes": [
+        {
+          "text": "Karl-Erivan Haub, CEO von Tengelmann, trainiert für das Patrouille des Glaciers.",
+          "image": "skier in a snowy mountain range, Matterhorn in the background"
+        },
+        {
+          "text": "Am 7. April 2018 verschwindet er während des Trainings.",
+          "image": "empty ski slope with a few trees, snowy mountains"
+        },
+        {
+          "text": "Die Familie verliert die Hoffnung, ihn lebend zu finden.",
+          "image": "family members looking worried and sad, a photo of Haub in the background"
+        },
+        {
+          "text": "Es gibt Gerüchte über ein geheimes Doppelleben und eine Affäre in Russland.",
+          "image": "a cityscape of Moscow at night, a few people walking in the distance"
+        },
+        {
+          "text": "Einige glauben, er könnte mit einer Geliebten untergetaucht sein.",
+          "image": "a couple walking hand in hand, their faces not visible"
+        },
+        {
+          "text": "Andere spekulieren über einen Unfalltod oder ein unfreiwilliges Verschwinden.",
+          "image": "a snowy mountain range with a few trees, a sense of uncertainty"
+        }
+      ],
+      "question": "Unfall oder Untertauchen?",
+      "tags": [
+        "#karlerivanhaub",
+        "#tengelmann"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Karl-Erivan_Haub",
+      "generated": "2026-12-06"
+    },
+    {
+      "id": "massenpsychogene_krankheit",
+      "hook": {
+        "text": "Plötzlich tanzen Hunderte Menschen wie besessen.",
+        "image": "crowd of people dancing in a medieval town square with confused onlookers"
+      },
+      "scenes": [
+        {
+          "text": "Es gibt keine Infektion, aber die Symptome verbreiten sich schnell.",
+          "image": "map of europe with red dots indicating outbreaks of mass psychogenic illness"
+        },
+        {
+          "text": "Die Betroffenen zeigen Anzeichen von Angst und Verwirrung.",
+          "image": "group of people looking anxious and confused in a factory setting"
+        },
+        {
+          "text": "Die Symptome sind oft harmlos, aber die Auswirkungen können groß sein.",
+          "image": "newspaper headlines about a mysterious illness affecting a school"
+        },
+        {
+          "text": "Die Verbreitung erfolgt durch visuellen Kontakt oder mündliche Kommunikation.",
+          "image": "people talking and looking at each other in a worried manner"
+        },
+        {
+          "text": "Die Betroffenen sind oft junge Frauen oder Schülerinnen.",
+          "image": "group of schoolgirls looking worried and frightened"
+        },
+        {
+          "text": "Die Ursachen sind unklar, aber Stress und soziale Kontakte spielen eine Rolle.",
+          "image": "psychologist analyzing data on a computer screen"
+        }
+      ],
+      "question": "Ist es Angst oder Einbildung?",
+      "tags": [
+        "#MassenpsychogeneKrankheit",
+        "#KollektiveHysterie"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Mass_psychogenic_illness",
+      "generated": "2026-12-07"
+    },
+    {
+      "id": "tanganyika_lachepidemie",
+      "hook": {
+        "text": "Schülerinnen lachten unkontrollierbar, die Schule musste schließen.",
+        "image": "african girls school empty classrooms with desks and chairs, natural light"
+      },
+      "scenes": [
+        {
+          "text": "1962, Tansania, ein Mädcheninternat am Victoriasee. 3 Schülerinnen lachten plötzlich unkontrollierbar.",
+          "image": "african girls laughing and crying in a schoolyard, sunny day"
+        },
+        {
+          "text": "Die Lachepidemie breitete sich aus, 95 von 159 Schülerinnen waren betroffen, Lehrer nicht.",
+          "image": "african teachers trying to calm down laughing girls in a classroom, concerned faces"
+        },
+        {
+          "text": "Symptome: Lachen, Weinen, Unruhe, Schmerzen, Ohnmacht, Atemnot, Hautausschlag.",
+          "image": "african girl lying on a bed, crying and holding her stomach, dim light"
+        },
+        {
+          "text": "Die Epidemie griff auf andere Schulen und Dörfer über, 1000 Menschen betroffen, 14 Schulen geschlossen.",
+          "image": "african village with people walking and talking, concerned atmosphere, sunny day"
+        },
+        {
+          "text": "Forscher vermuten, dass *Stress* die Ursache war.",
+          "image": "african girls looking at a blackboard with a map of tanzania, thoughtful faces"
+        },
+        {
+          "text": "Die Lachepidemie endete 18 Monate später, die genaue Ursache bleibt unklar.",
+          "image": "empty african girls school courtyard with a few chairs, sunny day, peaceful atmosphere"
+        }
+      ],
+      "question": "War es Massenhysterie?",
+      "tags": [
+        "#TanganyikaLachepidemie",
+        "#Massenhysterie"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Tanganyika_laughter_epidemic",
+      "generated": "2026-12-07"
+    },
+    {
+      "id": "cloomber",
+      "hook": {
+        "text": "Ein General wird 40 Jahre lang von seiner Vergangenheit verfolgt.",
+        "image": "old general sitting in a dark room with a clock ticking in the background"
+      },
+      "scenes": [
+        {
+          "text": "Der General hatte während des Ersten Anglo-Afghanischen Krieges eine Massaker angeführt.",
+          "image": "battle scene in the hindu kush mountains with british soldiers fighting against afghan warriors"
+        },
+        {
+          "text": "Er tötete einen buddhistischen Priester, der versuchte, das Massaker zu verhindern.",
+          "image": "old buddhist priest standing in front of a cave with a british soldier pointing a gun at him"
+        },
+        {
+          "text": "Die Schüler des Priesters schworen Rache und verfolgten den General 40 Jahre lang.",
+          "image": "three buddhist monks walking in the mountains with a determined look on their faces"
+        },
+        {
+          "text": "Jedes Jahr um den 5. Oktober herum erreichte die Angst des Generals ihren Höhepunkt.",
+          "image": "old general looking at a calendar with a look of fear on his face"
+        },
+        {
+          "text": "Drei buddhistische Mönche kamen nach Schottland und forderten den General heraus.",
+          "image": "three buddhist monks standing in front of a scottish mansion with a dark and ominous sky"
+        },
+        {
+          "text": "Der General und sein Freund Colonel Smith wurden in ein bodenloses Loch geworfen.",
+          "image": "old general and colonel smith standing at the edge of a deep pit with the three monks behind them"
+        }
+      ],
+      "question": "War es Mord oder Selbstmord?",
+      "tags": [
+        "#Cloomber",
+        "#HistorischerKriminalfall"
+      ],
+      "source": "https://en.wikipedia.org/wiki/The_Mystery_of_Cloomber",
+      "generated": "2026-12-08"
+    },
+    {
+      "id": "joshua_guimond",
+      "hook": {
+        "text": "Ein Student verschwand auf dem Campus, ohne eine Spur zu hinterlassen.",
+        "image": "dark college campus at night with trees and buildings, foggy atmosphere"
+      },
+      "scenes": [
+        {
+          "text": "Joshua Guimond, 20 Jahre alt, feierte am 9. November 2002 mit Freunden in einem Apartment.",
+          "image": "college students partying in a dorm room, music and laughter"
+        },
+        {
+          "text": "Gegen 23:45 Uhr verließ er das Apartment, ohne etwas zu sagen, und ließ seine Freunde zurück.",
+          "image": "empty dorm room with chairs and tables, dim light"
+        },
+        {
+          "text": "Zwei Personen behaupten, ihn gegen 0:15 Uhr auf einer Brücke nahe dem Stumpf Lake gesehen zu haben.",
+          "image": "bridge over a lake at night, trees and fog, misty atmosphere"
+        },
+        {
+          "text": "Die Ermittler suchten den Campus und die umliegenden Seen, aber Guimonds Leiche wurde nie gefunden.",
+          "image": "police searching the campus with flashlights, dark and foggy"
+        },
+        {
+          "text": "Es gibt Theorien, dass er entführt oder von einem Fahrer auf der Brücke mitgenommen wurde.",
+          "image": "police car at night, lights flashing, dark road"
+        },
+        {
+          "text": "Der Fall bleibt ungelöst, und die Polizei bittet weiterhin um Informationen.",
+          "image": "missing person poster with Joshua Guimonds picture, dark background"
+        }
+      ],
+      "question": "Entführung oder Unfall?",
+      "tags": [
+        "#joshuaguimond",
+        "#vermisst"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Disappearance_of_Joshua_Guimond",
+      "generated": "2026-12-09"
+    },
+    {
+      "id": "herb_baumeister",
+      "hook": {
+        "text": "Ein erfolgreicher Geschäftsmann, der *mehrere Morde* verübte.",
+        "image": "aerial view of a suburban neighborhood with a large house and woods"
+      },
+      "scenes": [
+        {
+          "text": "Herbert Richard Baumeister, ein Geschäftsmann aus Indiana, wurde verdächtigt, über ein Dutzend Männer getötet zu haben.",
+          "image": "police investigation at a crime scene with yellow tape"
+        },
+        {
+          "text": "Die meisten Opfer wurden in Schwulenbars in Zentral-Indiana zuletzt gesehen.",
+          "image": "nighttime exterior of a gay bar with neon lights"
+        },
+        {
+          "text": "Die Polizei fand die Überreste von 11 Männern auf Baumeisters Grundstück.",
+          "image": "forensic investigators searching for evidence in a wooded area"
+        },
+        {
+          "text": "Baumeister starb durch Suizid, nachdem ein Haftbefehl gegen ihn erlassen wurde.",
+          "image": "police car with flashing lights at a rural road"
+        },
+        {
+          "text": "Er wurde verdächtigt, weitere 12 Morde entlang der Interstate 70 in Indiana und Ohio verübt zu haben.",
+          "image": "map of Indiana and Ohio with red pins and strings"
+        },
+        {
+          "text": "Die Morde fanden zwischen 1980 und 1991 statt, die Opfer wurden stranguliert und oft in Flüssen und Gräben gefunden.",
+          "image": "rural landscape with a river and trees"
+        }
+      ],
+      "question": "War Baumeister der I-70-Würger?",
+      "tags": [
+        "#herb_baumeister",
+        "#kriminalfall"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Herb_Baumeister",
+      "generated": "2026-12-09"
+    },
+    {
+      "id": "liesel_deidesheimer",
+      "hook": {
+        "text": "Eine Ärztin weigerte sich, Kinder zu töten.",
+        "image": "a female doctor in a hospital room with a child, soft light and shadows"
+      },
+      "scenes": [
+        {
+          "text": "Liesel Deidesheimer war Kinderärztin im Kinderkrankenhaus Rothenburgsort.",
+          "image": "a hospital building in Hamburg, Germany, with a sign reading Rothenburgsort"
+        },
+        {
+          "text": "Dort wurden Kinder mit *unwertem Leben* getötet.",
+          "image": "a hospital room with empty beds, a sense of sadness and abandonment"
+        },
+        {
+          "text": "Liesel Deidesheimer weigerte sich, an den Morden teilzunehmen.",
+          "image": "a female doctor standing alone in a hospital corridor, looking determined"
+        },
+        {
+          "text": "Sie wurde bestraft und nach Aussig an der Elbe versetzt.",
+          "image": "a small town in Czech Republic, with a river and a church, a sense of isolation"
+        },
+        {
+          "text": "Nach ihrer Rückkehr nach Hamburg half sie weiterhin behinderten Kindern.",
+          "image": "a female doctor visiting a family in a small apartment, with a child in a wheelchair"
+        },
+        {
+          "text": "Ihre Selbstlosigkeit und ihr Mut wurden erst nach ihrem Tod anerkannt.",
+          "image": "a memorial plaque on a wall, with a photo of Liesel Deidesheimer, and a bouquet of flowers"
+        }
+      ],
+      "question": "Hättest du dich auch geweigert?",
+      "tags": [
+        "#LieselDeidesheimer",
+        "#KinderkrankenhausRothenburgsort",
+        "#Widerstand"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Liesel_Deidesheimer",
+      "generated": "2026-12-09"
+    },
+    {
+      "id": "englaenderunglueck",
+      "hook": {
+        "text": "27 englische Schüler steigen trotz Schneesturms auf den Schauinsland.",
+        "image": "aerial view of Schauinsland in the Black Forest, Germany, with snow and fog"
+      },
+      "scenes": [
+        {
+          "text": "Die Gruppe startet in Freiburg, trotz Warnungen vor dem Wetter.",
+          "image": "group of students with backpacks in front of a youth hostel, cloudy sky",
+          "ref": false
+        },
+        {
+          "text": "Der Lehrer Kenneth Keast führt die Gruppe, obwohl er unerfahren ist.",
+          "image": "man in his 20s with a map, looking unsure, snowflakes falling",
+          "ref": false
+        },
+        {
+          "text": "Die Schüler tragen Sommerkleidung und leichte Schuhe, kein geeignetes Gepäck.",
+          "image": "students in summer clothes, carrying small bags, walking in snow",
+          "ref": false
+        },
+        {
+          "text": "Im Schneesturm verliert die Gruppe die Orientierung, *Kälte* und *Erschöpfung* setzen ein.",
+          "image": "students in a snowstorm, struggling to walk, dark sky",
+          "ref": false
+        },
+        {
+          "text": "Die Hofsgrunder Bevölkerung startet eine Rettungsaktion, Alarm wird geschlagen.",
+          "image": "men with skis and flashlights, searching in the snow, night",
+          "ref": false
+        },
+        {
+          "text": "Fünf Schüler sterben an *Erschöpfung*, die Überlebenden werden in Sicherheit gebracht.",
+          "image": "students being carried on a stretcher, snow-covered landscape, night",
+          "ref": false
+        }
+      ],
+      "question": "Hättest du den Aufstieg gewagt?",
+      "tags": [
+        "#Englaenderunglueck",
+        "#Schauinsland"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Schauinsland-2007-12-19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Schauinsland-2007-12-19.jpg",
+        "author": "Thomas Berwing",
+        "license": "CC BY 3.0",
+        "description": "Aerial Picture Schauinsland (Black Forest, Germany)",
+        "page": "https://commons.wikimedia.org/wiki/File:Schauinsland-2007-12-19.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Engl%C3%A4nderungl%C3%BCck",
+      "generated": "2026-12-11"
+    },
+    {
+      "id": "marmolata_gletschersturz",
+      "hook": {
+        "text": "Ein Gletscher bricht ab und reisst 11 Bergsteiger in den Tod.",
+        "image": "glacier in Marmolata massif in July 2022 near of Ghiacciaio della Marmolada, 2 summits in background above, ref: true"
+      },
+      "scenes": [
+        {
+          "text": "Am 3. Juli 2022, gegen 13:45 Uhr, bricht ein riesiger Eisblock ab.",
+          "image": "glacier in Marmolata massif in July 2022 near of Ghiacciaio della Marmolada, 2 summits in background above, ref: true"
+        },
+        {
+          "text": "Die Eis- und Gesteinsmassen stürzen mehrere hundert Meter tief auf die Normalroute.",
+          "image": "rocky mountain slope with ice and rocks falling, cloudy sky"
+        },
+        {
+          "text": "Elf Bergsteiger sterben, acht weitere werden zum Teil schwer verletzt.",
+          "image": "rescue team in mountainous terrain, helicopters in the background"
+        },
+        {
+          "text": "Die Bergungsarbeiten werden wegen weiterer drohender Abstürze und Gewitter unterbrochen.",
+          "image": "rescue team in mountainous terrain, cloudy sky with thunderstorm"
+        },
+        {
+          "text": "Die Ursache des Unglücks wird auf die extrem hohen Temperaturen und den Klimawandel zurückgeführt.",
+          "image": "glacier in Marmolata massif in July 2022 near of Ghiacciaio della Marmolada, 2 summits in background above, ref: true"
+        },
+        {
+          "text": "Der italienische Ministerpräsident Mario Draghi besucht die Ortschaft Canazei, um den Einsatzkräften seine Unterstützung zu bekunden.",
+          "image": "italian prime minister mario draghi visiting the town of canazei, mountainous background"
+        }
+      ],
+      "question": "Kann der Klimawandel solche Katastrophen verursachen?",
+      "tags": [
+        "#marmolata",
+        "#gletschersturz",
+        "#klimawandel"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Il_distacco_del_seracco_della_calotta_di_Punta_Rocca_in_Marmolada_%282022%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Il_distacco_del_seracco_della_calotta_di_Punta_Rocca_in_Marmolada_(2022).jpg",
+        "author": "Provincia autonoma di Trento",
+        "license": "CC BY 3.0",
+        "description": "Glacier in Marmolata massif in July 2022 near of Ghiacciaio della Marmolada. 2 summits in background above.",
+        "page": "https://commons.wikimedia.org/wiki/File:Il_distacco_del_seracco_della_calotta_di_Punta_Rocca_in_Marmolada_(2022).jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Gletschersturz_an_der_Marmolata",
+      "generated": "2026-12-11"
     }
   ]
 }

@@ -21,7 +21,12 @@
     "gouda",
     "cola",
     "zeitung",
-    "doener"
+    "doener",
+    "honig",
+    "haehnchen",
+    "waschmittel",
+    "nudeln",
+    "wasser_leitung"
   ],
   "inflation_index": 4,
   "history": [
@@ -154,6 +159,31 @@
       "date": "2026-12-06",
       "kind": "inflation",
       "what": "europe"
+    },
+    {
+      "date": "2026-12-07",
+      "kind": "product",
+      "what": "honig"
+    },
+    {
+      "date": "2026-12-08",
+      "kind": "product",
+      "what": "haehnchen"
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "product",
+      "what": "waschmittel"
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "product",
+      "what": "nudeln"
+    },
+    {
+      "date": "2026-12-11",
+      "kind": "product",
+      "what": "wasser_leitung"
     }
   ]
 }

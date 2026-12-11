@@ -3,7 +3,9 @@ name: Fadenbild-Reels (String Art)
 # Zwei Reels pro Tag. Jeder Lauf startet 75 Minuten vor dem Termin:
 #   1. Motiv waehlen (Trends, Superhelden, GTA 6, Tiere, Ikonen, Bauwerke, Illusionen)
 #   2. Vorlage erzeugen (Pollinations), Fadenbild-Video mit Ton rendern
-#   3. Vorschau per Telegram (✅ / 🔄 anderes Motiv / ❌), ohne Antwort zum Termin automatisch posten
+#   3. Vorschau per Telegram (✅ / 🔄 anderes Motiv / ❌), ohne Antwort zum Termin automatisch freigeben
+#   4. Zum Termin: Aufloesung des letzten Raetsels als Reel + neues Motiv als Raetsel-Story
+#      (halb fertiges Fadenbild, "Who is it?"); das neue Reel wartet bis zum naechsten Termin
 # Termine (UTC, Winter: DE = UTC+1):  11:07 und 17:07 UTC  (12:07 + 18:07 DE)
 # Gestartet vom Cloudflare-Zeitgeber (cloudflare/people_scheduler) per workflow_dispatch mit "slot".
 on:
@@ -97,6 +99,7 @@ jobs:
           STRINGART_TELEGRAM_BOT_TOKEN: ${{ secrets.STRINGART_TELEGRAM_BOT_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.STORY_TELEGRAM_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STRINGART_QUEUE: "1"
         run: |
           args=""
           [ -n "${{ github.event.inputs.motif }}" ] && args="$args --motif ${{ github.event.inputs.motif }}"
@@ -147,32 +150,54 @@ jobs:
           git commit -qm "Fadenbild-Testlauf (Vorschau)" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
 
-      - name: Log und next_post.json committen
+      # Raetsel-Ablauf (scripts/string_queue.py): Das Reel aus der Warteschlange wird jetzt als
+      # Aufloesung gepostet, das neue Reel kommt in die Warteschlange und wird als Raetsel-Story
+      # (halb fertiges Fadenbild) angekuendigt. Erster Lauf: nur die Raetsel-Story.
+      - name: Warteschlange - Aufloesung holen, neues Reel einreihen
+        id: queue
+        if: steps.make.outputs.publish == 'true'
+        run: |
+          out=assets/string_art/out
+          if [ -f assets/string_art/queue/queued.json ]; then
+            file=$(python -c "import json;print(json.load(open('assets/string_art/queue/queued.json'))['file'])")
+            git fetch -q --depth 1 origin string-art-queue && git show "origin/string-art-queue:$file" > "$out/$file" || rm -f "$out/$file"
+          fi
+          python scripts/string_queue.py reveal "$out"
+          python scripts/string_queue.py enqueue "$out"
+
+      - name: Log und Warteschlange committen
         if: steps.make.outputs.publish == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add string_art_posted_log.json assets/string_art/out/next_post.json
+          git add string_art_posted_log.json assets/string_art/out/next_post.json assets/string_art/queue/queued.json
           git commit -m "Fadenbild-Reel: ${{ steps.make.outputs.motif }} $(date -u +'%Y-%m-%d %H:%M')" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
 
-      - name: Video auf den Medien-Branch legen (hält main klein)
+      - name: Videos auf die Medien-Branches legen (hält main klein)
         if: steps.make.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          REVEAL: ${{ steps.queue.outputs.reveal_video }}
+          QUEUED: ${{ steps.queue.outputs.queued_video }}
+          TEASER: ${{ steps.queue.outputs.teaser }}
         run: |
-          tmp=$(mktemp -d)
-          cp assets/string_art/out/reel_*.mp4 "$tmp/"
-          cd "$tmp"
-          git init -q -b string-art-media
-          git add .
-          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -qm "Aktuelles Fadenbild-Reel"
-          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" string-art-media
+          out="$PWD/assets/string_art/out"
+          push() {  # $1 = Branch, Rest = Dateien
+            b=$1; shift
+            tmp=$(mktemp -d)
+            for f in "$@"; do cp "$out/$f" "$tmp/"; done
+            (cd "$tmp" && git init -q -b "$b" && git add . \
+              && git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -qm "$b" \
+              && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$b")
+          }
+          push string-art-media $TEASER $REVEAL
+          push string-art-queue "$QUEUED"
           sleep 20  # raw.githubusercontent.com braucht einen Moment
 
-      - name: Auf Instagram veröffentlichen
+      - name: Aufloesung als Reel veröffentlichen
         id: publish
-        if: steps.make.outputs.publish == 'true'
+        if: steps.make.outputs.publish == 'true' && steps.queue.outputs.reveal == 'true'
         env:
           IG_ACCESS_TOKEN: ${{ secrets.STRINGART_IG_ACCESS_TOKEN || secrets.JOTALABS_IG_ACCESS_TOKEN }}
           IG_ACCOUNT_ID: ${{ secrets.STRINGART_IG_ACCOUNT_ID || secrets.JOTALABS_IG_ACCOUNT_ID }}
@@ -180,7 +205,7 @@ jobs:
           expected=$(python -c "import json;print(json.load(open('content/string_art/motifs.json'))['account']['instagram_username'])")
           set -o pipefail
           for attempt in 1 2; do
-            if python scripts/publish.py --post-file assets/string_art/out/next_post.json --expect-username "$expected" 2>&1 | tee publish.log; then
+            if python scripts/publish.py --post-file assets/string_art/out/reveal_post.json --expect-username "$expected" 2>&1 | tee publish.log; then
               exit 0
             fi
             grep -q "Media-Verarbeitung fehlgeschlagen" publish.log || exit 1
@@ -189,18 +214,11 @@ jobs:
             sleep 90
           done
 
-      - name: Zusätzlich als Story posten
-        if: steps.publish.outcome == 'success'
-        continue-on-error: true
+      - name: Raetsel-Story veröffentlichen
+        if: "!cancelled() && steps.make.outputs.publish == 'true' && steps.queue.outcome == 'success'"
         env:
           IG_ACCESS_TOKEN: ${{ secrets.STRINGART_IG_ACCESS_TOKEN || secrets.JOTALABS_IG_ACCESS_TOKEN }}
           IG_ACCOUNT_ID: ${{ secrets.STRINGART_IG_ACCOUNT_ID || secrets.JOTALABS_IG_ACCOUNT_ID }}
         run: |
-          python - <<'PY'
-          import json
-          p = json.load(open("assets/string_art/out/next_post.json"))
-          json.dump({"type": "story", "file": p["file"], "branch": p["branch"]},
-                    open("assets/string_art/out/story_post.json", "w"))
-          PY
           expected=$(python -c "import json;print(json.load(open('content/string_art/motifs.json'))['account']['instagram_username'])")
-          python scripts/publish.py --post-file assets/string_art/out/story_post.json --expect-username "$expected"
+          python scripts/publish.py --post-file assets/string_art/out/teaser_story.json --expect-username "$expected"

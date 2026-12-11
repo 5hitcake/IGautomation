@@ -1,0 +1,41 @@
+import json
+import shutil
+import subprocess
+
+import pytest
+import string_queue as q
+from PIL import Image
+
+
+def test_reveal_caption_replaces_hook():
+    post = {"title": "Batman", "kind": "superhero",
+            "caption": "360 nails. Can you tell who it is? 👀\n\n360 nails · 4812 lines.\n\nWho next? 👇"}
+    cap = q.reveal_caption(post)
+    assert cap.startswith("Did you guess it? It's Batman! 🎯") and "360 nails · 4812 lines." in cap
+    assert "Can you tell" not in cap
+    assert "🌀" in q.reveal_caption({"title": "Wormhole", "kind": "illusion", "caption": "x"})
+
+
+def test_teaser_time_late_in_thread_phase():
+    assert q.teaser_time(30.6) == pytest.approx(30.6 - 5 - 18 * 0.12)
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg fehlt (CI installiert es erst spaeter)")
+def test_reveal_then_enqueue_flow(tmp_path, monkeypatch):
+    monkeypatch.setattr(q, "QUEUE_DIR", str(tmp_path / "queue"))
+    monkeypatch.setattr(q, "QUEUED", str(tmp_path / "queue" / "queued.json"))
+    out = tmp_path / "out"
+    out.mkdir()
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=270x480:rate=10",
+                    "-t", "3", str(out / "reel_x.mp4")], check=True)
+    (out / "next_post.json").write_text(json.dumps(
+        {"type": "reel", "file": "reel_x.mp4", "caption": "Hook\n\nBody", "title": "X", "kind": "icon"}))
+    q.cmd_reveal(str(out))  # leere Warteschlange: keine Aufloesung
+    assert not (out / "reveal_post.json").exists()
+    q.cmd_enqueue(str(out))
+    story = json.loads((out / "teaser_story.json").read_text())
+    assert story["type"] == "story" and Image.open(out / story["file"]).size == (1080, 1920)
+    q.cmd_reveal(str(out))  # naechster Lauf: Aufloesung des eingereihten Reels
+    reveal = json.loads((out / "reveal_post.json").read_text())
+    assert reveal["type"] == "reel" and reveal["file"] == "reel_x.mp4"
+    assert reveal["caption"].startswith("Did you")

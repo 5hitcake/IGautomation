@@ -1,5 +1,5 @@
 // Startet zu jedem Cron-Termin den passenden Modus von people_post.yml, story_reels.yml,
-// kaufkraft_post.yml bzw. token_refresh.yml.
+// kaufkraft_post.yml, poc_post.yml, daily_post.yml (Mindset) bzw. token_refresh.yml.
 // Secrets (per wrangler aus den GitHub-Secrets gesetzt):
 //   GH_DISPATCH_TOKEN   fein granularer GitHub-Token, nur dieses Repo, "Actions: Read and write"
 //   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID   Warnung, falls der Start scheitert
@@ -14,13 +14,16 @@ export const SCHEDULE = {
 // Cron-Trigger (Gratis-Tarif: max. 5 pro Konto). Der Worker schaut auf die Uhrzeit und startet
 // nur zu den Zeiten in STORY_SLOTS (UTC) bzw. KAUFKRAFT_SLOTS (deutsche Zeit).
 // Stunden 8,9,16,17 decken die Kaufkraft-Termine in Sommer- und Winterzeit ab,
-// Stunden 4,5,14,15 die Power-of-Christ-Termine (POC_SLOTS).
-export const STORY_CRON = "22,52 4,5,8,9,10,11,12,13,14,15,16,17,18,19 * * *";
+// Stunden 0,1,4,5,14,15 die Power-of-Christ-Termine (POC_SLOTS).
+export const STORY_CRON = "22,52 0,1,2,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,22 * * *";
 export const STORY_WORKFLOW = "story_reels.yml";
+// Dez. 2026 umgestellt (Auswertung data/insights): Grusel mittags kaum Aufrufe -> 16:37 DE.
+// Vorschau-Fenster (75 Min.) bleiben getrennt: Raetsel 12:52-14:07, Grusel 14:22-15:37,
+// Fadenbild 15:52-17:07, Grusel 17:52-19:07, Raetsel 19:22-20:37 UTC.
 export const STORY_SLOTS = {
-  "11:52": { slot: "52 11 * * *", account: "horror" },
+  "14:22": { slot: "22 14 * * *", account: "horror" },
   "17:52": { slot: "52 17 * * *", account: "horror" },
-  "13:22": { slot: "22 13 * * *", account: "mysteries" },
+  "12:52": { slot: "52 12 * * *", account: "mysteries" },
   "19:22": { slot: "22 19 * * *", account: "mysteries" },
 };
 
@@ -49,6 +52,7 @@ export const KAUFKRAFT_SLOTS = {
 // 06:52 = 05:52 UTC (Winter) / 04:52 UTC (Sommer); 16:22 = 15:22 / 14:22 UTC.
 export const POC_WORKFLOW = "poc_post.yml";
 export const POC_SLOTS = {
+  "02:22": "poc-prep", // Vorproduktion beider Reels (frische Gratis-Kontingente nach 00:00 UTC)
   "06:52": "poc-verse", // Vers-Reel, online ca. 07:00
   "16:22": "poc-story", // Bibelgeschichte, online ca. 16:35
 };
@@ -57,10 +61,38 @@ export function pocSlot(scheduledTime) {
   return POC_SLOTS[berlinTime(scheduledTime).hhmm] || null;
 }
 
+// Mindset-Zitat-Reel (daily_post.yml): deutsche Zeit, Sommer-/Winterzeit automatisch.
+// Der GitHub-Cron dafuer kam 8-14 Stunden zu spaet. 20:52 = 19:52 UTC (Winter) / 18:52 UTC (Sommer).
+export const MINDSET_WORKFLOW = "daily_post.yml";
+export const MINDSET_SLOT = "20:52";
+
+export function mindsetDue(scheduledTime) {
+  return berlinTime(scheduledTime).hhmm === MINDSET_SLOT;
+}
+
 // Token-Erneuerung (token_refresh.yml): montags 10:22 deutscher Zeit (= 09:22 UTC im Winter,
 // 08:22 UTC im Sommer, beides im STORY_CRON). Der GitHub-Cron dafuer fiel aus, deshalb hier.
 export const TOKEN_WORKFLOW = "token_refresh.yml";
 export const TOKEN_SLOT = { weekday: "Mon", hhmm: "10:22" };
+
+// Instagram-Wochenbericht (ig_insights.yml): montags 11:22 deutscher Zeit, nach der Token-Erneuerung.
+// Der GitHub-Cron dafuer fiel am 07.12. aus.
+export const INSIGHTS_WORKFLOW = "ig_insights.yml";
+export const INSIGHTS_SLOT = { weekday: "Mon", hhmm: "11:22" };
+
+// Kommentar-Antworten (ig_comment_replies.yml): alle 2 Stunden zur Minute 22 (UTC, gerade Stunden).
+// Der GitHub-Cron dafuer lief nur etwa 2x am Tag.
+export const COMMENTS_WORKFLOW = "ig_comment_replies.yml";
+
+export function commentsDue(scheduledTime) {
+  const d = new Date(scheduledTime);
+  return d.getUTCMinutes() === 22 && d.getUTCHours() % 2 === 0;
+}
+
+export function insightsDue(scheduledTime) {
+  const { weekday, hhmm } = berlinTime(scheduledTime);
+  return weekday === INSIGHTS_SLOT.weekday && hhmm === INSIGHTS_SLOT.hhmm;
+}
 
 export function tokenRefreshDue(scheduledTime) {
   const { weekday, hhmm } = berlinTime(scheduledTime);
@@ -188,15 +220,24 @@ export function jobsFor(cron, scheduledTime, times = null) {
     }
     const poc = pocSlot(scheduledTime);
     if (poc) {
-      const kind = poc === "poc-verse" ? "verse" : "story";
+      const kind = { "poc-verse": "verse", "poc-story": "story", "poc-prep": "prep" }[poc];
       jobs.push({
         label: `Power of Christ ${kind}`,
-        inputs: { kind, publish: "true", slot: poc },
+        inputs: { kind, publish: kind === "prep" ? "false" : "true", slot: poc },
         workflow: POC_WORKFLOW,
       });
     }
+    if (mindsetDue(scheduledTime)) {
+      jobs.push({ label: "Mindset-Zitat-Reel", inputs: { slot: "mindset" }, workflow: MINDSET_WORKFLOW });
+    }
     if (tokenRefreshDue(scheduledTime)) {
       jobs.push({ label: "Token-Erneuerung", inputs: { dry_run: "false" }, workflow: TOKEN_WORKFLOW });
+    }
+    if (insightsDue(scheduledTime)) {
+      jobs.push({ label: "Instagram-Wochenbericht", inputs: { send: "true" }, workflow: INSIGHTS_WORKFLOW });
+    }
+    if (commentsDue(scheduledTime)) {
+      jobs.push({ label: "Kommentar-Antworten", inputs: { check: "false" }, workflow: COMMENTS_WORKFLOW });
     }
     return jobs;
   }

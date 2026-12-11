@@ -262,3 +262,35 @@ def test_inflation_reel_frames_render(tmp_path, kind):
                               kd.fmt_eur, kd.fmt_pct, kd.period_label, t)
         assert Image.open(out).size == (1080, 1920)
     assert kp.inflation_tiktok_caption(kind, data).startswith(kp.inflation_caption(kind, data).split("\n")[0])
+
+
+def test_quiz_options_have_one_right_answer_in_varying_position():
+    import kaufkraft_quiz_reel as q
+
+    positions = set()
+    for pid in ("doener", "butter", "hotel", "benzin", "kino", "eier"):
+        opts = q.quiz_options(pid, 3.62)
+        assert [r for _, r in opts].count(True) == 1 and len({p for p, _ in opts}) == 3
+        positions.add([r for _, r in opts].index(True))
+    assert len(positions) > 1
+
+
+@pytest.mark.parametrize("t", [0.5, 2.5, 4.6, 5.9, 7.0, 14.0])
+def test_quiz_reel_frames_render(tmp_path, t):
+    import kaufkraft_quiz_reel as q
+    from PIL import Image
+
+    prices = {"today": 7.32, "2001": 3.62, "2010": 4.21, "pct_2001": 102.2, "pct_2010": 73.9,
+              "latest_period": "2026-09"}
+    out = q.render_still({"id": "doener", "name": "Döner", "amount": "1 Stück"}, prices, None,
+                         str(tmp_path / "f.jpg"), kd.fmt_eur, kd.fmt_pct, t)
+    assert Image.open(out).size == (1080, 1920)
+
+
+def test_quiz_caption_hides_answer_in_first_lines():
+    prices = {"today": 7.32, "2001": 3.62, "2010": 4.21, "pct_2001": 102.2, "pct_2010": 73.9,
+              "latest_period": "2026-09"}
+    cap = kp.product_caption({"id": "doener", "name": "Döner", "amount": "1 Stück"}, prices, quiz=True)
+    head = cap.split("⬇️ Auflösung ⬇️")[0]
+    assert cap.startswith("Rate mal") and "A) " in head and "2001: 3,62 €" not in head
+    assert "2001: 3,62 €" in cap

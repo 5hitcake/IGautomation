@@ -9,6 +9,14 @@ import story_review as rv
 import story_writer as sw
 
 
+@pytest.fixture(autouse=True)
+def no_real_photo_lookup(monkeypatch):
+    """Tests sollen nie Wikipedia/Commons abfragen."""
+    import original_image as oi
+
+    monkeypatch.setattr(oi, "fetch_original", lambda *a, **k: None)
+
+
 @pytest.fixture
 def tmp_state(tmp_path, monkeypatch):
     path = tmp_path / "log.json"

@@ -98,7 +98,7 @@ def test_poc_slots_reachable_by_cron_in_summer_and_winter():
     assert 'POC_WORKFLOW = "poc_post.yml"' in js
     block = js.split("export const POC_SLOTS = {", 1)[1].split("};", 1)[0]
     slots = re.findall(r'"(\d\d):(\d\d)": "(poc-\w+)"', block)
-    assert {s for *_, s in slots} == {"poc-verse", "poc-story"}
+    assert {s for *_, s in slots} == {"poc-prep", "poc-verse", "poc-story"}
     with open(os.path.join(ROOT, ".github", "workflows", "poc_post.yml"), encoding="utf-8") as f:
         wf = f.read()
     for hh, mm, slot in slots:
@@ -127,3 +127,25 @@ def test_post_time_test_slots_reachable_by_cron():
                 assert m in minutes.split(",")
                 for offset in (1, 2):  # MEZ / MESZ
                     assert str(int(h) - offset) in hours.split(","), (acc, slot, offset)
+
+
+def test_mindset_slot_reachable_by_cron_and_workflow_has_no_github_cron():
+    """Mindset 20:52 deutscher Zeit = 19:52 UTC (Winter) bzw. 18:52 UTC (Sommer)."""
+    minutes, hours = _story_cron().split()[:2]
+    js = _worker_js()
+    hh, mm = re.search(r'MINDSET_SLOT = "(\d\d):(\d\d)"', js).groups()
+    assert 'MINDSET_WORKFLOW = "daily_post.yml"' in js
+    assert mm in minutes.split(",")
+    for offset in (1, 2):
+        assert str(int(hh) - offset) in hours.split(",")
+    with open(os.path.join(ROOT, ".github", "workflows", "daily_post.yml"), encoding="utf-8") as f:
+        wf = f.read()
+    assert "schedule:" not in wf and "slot:" in wf
+
+
+def test_comment_replies_every_two_hours():
+    """Minute 22 jeder geraden UTC-Stunde muss im STORY_CRON liegen."""
+    minutes, hours = _story_cron().split()[:2]
+    assert "22" in minutes.split(",")
+    assert {str(h) for h in range(0, 24, 2)} <= set(hours.split(","))
+    assert 'COMMENTS_WORKFLOW = "ig_comment_replies.yml"' in _worker_js()

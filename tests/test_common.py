@@ -121,13 +121,13 @@ def test_pick_music_returns_file_when_present(music_dir):
 def test_build_caption_includes_quote_text_and_hashtags(hashtags_file):
     caption = common.build_caption("Mein Zitat.", "Disziplin")
     assert caption.startswith("Mein Zitat.")
-    # 3 Kategorie- + 4 allgemeine Hashtags wie in build_caption vorgesehen
+    # 2 Kategorie- + 3 allgemeine Hashtags (Instagram: max. 5)
     hashtag_count = caption.count("#")
-    assert hashtag_count == 7
+    assert hashtag_count == 5
 
 
 def test_build_caption_falls_back_when_category_unknown(hashtags_file):
     # Unbekannte Kategorie darf nicht crashen, nur weniger Hashtags liefern
     caption = common.build_caption("Zitat.", "UnbekannteKategorie")
     assert caption.startswith("Zitat.")
-    assert caption.count("#") == 4
+    assert caption.count("#") == 3

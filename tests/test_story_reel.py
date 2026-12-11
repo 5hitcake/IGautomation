@@ -74,7 +74,7 @@ def test_segments_one_image_per_scene_and_caption():
     assert len(sr.image_prompts(story)) == len(story["scenes"]) + 1
     caption = sr.build_caption(cfg, story, random.Random(1))
     assert "*" not in caption and cfg["handle"] in caption
-    assert caption.count("#") <= 15
+    assert caption.count("#") <= 5
 
 
 def test_map_word_times():
@@ -175,7 +175,7 @@ def test_tiktok_caption(account):
 
 def test_get_images_aborts_without_ai_images(tmp_path, monkeypatch):
     """Ohne Bild-Anbieter (Kontingent leer) kein bildloses Reel posten, sondern abbrechen."""
-    monkeypatch.setattr(sr.ImageMaker, "make", lambda self, prompt, seed: (None, "fallback"))
+    monkeypatch.setattr(sr.ImageMaker, "make", lambda self, prompt, seed, ref_url=None: (None, "fallback"))
     cfg, stories = sr.load_account("horror")
     with pytest.raises(RuntimeError, match="NICHT gepostet"):
         sr.get_images(cfg, stories[0], str(tmp_path), dry_run=False, seed=1)
@@ -265,3 +265,92 @@ def test_series_cliffhanger_outro_and_captions():
     assert sr.build_segments(cfg, two)[0]["kicker"] == "Teil 2"
     assert "Teil 1 findest du im Profil. Mord oder Unfall?" in sr.build_caption(cfg, two)
     assert sr.validate_story(sr.tidy_story(dict(one))) == []
+
+
+def test_original_photo_is_hook_and_reference_for_matching_scenes(tmp_path, monkeypatch):
+    from io import BytesIO
+
+    import original_image as oi
+
+    cfg, stories = sr.load_account("mysteries")
+    story = dict(next(s for s in stories if s["id"] == "lykurgos_becher"))
+    original = {
+        "url": "https://x/cup.jpg",
+        "file": "Lycurgus cup.jpg",
+        "author": "A",
+        "license": "CC BY-SA 4.0",
+        "description": "Roman glass cup",
+    }
+    story["_original"] = original
+    buf = BytesIO()
+    Image.new("RGB", (1200, 800), (90, 140, 60)).save(buf, "JPEG")
+    monkeypatch.setattr(oi, "download", lambda url: buf.getvalue())
+    refs = []
+
+    def fake_make(self, prompt, seed, ref_url=None):
+        refs.append(ref_url)
+        return Image.new("RGB", (sr.GEN_W, sr.GEN_H)), "x"
+
+    monkeypatch.setattr(sr.ImageMaker, "make", fake_make)
+    images, sources = sr.get_images(cfg, story, str(tmp_path), dry_run=False, seed=1)
+    assert sources[0] == "original" and images[0].size == (sr.GEN_W, sr.GEN_H)
+    # Szenen mit "cup" bekommen das Foto als Vorlage, die Glasmacher-Szene mit Ofen nicht zwingend
+    assert refs.count("https://x/cup.jpg") >= 3
+    assert sr.build_segments(cfg, story)[0]["kicker"] == "Echtes Foto"
+    assert "Wikimedia Commons (CC BY-SA 4.0)" in sr.build_caption(cfg, story)
+
+
+def test_original_license_filter(monkeypatch):
+    import original_image as oi
+
+    def fake_get(url, params, retries=4):
+        if "wikipedia" in url:
+            return {"query": {"pages": [{"pageimage": "X.jpg"}]}}
+        lic = fake_get.lic
+        return {"query": {"pages": [{"imageinfo": [{"url": "u", "thumburl": "t", "mime": "image/jpeg",
+                "descriptionurl": "d", "extmetadata": {"LicenseShortName": {"value": lic},
+                "Artist": {"value": "<a>Hans</a>"}}}]}]}}  # fmt: skip
+
+    monkeypatch.setattr(oi, "_get", fake_get)
+    fake_get.lic = "CC BY-SA 3.0"
+    assert oi.fetch_original("de", "T")["author"] == "Hans"
+    fake_get.lic = "Fair use"
+    assert oi.fetch_original("de", "T") is None
+
+
+def test_horror_skips_photos_of_people(monkeypatch):
+    import original_image as oi
+
+    def fake_get(url, params, retries=4):
+        if "wikipedia" in url:
+            return {"query": {"pages": [{"pageimage": "X.jpg"}]}}
+        return {"query": {"pages": [{"categories": [{"title": fake_get.cat}], "imageinfo": [{
+            "url": "u", "thumburl": "t", "mime": "image/jpeg", "descriptionurl": "d",
+            "extmetadata": {"LicenseShortName": {"value": "Public domain"}}}]}]}}  # fmt: skip
+
+    monkeypatch.setattr(oi, "_get", fake_get)
+    fake_get.cat = "Category:Portrait photographs of women"
+    assert oi.fetch_original("de", "T", avoid_people=True) is None
+    assert oi.fetch_original("de", "T") is not None
+    fake_get.cat = "Category:Mountain passes in Russia"
+    assert oi.fetch_original("de", "T", avoid_people=True) is not None
+
+
+def test_female_protagonist_is_not_drawn_as_man():
+    story = {
+        "hook": {
+            "text": "Eine Ärztin weigerte sich, Kinder zu töten.",
+            "image": "a doctor in a hospital room",
+        },
+        "scenes": [
+            {"text": "Liesel Deidesheimer blieb standhaft.", "image": "a doctor alone in a corridor, 1940s"},
+            {"text": "Einer Frau fehlte die Zunge.", "image": "old soviet investigator in a dim room"},
+            {"text": "Die Studentin Elisa reiste allein.", "image": "young traveler with a backpack"},
+        ],
+    }
+    prompts = sr.image_prompts(story)
+    assert prompts[0] == "a female doctor in a hospital room"
+    assert prompts[1].startswith("a female doctor")
+    assert prompts[2] == "old soviet investigator in a dim room"  # Ermittler bleibt unverändert
+    assert prompts[3] == "young female traveler with a backpack"
+    assert any("woman" in p for p in sr.validate_story({"id": "abc", **story}))

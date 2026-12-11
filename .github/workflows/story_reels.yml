@@ -7,8 +7,9 @@ name: Story Reels (Grusel + Rätsel)
 #
 # Termine in UTC (Winter: Deutschland = UTC+1, Argentinien = UTC-3). Die Vorschau-Fenster sind so
 # gelegt, dass sie sich nicht mit den Freigabe-Fenstern des People-Accounts (gleicher Bot) überschneiden.
-#   Grusel:  13:07 + 19:07 UTC  (14:07 + 20:07 DE)   Vorschau ab 11:52 / 17:52
-#   Rätsel:  14:37 + 20:37 UTC  (15:37 + 21:37 DE)   Vorschau ab 13:22 / 19:22
+#   Grusel:  15:37 + 19:07 UTC  (16:37 + 20:07 DE)   Vorschau ab 14:22 / 17:52
+#   Rätsel:  14:07 + 20:37 UTC  (15:07 + 21:37 DE)   Vorschau ab 12:52 / 19:22
+# (Dez. 2026: Grusel-Mittagspost brachte kaum Aufrufe, deshalb in den Nachmittag verlegt.)
 # Gestartet wird pünktlich vom Cloudflare-Zeitgeber (cloudflare/people_scheduler) per
 # workflow_dispatch mit "slot" - GitHub-Crons kamen oft Stunden zu spät oder gar nicht.
 on:
@@ -62,9 +63,9 @@ jobs:
           SLOT: ${{ github.event.inputs.slot }}
         run: |
           case "$SLOT" in
-            "52 11 * * *") acc=horror;    target=13:07 ;;
+            "22 14 * * *") acc=horror;    target=15:37 ;;
             "52 17 * * *") acc=horror;    target=19:07 ;;
-            "22 13 * * *") acc=mysteries; target=14:37 ;;
+            "52 12 * * *") acc=mysteries; target=14:07 ;;
             "22 19 * * *") acc=mysteries; target=20:37 ;;
             *)             acc="${{ github.event.inputs.account }}"; target="" ;;
           esac

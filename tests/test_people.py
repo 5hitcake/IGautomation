@@ -86,7 +86,7 @@ def test_prompt_and_caption():
     assert pg.DISCLOSURE in caption
     assert "#thispersondoesnotexist" in caption
     assert len(caption) < 2200  # Instagram-Limit
-    assert caption.count("#") <= 30
+    assert caption.count("#") <= 5
 
 
 def test_instagram_jpeg_is_4_by_5():
@@ -247,7 +247,8 @@ def test_reserve_used_when_generation_fails(tmp_path, monkeypatch):
     state = {"count": 9, "recent": []}
     cand = pg.create_candidate(state)
     assert cand["reserve"] == "reserve_01" and cand["model"] == "reserve"
-    assert "Person No. 0010" in cand["caption"] and '"Nia", 73' in cand["caption"]
+    assert "Person No. 0010" in cand["caption"] and '"Nia"' in cand["caption"]
+    assert "⬇️ Age ⬇️\n73" in cand["caption"]
     # Beim Neu-Wuerfeln (🔄) wird das gerade gezeigte Reservebild uebersprungen
     assert pg.create_candidate(state, skip_reserve={"reserve_01"})["reserve"] == "reserve_02"
     pg.finalize(state, cand)
@@ -338,3 +339,18 @@ def test_attractive_only_for_younger_adults():
         if p["attractive"]:
             assert p["attractive"] in pg.ATTRACTIVE[p["gender"]]
             assert f"a {p['attractive']} {p['age']}-year-old" in pg.build_prompt(p)
+
+
+def test_men_have_open_masculine_hair():
+    banned = ("braid", "bun", "ponytail", "tied", "dreadlock", "plait")
+    for option in pg.HAIR["man"] + pg.FACIAL_HAIR:
+        assert not any(b in option for b in banned), option
+
+
+def test_no_makeup_on_men():
+    makeup = pg.SUBTLE_TRAITS["makeup"] + pg.BOLD_TRAITS["makeup"]
+    rng = random.Random(11)
+    for _ in range(800):
+        p = pg.roll_persona({"recent": []}, rng)
+        if p["gender"] == "man":
+            assert not any(m in p["traits"] for m in makeup), p["traits"]
