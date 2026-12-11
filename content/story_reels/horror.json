@@ -2736,6 +2736,109 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Liesel_Deidesheimer",
       "generated": "2026-12-09"
+    },
+    {
+      "id": "englaenderunglueck",
+      "hook": {
+        "text": "27 englische Schüler steigen trotz Schneesturms auf den Schauinsland.",
+        "image": "aerial view of Schauinsland in the Black Forest, Germany, with snow and fog"
+      },
+      "scenes": [
+        {
+          "text": "Die Gruppe startet in Freiburg, trotz Warnungen vor dem Wetter.",
+          "image": "group of students with backpacks in front of a youth hostel, cloudy sky",
+          "ref": false
+        },
+        {
+          "text": "Der Lehrer Kenneth Keast führt die Gruppe, obwohl er unerfahren ist.",
+          "image": "man in his 20s with a map, looking unsure, snowflakes falling",
+          "ref": false
+        },
+        {
+          "text": "Die Schüler tragen Sommerkleidung und leichte Schuhe, kein geeignetes Gepäck.",
+          "image": "students in summer clothes, carrying small bags, walking in snow",
+          "ref": false
+        },
+        {
+          "text": "Im Schneesturm verliert die Gruppe die Orientierung, *Kälte* und *Erschöpfung* setzen ein.",
+          "image": "students in a snowstorm, struggling to walk, dark sky",
+          "ref": false
+        },
+        {
+          "text": "Die Hofsgrunder Bevölkerung startet eine Rettungsaktion, Alarm wird geschlagen.",
+          "image": "men with skis and flashlights, searching in the snow, night",
+          "ref": false
+        },
+        {
+          "text": "Fünf Schüler sterben an *Erschöpfung*, die Überlebenden werden in Sicherheit gebracht.",
+          "image": "students being carried on a stretcher, snow-covered landscape, night",
+          "ref": false
+        }
+      ],
+      "question": "Hättest du den Aufstieg gewagt?",
+      "tags": [
+        "#Englaenderunglueck",
+        "#Schauinsland"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Schauinsland-2007-12-19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Schauinsland-2007-12-19.jpg",
+        "author": "Thomas Berwing",
+        "license": "CC BY 3.0",
+        "description": "Aerial Picture Schauinsland (Black Forest, Germany)",
+        "page": "https://commons.wikimedia.org/wiki/File:Schauinsland-2007-12-19.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Engl%C3%A4nderungl%C3%BCck",
+      "generated": "2026-12-11"
+    },
+    {
+      "id": "marmolata_gletschersturz",
+      "hook": {
+        "text": "Ein Gletscher bricht ab und reisst 11 Bergsteiger in den Tod.",
+        "image": "glacier in Marmolata massif in July 2022 near of Ghiacciaio della Marmolada, 2 summits in background above, ref: true"
+      },
+      "scenes": [
+        {
+          "text": "Am 3. Juli 2022, gegen 13:45 Uhr, bricht ein riesiger Eisblock ab.",
+          "image": "glacier in Marmolata massif in July 2022 near of Ghiacciaio della Marmolada, 2 summits in background above, ref: true"
+        },
+        {
+          "text": "Die Eis- und Gesteinsmassen stürzen mehrere hundert Meter tief auf die Normalroute.",
+          "image": "rocky mountain slope with ice and rocks falling, cloudy sky"
+        },
+        {
+          "text": "Elf Bergsteiger sterben, acht weitere werden zum Teil schwer verletzt.",
+          "image": "rescue team in mountainous terrain, helicopters in the background"
+        },
+        {
+          "text": "Die Bergungsarbeiten werden wegen weiterer drohender Abstürze und Gewitter unterbrochen.",
+          "image": "rescue team in mountainous terrain, cloudy sky with thunderstorm"
+        },
+        {
+          "text": "Die Ursache des Unglücks wird auf die extrem hohen Temperaturen und den Klimawandel zurückgeführt.",
+          "image": "glacier in Marmolata massif in July 2022 near of Ghiacciaio della Marmolada, 2 summits in background above, ref: true"
+        },
+        {
+          "text": "Der italienische Ministerpräsident Mario Draghi besucht die Ortschaft Canazei, um den Einsatzkräften seine Unterstützung zu bekunden.",
+          "image": "italian prime minister mario draghi visiting the town of canazei, mountainous background"
+        }
+      ],
+      "question": "Kann der Klimawandel solche Katastrophen verursachen?",
+      "tags": [
+        "#marmolata",
+        "#gletschersturz",
+        "#klimawandel"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Il_distacco_del_seracco_della_calotta_di_Punta_Rocca_in_Marmolada_%282022%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Il_distacco_del_seracco_della_calotta_di_Punta_Rocca_in_Marmolada_(2022).jpg",
+        "author": "Provincia autonoma di Trento",
+        "license": "CC BY 3.0",
+        "description": "Glacier in Marmolata massif in July 2022 near of Ghiacciaio della Marmolada. 2 summits in background above.",
+        "page": "https://commons.wikimedia.org/wiki/File:Il_distacco_del_seracco_della_calotta_di_Punta_Rocca_in_Marmolada_(2022).jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Gletschersturz_an_der_Marmolata",
+      "generated": "2026-12-11"
     }
   ]
 }
