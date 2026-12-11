@@ -460,8 +460,75 @@ def circle_iris(c1=(40, 140, 110), c2=(30, 80, 140)):
     return circle_wormhole(240, layers)
 
 
+# ---- Dreiecke mit Naegeln IM Brett (nicht nur am Rand): jede Ecke jedes inneren Dreiecks hat
+# ihren eigenen Nagel - so entstehen die klassischen Op-Art-Dreiecke (Tunnel, Spirale, Sechseck).
+
+
+def _nested(V, levels, color_of, pts, segs, f=0.0, direction=1, vanish=None, shrink=0.975):
+    """Verschachtelte Dreiecke. f: jede Ecke wandert um f entlang der Seite (Verdrehung);
+    vanish: ohne Drehung zum Fluchtpunkt hin verkleinern (Tunnel)."""
+    for k in range(levels):
+        base = len(pts)
+        pts += V
+        c = color_of(k)
+        segs += [(base + q, base + (q + 1) % 3, c) for q in range(3)]
+        if vanish:
+            V = [(vanish[0] + (x - vanish[0]) * shrink, vanish[1] + (y - vanish[1]) * shrink) for x, y in V]
+        else:
+            g = f if direction > 0 else 1 - f
+            V = [(V[q][0] + g * (V[(q + 1) % 3][0] - V[q][0]), V[q][1] + g * (V[(q + 1) % 3][1] - V[q][1]))
+                 for q in range(3)]
+    return pts, segs
+
+
+def _triangle(r=0.47, dy=0.06):
+    import string_art as sa
+
+    c = sa.WORK / 2
+    return [(c + r * sa.WORK * math.cos(-math.pi / 2 + 2 * math.pi * q / 3),
+             c + dy * sa.WORK + r * sa.WORK * math.sin(-math.pi / 2 + 2 * math.pi * q / 3)) for q in range(3)]
+
+
+def _free_spec(pts, segs, colors):
+    import string_art as sa
+
+    return {"nails": sa.to_screen(pts), "order": list(range(len(pts))), "segs": segs, "colors": colors,
+            "alpha": 0.95, "width": 1.6, "shape": "circle"}
+
+
+def tri_twist(c1=(200, 55, 45), c2=(215, 150, 30), c3=(40, 120, 190), direction=1):
+    """Verdrehtes Dreieck: 150 Dreiecke, jedes um 2,2 % gedreht -> Spirale in die Tiefe."""
+    colors = [c1, c2, c3, DARK]
+    pts, segs = _nested(_triangle(), 150, lambda k: min(3, k * 4 // 150), [], [], f=0.022,
+                        direction=direction)
+    return _free_spec(pts, segs, colors)
+
+
+def tri_tunnel(c1=(200, 55, 45)):
+    """Dreiecks-Tunnel: Dreiecke schrumpfen zu einem Fluchtpunkt oberhalb der Mitte, Streifen."""
+    V = _triangle()
+    vp = (sum(x for x, _ in V) / 3, sum(y for _, y in V) / 3 - 0.08 * (V[1][0] - V[2][0]))
+    pts, segs = _nested(V, 130, lambda k: (k // 5) % 2, [], [], vanish=vp)
+    return _free_spec(pts, segs, [DARK, c1])
+
+
+def tri_hexagon(c1=(40, 120, 190), c2=(215, 150, 30)):
+    """Sechseck aus 6 verdrehten Dreiecken, abwechselnd links/rechts gedreht."""
+    import string_art as sa
+
+    c, r = sa.WORK / 2, 0.46 * sa.WORK
+    H = [(c + r * math.cos(math.pi / 6 + math.pi / 3 * q), c + r * math.sin(math.pi / 6 + math.pi / 3 * q))
+         for q in range(6)]
+    pts, segs = [], []
+    for q in range(6):
+        pts, segs = _nested([(c, c), H[q], H[(q + 1) % 6]], 70, lambda k, q=q: q % 2, pts, segs, f=0.04,
+                            direction=1 if q % 2 == 0 else -1)
+    return _free_spec(pts, segs, [c1, c2])
+
+
 CIRCLE_FIGURES = {"cube": lambda: circle_figure("cube"), "penrose": lambda: circle_figure("penrose"),
                   "wormhole": circle_wormhole, "vortex": circle_vortex, "sphere": circle_sphere,
                   "mandala": circle_mandala, "wave": circle_wave, "donut": circle_donut,
                   "square_wormhole": square_wormhole,
-                  "twin": circle_twin, "hypno": circle_hypno, "iris": circle_iris}
+                  "twin": circle_twin, "hypno": circle_hypno, "iris": circle_iris,
+                  "tri_twist": tri_twist, "tri_tunnel": tri_tunnel, "tri_hexagon": tri_hexagon}

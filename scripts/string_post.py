@@ -327,7 +327,8 @@ def build_spec(m, template, rng):
     if m["kind"] == "illusion":
         pal = rng.choice(ILLUSION_PALETTES)
         fig = m.get("figure")
-        if fig in ("mandala", "wave", "donut", "square_wormhole", "twin", "hypno", "iris"):
+        if fig in ("mandala", "wave", "donut", "square_wormhole", "twin", "hypno", "iris",
+                   "tri_twist", "tri_tunnel", "tri_hexagon"):
             # Farbpaar aus der Palette, Richtung/Spiegelung zufaellig -> jedes Mal etwas anders
             c1, c2 = pal[1], pal[3]
             if fig == "mandala":
@@ -341,6 +342,10 @@ def build_spec(m, template, rng):
                             c1, c2, flip=rng.choice([(1, 1), (-1, 1), (1, -1), (-1, -1)])),
                         "twin": lambda: sf.circle_twin(c1, c2),
                         "donut": lambda: sf.circle_donut(pal[3], pal[1]),
+                        "tri_twist": lambda: sf.tri_twist(c2, (215, 150, 30), c1,
+                                                          direction=rng.choice([1, -1])),
+                        "tri_tunnel": lambda: sf.tri_tunnel(c2),
+                        "tri_hexagon": lambda: sf.tri_hexagon(c1, (215, 150, 30)),
                         "hypno": lambda: sf.circle_hypno(c1, c2, turn=rng.choice([1, -1])),
                         "iris": lambda: sf.circle_iris(c1, c2)}[fig]()
             return spec, spec.get("shape", "circle")
