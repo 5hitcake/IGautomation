@@ -86,6 +86,18 @@ def load_json(path, default):
         return default
 
 
+def recent_posts(log, days):
+    cut = datetime.now(timezone.utc) - timedelta(days=days)
+    out = set()
+    for e in log.get("posts", []):
+        try:
+            if datetime.fromisoformat(e["date"]) >= cut:
+                out.add(e["id"])
+        except (KeyError, ValueError):
+            continue
+    return out
+
+
 def recent_ids(log, days=NO_REPEAT_DAYS):
     """Gesperrte Motive: alles jemals Gepostete (nie doppelt) + in den letzten `days` Tagen
     Abgelehnte/Aussortierte."""
@@ -194,6 +206,25 @@ def trending_motifs(avoid):
     return out
 
 
+PATTERNS_PER_WEEK = 3      # Muster (Illusionen) hoechstens so oft in 7 Tagen ...
+PATTERN_GAP_DAYS = 2       # ... und nicht in zwei Terminen kurz hintereinander
+
+
+def pattern_allowed(log, illusion_ids=(), now=None):
+    """Muster nur ab und zu (Ziel 2-3x pro Woche): Obergrenze je Woche + Mindestabstand."""
+    now = now or datetime.now(timezone.utc)
+    dates = []
+    for e in log.get("posts", []):
+        if e.get("kind") == "illusion" or e.get("id") in illusion_ids:
+            try:
+                dates.append(datetime.fromisoformat(e["date"]))
+            except (KeyError, ValueError):
+                continue
+    week = [d for d in dates if d >= now - timedelta(days=7)]
+    recent = [d for d in dates if d >= now - timedelta(days=PATTERN_GAP_DAYS)]
+    return len(week) < PATTERNS_PER_WEEK and not recent
+
+
 def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=()):
     avoid = recent_ids(log) | set(exclude)
     motifs = cfg["motifs"]
@@ -205,12 +236,17 @@ def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=()):
         if qid not in posted and qid not in exclude:
             return next(m for m in motifs if m["id"] == qid)
     weights = dict(cfg["weights"])
+    if not pattern_allowed(log, {m["id"] for m in motifs if m["kind"] == "illusion"}):
+        weights.pop("illusion", None)
     for _ in range(6):
         k = kind or rng.choices(list(weights), weights=list(weights.values()))[0]
         if k == "trending":
             cands = trending_motifs(avoid)
         else:
             cands = [m for m in motifs if m["kind"] == k and (m["id"] not in avoid or k == "illusion")]
+            if k == "illusion":  # Muster duerfen wiederkommen, aber erst die laenger nicht gezeigten
+                fresh = [m for m in cands if m["id"] not in recent_posts(log, 21)]
+                cands = fresh or cands
         if cands:
             return rng.choice(cands[:2] if k == "trending" else cands)
         print(f"Keine freien Motive fuer '{k}' - andere Kategorie.")
@@ -277,6 +313,7 @@ def make_template(m, path, rng):
 # =========================================================================== Video + Text
 
 
+DARK_THREAD = (20, 20, 25)
 ILLUSION_PALETTES = [
     [(20, 20, 25), (40, 110, 180), (20, 20, 25), (200, 60, 45), (20, 20, 25)],
     [(20, 20, 25), (215, 150, 30), (20, 20, 25), (40, 150, 90), (20, 20, 25)],
@@ -290,12 +327,28 @@ def build_spec(m, template, rng):
     if m["kind"] == "illusion":
         pal = rng.choice(ILLUSION_PALETTES)
         fig = m.get("figure")
-        if fig in ("flower", "twin", "hypno", "iris"):
+        if fig in ("mandala", "wave", "donut", "square_wormhole", "twin", "hypno", "iris",
+                   "tri_twist", "tri_tunnel", "tri_hexagon"):
             # Farbpaar aus der Palette, Richtung/Spiegelung zufaellig -> jedes Mal etwas anders
             c1, c2 = pal[1], pal[3]
-            spec = {"flower": lambda: sf.circle_flower(c1, c2), "twin": lambda: sf.circle_twin(c1, c2),
-                    "hypno": lambda: sf.circle_hypno(c1, c2, turn=rng.choice([1, -1])),
-                    "iris": lambda: sf.circle_iris(c1, c2)}[fig]()
+            if fig == "mandala":
+                cols = [DARK_THREAD, (200, 55, 45), (215, 150, 30), (40, 120, 190), (40, 150, 90),
+                        (120, 60, 160)]
+                k = rng.randrange(1, 6)
+                spec = sf.circle_mandala([cols[0]] + cols[1:][k:] + cols[1:][:k])
+            else:
+                spec = {"wave": lambda: sf.circle_wave(c1, c2, lobes=rng.choice([5, 6, 7, 8])),
+                        "square_wormhole": lambda: sf.square_wormhole(
+                            c1, c2, flip=rng.choice([(1, 1), (-1, 1), (1, -1), (-1, -1)])),
+                        "twin": lambda: sf.circle_twin(c1, c2),
+                        "donut": lambda: sf.circle_donut(pal[3], pal[1]),
+                        "tri_twist": lambda: sf.tri_twist(c2, (215, 150, 30), c1,
+                                                          direction=rng.choice([1, -1])),
+                        "tri_tunnel": lambda: sf.tri_tunnel(c2),
+                        "tri_hexagon": lambda: sf.tri_hexagon(c1, (215, 150, 30)),
+                        "hypno": lambda: sf.circle_hypno(c1, c2, turn=rng.choice([1, -1])),
+                        "iris": lambda: sf.circle_iris(c1, c2)}[fig]()
+            return spec, spec.get("shape", "circle")
         elif m.get("figure") == "sphere":
             spec = sf.circle_sphere()
             spec["colors"] = [pal[0]] * (len(spec["colors"]) - 3) + [pal[3]] * 3
@@ -501,7 +554,7 @@ def main():
             tg.set_status(msg, {pr.APPROVE: "✅ Wird gepostet", pr.REROLL: "🔄 Anderes Motiv kommt",
                                 pr.REJECT: "❌ Ausgelassen"}[decision])
         if decision == pr.APPROVE:
-            log["posts"].append({"id": m["id"], "date": now.isoformat(timespec="seconds"),
+            log["posts"].append({"id": m["id"], "kind": m["kind"], "date": now.isoformat(timespec="seconds"),
                                  "title": m["title"]})
             with open(LOG, "w", encoding="utf-8") as f:
                 json.dump(log, f, ensure_ascii=False, indent=1)
