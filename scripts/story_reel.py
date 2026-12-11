@@ -249,6 +249,11 @@ def validate_story(story):
         words = sum(len(strip_marks(t).split()) for t in texts)
         if not 60 <= words <= 170:
             problems.append(f"{words} Woerter (Ziel 65-95 fuer ~45 Sekunden)")
+        for i in gender_mismatches(story):
+            problems.append(
+                f"Bild {i + 1}: Im Text geht es um eine Frau - im englischen image ausdruecklich "
+                "'woman'/'female' schreiben (z.B. 'a female doctor')"
+            )
         question = story.get("question")
         if question is not None and (not str(question).endswith("?") or len(str(question).split()) > 12):
             problems.append("question: kurze Frage mit ? am Ende (max. 12 Woerter)")
@@ -352,8 +357,83 @@ def reading_seconds(text):
     return max(3.0, min(8.5, 1.3 + words / WORDS_PER_SECOND))
 
 
+FEMALE_DE = re.compile(
+    r"\b(frau|frauen|mädchen|tochter|mutter|großmutter|schwester|nonne|königin|witwe|ehefrau|braut|hexe|"
+    r"prinzessin|gräfin|herzogin|fürstin|magd|zofe|\w*ärztin|\w+(?:erin|istin|antin|entin|eurin|orin))\b",
+    re.I,
+)
+PERSON_EN = re.compile(
+    r"\b(doctor|physician|pediatrician|surgeon|nurse|scientist|researcher|chemist|teacher|worker|agent|"
+    r"pilot|aviator|officer|detective|investigator|soldier|patient|survivor|explorer|journalist|reporter|"
+    r"spy|astronaut|student|traveler|traveller|passenger|figure|person|silhouette)\b",
+    re.I,
+)
+GENERIC_PERSON_EN = re.compile(
+    r"\b(figure|person|silhouette|traveler|traveller|passenger|student|patient|survivor|spy)\b", re.I
+)
+FEMALE_EN = re.compile(
+    r"\b(woman|women|female|girl|lady|ladies|mother|nun|queen|widow|wife|daughter|her|she)\b", re.I
+)
+MALE_EN = re.compile(r"\b(man|men|male|boy|father|king|husband|monk|priest|his|he)\b", re.I)
+NOT_FEMININE = {"medizin", "berlin", "termin", "benzin", "magazin", "rubin", "kamin", "vitamin", "disziplin"}
+
+
+def _female_in(text):
+    return any(m.group(0).lower() not in NOT_FEMININE for m in FEMALE_DE.finditer(strip_marks(text)))
+
+
+FEMALE_ROLES = {
+    "ärztin": "doctor|physician|pediatrician|surgeon",
+    "krankenschwester": "nurse",
+    "lehrerin": "teacher",
+    "forscherin": "researcher|scientist",
+    "wissenschaftlerin": "scientist|researcher",
+    "chemikerin": "chemist|scientist",
+    "agentin": "agent|spy",
+    "spionin": "spy|agent",
+    "pilotin": "pilot|aviator",
+    "fliegerin": "pilot|aviator",
+    "journalistin": "journalist|reporter",
+    "studentin": "student",
+    "astronautin": "astronaut",
+    "polizistin": "officer|police",
+    "ermittlerin": "investigator|detective",
+}
+
+
+def gender_mismatches(story):
+    """Indizes der Bilder (0 = Hook), die eine Frau aus dem Text als geschlechtslose Person zeigen
+    ("a doctor") - die Bild-KI macht daraus sonst meist einen Mann."""
+    parts = [story["hook"]] + list(story["scenes"])
+    all_text = " ".join(strip_marks(p.get("text", "")) for p in parts).lower()
+    roles = "|".join(en for de, en in FEMALE_ROLES.items() if re.search(rf"\w*{de}\b", all_text))
+    role_re = re.compile(rf"\b({roles})s?\b", re.I) if roles else None
+    bad = []
+    for i, part in enumerate(parts):
+        text, image = strip_marks(part.get("text", "")), part.get("image", "")
+        if FEMALE_EN.search(image) or MALE_EN.search(image) or not PERSON_EN.search(image):
+            continue
+        # Allgemeine Personen ("a traveler") werden zur Frau, wenn der Szenentext von einer Frau spricht;
+        # Berufe ("an investigator") nur, wenn im Text genau diese Berufsbezeichnung weiblich vorkommt.
+        if (_female_in(text) and GENERIC_PERSON_EN.search(image)) or (role_re and role_re.search(image)):
+            bad.append(i)
+    return bad
+
+
+def align_people(story):
+    """Bildbeschreibungen an das Geschlecht im Text anpassen ("a doctor" -> "a female doctor")."""
+    prompts = [story["hook"]["image"]] + [s["image"] for s in story["scenes"]]
+    for i in gender_mismatches(story):
+        prompts[i] = PERSON_EN.sub(
+            lambda m: "woman" if m.group(0).lower() in ("person", "figure") else f"female {m.group(0)}",
+            prompts[i],
+            count=1,
+        )
+    return prompts
+
+
 def image_prompts(story):
-    return [story["hook"]["image"]] + [s["image"] for s in story["scenes"]]
+    return align_people(story)
 
 
 def build_segments(account_cfg, story, rng=random):

@@ -510,6 +510,10 @@
       "en:Karahan Tepe",
       "Çatalhöyük",
       "en:Çatalhöyük"
+    ],
+    "skipped": [
+      "griechisches_feuer",
+      "catalhoyuk"
     ]
   }
 }

@@ -197,7 +197,7 @@ Lehne den Artikel ab ("suitable": false), wenn:
 - es ein Fall nach 2010 mit lebenden Privatpersonen (Opfer, Taeter, Angehoerige) ist,
 - er Terror verherrlichen koennte oder menschenverachtende Verschwoerungsmythen behandelt
   (z.B. antisemitische), oder
-- er nicht zum Thema des Accounts passt.
+- er nicht zum Thema des Accounts passt{reject}.
 Schon behandelte Themen (ebenfalls ablehnen, wenn es dasselbe ist): {covered}
 
 Format (nur JSON, nichts anderes):
@@ -225,8 +225,13 @@ Regeln fuer den Text:
 - Pro Szene hoechstens 1-2 besonders wichtige Woerter in *Sternchen* (werden farbig hervorgehoben),
   nicht in jeder Szene. Jeder Satz endet mit Punkt, Fragezeichen oder Ausrufezeichen.
 - Respektvoll gegenueber Opfern, keine blutigen Details.
-- "image": Bildbeschreibung AUF ENGLISCH (10-25 Woerter, keine Sternchen): Ort, Stimmung, Licht, Objekte.
-  Keine erkennbaren realen Personen (lieber Silhouetten, Orte, Gegenstaende), kein Text, kein Blut.
+- "image": Bildbeschreibung AUF ENGLISCH (12-30 Woerter, keine Sternchen): Ort, Zeit/Epoche, Stimmung,
+  Licht, Objekte. Keine erkennbaren realen Personen (lieber Silhouetten, Orte, Gegenstaende), kein Text,
+  kein Blut.
+- DETAILS MUESSEN ZUM TEXT PASSEN: Jede Person im Bild mit Geschlecht, ungefaehrem Alter, Epoche und
+  Kleidung beschreiben, genau wie im Artikel (eine Aerztin = "a female doctor in her 30s, 1940s Germany,
+  white coat"; nie nur "a doctor"). Epoche und Ort in JEDER Bildbeschreibung nennen (z.B. "1940s Hamburg"),
+  Gegenstaende so beschreiben, wie sie wirklich aussehen (Material, Form, Farbe).
 - "tags": 2-3 passende deutsche Hashtags zum konkreten Fall.
 - "id": 3-40 Zeichen, nur a-z, 0-9 und Unterstrich."""
 
@@ -282,6 +287,11 @@ def split_series(raw):
     return stories
 
 
+def reject_clause(account_cfg):
+    extra = account_cfg.get("writer_reject")
+    return f", z.B. {extra}" if extra else ""
+
+
 def style_example(account_cfg):
     """Eine handgeschriebene Geschichte desselben Accounts als Stilvorbild."""
     example_id = account_cfg.get("writer_example")
@@ -327,7 +337,9 @@ Datei "{file}" - {description}
 def write_story(account_cfg, title, text, covered, creds, models=None, series=False, original=None):
     """Gibt (Liste von Geschichten, Modell) zurueck - bei einem Zweiteiler zwei Eintraege."""
     theme = account_cfg.get("writer_theme", account_cfg["name"])
-    system = SYSTEM.format(theme=theme, covered=covered) + style_example(account_cfg)
+    system = SYSTEM.format(theme=theme, covered=covered, reject=reject_clause(account_cfg)) + style_example(
+        account_cfg
+    )
     if series:
         system += SERIES_PROMPT
     if original:
