@@ -136,10 +136,41 @@ def test_quality_bar_is_seven():
 def test_new_patterns_build_and_stay_sparse():
     cfg = _cfg()
     figs = [m for m in cfg["motifs"] if m["kind"] == "illusion"]
-    assert {"flower", "twin", "hypno", "iris"} <= {m["figure"] for m in figs}
+    want = {"mandala", "wave", "donut", "square_wormhole", "twin", "hypno", "iris"}
+    assert want <= {m["figure"] for m in figs}
+    assert "flower" not in {m["figure"] for m in figs}  # gefiel nicht (11.12.)
     for m in figs:
         spec, shape = sp.build_spec(m, None, random.Random(3))
         n = len(spec["nails"])
-        assert shape == "circle" and 500 < len(spec["segs"]) < 2500, m["id"]  # nicht zugewebt
+        assert shape == ("square" if m["figure"] == "square_wormhole" else "circle"), m["id"]
+        assert 500 < len(spec["segs"]) < 2500, m["id"]  # nicht zugewebt
         assert all(0 <= a < n and 0 <= b < n and a != b and 0 <= c < len(spec["colors"])
                    for a, b, c in spec["segs"])
+
+
+def test_patterns_only_two_to_three_times_a_week():
+    now = datetime(2026, 12, 12, 10, tzinfo=timezone.utc)
+    ids = {"wormhole", "iris"}
+
+    def log(*days_ago):
+        return {"posts": [{"id": "iris", "date": (now - timedelta(days=d)).isoformat()} for d in days_ago]}
+    assert sp.pattern_allowed(log(), ids, now)
+    assert not sp.pattern_allowed(log(1), ids, now)             # Mindestabstand 2 Tage
+    assert sp.pattern_allowed(log(3), ids, now)
+    assert not sp.pattern_allowed(log(3, 4.5, 6), ids, now)     # schon 3 in dieser Woche
+    assert sp.pattern_allowed(log(3, 8, 9), ids, now)
+    cfg = _cfg()
+    w = cfg["weights"]
+    per_week = 14 * w["illusion"] / sum(w.values())
+    assert 2 <= per_week <= 3  # 2 Reels pro Tag -> im Schnitt 2-3 Muster pro Woche
+
+
+def test_no_pattern_picked_when_week_is_full(monkeypatch):
+    monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [])  # kein Netz im Test
+    cfg = _cfg()
+    now = datetime.now(timezone.utc)
+    posted = [{"id": i, "date": now.isoformat()} for i in cfg.get("start_queue", [])]
+    posted.append({"id": "iris", "kind": "illusion", "date": (now - timedelta(hours=5)).isoformat()})
+    picks = {sp.pick_motif(cfg, {"posts": posted, "skipped": []}, random.Random(s), kind=None)["kind"]
+             for s in range(40)}
+    assert "illusion" not in picks

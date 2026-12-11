@@ -350,14 +350,84 @@ def _mix(t, a, b):
     return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
-def circle_flower(c1=(200, 60, 45), c2=(40, 110, 180), steps=12):
-    """Bluete: Beruehrungskreise laufen auf einem Ring um die Mitte -> Bluetenblaetter mit Tiefe."""
-    layers = []
-    for k in range(steps):
-        th = 2 * math.pi * k / steps
-        col = _mix((math.sin(th) + 1) / 2, c1, c2) if k % 3 else DARK
-        layers.append((0.30 * math.cos(th), 0.30 * math.sin(th), 0.18, col))
-    return circle_wormhole(240, layers, stride=3)
+def circle_mandala(colors=None, n=240):
+    """Mandala: Sternvielecke i -> i+d, je Sprungweite ein Farbring (jede Lage nur jeder 2. Nagel)."""
+    import string_art as sa
+
+    colors = colors or [DARK, (200, 55, 45), (215, 150, 30), (40, 120, 190), (40, 150, 90), (120, 60, 160)]
+    pts, _ = sa.frame_nails("circle", n)
+    segs = [(i, (i + d) % n, k) for k, d in enumerate((110, 96, 80, 64, 48, 32)) for i in range(k % 2, n, 2)]
+    return {"nails": sa.to_screen(pts), "order": list(range(n)), "segs": segs, "colors": colors,
+            "alpha": 0.75, "width": 1.0, "shape": "circle"}
+
+
+def circle_wave(c1=(40, 120, 190), c2=(200, 55, 45), lobes=7, n=240):
+    """Welle: die Sprungweite schwankt mit dem Winkel -> gewellter Innenrand; zwei Lagen gegenlaeufig."""
+    import string_art as sa
+
+    pts, _ = sa.frame_nails("circle", n)
+    segs = []
+    for k, (base, amp, ph) in enumerate(((84, 22, 0.0), (84, 22, math.pi), (60, 14, 0.0))):
+        for i in range(n):
+            d = int(round(base + amp * math.sin(lobes * 2 * math.pi * i / n + ph)))
+            segs.append((i, (i + d) % n, k))
+    return {"nails": sa.to_screen(pts), "order": list(range(n)), "segs": segs, "colors": [c1, c2, DARK],
+            "alpha": 0.75, "width": 1.0, "shape": "circle"}
+
+
+def _square_exit(pts, p, u):
+    """Gerade ab Nagel p in Richtung u -> Index des Nagels, an dem sie die Quadrat-Platte verlaesst."""
+    import string_art as sa
+
+    lo, hi = sa.WORK * 0.01, sa.WORK * 0.99
+    best = None
+    for ax in (0, 1):
+        if abs(u[ax]) < 1e-9:
+            continue
+        for edge in (lo, hi):
+            t = (edge - p[ax]) / u[ax]
+            e = (p[0] + t * u[0], p[1] + t * u[1])
+            if t > 1 and lo - 1 <= e[1 - ax] <= hi + 1 and (best is None or t > best[0]):
+                best = (t, e)
+    if best is None:
+        return None
+    ex, ey = best[1]
+    return min(range(len(pts)), key=lambda j: (pts[j][0] - ex) ** 2 + (pts[j][1] - ey) ** 2)
+
+
+def square_wormhole(c1=(40, 120, 190), c2=(200, 55, 45), flip=(1, 1), n=240):
+    """Wurmloch auf der quadratischen Platte: Faeden tangential an wandernde, kleiner werdende Kreise."""
+    import string_art as sa
+
+    work = sa.WORK
+    pts, _ = sa.frame_nails("square", n)
+    sx, sy = flip
+    layers = [(0, 0, 0.30), (0.06, -0.04, 0.22), (0.12, -0.08, 0.15), (0.17, -0.11, 0.09),
+              (0.21, -0.13, 0.04)]
+    segs, colors = [], []
+    for k, (ox, oy, r) in enumerate(layers):
+        colors.append(DARK if k % 2 == 0 else (c1 if k == 1 else c2))
+        mx, my, rr = work / 2 + sx * ox * work, work / 2 + sy * oy * work, r * work
+        for i, (px, py) in enumerate(pts):
+            dist = math.hypot(mx - px, my - py)
+            if dist <= rr:
+                continue
+            a = math.atan2(my - py, mx - px) + math.asin(rr / dist)
+            j = _square_exit(pts, (px, py), (math.cos(a), math.sin(a)))
+            if j is not None and j != i:
+                segs.append((i, j, k))
+    return {"nails": sa.to_screen(pts), "order": list(range(n)), "segs": segs, "colors": colors,
+            "alpha": 0.75, "width": 1.0, "shape": "square"}
+
+
+def circle_donut(c1=(215, 150, 30), c2=(200, 55, 45)):
+    """Donut: dunkler Rand und Loch, dazwischen ein farbiger Ring, leicht versetzt (Schraegsicht)."""
+    layers = [(0.0, 0.0, 0.66, DARK, 1), (0.0, 0.0, 0.66, DARK, -1)]
+    for k in range(6):
+        t = k / 5
+        layers.append((0.0, 0.05 * t, 0.42 - 0.05 * t, _mix(t, c1, c2), 1 if k % 2 else -1))
+    layers += [(0.0, 0.10, 0.16, DARK, 1), (0.0, 0.10, 0.16, DARK, -1)]
+    return circle_wormhole(240, layers, stride=2)
 
 
 def circle_twin(c1=(200, 60, 45), c2=(40, 110, 180), steps=5):
@@ -392,4 +462,6 @@ def circle_iris(c1=(40, 140, 110), c2=(30, 80, 140)):
 
 CIRCLE_FIGURES = {"cube": lambda: circle_figure("cube"), "penrose": lambda: circle_figure("penrose"),
                   "wormhole": circle_wormhole, "vortex": circle_vortex, "sphere": circle_sphere,
-                  "flower": circle_flower, "twin": circle_twin, "hypno": circle_hypno, "iris": circle_iris}
+                  "mandala": circle_mandala, "wave": circle_wave, "donut": circle_donut,
+                  "square_wormhole": square_wormhole,
+                  "twin": circle_twin, "hypno": circle_hypno, "iris": circle_iris}
