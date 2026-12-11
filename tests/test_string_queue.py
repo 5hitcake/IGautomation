@@ -13,11 +13,14 @@ def test_reveal_caption_replaces_hook():
     cap = q.reveal_caption(post)
     assert cap.startswith("Did you guess it? It's Batman! 🎯") and "360 nails · 4812 lines." in cap
     assert "Can you tell" not in cap
-    assert "🌀" in q.reveal_caption({"title": "Wormhole", "kind": "illusion", "caption": "x"})
+    # Muster: keine Raetsel-Aufloesung, normale Caption bleibt
+    pattern = {"title": "Wormhole", "kind": "illusion", "caption": "Only threads 🤯"}
+    assert q.reveal_caption(pattern) == "Only threads 🤯"
 
 
-def test_teaser_time_late_in_thread_phase():
-    assert q.teaser_time(30.6) == pytest.approx(30.6 - 5 - 18 * 0.12)
+def test_teaser_time_not_too_revealing():
+    assert q.TEASER_PROGRESS <= 0.7  # 0.88 zeigte Wolverine schon zu deutlich
+    assert q.teaser_time(30.6) == pytest.approx(30.6 - 5 - 18 * (1 - q.TEASER_PROGRESS))
 
 
 @pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg fehlt (CI installiert es erst spaeter)")
@@ -39,3 +42,16 @@ def test_reveal_then_enqueue_flow(tmp_path, monkeypatch):
     reveal = json.loads((out / "reveal_post.json").read_text())
     assert reveal["type"] == "reel" and reveal["file"] == "reel_x.mp4"
     assert reveal["caption"].startswith("Did you")
+
+
+def test_illusion_gets_no_riddle_story(tmp_path, monkeypatch):
+    monkeypatch.setattr(q, "QUEUE_DIR", str(tmp_path / "queue"))
+    monkeypatch.setattr(q, "QUEUED", str(tmp_path / "queue" / "queued.json"))
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "teaser_story.json").write_text("{}")  # Rest eines frueheren Laufs
+    (out / "next_post.json").write_text(json.dumps(
+        {"type": "reel", "file": "reel_w.mp4", "caption": "c", "title": "Wormhole", "kind": "illusion"}))
+    q.cmd_enqueue(str(out))
+    assert not (out / "teaser_story.json").exists()
+    assert json.loads((tmp_path / "queue" / "queued.json").read_text())["title"] == "Wormhole"

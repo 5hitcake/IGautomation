@@ -11,7 +11,7 @@
     "animal": 2,
     "icon": 2,
     "building": 0,
-    "illusion": 1
+    "illusion": 2
   },
   "motifs": [
     {"id": "spiderman", "kind": "superhero", "title": "Spider-Man", "subject": "Spider-Man in his iconic red and blue mask with web pattern and big white eyes", "tags": ["spiderman", "marvel"]},
@@ -49,6 +49,10 @@
     {"id": "liberty", "kind": "building", "title": "Statue of Liberty", "subject": "the head and crown of the Statue of Liberty", "tags": ["statueofliberty", "newyork"]},
     {"id": "tajmahal", "kind": "building", "title": "Taj Mahal", "subject": "the Taj Mahal, front view, full building in frame", "tags": ["tajmahal", "india"]},
     {"id": "wormhole", "kind": "illusion", "title": "Wormhole", "figure": "wormhole", "tags": ["illusion", "opticalillusion", "3d"]},
-    {"id": "sphere", "kind": "illusion", "title": "3D Sphere", "figure": "sphere", "tags": ["illusion", "opticalillusion", "3d"]}
+    {"id": "sphere", "kind": "illusion", "title": "3D Sphere", "figure": "sphere", "tags": ["illusion", "opticalillusion", "3d"]},
+    {"id": "flower", "kind": "illusion", "title": "Thread Flower", "figure": "flower", "tags": ["illusion", "opticalillusion", "3d"]},
+    {"id": "twin", "kind": "illusion", "title": "Twin Tunnels", "figure": "twin", "tags": ["illusion", "opticalillusion", "3d"]},
+    {"id": "hypno", "kind": "illusion", "title": "Hypno Spiral", "figure": "hypno", "tags": ["illusion", "opticalillusion", "hypnotic"]},
+    {"id": "iris", "kind": "illusion", "title": "Hypnotic Iris", "figure": "iris", "tags": ["illusion", "opticalillusion", "hypnotic"]}
   ]
 }
