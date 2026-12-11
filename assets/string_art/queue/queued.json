@@ -1,15 +1,21 @@
 {
   "type": "reel",
-  "file": "reel_sphere_20261211_0953.mp4",
+  "file": "reel_trend_sonic_the_hedgehog_4_film_20261211_1554.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Only straight threads – and your brain still sees 3D 🤯\n\n240 nails · 2160 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #illusion #opticalillusion #satisfying",
-  "motif": "sphere",
-  "kind": "illusion",
-  "title": "3D Sphere",
-  "template_source": null,
-  "nails": 240,
-  "threads": 2160,
-  "quality": null,
-  "created_at": "2026-12-11T09:56:00+00:00"
+  "caption": "360 nails. 3600 lines of thread. Can you tell who it is? 👀\n\n360 nails · 3600 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #sonicthehedgehog4film #satisfying #oddlysatisfying",
+  "motif": "trend_sonic_the_hedgehog_4_film",
+  "kind": "trending",
+  "title": "Sonic",
+  "template_source": "pollinations:flux",
+  "nails": 360,
+  "threads": 3600,
+  "quality": {
+    "seen": "Monochrome string art portrait-like silhouette with spiky head and dark outline",
+    "score": 6.0,
+    "problem": "Dark, high-contrast but lacks clear facial features/character specifics; spiky shape hints but “Sonic” isn’t instantly identifiable.",
+    "ok": true,
+    "by": "pollinations"
+  },
+  "created_at": "2026-12-11T15:57:03+00:00"
 }
