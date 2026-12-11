@@ -1,4 +1,5 @@
 import json
+import shutil
 import subprocess
 
 import pytest
@@ -19,6 +20,7 @@ def test_teaser_time_late_in_thread_phase():
     assert q.teaser_time(30.6) == pytest.approx(30.6 - 5 - 18 * 0.12)
 
 
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg fehlt (CI installiert es erst spaeter)")
 def test_reveal_then_enqueue_flow(tmp_path, monkeypatch):
     monkeypatch.setattr(q, "QUEUE_DIR", str(tmp_path / "queue"))
     monkeypatch.setattr(q, "QUEUED", str(tmp_path / "queue" / "queued.json"))
