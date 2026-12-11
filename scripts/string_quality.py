@@ -6,7 +6,7 @@ das Motiv in zwei Sekunden erkennt. Deshalb "schaut" eine Bild-KI auf das fertig
 Fadenbild (vor dem teuren Video-Rendern) und bewertet es.
 
 Ablauf: zuerst blind beschreiben lassen (ohne den Titel zu verraten), dann bewerten, ob es klar
-als das gewuenschte Motiv erkennbar ist (0-10). Ab MIN_SCORE gilt das Bild als gut.
+als das gewuenschte Motiv erkennbar ist (0-10). Ab MIN_SCORE (7) gilt das Bild als gut.
 Ist keine Bild-KI erreichbar, blockiert der Check nicht (ok=None) - dann entscheidet wie bisher
 die Telegram-Vorschau.
 """
@@ -20,7 +20,7 @@ import re
 import requests
 from PIL import Image
 
-MIN_SCORE = 6
+MIN_SCORE = 7  # 6 liess knappe Faelle durch (Sonic, Wolverine 11.12.)
 
 PROMPT = """This photo shows a piece of STRING ART: black thread stretched between nails on a board.
 Only the thread forms the picture, so judge it like a pencil sketch, not like a photo.

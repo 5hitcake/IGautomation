@@ -43,23 +43,31 @@ CONFIG = os.path.join(ROOT, "content", "string_art", "motifs.json")
 LOG = os.path.join(ROOT, "string_art_posted_log.json")
 OUT = os.path.join(ROOT, "assets", "string_art", "out")
 MEDIA_BRANCH = "string-art-media"
-MAX_REROLLS = 2
+MAX_REROLLS = 3
 NO_REPEAT_DAYS = 30
 UA = {"User-Agent": "IGautomation-stringart/1.0 (GitHub Actions)"}
+
+# Fadenbilder brauchen Tiefe (Licht und Schatten auf einer 3D-Form). Flache 2D-/Comic-Bilder
+# werden zu unerkennbaren Flecken (Sonic 11.12.) -> immer fotorealistisch und plastisch verlangen.
+DEPTH = ("photorealistic with real three-dimensional depth and volume, strong light and shadow "
+         "modelling, not a cartoon, not a drawing, not anime, not flat 2D")
 
 PORTRAIT_PROMPT = (
     "{subject}, photorealistic cinematic close-up portrait, head and shoulders, the face fills most of "
     "the frame and is centered, dramatic high-contrast black and white photograph, strong soft key light "
-    "from the side, deep shadows, crisp details, plain pure white seamless studio background, no text"
+    "from the side, deep shadows, crisp details, plain pure white seamless studio background, no text, "
+    + DEPTH
 )
 SUPERHERO_PROMPT = (
     "realistic live-action movie still of {subject}, photorealistic close-up portrait, head and shoulders "
     "centered and filling most of the frame, dramatic high-contrast black and white photograph, strong key "
-    "light, deep shadows, crisp details, plain pure white seamless studio background, no text, no logo"
+    "light, deep shadows, crisp details, plain pure white seamless studio background, no text, no logo, "
+    + DEPTH
 )
 ANIMAL_PROMPT = (
     "{subject}, photorealistic close-up wildlife portrait, the head fills most of the frame and is centered, "
-    "dramatic high-contrast black and white photograph, crisp fur details, plain pure white background"
+    "dramatic high-contrast black and white photograph, crisp fur details, plain pure white background, "
+    + DEPTH
 )
 BUILDING_PROMPT = (
     "{subject}, dramatic high-contrast black and white photograph, centered, crisp architectural details, "
@@ -131,13 +139,18 @@ TREND_PROMPT = """Here are yesterday's most viewed Wikipedia articles:
 {titles}
 
 Pick up to 4 that would make a striking black-and-white string-art PORTRAIT for Instagram and that
-people currently care about. Allowed ONLY: fictional characters (movies, series, games, comics),
-animals, famous landmarks.
-NOT allowed: real people of any kind (actors, musicians, athletes, politicians, influencers ...),
-events, lists, countries, abstract topics, anything violent or sad.
-For each pick give a short English visual description of the subject's typical look (costume, mask,
-hair, colours ...) without inventing details you are unsure about.
-Answer ONLY with JSON: {{"picks": [{{"title": "...", "kind": "character|animal|building",
+people currently care about. Allowed: actors, musicians, athletes, other pop-culture celebrities,
+fictional characters that exist in a photorealistic live-action or 3D movie version, animals,
+famous landmarks.
+NOT allowed: politicians, people known for crimes, victims, people in the news because of death,
+illness or scandal, minors, private persons, events, lists, countries, abstract topics, and
+characters that only exist as flat 2D cartoons, anime or comic drawings (string art needs real
+depth, light and shadow - flat drawings turn into unrecognisable blobs).
+For each pick give a short English visual description of the subject's typical look (hair, beard,
+glasses, costume...) without inventing details you are unsure about. For characters ALWAYS describe
+the photorealistic live-action / 3D movie version (e.g. Sonic as in the live-action Sonic movies with
+realistic fur and 3D shading), never the 2D cartoon look.
+Answer ONLY with JSON: {{"picks": [{{"title": "...", "kind": "person|character|animal|building",
 "subject_en": "...", "title_en": "..."}}]}}"""
 
 
@@ -168,14 +181,14 @@ def trending_motifs(avoid):
     out = []
     for p in data.get("picks", []):
         mid = "trend_" + re.sub(r"[^a-z0-9]+", "_", p.get("title", "").lower()).strip("_")
-        kind = {"animal": "animal", "building": "building", "character": "trending"}.get(p.get("kind"))
-        # Keine echten Personen: Bild-KIs zeichnen sie nicht wiedererkennbar (6.12.: "Dwayne Johnson"
-        # war ein beliebiger Mann), und fremde Gesichter fuer Werbung zu nutzen ist rechtlich heikel.
-        if not kind or not p.get("subject_en") or mid in avoid:
+        kind = {"animal": "animal", "building": "building", "character": "superhero"}.get(
+            p.get("kind"), "trending")
+        if not p.get("subject_en") or mid in avoid:
             continue
         title = p.get("title_en") or p["title"]
-        # Name in die Bildbeschreibung, sonst entsteht nur "irgendwer im Kostuem"
-        subject = p["subject_en"] if kind != "trending" else f"{title}, {p['subject_en']}"
+        # Name MUSS in die Bildbeschreibung: vorher ging nur das Aussehen an die Bild-KI ->
+        # am 6.12. ein beliebiger glatzkoepfiger Mann unter dem Titel "Dwayne Johnson"
+        subject = p["subject_en"] if kind in ("animal", "building") else f"{title}, {p['subject_en']}"
         out.append({"id": mid, "kind": kind, "trend": True, "title": title,
                     "subject": subject, "tags": [re.sub(r"\W+", "", p["title"].lower())]})
     return out
@@ -212,8 +225,7 @@ def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=()):
 
 
 def prompt_for(m):
-    tmpl = {"superhero": SUPERHERO_PROMPT, "trending": SUPERHERO_PROMPT, "game": PORTRAIT_PROMPT,
-            "animal": ANIMAL_PROMPT,
+    tmpl = {"superhero": SUPERHERO_PROMPT, "game": PORTRAIT_PROMPT, "animal": ANIMAL_PROMPT,
             "building": BUILDING_PROMPT}.get(m["kind"], PORTRAIT_PROMPT)
     return tmpl.format(subject=m["subject"])
 
@@ -324,7 +336,7 @@ def rng_choice(xs):
     return _rng.choice(xs)
 
 
-TEMPLATE_TRIES = 2  # neue Vorlagen je Motiv, wenn der Qualitaetscheck durchfaellt
+TEMPLATE_TRIES = 3  # neue Vorlagen je Motiv, wenn der Qualitaetscheck durchfaellt
 
 
 class QualityError(RuntimeError):
