@@ -15,7 +15,7 @@ export const SCHEDULE = {
 // nur zu den Zeiten in STORY_SLOTS (UTC) bzw. KAUFKRAFT_SLOTS (deutsche Zeit).
 // Stunden 8,9,16,17 decken die Kaufkraft-Termine in Sommer- und Winterzeit ab,
 // Stunden 0,1,4,5,14,15 die Power-of-Christ-Termine (POC_SLOTS).
-export const STORY_CRON = "22,52 0,1,4,5,8,9,10,11,12,13,14,15,16,17,18,19 * * *";
+export const STORY_CRON = "22,52 0,1,2,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,22 * * *";
 export const STORY_WORKFLOW = "story_reels.yml";
 // Dez. 2026 umgestellt (Auswertung data/insights): Grusel mittags kaum Aufrufe -> 16:37 DE.
 // Vorschau-Fenster (75 Min.) bleiben getrennt: Raetsel 12:52-14:07, Grusel 14:22-15:37,
@@ -79,6 +79,15 @@ export const TOKEN_SLOT = { weekday: "Mon", hhmm: "10:22" };
 // Der GitHub-Cron dafuer fiel am 07.12. aus.
 export const INSIGHTS_WORKFLOW = "ig_insights.yml";
 export const INSIGHTS_SLOT = { weekday: "Mon", hhmm: "11:22" };
+
+// Kommentar-Antworten (ig_comment_replies.yml): alle 2 Stunden zur Minute 22 (UTC, gerade Stunden).
+// Der GitHub-Cron dafuer lief nur etwa 2x am Tag.
+export const COMMENTS_WORKFLOW = "ig_comment_replies.yml";
+
+export function commentsDue(scheduledTime) {
+  const d = new Date(scheduledTime);
+  return d.getUTCMinutes() === 22 && d.getUTCHours() % 2 === 0;
+}
 
 export function insightsDue(scheduledTime) {
   const { weekday, hhmm } = berlinTime(scheduledTime);
@@ -226,6 +235,9 @@ export function jobsFor(cron, scheduledTime, times = null) {
     }
     if (insightsDue(scheduledTime)) {
       jobs.push({ label: "Instagram-Wochenbericht", inputs: { send: "true" }, workflow: INSIGHTS_WORKFLOW });
+    }
+    if (commentsDue(scheduledTime)) {
+      jobs.push({ label: "Kommentar-Antworten", inputs: { check: "false" }, workflow: COMMENTS_WORKFLOW });
     }
     return jobs;
   }

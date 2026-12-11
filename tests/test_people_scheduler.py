@@ -141,3 +141,11 @@ def test_mindset_slot_reachable_by_cron_and_workflow_has_no_github_cron():
     with open(os.path.join(ROOT, ".github", "workflows", "daily_post.yml"), encoding="utf-8") as f:
         wf = f.read()
     assert "schedule:" not in wf and "slot:" in wf
+
+
+def test_comment_replies_every_two_hours():
+    """Minute 22 jeder geraden UTC-Stunde muss im STORY_CRON liegen."""
+    minutes, hours = _story_cron().split()[:2]
+    assert "22" in minutes.split(",")
+    assert {str(h) for h in range(0, 24, 2)} <= set(hours.split(","))
+    assert 'COMMENTS_WORKFLOW = "ig_comment_replies.yml"' in _worker_js()

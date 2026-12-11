@@ -4,10 +4,9 @@ name: Instagram Kommentar-Antworten
 #   @power_of.christ  Segenswunsch bzw. Gebets-Zuspruch; Krisen-Kommentare nur per Telegram
 #   @kaufkraft.check  Quiz-Tipps aufloesen ("Richtig!" / "richtig war B")
 #   @people.that.dont.exist  Alters-Tipps aufloesen ("So close! Haja is 55")
-# Alle 2 Stunden (GitHub startet oft spaeter, das ist hier egal).
+# Alle 2 Stunden, gestartet vom Cloudflare-Zeitgeber (cloudflare/people_scheduler); der GitHub-Cron
+# lief nur etwa 2x am Tag.
 on:
-  schedule:
-    - cron: "23 */2 * * *"
   workflow_dispatch:
     inputs:
       check:
