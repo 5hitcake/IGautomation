@@ -35,7 +35,8 @@
     8,
     45,
     95,
-    38
+    38,
+    104
   ],
   "posted_reel_ids": [
     5,
@@ -70,6 +71,7 @@
       "bg_02_mountain_climb.png"
     ],
     "galaxy": [
+      "bg_09_starry_sky.png",
       "bg_09_starry_sky.png",
       "bg_09_starry_sky.png"
     ],
