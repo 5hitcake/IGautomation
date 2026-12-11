@@ -2830,6 +2830,104 @@
       ],
       "source": "https://de.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk",
       "generated": "2026-12-11"
+    },
+    {
+      "id": "bilderberg_konferenz",
+      "hook": {
+        "text": "Einflussreiche Personen treffen sich heimlich in einem Hotel.",
+        "image": "luxury hotel in Oosterbeek, THE NETHERLANDS, 1950s, sunny day, ref: true"
+      },
+      "scenes": [
+        {
+          "text": "Die Bilderberg-Konferenzen sind informelle Treffen von Politikern, Wirtschaftsführern und Geheimdiensten.",
+          "image": "group of men in suits talking in a conference room, 1950s, THE NETHERLANDS"
+        },
+        {
+          "text": "Die erste Konferenz fand 1954 im Hotel de Bilderberg statt.",
+          "image": "Hotel de Bilderberg in Oosterbeek, THE NETHERLANDS, 1950s, sunny day, ref: true"
+        },
+        {
+          "text": "Prinz Bernhard der Niederlande war der Initiator der Konferenzen.",
+          "image": "Prinz Bernhard der Niederlande, 1950s, formal attire, THE NETHERLANDS"
+        },
+        {
+          "text": "Die Teilnehmer tauschen Gedanken über politische und wirtschaftliche Themen aus.",
+          "image": "men in suits discussing around a table, 1950s, THE NETHERLANDS"
+        },
+        {
+          "text": "Die Konferenzen sind geheim, die Tagesordnungspunkte werden nicht veröffentlicht.",
+          "image": "closed doors with a sign that says confidential, 1950s, THE NETHERLANDS"
+        },
+        {
+          "text": "Verschwörungstheorien ranken sich um die Bilderberg-Konferenzen.",
+          "image": "shadowy figures talking in a dark room, 1950s, THE NETHERLANDS"
+        }
+      ],
+      "question": "Geheime Absprachen oder harmlose Diskussionen?",
+      "tags": [
+        "#Bilderberg",
+        "#Geheimkonferenz",
+        "#Verschwoerungstheorien"
+      ],
+      "original": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Bilderberg_-_Oosterbeek.jpg/1920px-Bilderberg_-_Oosterbeek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "file": "Bilderberg_-_Oosterbeek.jpg",
+        "author": "Michiel1972",
+        "license": "CC BY-SA 4.0",
+        "description": "Bilderberg, Oosterbeek, THE NETHERLANDS",
+        "page": "https://commons.wikimedia.org/wiki/File:Bilderberg_-_Oosterbeek.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Bilderberg-Konferenz",
+      "generated": "2026-12-11"
+    },
+    {
+      "id": "skull_and_bones",
+      "hook": {
+        "text": "Ein Schädel mit *Kreuzknochen* - das Logo einer Geheimgesellschaft.",
+        "image": "the logo of Skull and Bones, a skull and crossbones with the number 322, on a black background, dimly lit"
+      },
+      "scenes": [
+        {
+          "text": "Die Studentenverbindung *Skull & Bones* wurde 1832 gegründet.",
+          "image": "a group of male students in 19th century clothing, standing in front of a building, Yale University, 1830s"
+        },
+        {
+          "text": "Ihre Rituale sind geheim, doch *Skädel und Knochen* spielen eine Rolle.",
+          "image": "a dimly lit room with a skull and crossbones on a table, candles lit, mysterious atmosphere, 19th century"
+        },
+        {
+          "text": "Einige Mitglieder sind *Präsidenten der USA* geworden.",
+          "image": "a portrait of George H.W. Bush, 41st President of the United States, in a formal setting, 1980s"
+        },
+        {
+          "text": "Andere sind *CIA-Direktoren* oder *Finanzminister*.",
+          "image": "a group of men in suits, standing in front of a government building, Washington D.C., 1960s"
+        },
+        {
+          "text": "Die Verbindung wird oft mit dem *Illuminatenorden* in Verbindung gebracht.",
+          "image": "an illustration of the Illuminati symbol, a pyramid with an eye, on a old book page, 18th century"
+        },
+        {
+          "text": "Ist Skull & Bones ein *Netzwerk der Mächtigen* oder nur eine Studentenverbindung?",
+          "image": "a group of people in formal attire, standing in a luxurious room, looking out at the viewer, mysterious atmosphere, modern"
+        }
+      ],
+      "question": "Geheimgesellschaft oder Studentenverbindung?",
+      "tags": [
+        "#SkullAndBones",
+        "#Geheimgesellschaft",
+        "#YaleUniversity"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Bones_logo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Bones_logo.jpg",
+        "author": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "description": "The logo of the Skull and Bones consists of a skull and crossbones, along with the number 322. According to one theory, 322 symbolises the year the society was founded (1832) and indicates that it is the second chapter of a German secret society, supposedly the Bavarian Illuminati. It more likely re",
+        "page": "https://commons.wikimedia.org/wiki/File:Bones_logo.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Skull_%26_Bones",
+      "generated": "2026-12-11"
     }
   ]
 }
