@@ -29,7 +29,9 @@ MEDIA_BRANCH = "string-art-media"
 W, H = 1080, 1920
 HOLD_SECONDS = 5.0    # so lange steht das fertige Bild am Ende (string_art.render)
 THREAD_SECONDS = 18.0
-TEASER_PROGRESS = 0.88  # Anteil der Faden-Phase: Augen und Mund erst angedeutet (getestet 10.12.)
+# Anteil der Faden-Phase im Raetsel-Bild. 0.88 war zu deutlich (Wolverine 11.12. sofort erkennbar);
+# bei ~0.62 sind nur Silhouette und grobe Schatten zu sehen, Augen/Mund noch nicht.
+TEASER_PROGRESS = 0.62
 
 
 def font(weight, size):
@@ -45,12 +47,11 @@ def write_output(**kv):
 
 
 def reveal_caption(post):
-    """Erste Zeile der normalen Caption durch die Aufloesung ersetzen."""
+    """Erste Zeile der normalen Caption durch die Aufloesung ersetzen (nur Raetsel-Motive)."""
     title = post.get("title") or "it"
-    if post.get("kind") == "illusion":
-        hook = f"Did you guess what it would become? Here it is: {title} 🌀"
-    else:
-        hook = f"Did you guess it? It's {title}! 🎯"
+    if post.get("kind") == "illusion":  # Muster haben keine Raetsel-Story -> normale Caption
+        return post.get("caption", "")
+    hook = f"Did you guess it? It's {title}! 🎯"
     rest = post.get("caption", "").split("\n", 1)
     body = rest[1].lstrip("\n") if len(rest) > 1 else ""
     return f"{hook}\n\n{body}" if body else hook
@@ -86,7 +87,7 @@ def build_teaser(frame_path, kind, out_path):
     img.paste(Image.new("RGB", (W, 420), (0, 0, 0)), (0, 0), top)
     img.paste(Image.new("RGB", (W, 420), (0, 0, 0)), (0, H - 420), top.transpose(Image.FLIP_TOP_BOTTOM))
     d = ImageDraw.Draw(img)
-    question = "WHAT WILL IT BE?" if kind == "illusion" else "WHO IS IT?"
+    question = "WHO IS IT?"
     d.text((W / 2, 230), question, font=font("Bold", 96), fill=(255, 255, 255), anchor="mm")
     d.text((W / 2, 330), "Guess now - reply to this story", font=font("Regular", 42),
            fill=(235, 235, 235), anchor="mm")
@@ -120,6 +121,17 @@ def cmd_enqueue(out_dir):
         post = json.load(f)
     video = os.path.join(out_dir, post["file"])
     stem = re.sub(r"\.mp4$", "", post["file"])
+    os.makedirs(QUEUE_DIR, exist_ok=True)
+    if post.get("kind") == "illusion":
+        # Muster (Wurmloch, Kugel ...) sind kein "Wer ist das?" -> keine Raetsel-Story,
+        # das Reel kommt trotzdem in die Warteschlange (gleicher Takt wie alle anderen)
+        story = os.path.join(out_dir, "teaser_story.json")
+        if os.path.exists(story):
+            os.remove(story)
+        with open(QUEUED, "w", encoding="utf-8") as f:
+            json.dump(post, f, ensure_ascii=False, indent=2)
+        write_output(queued_video=post["file"], teaser="")
+        return
     frame = grab_frame(video, teaser_time(video_seconds(video)), os.path.join(out_dir, f".{stem}_frame.png"))
     teaser = f"teaser_{stem}.jpg"
     build_teaser(frame, post.get("kind"), os.path.join(out_dir, teaser))

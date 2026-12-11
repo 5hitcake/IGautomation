@@ -131,3 +131,15 @@ def test_prompts_demand_3d_depth_not_cartoons():
 def test_quality_bar_is_seven():
     import string_quality as sq
     assert sq.MIN_SCORE == 7 and sp.TEMPLATE_TRIES == 3
+
+
+def test_new_patterns_build_and_stay_sparse():
+    cfg = _cfg()
+    figs = [m for m in cfg["motifs"] if m["kind"] == "illusion"]
+    assert {"flower", "twin", "hypno", "iris"} <= {m["figure"] for m in figs}
+    for m in figs:
+        spec, shape = sp.build_spec(m, None, random.Random(3))
+        n = len(spec["nails"])
+        assert shape == "circle" and 500 < len(spec["segs"]) < 2500, m["id"]  # nicht zugewebt
+        assert all(0 <= a < n and 0 <= b < n and a != b and 0 <= c < len(spec["colors"])
+                   for a, b, c in spec["segs"])

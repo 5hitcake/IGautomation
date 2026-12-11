@@ -275,7 +275,7 @@ def circle_figure(name, n_nails=360, max_lines=9000, line_dark=0.05):
             "colors": [None], "alpha": min(0.9, line_dark / cover), "width": 0.5, "shape": "circle"}
 
 
-def circle_wormhole(n_nails=240, layers=None):
+def circle_wormhole(n_nails=240, layers=None, stride=1):
     """Wurmloch: Sehnen, die jeweils einen inneren Kreis beruehren. Wandert dieser Kreis von Lage
     zu Lage zur Seite und wird kleiner, entsteht eine gebogene Roehre in die Tiefe."""
     import string_art as sa
@@ -293,17 +293,21 @@ def circle_wormhole(n_nails=240, layers=None):
         (0.33, -0.19, 0.12, (20, 20, 25)),
     ]
     segs, colors = [], []
-    for k, (ox, oy, rr, col) in enumerate(layers):
+    # Lage: (x, y, Radius, Farbe[, Tangentenseite +1/-1]); stride: nur jeder n-te Nagel je Lage
+    # (weniger Faeden -> freie Flaechen, sonst ist alles zugewebt und der 3D-Effekt weg)
+    for k, layer in enumerate(layers):
+        ox, oy, rr, col = layer[:4]
+        side = layer[4] if len(layer) > 4 else 1
         mx, my, r = cx + ox * R, cy + oy * R, rr * R
         colors.append(col)
-        for i in range(n_nails):
+        for i in range(k % stride, n_nails, stride):
             px, py = pts[i]
             dx, dy = mx - px, my - py
             dist = math.hypot(dx, dy)
             if dist <= r:
                 continue
             # Tangente von P an den inneren Kreis (eine Seite), dann zweiter Schnitt mit dem Aussenkreis
-            a = math.atan2(dy, dx) + math.asin(r / dist)
+            a = math.atan2(dy, dx) + side * math.asin(r / dist)
             ux, uy = math.cos(a), math.sin(a)
             # P + t*u auf dem Aussenkreis: |P - C + t u|^2 = R^2
             qx, qy = px - cx, py - cy
@@ -339,5 +343,53 @@ def circle_sphere(n_nails=240, steps=9):
     return circle_wormhole(n_nails, layers)
 
 
+DARK = (20, 20, 25)
+
+
+def _mix(t, a, b):
+    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+
+def circle_flower(c1=(200, 60, 45), c2=(40, 110, 180), steps=12):
+    """Bluete: Beruehrungskreise laufen auf einem Ring um die Mitte -> Bluetenblaetter mit Tiefe."""
+    layers = []
+    for k in range(steps):
+        th = 2 * math.pi * k / steps
+        col = _mix((math.sin(th) + 1) / 2, c1, c2) if k % 3 else DARK
+        layers.append((0.30 * math.cos(th), 0.30 * math.sin(th), 0.18, col))
+    return circle_wormhole(240, layers, stride=3)
+
+
+def circle_twin(c1=(200, 60, 45), c2=(40, 110, 180), steps=5):
+    """Doppel-Tunnel: zwei Wurmloecher nebeneinander (wirkt wie ein Augenpaar)."""
+    layers = []
+    for sx, col in ((-1, c1), (1, c2)):
+        for k in range(steps):
+            t = k / (steps - 1)
+            layers.append((sx * (0.30 + 0.12 * t), -0.04 * t, 0.26 * (1 - t) + 0.05,
+                           DARK if k % 2 == 0 else col))
+    return circle_wormhole(240, layers, stride=2)
+
+
+def circle_hypno(c1=(215, 150, 30), c2=(200, 55, 45), steps=8, turn=1):
+    """Hypnose-Spirale: Strudel, abwechselnd beide Tangentenseiten -> gewebte Blasen in die Tiefe."""
+    layers = []
+    for k in range(steps):
+        t = k / (steps - 1)
+        ang = turn * t * 2.6 * math.pi
+        col = DARK if k % 2 == 0 else _mix(t, c1, c2)
+        layers.append((0.30 * t * math.cos(ang), 0.30 * t * math.sin(ang), 0.66 * (1 - t) + 0.06, col,
+                       1 if k % 2 == 0 else -1))
+    return circle_wormhole(240, layers, stride=2)
+
+
+def circle_iris(c1=(40, 140, 110), c2=(30, 80, 140)):
+    """Iris: konzentrische Ringe in beide Richtungen, dunkle Pupille -> hypnotisches Auge."""
+    layers = [(0, 0, 0.55, DARK), (0, 0, 0.32, c1, 1), (0, 0, 0.32, c2, -1), (0, 0, 0.11, DARK, 1),
+              (0, 0, 0.11, DARK, -1)]
+    return circle_wormhole(240, layers)
+
+
 CIRCLE_FIGURES = {"cube": lambda: circle_figure("cube"), "penrose": lambda: circle_figure("penrose"),
-                  "wormhole": circle_wormhole, "vortex": circle_vortex, "sphere": circle_sphere}
+                  "wormhole": circle_wormhole, "vortex": circle_vortex, "sphere": circle_sphere,
+                  "flower": circle_flower, "twin": circle_twin, "hypno": circle_hypno, "iris": circle_iris}

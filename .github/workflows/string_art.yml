@@ -215,7 +215,7 @@ jobs:
           done
 
       - name: Raetsel-Story veröffentlichen
-        if: "!cancelled() && steps.make.outputs.publish == 'true' && steps.queue.outcome == 'success'"
+        if: "!cancelled() && steps.make.outputs.publish == 'true' && steps.queue.outcome == 'success' && steps.queue.outputs.teaser != ''"
         env:
           IG_ACCESS_TOKEN: ${{ secrets.STRINGART_IG_ACCESS_TOKEN || secrets.JOTALABS_IG_ACCESS_TOKEN }}
           IG_ACCOUNT_ID: ${{ secrets.STRINGART_IG_ACCOUNT_ID || secrets.JOTALABS_IG_ACCOUNT_ID }}

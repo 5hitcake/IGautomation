@@ -289,7 +289,14 @@ def build_spec(m, template, rng):
 
     if m["kind"] == "illusion":
         pal = rng.choice(ILLUSION_PALETTES)
-        if m.get("figure") == "sphere":
+        fig = m.get("figure")
+        if fig in ("flower", "twin", "hypno", "iris"):
+            # Farbpaar aus der Palette, Richtung/Spiegelung zufaellig -> jedes Mal etwas anders
+            c1, c2 = pal[1], pal[3]
+            spec = {"flower": lambda: sf.circle_flower(c1, c2), "twin": lambda: sf.circle_twin(c1, c2),
+                    "hypno": lambda: sf.circle_hypno(c1, c2, turn=rng.choice([1, -1])),
+                    "iris": lambda: sf.circle_iris(c1, c2)}[fig]()
+        elif m.get("figure") == "sphere":
             spec = sf.circle_sphere()
             spec["colors"] = [pal[0]] * (len(spec["colors"]) - 3) + [pal[3]] * 3
         else:
