@@ -25,7 +25,8 @@
     "honig",
     "haehnchen",
     "waschmittel",
-    "nudeln"
+    "nudeln",
+    "wasser_leitung"
   ],
   "inflation_index": 4,
   "history": [
@@ -178,6 +179,11 @@
       "date": "2026-12-10",
       "kind": "product",
       "what": "nudeln"
+    },
+    {
+      "date": "2026-12-11",
+      "kind": "product",
+      "what": "wasser_leitung"
     }
   ]
 }
