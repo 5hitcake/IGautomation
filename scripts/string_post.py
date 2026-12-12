@@ -28,6 +28,7 @@ import os
 import random
 import re
 import secrets
+import shutil
 import sys
 import urllib.parse
 from datetime import datetime, timedelta, timezone
@@ -43,7 +44,7 @@ CONFIG = os.path.join(ROOT, "content", "string_art", "motifs.json")
 LOG = os.path.join(ROOT, "string_art_posted_log.json")
 OUT = os.path.join(ROOT, "assets", "string_art", "out")
 MEDIA_BRANCH = "string-art-media"
-MAX_REROLLS = 3
+MAX_REROLLS = 1  # anderes Motiv, wenn eins durchfaellt (12.12.: 3 -> 1, sonst zu viele Versuche)
 NO_REPEAT_DAYS = 30
 UA = {"User-Agent": "IGautomation-stringart/1.0 (GitHub Actions)"}
 
@@ -321,7 +322,8 @@ def make_template(m, path, rng):
 # =========================================================================== Video + Text
 
 
-CROP_SCALE = 0.8   # Ausschnitt fuer Portraets/Tiere (vorher 0.85): Gesicht etwas groesser
+CROP_SCALE = 0.7   # Ausschnitt fuer Portraets/Tiere: groesseres Gesicht, Augen breiter (12.12.: 0.8 -> 0.7)
+CROP_Y = 0.43
 BG_PENALTY = 0.05  # Faeden durch den weissen Hintergrund lohnen sich nicht -> kein Grauschleier
 
 DARK_THREAD = (20, 20, 25)
@@ -372,11 +374,17 @@ def build_spec(m, template, rng):
         return spec, "circle"
     # Tiere nur rund: auf dem Quadrat fuellt ein dunkler Tierkoerper zu viel Flaeche (Adler 30.11.)
     shape = "circle" if m["kind"] == "animal" or rng.random() < 0.75 else "square"
-    crop = (0.5, 0.5, 0.95) if m["kind"] == "building" else (0.5, 0.45, CROP_SCALE)
-    # Kontrastfilter: Hintergrund weiss, Flaechen hell, Erkennungsmerkmale dunkel (sa.clean_template)
+    crop = (0.5, 0.5, 0.95) if m["kind"] == "building" else (0.5, CROP_Y, CROP_SCALE)
+    # Vorbearbeitung (12.12.): grafischer Filter (klare Flaechen + Konturen), dann Augen genau
+    # nachzeichnen (Pupille schwarz, Iris grau, Augenweiss hell) - nur wenn ein Gesicht gefunden wird
     clean = os.path.splitext(template)[0] + "_filter.png"
-    sa.clean_template(template, clean)
-    spec = sa.style_portrait(clean, shape=shape, center=crop[:2], scale=crop[2], preset="ultra",
+    sa.graphic_template(template, clean)
+    if m["kind"] in ("trending", "superhero", "game", "icon"):
+        try:
+            sa.detail_eyes(template, clean, clean)
+        except Exception as e:  # noqa: BLE001
+            print(f"Augenfilter uebersprungen: {e}")
+    spec = sa.style_portrait(clean, shape=shape, center=crop[:2], scale=crop[2], preset="clear",
                              bg_penalty=BG_PENALTY)
     return spec, shape
 
@@ -411,11 +419,15 @@ def rng_choice(xs):
     return _rng.choice(xs)
 
 
-TEMPLATE_TRIES = 3  # neue Vorlagen je Motiv, wenn der Qualitaetscheck durchfaellt
+TEMPLATE_TRIES = 2  # neue Vorlagen je Motiv, wenn der Qualitaetscheck durchfaellt (12.12.: 3 -> 2)
 
 
 class QualityError(RuntimeError):
     """Motiv ist auch nach neuen Vorlagen nicht erkennbar -> anderes Motiv nehmen."""
+
+    def __init__(self, msg, board=None):
+        super().__init__(msg)
+        self.board = board  # bestes geprueftes Bild (fuer die Vorschau)
 
 
 def quality_checked_spec(m, rng, workdir, notify=None):
@@ -437,10 +449,13 @@ def quality_checked_spec(m, rng, workdir, notify=None):
             return template, source, spec, shape, q
         if best is None or q["score"] > best[4]["score"]:
             best = (template, source, spec, shape, q)
+            if os.path.exists(board):
+                shutil.copyfile(board, os.path.join(workdir, f"best_{m['id']}.png"))
         if notify:
             notify(f"🤖 {m['title']}: Fadenbild kaum erkennbar ({q['score']:.0f}/10, „{q['seen']}“) – "
                    f"{'neue Vorlage' if n + 1 < TEMPLATE_TRIES else 'nehme ein anderes Motiv'}.")
-    raise QualityError(f"{m['title']}: {best[4]['score']:.0f}/10 – {best[4]['problem'] or best[4]['seen']}")
+    raise QualityError(f"{m['title']}: {best[4]['score']:.0f}/10 – {best[4]['problem'] or best[4]['seen']}",
+                       board=os.path.join(workdir, f"best_{m['id']}.png"))
 
 
 def produce(m, rng, workdir, notify=None):
@@ -528,26 +543,59 @@ def main():
     tg = telegram()
     if tg:
         tg.skip_old_updates()
-    tried = []
+    notify = (lambda text: tg.call("sendMessage", chat_id=tg.chat_id, text=text)) if tg else None
+
+    def save_log():
+        with open(LOG, "w", encoding="utf-8") as f:
+            json.dump(log, f, ensure_ascii=False, indent=1)
+
+    def ask(m, video, post):
+        """Vorschau per Telegram, warten bis Freigabe oder Termin. -> Entscheidung"""
+        with open(os.path.join(args.out, "next_post.json"), "w", encoding="utf-8") as f:
+            json.dump(post, f, ensure_ascii=False, indent=2)
+        if not tg:
+            return pr.APPROVE
+        import string_quality as sq
+        tok = secrets.token_hex(4)
+        left = max(1, int((deadline - datetime.now(timezone.utc)).total_seconds() // 60))
+        check = (sq.summary(post["quality"]) + "\n") if post.get("quality") else ""
+        when = (f"Rätsel-Story in ~{left} Min., Auflösung als Reel beim nächsten Termin"
+                if os.environ.get("STRINGART_QUEUE") == "1" else f"postet automatisch in ~{left} Min.")
+        msg = tg.send_video(video, f"🧵 Fadenbild: {m['title']} – {when}\n{check}\n{post['caption']}", tok)
+        decision = tg.wait_for_decision(tok, deadline) or pr.APPROVE
+        tg.set_status(msg, {pr.APPROVE: "✅ Wird gepostet", pr.REROLL: "🔄 Anderes Motiv kommt",
+                            pr.REJECT: "❌ Ausgelassen"}[decision])
+        return decision
+
+    def approved(m, video, fallback=False):
+        entry = {"id": m["id"], "kind": m["kind"], "date": now.isoformat(timespec="seconds"),
+                 "title": m["title"]}
+        if fallback:
+            entry["fallback"] = True
+        log["posts"].append(entry)
+        save_log()
+        write_output(publish="true", motif=m["id"], video=os.path.relpath(video, ROOT))
+
+    tried, failed = [], []
     for attempt in range(MAX_REROLLS + 1):
         m = pick_motif(cfg, log, rng, kind=args.kind if attempt == 0 else None,
                        motif_id=args.motif if attempt == 0 else None, exclude=tried)
         tried.append(m["id"])
         print(f"Motiv: {m['title']} ({m['kind']})")
-        notify = (lambda text: tg.call("sendMessage", chat_id=tg.chat_id, text=text)) if tg else None
         try:
             video, post = produce(m, rng, args.out, notify)
         except QualityError as e:
             print(f"Qualitaetscheck: {e} - anderes Motiv")
+            failed.append((m, e))
             log["skipped"].append({"id": m["id"], "date": now.isoformat(timespec="seconds"),
                                    "reason": "quality"})
             continue
         except Exception as e:  # noqa: BLE001
             print(f"Erstellung fehlgeschlagen: {e}")
             continue
-        with open(os.path.join(args.out, "next_post.json"), "w", encoding="utf-8") as f:
-            json.dump(post, f, ensure_ascii=False, indent=2)
         if args.preview:
+            with open(os.path.join(args.out, "next_post.json"), "w", encoding="utf-8") as f:
+                json.dump(post, f, ensure_ascii=False, indent=2)
             if tg:
                 import string_quality as sq
                 check = (sq.summary(post["quality"]) + "\n") if post.get("quality") else ""
@@ -555,35 +603,29 @@ def main():
                 tg.send_video(video, text, "x")
             write_output(publish="false", motif=m["id"])
             return
-        decision = pr.APPROVE
-        if tg:
-            tok = secrets.token_hex(4)
-            left = max(1, int((deadline - datetime.now(timezone.utc)).total_seconds() // 60))
-            import string_quality as sq
-            check = (sq.summary(post["quality"]) + "\n") if post.get("quality") else ""
-            when = (f"Rätsel-Story in ~{left} Min., Auflösung als Reel beim nächsten Termin"
-                    if os.environ.get("STRINGART_QUEUE") == "1" else f"postet automatisch in ~{left} Min.")
-            msg = tg.send_video(video, f"🧵 Fadenbild: {m['title']} – {when}\n"
-                                       f"{check}\n{post['caption']}", tok)
-            decision = tg.wait_for_decision(tok, deadline) or pr.APPROVE
-            tg.set_status(msg, {pr.APPROVE: "✅ Wird gepostet", pr.REROLL: "🔄 Anderes Motiv kommt",
-                                pr.REJECT: "❌ Ausgelassen"}[decision])
+        decision = ask(m, video, post)
         if decision == pr.APPROVE:
-            log["posts"].append({"id": m["id"], "kind": m["kind"], "date": now.isoformat(timespec="seconds"),
-                                 "title": m["title"]})
-            with open(LOG, "w", encoding="utf-8") as f:
-                json.dump(log, f, ensure_ascii=False, indent=1)
-            write_output(publish="true", motif=m["id"], video=os.path.relpath(video, ROOT))
+            approved(m, video)
             return
         log["skipped"].append({"id": m["id"], "date": now.isoformat(timespec="seconds")})
-        with open(LOG, "w", encoding="utf-8") as f:
-            json.dump(log, f, ensure_ascii=False, indent=1)
+        save_log()
         if decision == pr.REJECT or datetime.now(timezone.utc) >= deadline:
-            break
-    quality_fail = any(e.get("reason") == "quality" for e in log["skipped"]
-                       if e.get("date") == now.isoformat(timespec="seconds"))
-    if quality_fail and not args.preview and datetime.now(timezone.utc) < deadline:
-        # Ersatz statt Ausfall: ein Muster (immer klar erkennbar, braucht keinen Qualitaetscheck)
+            write_output(publish="false")
+            return
+    if args.preview:
+        # Testlauf: auch durchgefallene Bilder zeigen, damit man sieht, was der Pruefer bewertet hat
+        if tg:
+            for m, e in failed:
+                if e.board and os.path.exists(e.board):
+                    with open(e.board, "rb") as f:
+                        tg.call("sendPhoto", files={"photo": ("board.png", f, "image/png")},
+                                chat_id=tg.chat_id, caption=f"🧵 Vorschau, durchgefallen: {e}"[:1024])
+        write_output(publish="false")
+        return
+    if failed and datetime.now(timezone.utc) < deadline:
+        # Ersatz statt Ausfall: ein Muster (immer klar erkennbar, braucht keinen Qualitaetscheck).
+        # Geht wie jedes Motiv erst per Telegram zur Freigabe und wartet bis zum Termin (12.12.: vorher
+        # wurde sofort gepostet, das Reel ging zwei Stunden zu frueh raus).
         pats = [x for x in cfg["motifs"] if x["kind"] == "illusion"]
         m = rng.choice([x for x in pats if x["id"] not in recent_posts(log, 21)] or pats)
         print(f"Ersatz-Motiv: {m['title']}")
@@ -592,22 +634,20 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"Ersatz fehlgeschlagen: {e}")
         else:
-            with open(os.path.join(args.out, "next_post.json"), "w", encoding="utf-8") as f:
-                json.dump(post, f, ensure_ascii=False, indent=2)
-            if tg:
-                tg.call("sendMessage", chat_id=tg.chat_id,
-                        text=f"🔁 Motive nicht gut erkennbar – stattdessen Muster: {m['title']}.")
-            log["posts"].append({"id": m["id"], "kind": m["kind"], "date": now.isoformat(timespec="seconds"),
-                                 "title": m["title"], "fallback": True})
-            with open(LOG, "w", encoding="utf-8") as f:
-                json.dump(log, f, ensure_ascii=False, indent=1)
-            write_output(publish="true", motif=m["id"], video=os.path.relpath(video, ROOT))
+            if notify:
+                notify(f"🔁 Motive nicht gut erkennbar – stattdessen Muster: {m['title']}.")
+            if ask(m, video, post) == pr.APPROVE:
+                approved(m, video, fallback=True)
+                return
+            log["skipped"].append({"id": m["id"], "date": now.isoformat(timespec="seconds")})
+            save_log()
+            write_output(publish="false")
             return
-    if tg and quality_fail:
-        tg.call("sendMessage", chat_id=tg.chat_id,
-                text="⚠️ Kein Fadenbild-Post in diesem Termin: die Motive waren nicht gut erkennbar.")
+    if failed:
+        save_log()  # sonst kommen beim naechsten Termin dieselben Motive wieder
+        if notify:
+            notify("⚠️ Kein Fadenbild-Post in diesem Termin: die Motive waren nicht gut erkennbar.")
     write_output(publish="false")
-
 
 if __name__ == "__main__":
     main()

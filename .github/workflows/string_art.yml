@@ -88,6 +88,12 @@ jobs:
         run: |
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           pip install -q requests Pillow numpy scipy opencv-python-headless shapely
+          # Augenfilter (12.12.): Gesichtspunkte mit MediaPipe; ohne Modell laeuft alles ohne Augenfilter
+          sudo apt-get install -y -q libegl1 libgles2 >/dev/null || true
+          pip install -q mediapipe || true
+          curl -fsSL -o "$RUNNER_TEMP/face_landmarker.task" \
+            https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task || true
+          echo "FACE_LANDMARKER=$RUNNER_TEMP/face_landmarker.task" >> "$GITHUB_ENV"
 
       - name: Reel erstellen (+ Freigabe per Telegram)
         id: make

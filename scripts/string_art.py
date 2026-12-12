@@ -103,6 +103,10 @@ PORTRAIT_PRESETS = {
     # ab, Gesicht blass und Augen/Brille verschwommen
     "selfie": dict(pre="sharpen", lo=0.22, gain=1.25, gamma=1.25, edge=0.8, dark=0.05, alpha=0.20,
                    width=0.5, nails=360, lines=11000, calibrate=True, fg_equalize=True, offset=0.06),
+    # Vorlagen nach graphic_template (12.12.): Tonwertausgleich nur ueber das Motiv, mehr und
+    # feinere Faeden -> Augen, Mund, Konturen klarer, Gesicht hell statt Grauschleier
+    "clear":  dict(pre="sharpen", lo=0.10, gain=1.25, gamma=1.1, edge=0.6, dark=0.035, alpha=0.20,
+                   width=0.5, nails=360, lines=16000, calibrate=True, fg_equalize=True),
     "fine":   dict(pre="sharpen", lo=0.20, gain=1.4, gamma=1.2, edge=0.8, dark=0.07, alpha=0.24,
                    width=0.5, nails=340, lines=8000, calibrate=True),
     "dense":  dict(pre="sharpen", lo=0.18, gain=1.35, gamma=1.15, edge=0.8, dark=0.06, alpha=0.24,
@@ -143,6 +147,113 @@ def clean_template(src, dst, white=225, mid=0.5, steep=6.0):
     toned = _tone_curve(cl, fg, mid, steep)
     Image.fromarray(np.where(bg, 255, toned).astype(np.uint8)).save(dst)
     return float(bg.mean())
+
+
+def graphic_template(src, dst, levels=(0.0, 0.55, 1.0)):
+    """Vorlage grafisch vorbearbeiten (12.12., Jan: "Vorlagen muessen vorbearbeitet werden"):
+    Hintergrund weiss, Flaechen glaetten (Haut-/Fellstruktur weg, Kanten bleiben), lokaler Kontrast,
+    S-Kurve, weich auf drei Stufen (schwarz / grau / weiss) ziehen und Konturlinien (XDoG) dazu.
+    Ergebnis: klare Flaechen wie bei einer Grafik, die Faeden besser nachbilden koennen."""
+    import cv2
+
+    g = np.asarray(Image.open(src).convert("L"))
+    light = (g > 225).astype(np.uint8)
+    _, lab = cv2.connectedComponents(light)
+    border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    bg = cv2.morphologyEx(np.isin(lab, list(border)).astype(np.uint8), cv2.MORPH_OPEN,
+                          np.ones((5, 5), np.uint8)).astype(bool)
+    s = g.copy()
+    for _ in range(2):
+        s = cv2.bilateralFilter(s, 9, 60, 9)
+    s = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(s)
+    t = _tone_curve(s, ~bg, 0.45, 8.0).astype(np.float32) / 255
+    lv = np.array(levels, np.float32)
+    p = 0.35 * t + 0.65 * lv[np.abs(t[..., None] - lv).argmin(-1)]
+    b = s.astype(np.float32) / 255
+    d = cv2.GaussianBlur(b, (0, 0), 1.2) - 0.98 * cv2.GaussianBlur(b, (0, 0), 2.0)
+    p = np.minimum(p, np.where(d < -0.004, 1.0, 1 + np.tanh(40 * (d + 0.004))).clip(0, 1))
+    Image.fromarray(np.where(bg, 255, (p * 255).clip(0, 255)).astype(np.uint8)).save(dst)
+    return float(bg.mean())
+
+
+# Augen per Gesichtspunkten (MediaPipe FaceLandmarker, 478 Punkte inkl. Iris)
+FACE_MODEL = os.environ.get("FACE_LANDMARKER", os.path.join(os.path.dirname(__file__), "..", "assets",
+                                                           "models", "face_landmarker.task"))
+EYE_POINTS = [([33, 7, 163, 144, 145, 153, 154, 155, 133, 173, 157, 158, 159, 160, 161, 246],
+               [468, 469, 470, 471, 472]),
+              ([362, 382, 381, 380, 374, 373, 390, 249, 263, 466, 388, 387, 386, 385, 384, 398],
+               [473, 474, 475, 476, 477])]
+IRIS_LIGHT, IRIS_DARK, IRIS_UNKNOWN = 170, 110, 150
+
+
+def face_points(path):
+    """478 Gesichtspunkte in Pixeln oder None (kein Gesicht, MediaPipe/Modell fehlt)."""
+    try:
+        import mediapipe as mp
+        from mediapipe.tasks.python import BaseOptions, vision
+    except Exception:  # noqa: BLE001
+        return None
+    if not os.path.exists(FACE_MODEL):
+        return None
+    rgb = np.ascontiguousarray(np.asarray(Image.open(path).convert("RGB")))
+    opts = vision.FaceLandmarkerOptions(base_options=BaseOptions(model_asset_path=FACE_MODEL), num_faces=1)
+    with vision.FaceLandmarker.create_from_options(opts) as lm:
+        r = lm.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb))
+    if not r.face_landmarks:
+        return None
+    h, w = rgb.shape[:2]
+    return np.array([(q.x * w, q.y * h) for q in r.face_landmarks[0]])
+
+
+def iris_grey(rgb, center, radius):
+    """Grauton fuer die Iris: blaue/gruene/graue Augen hellgrau, braune mittelgrau, unklar dazwischen.
+    Helligkeit allein taugt nicht (Lid- und Wimpernschatten machen jede Iris dunkel)."""
+    import cv2
+
+    x, y, r = int(center[0]), int(center[1]), max(2, int(radius * 0.8))
+    patch = rgb[max(0, y - r):y + r, max(0, x - r):x + r]
+    if patch.size == 0:
+        return IRIS_UNKNOWN
+    hsv = cv2.cvtColor(patch.astype(np.uint8), cv2.COLOR_RGB2HSV).reshape(-1, 3).astype(np.float32)
+    if np.median(hsv[:, 1]) / 255 < 0.15:   # Schwarzweiss-Vorlage: Farbe nicht erkennbar
+        return IRIS_UNKNOWN
+    hue = np.median(hsv[:, 0]) * 2           # OpenCV: 0..180
+    return IRIS_LIGHT if 70 < hue < 260 else IRIS_DARK
+
+
+def detail_eyes(src, filtered, dst, sclera=235, line=0.07, grow=1.15, pupil=0.42, points=None):
+    """Wie ein Rote-Augen-Filter, nur fuer Kontrast (12.12., Jan): nur genau am Auge arbeiten.
+    Augenweiss hell, Iris im eigenen Grauton mit dunklem Rand, Pupille schwarz, Lidlinie kraeftig.
+    -> Anzahl bearbeiteter Augen (0 = kein Gesicht gefunden, Vorlage unveraendert)"""
+    import cv2
+
+    pts = face_points(src) if points is None else points
+    a = np.asarray(Image.open(filtered).convert("L")).copy()
+    if pts is None:
+        Image.fromarray(a).save(dst)
+        return 0
+    rgb = np.asarray(Image.open(src).convert("RGB").resize(a.shape[::-1]))
+    sx, sy = a.shape[1] / Image.open(src).size[0], a.shape[0] / Image.open(src).size[1]
+    pts = pts * np.array([sx, sy])
+    for contour, iris in EYE_POINTS:
+        poly = pts[contour]
+        c = poly.mean(0)
+        poly = c + (poly - c) * grow
+        ew = float(np.ptp(poly[:, 0]))
+        m = np.zeros(a.shape, np.uint8)
+        cv2.fillPoly(m, [poly.astype(np.int32)], 1)
+        ic = pts[iris[0]]
+        ir = float(np.mean(np.linalg.norm(pts[iris[1:]] - ic, axis=1)))
+        a[m > 0] = sclera
+        ctr = tuple(int(v) for v in np.round(ic))
+        lay = np.full(a.shape, 255, np.uint8)
+        cv2.circle(lay, ctr, int(round(ir * 1.05)), iris_grey(rgb, ic, ir), -1, cv2.LINE_AA)
+        cv2.circle(lay, ctr, int(round(ir * 1.05)), 25, max(1, int(round(ir * 0.18))), cv2.LINE_AA)
+        cv2.circle(lay, ctr, int(round(ir * pupil)), 0, -1, cv2.LINE_AA)
+        a = np.where((m > 0) & (lay < 255), lay, a)
+        cv2.polylines(a, [poly.astype(np.int32)], True, 0, max(2, int(round(ew * line))), cv2.LINE_AA)
+    Image.fromarray(a).save(dst)
+    return len(EYE_POINTS)
 
 
 def portrait_target(path, shape="circle", center=(0.5, 0.45), scale=0.92, invert=False, preset="detail"):

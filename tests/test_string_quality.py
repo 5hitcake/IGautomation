@@ -71,7 +71,7 @@ def test_bad_template_is_replaced(monkeypatch, tmp_path):
 
 
 def test_unrecognisable_motif_raises_for_next_motif(monkeypatch, tmp_path):
-    calls = _patch(monkeypatch, tmp_path, [2, 4, 6])
+    calls = _patch(monkeypatch, tmp_path, [2, 6])
     m = {"id": "eagle", "title": "Eagle", "kind": "animal"}
     with pytest.raises(sp.QualityError, match="6/10"):
         sp.quality_checked_spec(m, random.Random(1), str(tmp_path), calls["notes"].append)
@@ -88,6 +88,7 @@ def test_check_unavailable_does_not_block(monkeypatch, tmp_path):
 def test_animals_only_on_round_board(tmp_path, monkeypatch):
     import string_art as sa
     monkeypatch.setattr(sa, "style_portrait", lambda *a, **k: {})
-    monkeypatch.setattr(sa, "clean_template", lambda *a, **k: 0.0)
+    monkeypatch.setattr(sa, "graphic_template", lambda *a, **k: 0.0)
+    monkeypatch.setattr(sa, "detail_eyes", lambda *a, **k: 0)
     shapes = {sp.build_spec({"kind": "animal"}, "x", random.Random(s))[1] for s in range(40)}
     assert shapes == {"circle"}

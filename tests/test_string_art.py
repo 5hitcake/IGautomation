@@ -130,7 +130,7 @@ def test_prompts_demand_3d_depth_not_cartoons():
 
 def test_quality_bar_is_seven():
     import string_quality as sq
-    assert sq.MIN_SCORE == 7 and sp.TEMPLATE_TRIES == 3
+    assert sq.MIN_SCORE == 7 and sp.TEMPLATE_TRIES == 2 and sp.MAX_REROLLS == 1
 
 
 def test_new_patterns_build_and_stay_sparse():
@@ -245,3 +245,94 @@ def test_fallback_pattern_when_no_motif_is_recognisable(tmp_path, monkeypatch):
     log = json.loads(log_path.read_text())
     assert log["posts"][-1]["kind"] == "illusion" and log["posts"][-1]["fallback"]
     assert len([e for e in log["skipped"] if e.get("reason") == "quality"]) == sp.MAX_REROLLS + 1
+
+
+def test_fallback_pattern_waits_for_telegram_decision(tmp_path, monkeypatch):
+    """12.12.: das Ersatz-Muster wurde sofort gepostet (zwei Stunden vor dem Termin). Jetzt geht es
+    wie jedes Motiv per Telegram zur Freigabe; ❌ heisst: kein Post."""
+    import sys
+
+    import people_review as pr
+
+    log_path = tmp_path / "log.json"
+    log_path.write_text(json.dumps({"posts": [], "skipped": []}))
+    monkeypatch.setattr(sp, "LOG", str(log_path))
+    monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [])
+    asked = []
+
+    class TG:
+        chat_id = "1"
+
+        def skip_old_updates(self):
+            pass
+
+        def call(self, *a, **k):
+            return {}
+
+        def send_video(self, path, caption, tok):
+            asked.append(caption)
+            return 1
+
+        def wait_for_decision(self, tok, deadline):
+            return pr.REJECT
+
+        def set_status(self, msg, text):
+            pass
+
+    monkeypatch.setattr(sp, "telegram", lambda: TG())
+    out = tmp_path / "out.txt"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+
+    def produce(m, rng, workdir, notify=None):
+        if m["kind"] != "illusion":
+            raise sp.QualityError(f"{m['title']}: 4/10")
+        return os.path.join(workdir, "reel.mp4"), {"motif": m["id"], "kind": m["kind"], "caption": "c"}
+
+    monkeypatch.setattr(sp, "produce", produce)
+    target = (datetime.now(timezone.utc) + timedelta(hours=1)).strftime("%H:%M")
+    monkeypatch.setattr(sys, "argv", ["string_post.py", "--target", target, "--out", str(tmp_path)])
+    sp.main()
+    assert len(asked) == 1 and "publish=false" in out.read_text()
+    assert "publish=true" not in out.read_text()
+    assert not json.loads(log_path.read_text())["posts"]
+
+
+def test_graphic_template_and_eye_filter(tmp_path):
+    """Vorbearbeitung: Hintergrund weiss; Augen: Pupille schwarz, Iris grau, Augenweiss hell."""
+    import numpy as np
+    import string_art as sa
+    from PIL import Image, ImageDraw
+
+    img = Image.new("RGB", (400, 400), (245, 245, 245))
+    d = ImageDraw.Draw(img)
+    d.ellipse([100, 60, 300, 340], fill=(150, 140, 135))
+    d.ellipse([140, 150, 190, 180], fill=(60, 90, 160))
+    d.ellipse([210, 150, 260, 180], fill=(60, 90, 160))
+    src, flt, eyes = tmp_path / "s.png", tmp_path / "f.png", tmp_path / "e.png"
+    img.save(src)
+    assert sa.graphic_template(str(src), str(flt)) > 0.3
+    a = np.asarray(Image.open(flt))
+    assert a[5, 5] == 255 and a[200, 200] < 255
+
+    pts = np.zeros((478, 2))
+    for cx, (contour, iris) in zip((165, 235), sa.EYE_POINTS):
+        ang = np.linspace(0, 2 * np.pi, len(contour), endpoint=False)
+        pts[contour] = np.c_[cx + 25 * np.cos(ang), 165 + 12 * np.sin(ang)]
+        pts[iris[0]] = (cx, 165)
+        pts[iris[1:]] = [(cx + 9, 165), (cx, 156), (cx - 9, 165), (cx, 174)]
+    assert sa.detail_eyes(str(src), str(flt), str(eyes), points=pts) == 2
+    e = np.asarray(Image.open(eyes))
+    assert e[165, 165] == 0                      # Pupille schwarz
+    assert e[165, 171] == sa.IRIS_LIGHT          # blaue Iris -> hellgrau
+    assert e[165, 182] == 235                    # Augenweiss
+
+
+def test_eye_filter_without_face_keeps_template(tmp_path, monkeypatch):
+    import numpy as np
+    import string_art as sa
+    from PIL import Image
+
+    monkeypatch.setattr(sa, "face_points", lambda path: None)
+    src = tmp_path / "s.png"
+    Image.fromarray(np.full((50, 50), 128, np.uint8)).save(src)
+    assert sa.detail_eyes(str(src), str(src), str(tmp_path / "o.png")) == 0
