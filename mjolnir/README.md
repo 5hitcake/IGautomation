@@ -19,8 +19,10 @@ green eyes from `tools/eye_colour.py`. The soundtrack is seven recorded tracks (
 seamless loops by `tools/build_music.py`: a menu theme (title screen: Google Lyria 3.5 via Pollinations, `assets/raw/music/menu_lyria.mp3`),
 Asgard's own theme for all three stages (song B of the ElevenLabs Music v2.5 takes via Pollinations, `assets/raw/music/asgard_elevenlabs.mp3`),
 a triumphant golden-halls theme for the hidden Valhalla diamond realm (ElevenLabs Music v2.5 via Pollinations, `assets/raw/music/valhalla_elevenlabs.mp3`),
-a hero theme (Asgard), an anthem for Midgard, adventure (Alfheim), Vanaheim's own playful theme, cold and death (Jötunheim, Járnviðr, Niflheim, Helheim), fire and storm (Muspelheim, Ægir's Sea,
-Svartalfheim), each realm playing its track a touch faster or slower, and a fast track for the Rainbow Rush.
+an anthem for Midgard, adventure (Alfheim), Vanaheim's own playful theme, cold and death (Niflheim), fire and storm
+(Muspelheim), and own themes for Jötunheim, Járnviðr, Helheim, Ægir's Sea and Svartalfheim (ElevenLabs Music v2.5 via
+Pollinations, `assets/raw/music/<realm>_elevenlabs.mp3`): every realm has its own track at its own pitch. The hero theme
+is kept for when the recorded tracks are missing; a fast track plays for the Rainbow Rush.
 Thor's goat chariot, drawn by Tanngrisnir and Tanngnjóstr (two chubby, fluffy white goats with pointed dark patches around their
 angry red eyes and a different pair of horns each, a Z-Image Turbo painting cut by `tools/build_goatcart.py` from `assets/raw/goatcart.png`, with the team's faces, horns and
 gallop and standing poses from Nano Banana 2 and FLUX.1 Kontext edits via Pollinations, `assets/raw/goatcart_team_*.png`), fetches him at the end of every

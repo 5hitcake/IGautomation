@@ -29,6 +29,13 @@ TRACKS = {
     'menu': ('menu_lyria.mp3', 0.0, 120, 64, 4),  # title screen: Google Lyria 3.5 via Pollinations
     'asgard': ('asgard_elevenlabs.mp3', 0.0, 120, 40, 4),  # Asgard, the last realm: song B of the Dec 7 takes (ElevenLabs Music v2.5 via Pollinations), chosen for Asgard
     'valhalla': ('valhalla_elevenlabs.mp3', 0.0, 112, 28, 4),  # the hidden Valhalla diamond realm: a triumphant golden-halls theme, ElevenLabs Music v2.5 via Pollinations
+    # every realm has its own track now (ElevenLabs Music v2.5 via Pollinations); the two older recordings keep only
+    # the realm they fit best, at their own pitch: 'cold' for Niflheim, 'fire' for Muspelheim
+    'jotunheim': ('jotunheim_elevenlabs.mp3', 0.0, 100, 24, 4),
+    'ironwood': ('ironwood_elevenlabs.mp3', 0.0, 108, 26, 4),
+    'helheim': ('helheim_elevenlabs.mp3', 0.0, 92, 20, 4),
+    'sea': ('sea_elevenlabs.mp3', 0.0, 116, 32, 4),
+    'svartalfheim': ('svartalfheim_elevenlabs.mp3', 0.0, 104, 24, 4),
 }
 # hand-found seams (start s, loop length s) where a track's own repetition lines up: found by comparing
 # 6 s of spectrum and loudness around every pair of points and then aligning the beats at the best pair
@@ -42,6 +49,11 @@ SEAMS = {  # found with tools/find_loop.py
     'menu': (33.588, 128.0),  # the seam found at 25.6 s, started 8 s later so the menu does not open on a hit
     'asgard': (31.208, 80.0029),
     'valhalla': (35.689, 60.0033),
+    'jotunheim': (41.401, 57.6044),
+    'ironwood': (8.104, 57.7669),
+    'helheim': (59.722, 52.1999),
+    'sea': (19.946, 66.2001),
+    'svartalfheim': (44.675, 55.3825),
 }
 
 
