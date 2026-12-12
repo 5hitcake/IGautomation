@@ -22,8 +22,11 @@
       "Was niemand weiß…",
       "Das steht in keinem Schulbuch",
       "WAHRER KERN",
-      "UNGELÖSTES RÄTSEL",
-      "Bis heute ungelöst"
+      "Kaum bekannt",
+      "Unglaublich, aber wahr",
+      "Das wurde lange verschwiegen",
+      "Die offizielle Version",
+      "Belegt – nicht erfunden"
     ],
     "cta": [
       "Folge {handle}",
@@ -190,7 +193,13 @@
     ],
     "key": "mysteries",
     "real_photos": "auto",
-    "writer_reject": "reine Technik-, Material-, Kunst- oder Waffengeschichte ohne echtes Raetsel (z.B. Damaszener Stahl, Griechisches Feuer, roemische Glaskunst), normale Archaeologie/Ausgrabungen ohne Geheimnis, Biografien ohne Verschwoerung"
+    "writer_reject": "reine Technik-, Material-, Kunst- oder Waffengeschichte ohne echtes Raetsel (z.B. Damaszener Stahl, Griechisches Feuer, roemische Glaskunst), normale Archaeologie/Ausgrabungen ohne Geheimnis, Biografien ohne Verschwoerung",
+    "kickers_unsolved": [
+      "UNGELÖSTES RÄTSEL",
+      "Bis heute ungelöst",
+      "Bis heute unerklärt",
+      "Niemand kann es erklären"
+    ]
   },
   "stories": [
     {
