@@ -296,7 +296,7 @@ def test_original_photo_is_hook_and_reference_for_matching_scenes(tmp_path, monk
     assert sources[0] == "original" and images[0].size == (sr.GEN_W, sr.GEN_H)
     # Szenen mit "cup" bekommen das Foto als Vorlage, die Glasmacher-Szene mit Ofen nicht zwingend
     assert refs.count("https://x/cup.jpg") >= 3
-    assert sr.build_segments(cfg, story)[0]["kicker"] == "Echtes Foto"
+    assert sr.build_segments(cfg, story)[0]["kicker"] in cfg["kickers"]  # nie "Echtes Foto"
     assert "Wikimedia Commons (CC BY-SA 4.0)" in sr.build_caption(cfg, story)
 
 
