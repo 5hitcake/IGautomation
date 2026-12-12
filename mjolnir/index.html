@@ -3743,7 +3743,7 @@ const BEAST_PAGES = () => Math.ceil(BESTIARY.length / ((Math.min(980, VW - 16) <
 const RANKING = { url: 'https://mjolnir-ranking.5hitcake92.workers.dev' };
 const rankingOn = () => !!RANKING.url;
 const rankHeaders = () => ({ 'Content-Type': 'application/json' });
-G.rank = { list: null, error: null, loading: false, sentScore: -1, short: 0, fits: false };
+G.rank = { list: null, error: null, loading: false, sentScore: -1, fits: false };
 async function rankingFetch() {
   if (!rankingOn() || G.rank.loading) return;
   G.rank.loading = true; G.rank.error = null;
@@ -3762,12 +3762,11 @@ const rankQualifies = list => G.score > 0 && (list.length < 10 || G.score > list
 async function rankingOffer() {
   const key = G.state + ':' + G.score + ':' + G.wins;
   if (!rankingOn() || G.rank.offerKey === key) return;
-  G.rank.offerKey = key; G.rank.short = 0; G.rank.fits = false;
+  G.rank.offerKey = key; G.rank.fits = false;
   if (G.score <= 0 || G.rank.sentScore === G.score) return;
   G.rank.list = null; await rankingFetch();
   if (!G.rank.list || G.rank.offerKey !== key) return;
   if (rankQualifies(G.rank.list)) { G.rank.fits = true; openRankDialog(); }
-  else G.rank.short = G.rank.list[G.rank.list.length - 1].score - G.score + 1;
 }
 function rankListHtml(list, mine) {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -3829,11 +3828,10 @@ rdEl('rdNo').addEventListener('click', () => { if (!RD.sending) closeRankDialog(
 rdEl('rankDlg').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape' && !RD.sending) closeRankDialog(); });
 rdEl('rankDlg').addEventListener('keyup', e => e.stopPropagation());
 function rankButton(g, x, y, w) {
-  // under the end screens: the dialog can be opened again if it was turned down; otherwise how far the Top 10 is
+  // under the end screens, only for a Top 10 score: the dialog can be opened again if it was turned down
   if (!rankingOn()) return;
   if (G.rank.sentScore === G.score && G.score > 0) txt(g, 'Your name is on the Top 10 ✓', VW / 2, y + 19, 17, '#ffe28a', 'center', BODY, 800, '#140a1e', 4);
   else if (G.rank.fits) button(g, x, y, w, 38, 'Add to online ranking', false, () => { openRankDialog(); });
-  else if (G.rank.short > 0) txt(g, `${G.rank.short} points short of the online Top 10`, VW / 2, y + 19, 16, '#e3d6bc', 'center', BODY, 700, '#140a1e', 4);
 }
 function drawRanking(g) {
   g.fillStyle = 'rgba(6,4,16,.7)'; g.fillRect(0, 0, VW, VH);
@@ -6157,7 +6155,6 @@ const ES_RX = [
   [/^Bonus: (\d+) shields × 100 \+ (\d+) lives × 1000 = (\d+)$/, 'Bonus: $1 escudos × 100 + $2 vidas × 1000 = $3'],
   [/^Bestiary +(\d+) ?\/ ?(\d+)$/, 'Bestiario  $1 / $2'],
   [/^Continue  (.+)$/, 'Continuar  $1'],
-  [/^(\d+) points short of the online Top 10$/, 'Te faltan $1 puntos para el Top 10 online'],
   [/^Trophy Hall +(\d+) ?\/ ?(\d+)$/, 'Salón de trofeos  $1 / $2'],
   [/^Page (\d+) \/ (\d+)$/, 'Página $1 / $2'],
   [/^(.+) cleared$/, '$1 superado'],

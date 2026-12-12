@@ -197,7 +197,7 @@ Polish pass:
 - Finishing the quest adds 100 points per shield and 1000 per life left.
 - Online ranking (main menu, Top 10 only): at the end of a game (game over, victory, Valhalla feast) the score is checked
   against the Top 10, arcade style. If it makes the board, a dialog asks for a name (any name up to 16 characters, no
-  email) and then shows the board with the new entry; otherwise the end screen says how many points are missing. The game
+  email) and then shows the board with the new entry; a lower score is not asked about at all. Anyone can open the board from the main menu. The game
   talks to a Cloudflare Worker (`ranking/worker.js`, URL in `RANKING` in `index.html`) backed by a D1 database
   (`ranking/schema.sql`). The worker serves the top 10 (`GET /scores`) and checks new entries (`POST /scores`): names of
   1-16 characters, whole scores up to 99,999,999, and one entry per sender every 20 seconds (senders are stored only as a
