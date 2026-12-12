@@ -715,7 +715,7 @@ function drawWolf(g, e, t) {
     // crouch before a pounce, the pounce itself, and knocked out after a stomp
     const ko = e.dead === 'squash', fi = ko ? 2 : e.crouch ? 0 : 1;
     g.save(); if (ko) g.globalAlpha = clamp(1.6 - e.dt * 2, 0, 1);
-    if (garm) { glow(g, e.x + e.w / 2, e.y + e.h - 20, 40, '200,30,30', ko ? 0 : .15); drawFrame(g, 'garm2', fi, e.x + e.w / 2, e.y + e.h + 2, [52, 62, 40][fi], e.dir < 0); }
+    if (garm) { glow(g, e.x + e.w / 2, e.y + e.h - 26, 52, '200,30,30', ko ? 0 : .15); drawFrame(g, 'garm2', fi, e.x + e.w / 2, e.y + e.h + 2, [68, 80, 52][fi], e.dir < 0); }
     else drawFrame(g, 'wolf2', fi, e.x + e.w / 2, e.y + e.h + 2, [46, 58, 30][fi], e.dir < 0, 0, wolfTint('wolf2', e));
     g.restore();
     return;
@@ -724,7 +724,7 @@ function drawWolf(g, e, t) {
     const fi = e.onGround || e.dead ? Math.floor(e.ph / 1.5) % 4 : 0;
     g.save();
     if (e.dead === 'fall') { g.translate(0, e.y + e.h / 2); g.scale(1, -1); g.translate(0, -(e.y + e.h / 2)); }
-    if (garm) { if (!e.dead) glow(g, e.x + e.w / 2, e.y + e.h - 20, 40, '200,30,30', .15); drawSprite(g, 'garm', fi, e.x + e.w / 2, e.y + e.h + 2, 64, e.dir < 0, e.dead === 'squash' ? .9 : 0); }
+    if (garm) { if (!e.dead) glow(g, e.x + e.w / 2, e.y + e.h - 26, 52, '200,30,30', .15); drawSprite(g, 'garm', fi, e.x + e.w / 2, e.y + e.h + 2, 84, e.dir < 0, e.dead === 'squash' ? .9 : 0); }
     else drawSprite(g, 'wolf', fi, e.x + e.w / 2, e.y + e.h + 2, 56, e.dir < 0, e.dead === 'squash' ? .9 : 0, wolfTint('wolf', e));
     g.restore();
     return;
@@ -2762,7 +2762,7 @@ function buildLevel(idx, stage = 0) {
   const def = realmDef(idx);
   let w = 900;
   const L = { odin: null, idx, stage, sea: !!THEMES[def.theme].sea, chariot: false,   // the goat chariot only comes at the end of a realm (stage 3) to carry Thor to the next one
-    parked: null, final: !!def.final && stage === STAGES - 1, loki: !def.bonus && stage === STAGES - 1, def, w, grid: new Uint8Array(w * ROWS), bump: new Float32Array(w * ROWS), ents: [], blocks: [], storms: [], checks: [], signs: [], decor: [], start: null, goal: null, theme: THEMES[def.theme] };
+    parked: null, final: !!def.final && stage === STAGES - 1, loki: !def.bonus && stage === STAGES - 1, def, w, grid: new Uint8Array(w * ROWS), bump: new Float32Array(w * ROWS), ents: [], blocks: [], stains: [], storms: [], checks: [], signs: [], decor: [], start: null, goal: null, theme: THEMES[def.theme] };
   const set = (x, y, t) => { if (x < 0 || x >= w || y < 1 || y > ROWS) return; L.grid[(ROWS - y) * w + x] = t; };
   const standY = y => (ROWS - y + 1) * TS;
   const tier = def.tier, sd = def.seed ?? tier, hunter = tier >= 2;
@@ -2785,7 +2785,8 @@ function buildLevel(idx, stage = 0) {
       }
     },
     wolf(x, leaper) {
-      L.ents.push({ type: 'wolf', x: x * TS, y: standY(3) - 32, w: 46, h: 32, vx: 0, vy: 0, dir: -1, speed: 70 + tier * 12, ph: x, dark: tier >= 2, leaper: !!leaper && hunter, cd: 1 + (x % 3) * .5 });
+      const hh = L.def.theme === 'helheim', ww = hh ? 58 : 46, wh = hh ? 42 : 32;   // Garmr's hellhounds are bigger than wolves
+      L.ents.push({ type: 'wolf', x: x * TS - (ww - 46) / 2, y: standY(3) - wh, w: ww, h: wh, vx: 0, vy: 0, dir: -1, speed: 70 + tier * 12, ph: x, dark: tier >= 2, leaper: !!leaper && hunter, cd: 1 + (x % 3) * .5 });
     },
     draugr(x) {
       L.ents.push({ type: 'draugr', x: x * TS + 6, y: standY(3) - 46, w: 32, h: 46, vx: 0, vy: 0, dir: -1, speed: 42 + tier * 6, ph: x, hp: 2, stun: 0 });
@@ -3065,7 +3066,11 @@ const SFX = {
   hiss() { noise(1.1, .2, 'highpass', 3800, 5200, 0, .05); noise(.9, .07, 'bandpass', 6500, 7500, .1, .05); },
   // a wolf howling far away in the woods: "aaauuuuuu"
   // a hellhound of Garmr: no howl, a deep rattling growl with a snap of the jaws
-  hellgrowl() { tone('sawtooth', 78, 52, 1.1, .06, 0, .4); tone('square', 104, 70, .9, .025, .05, .4); noise(1, .09, 'lowpass', 380, 160, 0, .4); noise(.09, .12, 'bandpass', 1500, 700, 1.05); },
+  hellgrowl() {
+    // a long rattling growl from deep in the chest (the throat pulses about 18 times a second), then one hoarse bark
+    for (let i = 0; i < 17; i++) { const k = i / 16; tone('sawtooth', 58 + Math.sin(i * 1.7) * 4 - k * 6, 50 - k * 4, .07, .055 * (1 - k * .3), i * .055, .35); noise(.06, .05, 'lowpass', 300, 180, i * .055 + .01, .35); }
+    tone('square', 170, 95, .18, .05, 1.0, .4); tone('sawtooth', 120, 70, .2, .06, 1.0, .4); noise(.16, .14, 'bandpass', 700, 260, 1.0, .4);
+  },
   howl() { if (!clip('wolf_howl', .94 + Math.random() * .1, .22, .8)) { tone('sine', 380, 560, .5, .06, 0, .7); tone('sine', 560, 420, 1.4, .06, .5, .7); } },
   // the boar's heavy breathing before the charge: three deep huffs through the snout and a grunt
   breathe() {
@@ -3953,6 +3958,11 @@ function updateEnts(dt) {
       case 'wolf': {
         if (!near && !e.awake) break;
         e.awake = true;
+        if (L.def.theme === 'helheim' && e.onGround && Math.abs(e.vx) > 10) {
+          // the hellhound drips blood as it runs: dark drops left on the ground that slowly soak away
+          e.drip = (e.drip || 0) - dt;
+          if (e.drip <= 0) { e.drip = .16 + Math.random() * .14; L.stains.push({ x: e.x + e.w / 2 - e.dir * (e.w * .3) + (Math.random() - .5) * 10, y: e.y + e.h, r: 2.5 + Math.random() * 3.5, t: 0 }); if (L.stains.length > 60) L.stains.shift(); }
+        }
         if (e.onGround) { e.vx = e.dir * e.speed; e.pouncing = false; }
         e.crouch = false;
         if (e.leaper && e.onGround) {
@@ -5814,6 +5824,14 @@ function drawWorld(g) {
   drawExit(g);
   if (L.odin && drawOdinArrival(g)) { const c = G.cut && G.cut.feast ? G.cut : null; drawOdin(g, L.odin.x, L.odin.y, G.t, !c ? 0 : c.drink ? 3 : c.raise ? 2 : c.t > .4 ? 1 : 0); }
   for (const s of L.storms) drawWarnings(g, s);
+  if (L.stains.length) {
+    for (const st of L.stains) {
+      st.t += 1 / 60; const a = clamp(1 - (st.t - 3) / 2, 0, 1); if (!a || st.x < cx - 40 || st.x > cx + VW + 40) continue;
+      g.fillStyle = `rgba(110,8,12,${.8 * a})`; g.beginPath(); g.ellipse(st.x, st.y - 1, st.r * 1.6, st.r * .45, 0, 0, 7); g.fill();
+      g.fillStyle = `rgba(190,30,30,${.5 * a})`; g.beginPath(); g.ellipse(st.x - st.r * .3, st.y - 1.5, st.r * .6, st.r * .18, 0, 0, 7); g.fill();
+    }
+    L.stains = L.stains.filter(st => st.t < 5);
+  }
   for (const e of L.ents) { if (e.x + e.w < cx - 60 || e.x > cx + VW + 60) continue; drawEntity(g, e); }
   if (G.state !== 'title') for (const s of L.signs) if (s.x > cx - 200 && s.x < cx + VW + 200) drawSign(g, s);
   if (G.state !== 'title') {
