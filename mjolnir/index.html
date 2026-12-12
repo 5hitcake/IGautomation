@@ -143,6 +143,19 @@ function drawRune(g, key, x, y, h, color, lw) {
   for (const s of R) { g.moveTo(x + s[0] * h, y + s[1] * h); g.lineTo(x + s[2] * h, y + s[3] * h); }
   g.stroke();
 }
+// runes chiselled into stone: the lower lip of each groove catches the light, the groove itself is deep shadow, its
+// floor a little lighter, and a worn gold inlay in the bottom of the cut glows faintly with Mjölnir's power (a: 0..1)
+function drawCarvedRunes(g, str, cx, y, h, a) {
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  drawRuneText(g, str, cx + 1, y + 1.4, h, 'rgba(206,202,188,.38)', 4);      // lit lower lip
+  drawRuneText(g, str, cx - .6, y - .7, h, 'rgba(8,7,7,.5)', 4);           // shadowed upper wall
+  drawRuneText(g, str, cx, y, h, 'rgba(18,15,13,.95)', 3.5);               // the cut
+  drawRuneText(g, str, cx + .4, y + .5, h, 'rgba(52,45,38,.95)', 2.2);     // groove floor
+  drawRuneText(g, str, cx + .4, y + .55, h, `rgba(168,124,58,${.55 + .2 * a})`, 1.1);   // worn gold leaf in the bottom
+  g.globalCompositeOperation = 'lighter';
+  drawRuneText(g, str, cx + .4, y + .55, h, `rgba(150,95,30,${.08 + .14 * a})`, 3);     // a faint warm breath of power
+  g.restore();
+}
 function drawRuneText(g, str, cx, y, h, color, lw) {
   const w = runeWord(str), step = h * .72;
   let x = cx - (w.length * step - h * .12) / 2;
@@ -5397,9 +5410,7 @@ function drawGoal(g) {
     const W = 96, H = W * IMG.altar.naturalHeight / IMG.altar.naturalWidth, x0 = gx - W / 2, y0 = gy + TS - H;
     g.drawImage(IMG.altar, x0, y0, W, H);
     const py = y0 + H * .47;
-    glow(g, gx, py, 34, '255,200,110', .28 * a);
-    drawRuneText(g, 'std', gx + 1, py - 11 + 1.2, 22, 'rgba(20,14,10,.75)', 3.4);
-    drawRuneText(g, 'std', gx, py - 11, 22, `rgba(255,214,120,${.75 + .25 * a})`, 2.4);
+    drawCarvedRunes(g, 'std', gx, py - 10, 21, a);
     top = y0 + 4;
   } else {
     g.beginPath(); rr(g, gx - 28, gy, 56, TS, 3); ink(g, lgrad(g, gx - 28, 0, gx + 28, 0, [th.stoneLight, th.stone, th.stoneDark]), 1.8);

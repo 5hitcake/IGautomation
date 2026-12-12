@@ -167,6 +167,7 @@ Polish pass:
   (`tools/despeckle_edges.py thor thorpose loki`).
 - The black sheep is the same sheep with only its wool repainted black (`assets/raw/sheep_black.png`, `assets/sheep_black.webp`).
 - The golden rune crate lost its cream halo (`tools/crate_halo.py`).
+- The runes on the hammer altar are chiselled into the stone: dark groove, lit lower lip, worn gold in the cut (`drawCarvedRunes`).
 - The Valkyrie has pale platinum-blonde hair (`assets/raw/valkyrie_platinum.png`); the light elves a golden-yellow blonde.
 - Fjalarr is an enemy in Járnviðr: he struts, crows when he spots Thor, charges and leaps spurs first; stomp him
   (`assets/raw/fjalarr_enemy.png`, sprite 'rooster').
