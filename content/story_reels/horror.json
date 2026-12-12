@@ -2840,6 +2840,87 @@
       },
       "source": "https://de.wikipedia.org/wiki/Gletschersturz_an_der_Marmolata",
       "generated": "2026-12-11"
+    },
+    {
+      "id": "joan_robinson_hill",
+      "hook": {
+        "text": "Eine reiche Erbin stirbt plötzlich. Ihr Mann wird des Mordes verdächtigt.",
+        "image": "a wealthy socialite's mansion in 1960s Houston, Texas, with a dark and ominous atmosphere"
+      },
+      "scenes": [
+        {
+          "text": "Joan Robinson Hill war eine erfolgreiche Reiterin und heiratete 1957 den Plastischen Chirurgen John Hill.",
+          "image": "a female equestrian in her 20s, 1950s Texas, riding a horse, sunny day",
+          "ref": true
+        },
+        {
+          "text": "Ihre Ehe war tumultuos. Joan starb 1969 nach einer kurzen Krankheit.",
+          "image": "a hospital room in 1960s Houston, Texas, with a female patient in bed, somber mood"
+        },
+        {
+          "text": "Die Autopsie ergab keine klare Todesursache. Joans Vater beschuldigte John des *Giftmordes*.",
+          "image": "a coroner's office in 1960s Houston, Texas, with a male doctor examining a body, serious expression"
+        },
+        {
+          "text": "Johns Mordprozess endete 1971 mit einem *Mistrial*.",
+          "image": "a courtroom in 1960s Houston, Texas, with a male defendant and a judge, tense atmosphere"
+        },
+        {
+          "text": "Bevor der zweite Prozess begann, wurde John von einem Einbrecher *erschossen*.",
+          "image": "a police crime scene at night in a wealthy neighborhood, Houston, Texas, with blue lights and caution tape"
+        },
+        {
+          "text": "Der Fall führte zu weiteren Verhaftungen und Prozessen. Die Wahrheit hinter Joans Tod bleibt jedoch unklar.",
+          "image": "a police station in 1970s Houston, Texas, with a detective at a desk, looking at files, puzzled expression"
+        }
+      ],
+      "question": "Mord oder Unfall?",
+      "tags": [
+        "#JoanRobinsonHill",
+        "#Kriminalfall"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Joan_Robinson_Hill",
+      "generated": "2026-12-12"
+    },
+    {
+      "id": "russische_todesfaelle",
+      "hook": {
+        "text": "Seit 2022 sterben russische Geschäftsleute unter *seltsamen Umständen*.",
+        "image": "dark and rainy Moscow street at night with a silhouette of a man in a suit"
+      },
+      "scenes": [
+        {
+          "text": "Leonid Shulman, 60, Transportchef von Gazprom, wird tot in seinem Badezimmer aufgefunden.",
+          "image": "bathroom in a Russian country house with a body on the floor, 2022"
+        },
+        {
+          "text": "Einige Analysten vermuten *politische Morde* durch den russischen Staat.",
+          "image": "Russian Federal Security Service building in Moscow, daytime, 2022"
+        },
+        {
+          "text": "Andere sehen *Selbstmorde* oder *Clan-Kämpfe* als Ursache.",
+          "image": "Russian businessmen in a meeting room, 2020s"
+        },
+        {
+          "text": "38 russische Geschäftsleute starben zwischen 2014 und 2017 unter *mysteriösen Umständen*.",
+          "image": "map of Russia with red pins and strings on a wall, newsroom"
+        },
+        {
+          "text": "Familien der Toten fordern *unabhängige Ermittlungen*.",
+          "image": "family members of the deceased Russian businessmen, 2022, protesting in front of a government building"
+        },
+        {
+          "text": "Einige Todesfälle könnten mit *Betrug* bei Gazprom in Verbindung stehen.",
+          "image": "Gazprom headquarters in Moscow, daytime, 2022"
+        }
+      ],
+      "question": "Mord oder Selbstmord?",
+      "tags": [
+        "#russischeTodesfaelle",
+        "#Gazprom"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Suspicious_Russia-related_deaths_since_2022",
+      "generated": "2026-12-12"
     }
   ]
 }
