@@ -18,7 +18,8 @@
   "Micha 7,7",
   "Sprüche 3,5-6",
   "Psalm 127,1",
-  "Jesaja 9,5"
+  "Jesaja 9,5",
+  "Philipper 4,19"
  ],
  "stories": [
   "Daniel 6",
@@ -214,6 +215,11 @@
    "time": "2026-12-11T16:25+01:00",
    "kind": "story",
    "id": "1. Könige 17,1-6"
+  },
+  {
+   "time": "2026-12-12T06:54+01:00",
+   "kind": "verse",
+   "id": "Philipper 4,19"
   }
  ]
 }
