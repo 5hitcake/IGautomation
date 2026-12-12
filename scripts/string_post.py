@@ -32,6 +32,7 @@ import sys
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 
+import numpy as np
 import requests
 from PIL import Image
 
@@ -366,9 +367,34 @@ def build_spec(m, template, rng):
     shape = "circle" if m["kind"] == "animal" or rng.random() < 0.75 else "square"
     crop = (0.5, 0.5, 0.95) if m["kind"] == "building" else (0.5, 0.45, CROP_SCALE)
     # Wie bei den Vorbildern: Vorlage direkt, ohne Kontrastfilter/Hintergrund-Strafe (12.12. getestet:
-    # Gesichter wurden blass, Augen schwach)
-    spec = sa.style_portrait(template, shape=shape, center=crop[:2], scale=crop[2], preset="ultra")
+    # Gesichter wurden blass, Augen schwach). Nur die Augen werden betont (wie bei den Selfies).
+    src, score_weight = emphasize_eyes(template) if m["kind"] != "building" else (template, None)
+    spec = sa.style_portrait(src, shape=shape, center=crop[:2], scale=crop[2], preset="ultra",
+                             score_weight=score_weight)
     return spec, shape
+
+
+def emphasize_eyes(template):
+    """Augen klar machen (Haupt-Kritik: 'eyes lost in the dark mass'): Gesicht in der Vorlage suchen,
+    Augenweiss/Lider aufhellen, Iris/Wimpern dunkel lassen, Augen beim Faden-Auswaehlen staerker
+    gewichten. Kein Gesicht gefunden (Maske, Helm, Tier) -> Vorlage unveraendert."""
+    import selfie_art as su
+
+    img = Image.open(template).convert("L")
+    if img.width != img.height:
+        return template, None
+    try:
+        face = su.find_face(img.convert("RGB"))
+    except Exception as e:  # noqa: BLE001 - ohne OpenCV einfach ohne Augen-Betonung
+        print(f"Augen-Betonung uebersprungen: {e}")
+        return template, None
+    if face is None:
+        return template, None
+    out = os.path.splitext(template)[0] + "_augen.png"
+    Image.fromarray(su.eye_detail(np.asarray(img), face)).save(out)
+    weight = 1.0 + su.EYE_WEIGHT * su.eye_mask(img.width, face)
+    print("Augen betont")
+    return out, weight
 
 
 def caption_for(m, spec):

@@ -88,6 +88,7 @@ def test_check_unavailable_does_not_block(monkeypatch, tmp_path):
 def test_animals_only_on_round_board(tmp_path, monkeypatch):
     import string_art as sa
     monkeypatch.setattr(sa, "style_portrait", lambda *a, **k: {})
+    monkeypatch.setattr(sp, "emphasize_eyes", lambda t: (t, None))
     monkeypatch.setattr(sa, "clean_template", lambda *a, **k: 0.0)
     shapes = {sp.build_spec({"kind": "animal"}, "x", random.Random(s))[1] for s in range(40)}
     assert shapes == {"circle"}

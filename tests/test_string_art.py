@@ -252,3 +252,20 @@ def test_template_style_matches_the_reference_posts():
 def test_quality_check_insists_on_visible_eyes():
     import string_quality as sq
     assert "EYES" in sq.PROMPT and "quality below 6" in sq.PROMPT
+
+
+def test_eyes_emphasized_on_ai_templates(tmp_path):
+    """Selfie-Augenlogik auch fuer KI-Vorlagen: Gesicht gefunden -> Augen betont + gewichtet;
+    kein Gesicht (Maske, Helm) -> Vorlage unveraendert."""
+    import pytest
+    from PIL import Image, ImageOps
+    pytest.importorskip("cv2")
+    src_img = os.path.join(ROOT, "assets", "string_art", "motifs", "real_face_woman.jpg")
+    face = ImageOps.fit(Image.open(src_img), (1024, 1024), centering=(0.5, 0.4))
+    p = tmp_path / "t.png"
+    face.save(p)
+    src, w = sp.emphasize_eyes(str(p))
+    assert src.endswith("_augen.png") and w is not None and w.max() > 2
+    blank = tmp_path / "b.png"
+    Image.new("L", (1024, 1024), 255).save(blank)
+    assert sp.emphasize_eyes(str(blank)) == (str(blank), None)
