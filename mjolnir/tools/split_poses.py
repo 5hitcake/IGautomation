@@ -44,6 +44,9 @@ for i in range(n):
     b = boxes[i]; ycut = b[1] + int((b[3] - b[1]) * LOWER)
     sub = light[ycut:b[3] + 1, b[0]:b[2] + 1]
     a[ycut:b[3] + 1, b[0]:b[2] + 1, 3][sub] = 0
+# what light is left (the fangs) is toned to a warm ivory, so in the game it reads as teeth, not as a hole in the sprite
+left = (a[..., :3].astype(int).min(-1) > 170) & (a[..., 3] > 0)
+a[left, :3] = (a[left, :3].astype(float) * np.array([.9, .82, .66])).astype(np.uint8)
 for i in order:
     b = boxes[i]; keep = np.isin(lab, poses[i]); piece = a.copy(); piece[~keep, 3] = 0
     crop = Image.fromarray(piece).crop((b[0], 0, b[2] + 1, H)); sheet.alpha_composite(crop, (x, 0)); x += b[2] - b[0] + 1 + gap
