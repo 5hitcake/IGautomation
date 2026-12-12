@@ -170,7 +170,7 @@ Polish pass:
 - The Valkyrie has pale platinum-blonde hair (`assets/raw/valkyrie_platinum.png`); the light elves a golden-yellow blonde.
 - Fjalarr is an enemy in Járnviðr: he struts, crows when he spots Thor, charges and leaps spurs first; stomp him
   (`assets/raw/fjalarr_enemy.png`, sprite 'rooster').
-- Huginn and Muninn have golden eyes and Odin's golden rune collar with a blue valknut pendant (`assets/raw/huginn.png`);
+- Huginn and Muninn have golden eyes and a golden rune breastplate with a blue valknut, Odin's colours (`assets/raw/huginn.png`);
   the enemy ravens keep blue eyes that turn red when they dive.
 - The goat chariot glides in at an even speed, brakes only at the end and takes off at once.
 - Difficulty rises through the whole journey: the realms' tiers run Midgard 0 to Asgard 6 (Ægir's Sea had been left at
