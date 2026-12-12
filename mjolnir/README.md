@@ -164,7 +164,7 @@ Myth pass 2 (details a Norse enthusiast would notice):
 
 Polish pass:
 - Thor and Loki: leftover pale specks along their outlines (Loki's black hair) are repainted from their neighbours
-  (`tools/despeckle_edges.py thor thorpose loki`).
+  (`tools/despeckle_edges.py thor thorpose loki`, and the same pass over every other character sprite).
 - The black sheep is the same sheep with only its wool repainted black (`assets/raw/sheep_black.png`, `assets/sheep_black.webp`).
 - The golden rune crate lost its cream halo (`tools/crate_halo.py`).
 - The runes on the hammer altar are carved into the painted stone itself, centred on its panel, as lit V-grooves with worn gold leaf (`tools/carve_altar.py`, `assets/raw/altar_carved.png`).
