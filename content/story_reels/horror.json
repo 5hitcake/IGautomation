@@ -19,10 +19,13 @@
     "kickers": [
       "WAHRE GESCHICHTE",
       "Wusstest du…?",
-      "UNGELÖST",
-      "Was niemand weiß…",
       "Das ist wirklich passiert",
-      "Bis heute ungelöst"
+      "Was niemand weiß…",
+      "Kaum jemand kennt diesen Fall",
+      "Ein vergessener Fall",
+      "Klingt erfunden – ist es aber nicht",
+      "Wahre Begebenheit",
+      "Dieser Fall schockierte die Welt"
     ],
     "cta": [
       "Folge {handle}",
@@ -164,7 +167,13 @@
       "#fürdich"
     ],
     "key": "horror",
-    "real_photos": "auto_safe"
+    "real_photos": "auto_safe",
+    "kickers_unsolved": [
+      "UNGELÖST",
+      "Bis heute ungelöst",
+      "Bis heute ungeklärt",
+      "Ein Rätsel bis heute"
+    ]
   },
   "stories": [
     {
