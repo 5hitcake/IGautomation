@@ -3025,6 +3025,55 @@
       },
       "source": "https://de.wikipedia.org/wiki/Illuminatenorden",
       "generated": "2026-12-12"
+    },
+    {
+      "id": "operation_paperclip",
+      "hook": {
+        "text": "Die USA holten sich nach dem Krieg *deutsche Raketenexperten*.",
+        "image": "V2 rocket in White Sands, New Mexico, 1940s, sunny day, with US soldiers in the background"
+      },
+      "scenes": [
+        {
+          "text": "Die Operation Overcast begann im Sommer 1945, nach dem Ende des Zweiten Weltkriegs.",
+          "image": "US soldiers in a meeting room, 1940s, discussing papers, with a map of Germany on the wall"
+        },
+        {
+          "text": "Ziel war es, *deutsche Wissenschaftler* zu rekrutieren, um die eigene Raketentechnik zu verbessern.",
+          "image": "Wernher von Braun and other German scientists in a US Army office, 1940s, with papers and calculators on the table"
+        },
+        {
+          "text": "Die USA wollten ihre *Raketenforschung* vorantreiben, um nicht gegen die Sowjetunion zurückzustehen.",
+          "image": "V2 rocket parts being unloaded from a ship, 1940s, with US soldiers and German scientists in the background"
+        },
+        {
+          "text": "1136 Personen kamen in die USA, darunter *492 Wissenschaftler* und ihre Familien.",
+          "image": "German scientists and their families arriving in the US, 1940s, with suitcases and looking around"
+        },
+        {
+          "text": "Die Operation Paperclip ersetzte Overcast im Mai 1946 und umfasste auch die Einbürgerung der Wissenschaftler.",
+          "image": "US Army office with papers and files, 1940s, with a sign reading 'Operation Paperclip'"
+        },
+        {
+          "text": "Die Wissenschaftler arbeiteten in *Fort Bliss* und *White Sands*, um die amerikanische Raketentechnik zu entwickeln.",
+          "image": "German scientists working on V2 rockets in White Sands, New Mexico, 1940s, with US soldiers and test equipment in the background"
+        }
+      ],
+      "question": "Kriegsverbrecher oder Wissenschaftler?",
+      "tags": [
+        "#OperationPaperclip",
+        "#V2Rakete",
+        "#WhiteSands"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/V2_in_White_Sands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "V2_in_White_Sands.jpg",
+        "author": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "description": "V2 in White Sands",
+        "page": "https://commons.wikimedia.org/wiki/File:V2_in_White_Sands.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Operation_Overcast",
+      "generated": "2026-12-12"
     }
   ]
 }
