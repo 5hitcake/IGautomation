@@ -828,7 +828,7 @@ function drawRavenDrawn(g, e, t) {
   g.restore();
 }
 
-const DARK_SHEEP = new Set(['ironwood', 'muspelheim', 'svartalfheim', 'niflheim', 'helheim']), BLACK_SHEEP = 'grayscale(1) brightness(.42) contrast(1.35)';
+const DARK_SHEEP = new Set(['ironwood', 'muspelheim', 'svartalfheim', 'helheim']), BLACK_SHEEP = 'grayscale(1) brightness(.42) contrast(1.35)';
 // Valhalla's roof is thatched with golden shields (Grímnismál 9): its falling boards are round shields lying flat,
 // seen a little from above: a golden face with painted quarters and a boss, and the rim's thickness below
 const SHIELD_TILES = [];
@@ -2352,21 +2352,21 @@ const LEVELS = [
       b.check(32);
       b.storm(36, 8, 'bounce', { interval: .48, warn: .95 });
       b.brick(40, 5, 2); b.brick(46, 5, 2);
-      b.raven(52, 8); b.raven(58, 7);
+      b.raven(52, 8); b.wolf(58, true);
       b.q(60, 6, 'mead');
       b.plank(67, 4, 2); b.plank(71, 5, 2);
       b.storm(66, 4, 'sweepR', { interval: .55, pause: 1.6, warn: 1.05 });
       b.floor(75, 112);
       b.check(77);
       b.sign(79, 'Draugar! The restless dead need TWO stomps: one for the helmet, one to send them back into their barrow.');
-      b.draugr(84); b.draugr(88); b.draugr(92);
+      b.draugr(84); b.wolf(88, true); b.draugr(92);
       b.hill(94, 96, 4); b.hill(97, 99, 6); b.coins(97, 8, 3);
       b.storm(100, 6, 'hunt', { interval: .75, warn: .85 });
       b.floor(116, 160);
       b.check(118);
       b.sheep(122, 1.5); b.brick(125, 8, 5); b.coins(125, 9, 5);
       b.storm(132, 7, 'rain', { interval: .75, warn: .95 });
-      b.raven(136, 8); b.raven(143, 7);
+      b.raven(136, 8); b.wolf(143, true);
       b.spikes(150, 152);
       b.draugr(156);
       b.floor(165, 235);
@@ -2561,7 +2561,7 @@ const GEN = {
   vanaheim: { chunks: { rest: 3, gap: 3, boar: 4, cats: 2, raven: 2, blocks: 2, hills: 2, spikes: 1, sheepHigh: 2, stairs: 1, storm: 2, pit: 1 }, storms: ['sweepR', 'checker', 'sweepL'] },
   jotunheim: { chunks: { rest: 2, gap: 3, wolves: 4, giant: 2, eagles: 2, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 2, pit: 2 }, storms: ['sweepL', 'bounce', 'checker', 'sweepR'] },
   ironwood: { chunks: { rest: 2, gap: 3, wolves: 4, raven: 2, blocks: 2, hills: 2, spikes: 1, sheepHigh: 1, stairs: 1, storm: 2, pit: 1 }, storms: ['rain', 'hunt', 'pairs', 'bounce'] },
-  niflheim: { chunks: { rest: 2, gap: 3, draugr: 5, raven: 2, blocks: 1, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 3, pit: 2 }, storms: ['double', 'bounce', 'hunt', 'rain', 'checker', 'pairs'] },
+  niflheim: { chunks: { rest: 2, gap: 3, draugr: 4, wolves: 3, raven: 2, blocks: 1, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 3, pit: 2 }, storms: ['double', 'bounce', 'hunt', 'rain', 'checker', 'pairs'] },
   muspelheim: { chunks: { rest: 2, gap: 3, boar: 5, snake: 5, giant: 2, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 2, pit: 3 }, storms: ['sweepR', 'bounce', 'hunt', 'pairs', 'double'] },
   svartalfheim: { chunks: { rest: 2, gap: 3, dwarves: 4, falls: 2, forges: 2, flies: 3, blocks: 2, hills: 2, spikes: 1, sheepHigh: 1, stairs: 1, pit: 2 }, storms: [] },
   alfheim: { chunks: { rest: 2, gap: 3, elves: 5, stags: 3, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 2, pit: 2 }, storms: ['rain', 'pairs', 'bounce', 'checker'] },
@@ -2776,8 +2776,9 @@ function buildLevel(idx, stage = 0) {
     stairs(x, n, dir = 1) {
       for (let i = 0; i < n; i++) { const hgt = dir > 0 ? i + 1 : n - i; for (let j = 0; j < hgt; j++) set(x + i, 3 + j, T.BRICK); }
     },
-    coins(x, y, n = 1) { for (let i = 0; i < n; i++) L.ents.push({ type: 'coin', x: (x + i) * TS + 12, y: (ROWS - y) * TS + 12, w: 24, h: 24, ph: (x + i) * .7 }); },
+    coins(x, y, n = 1) { if (L.sea && y <= 6) y = SEA_COIN_ROW; for (let i = 0; i < n; i++) L.ents.push({ type: 'coin', x: (x + i) * TS + 12, y: (ROWS - y) * TS + 12, w: 24, h: 24, ph: (x + i) * .7 }); },
     arc(x, y, n) {
+      if (L.sea && y <= 6) { b.coins(x, y, n); return; }   // at sea the coins float level with Thor in the longship
       for (let i = 0; i < n; i++) {
         const k = n > 1 ? i / (n - 1) : .5, hy = y + Math.sin(k * Math.PI) * 1.5;
         L.ents.push({ type: 'coin', x: (x + i) * TS + 12, y: (ROWS - hy) * TS + 12, w: 24, h: 24, ph: i * .7 });
@@ -3063,6 +3064,8 @@ const SFX = {
   // the serpent's long "ssssss": bright hissing breath that swells and fades, with a faint rattle in it
   hiss() { noise(1.1, .2, 'highpass', 3800, 5200, 0, .05); noise(.9, .07, 'bandpass', 6500, 7500, .1, .05); },
   // a wolf howling far away in the woods: "aaauuuuuu"
+  // a hellhound of Garmr: no howl, a deep rattling growl with a snap of the jaws
+  hellgrowl() { tone('sawtooth', 78, 52, 1.1, .06, 0, .4); tone('square', 104, 70, .9, .025, .05, .4); noise(1, .09, 'lowpass', 380, 160, 0, .4); noise(.09, .12, 'bandpass', 1500, 700, 1.05); },
   howl() { if (!clip('wolf_howl', .94 + Math.random() * .1, .22, .8)) { tone('sine', 380, 560, .5, .06, 0, .7); tone('sine', 560, 420, 1.4, .06, .5, .7); } },
   // the boar's heavy breathing before the charge: three deep huffs through the snout and a grunt
   breathe() {
@@ -3780,7 +3783,7 @@ function hitBlock(tx, ty) {
 }
 
 /* ---------- The sea: Thor sails a longship over open water ---------- */
-const SEA_WATER = 496, SEA_DECK = 478;
+const SEA_WATER = 496, SEA_DECK = 478, SEA_COIN_ROW = 3;   // row 3: the coins sit at Thor's chest as he stands in the longship
 function overSea(x) { const tx = Math.floor(x / TS); return tx >= 0 && tx < L.w && !SOLID[L.grid[(ROWS - 1) * L.w + tx]]; }
 function seaDeck(p) {
   const was = !!p.boat, cx = p.x + p.w / 2;
@@ -3943,7 +3946,8 @@ function updateEnts(dt) {
     if (!e.cried && ANIMAL_CRY[e.type] && Math.abs(e.x + e.w / 2 - camMid) < VW * .5 - 30 && G.state === 'play') {
       e.cried = true;
       const [cry, gap, chance = 1] = ANIMAL_CRY[e.type], last = lastCry[e.type];
-      if ((last == null || G.t < last || G.t - last > gap) && Math.random() < chance) { lastCry[e.type] = G.t; SFX[cry](); }
+      // Helheim's wolves are hellhounds: they growl instead of howling
+      if ((last == null || G.t < last || G.t - last > gap) && Math.random() < chance) { lastCry[e.type] = G.t; SFX[e.type === 'wolf' && L.def.theme === 'helheim' ? 'hellgrowl' : cry](); }
     }
     switch (e.type) {
       case 'wolf': {
