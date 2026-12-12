@@ -1036,6 +1036,8 @@ function drawCat(g, e) {
   g.restore();
 }
 const ANVIL_H = 66, ANVIL_CYCLE = { idle: 1.9, warn: .7, spray: 1.1 }, SPARK_H = 175;
+// the anvil on its stone block is solid: Thor has to jump over it (or stand on it, sparks permitting)
+function anvilBox(e) { return { x: e.x + 32 - 46, y: e.y + e.h - 70, w: 90, h: 70 }; }
 function anvilSparkBox(e) { return { x: e.x + 10, y: e.y - SPARK_H, w: e.w - 20, h: SPARK_H + 14 }; }
 function drawAnvil(g, e) {
   const x = e.x + e.w / 2, y = e.y + e.h + 4, heat = e.mode === 'warn' ? .5 + .5 * Math.sin(G.t * 30) : e.mode === 'spray' ? 1 : .25;
@@ -1075,7 +1077,7 @@ function drawDarkElf(g, e) {
   if (imgReady('darkelf')) {
     const fi = out ? 2 : e.mode === 'throw' ? 1 : 0, bob = out ? 0 : Math.sin(G.t * 2.4 + e.ph) * 1.2;
     const m = SPRITE_META.darkelf, hh = out ? 72 * m.frames[2][3] / m.frames[0][3] : 72;
-    drawSprite(g, 'darkelf', fi, x, y + bob, hh * m.h / m.frames[fi][3], e.dir < 0);
+    drawSprite(g, 'darkelf', fi, x, y + bob, hh * m.h / m.frames[fi][3], e.dir > 0);
     if (!out && !e.dead) {
       const k = e.mode === 'cast' ? clamp(e.t / DELF_CAST, 0, 1) : 0, flick = Math.sin(G.t * 9 + e.ph) * .08;
       glow(g, x - (e.dir < 0 ? 1 : -1) * 26, y - 44 + bob, 20 + k * 22, '90,255,120', .3 + k * .35 + flick);
@@ -2289,22 +2291,22 @@ const LEVELS = [
       b.check(36);
       b.stalactite(40); b.stalactite(44); b.stalactite(48);
       b.coins(39, 4, 10);
-      b.dwarf(53); b.hill(60, 62, 4); b.hill(63, 65, 6); b.coins(63, 8, 3); b.darkelf(68);
+      b.dwarf(53); b.hill(60, 62, 4); b.hill(63, 65, 6); b.coins(63, 8, 3);
       b.plank(73, 4, 2); b.plank(77, 5, 2); b.coins(73, 5, 2); b.coins(77, 6, 2);
       b.floor(81, 118);
       b.check(83);
       b.anvil(88); b.forgefly(84, 6); b.darkelf(92); b.stalactite(94); b.stalactite(96);
       b.spikes(99, 101); b.arc(98, 6, 5);
-      b.dwarf(108); b.darkelf(105); b.sheep(113, 1.5); b.brick(116, 8, 3); b.coins(116, 9, 3);
+      b.dwarf(108); b.sheep(113, 1.5); b.brick(116, 8, 3); b.coins(116, 9, 3);
       b.floor(122, 164);
       b.check(124);
       b.anvil(127);
-      b.forgefly(122, 5); b.darkelf(131); b.stalactite(134); b.dwarf(140); b.darkelf(143);
+      b.forgefly(122, 5); b.stalactite(134); b.dwarf(140); b.darkelf(143);
       b.stairs(146, 4, 1); b.stalactite(150); b.stairs(150, 4, -1);
-      b.darkelf(158); b.forgefly(165, 5);
+      b.forgefly(165, 5);
       b.floor(168, 220);
       b.check(170);
-      b.stalactite(176); b.stalactite(180); b.darkelf(178); b.dwarf(186); b.darkelf(191); b.anvil(196);
+      b.stalactite(176); b.stalactite(180); b.dwarf(186); b.darkelf(191); b.anvil(196);
       b.stairs(200, 5);
       b.goal(208);
     },
@@ -2561,7 +2563,7 @@ const GEN = {
   ironwood: { chunks: { rest: 2, gap: 3, wolves: 4, raven: 2, blocks: 2, hills: 2, spikes: 1, sheepHigh: 1, stairs: 1, storm: 2, pit: 1 }, storms: ['rain', 'hunt', 'pairs', 'bounce'] },
   niflheim: { chunks: { rest: 2, gap: 3, draugr: 5, raven: 2, blocks: 1, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 3, pit: 2 }, storms: ['double', 'bounce', 'hunt', 'rain', 'checker', 'pairs'] },
   muspelheim: { chunks: { rest: 2, gap: 3, boar: 5, snake: 5, giant: 2, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 2, pit: 3 }, storms: ['sweepR', 'bounce', 'hunt', 'pairs', 'double'] },
-  svartalfheim: { chunks: { rest: 2, gap: 3, dwarves: 6, falls: 3, forges: 3, flies: 2, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, pit: 2 }, storms: [] },
+  svartalfheim: { chunks: { rest: 2, gap: 3, dwarves: 4, falls: 2, forges: 2, flies: 3, blocks: 2, hills: 2, spikes: 1, sheepHigh: 1, stairs: 1, pit: 2 }, storms: [] },
   alfheim: { chunks: { rest: 2, gap: 3, elves: 5, stags: 3, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 2, pit: 2 }, storms: ['rain', 'pairs', 'bounce', 'checker'] },
   helheim: { chunks: { rest: 2, gap: 3, draugr: 4, wolves: 3, eagles: 3, raven: 2, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 2, pit: 2 }, storms: ['hunt', 'double', 'rain', 'checker'] },
   asgard: { chunks: { rest: 1, gap: 3, wolves: 3, draugr: 4, raven: 2, blocks: 2, hills: 2, spikes: 2, sheepHigh: 1, stairs: 1, storm: 4, pit: 2 }, storms: ['pairs', 'bounce', 'hunt', 'double', 'checker', 'sweepL'] },
@@ -2579,7 +2581,7 @@ function genStage(b, world, stage, R, startX = 0, nChunks = 0) {
   const ri = (a, z) => a + Math.floor(R() * (z - a + 1));
   const tier = realmDef(world).tier;
   // the realm's own foes, for the mixed chunks
-  const FOE = { wolves: x => b.wolf(x, tier >= 2 && R() < .5), draugr: x => b.draugr(x), boar: x => b.boar(x), snake: x => b.snake(x), dwarves: x => { if (R() < .7) { b.darkelf(x); if (R() < .45) b.darkelf(x + 2); } else b.dwarf(x); }, cats: x => b.cats(x - 1), stags: x => b.stag(x), eagles: x => b.eagle(x, ri(6, 8)), elves: x => b.lightelf(x) };
+  const FOE = { wolves: x => b.wolf(x, tier >= 2 && R() < .5), draugr: x => b.draugr(x), boar: x => b.boar(x), snake: x => b.snake(x), dwarves: x => { const r = R(); if (r < .3) b.darkelf(x); else if (r < .7) b.dwarf(x); else b.forgefly(x, ri(4, 6)); }, cats: x => b.cats(x - 1), stags: x => b.stag(x), eagles: x => b.eagle(x, ri(6, 8)), elves: x => b.lightelf(x) };
   const foes = Object.keys(cfg.chunks).filter(k => FOE[k]);
   const foe = x => { if (foes.length) FOE[pick(foes)](x); };
   // storms get wilder further in: a wider and harder choice of patterns than the realm's own list
@@ -2600,13 +2602,13 @@ function genStage(b, world, stage, R, startX = 0, nChunks = 0) {
     stags(x) { const n = ri(17, 20); b.floor(x, x + n - 1); b.stag(x + 7); if (d > .2 || R() < .5) b.stag(x + 15); b.coins(x + 3, 5, 3); return x + n; },
     elves(x) { const n = ri(14, 17); b.floor(x, x + n - 1); b.lightelf(x + 9); if (d > .3 || R() < .5) b.lightelf(x + n - 2); b.coins(x + 3, 4, 3); return x + n; },
     eagles(x) { const n = ri(12, 15); b.floor(x, x + n - 1); b.eagle(x + 6, ri(6, 8)); if (d > .3 || R() < .5) b.eagle(x + 11, ri(7, 8)); b.coins(x + 3, 4, 4); return x + n; },
-    dwarves(x) { const n = ri(13, 16); b.floor(x, x + n - 1); b.darkelf(x + 4); if (R() < .5) b.darkelf(x + 8); else b.dwarf(x + 8); if (d > .2 && R() < .7) b.darkelf(x + 12); if (R() < .5) b.coins(x + 3, 5, 3); return x + n; },
-    falls(x) { const n = ri(12, 14); b.floor(x, x + n - 1); for (let i = 0; i < 3; i++) b.stalactite(x + 3 + i * 3 + ri(0, 1)); b.coins(x + 3, 4, 8); return x + n; },
+    dwarves(x) { const n = ri(13, 16); b.floor(x, x + n - 1); if (R() < .4) b.darkelf(x + 4); else b.dwarf(x + 4); if (d > .45 && R() < .4) { if (R() < .5) b.forgefly(x + 10, ri(4, 6)); else b.dwarf(x + 10); } if (R() < .5) b.coins(x + 3, 5, 3); return x + n; },
+    falls(x) { const n = ri(12, 14); b.floor(x, x + n - 1); for (let i = 0, k = d > .5 ? 3 : 2; i < k; i++) b.stalactite(x + 3 + i * 4 + ri(0, 1)); b.coins(x + 3, 4, 8); return x + n; },
     snake(x) { const n = ri(12, 14); b.floor(x, x + n - 1); b.snake(x + 6); if (d > .2 || R() < .6) b.snake(x + 10); if (R() < .5) b.coins(x + 5, 6, 3); return x + n; },
     raven(x) { b.floor(x, x + 11); b.raven(x + 6, ri(7, 8)); b.coins(x + 4, 4, 4); return x + 12; },
     giant(x) { b.floor(x, x + 15); b.giant(x + 11); b.coins(x + 3, 3, 3); return x + 16; },
     flies(x) { const n = ri(11, 14); b.floor(x, x + n - 1); b.forgefly(x + 7, ri(4, 6)); b.coins(x + 3, 4, 3); return x + n; },
-    forges(x) { const n = ri(12, 15); b.floor(x, x + n - 1); b.anvil(x + 4); if (d > .3 || R() < .5) b.anvil(x + 9); b.coins(x + 2, 3, 2); return x + n; },
+    forges(x) { const n = ri(12, 15); b.floor(x, x + n - 1); b.anvil(x + 4); if (d > .5 && R() < .6) b.anvil(x + 10); b.coins(x + 1, 3, 2); return x + n; },
     blocks(x) {
       b.floor(x, x + 10);
       b.q(x + 3, 6); b.brick(x + 4, 6); b.q(x + 5, 6, R() < .3 ? 'mead' : 'coin'); b.brick(x + 6, 6); b.q(x + 7, 6);
@@ -2760,7 +2762,7 @@ function buildLevel(idx, stage = 0) {
   const def = realmDef(idx);
   let w = 900;
   const L = { odin: null, idx, stage, sea: !!THEMES[def.theme].sea, chariot: false,   // the goat chariot only comes at the end of a realm (stage 3) to carry Thor to the next one
-    parked: null, final: !!def.final && stage === STAGES - 1, loki: !def.bonus && stage === STAGES - 1, def, w, grid: new Uint8Array(w * ROWS), bump: new Float32Array(w * ROWS), ents: [], storms: [], checks: [], signs: [], decor: [], start: null, goal: null, theme: THEMES[def.theme] };
+    parked: null, final: !!def.final && stage === STAGES - 1, loki: !def.bonus && stage === STAGES - 1, def, w, grid: new Uint8Array(w * ROWS), bump: new Float32Array(w * ROWS), ents: [], blocks: [], storms: [], checks: [], signs: [], decor: [], start: null, goal: null, theme: THEMES[def.theme] };
   const set = (x, y, t) => { if (x < 0 || x >= w || y < 1 || y > ROWS) return; L.grid[(ROWS - y) * w + x] = t; };
   const standY = y => (ROWS - y + 1) * TS;
   const tier = def.tier, sd = def.seed ?? tier, hunter = tier >= 2;
@@ -2812,7 +2814,8 @@ function buildLevel(idx, stage = 0) {
     },
     // a dwarven forge anvil: every few seconds it clangs, glows and sprays a fountain of sparks straight up
     anvil(x) {
-      L.ents.push({ type: 'anvil', x: x * TS - 8, y: standY(3) - ANVIL_H, w: 64, h: ANVIL_H, t: (x * .37) % 2.6, mode: 'idle' });
+      const a = { type: 'anvil', x: x * TS - 8, y: standY(3) - ANVIL_H, w: 64, h: ANVIL_H, t: (x * .37) % 2.6, mode: 'idle' };
+      L.ents.push(a); L.blocks.push(anvilBox(a));
     },
     dwarf(x) {
       L.ents.push({ type: 'dwarf', x: x * TS + 6, y: standY(3) - 52, w: 36, h: 52, vx: 0, vy: 0, dir: -1, speed: 46, ph: x, cd: 1 + (x % 3) * .4, throwT: 0 });
@@ -3635,6 +3638,11 @@ function moveBody(e, dt) {
   if (e.vx > 0) { for (let ty = y0; ty <= y1; ty++) if (solidAt(x1, ty)) { e.x = x1 * TS - e.w; e.vx = 0; e.hitX = 1; break; } }
   else if (e.vx < 0) { for (let ty = y0; ty <= y1; ty++) if (solidAt(x0, ty)) { e.x = (x0 + 1) * TS; e.vx = 0; e.hitX = -1; break; } }
   const prevBottom = e.y + e.h;
+  const blocks = L.blocks || [];
+  for (const k of blocks) if (e.y + e.h > k.y + 1 && e.y < k.y + k.h && e.x < k.x + k.w && e.x + e.w > k.x) {
+    if (e.x + e.w / 2 < k.x + k.w / 2) { e.x = k.x - e.w; e.hitX = 1; } else { e.x = k.x + k.w; e.hitX = -1; }
+    e.vx = 0;
+  }
   e.y += e.vy * dt; e.onGround = false;
   x0 = Math.floor(e.x / TS); x1 = Math.floor((e.x + e.w - .01) / TS);
   y0 = Math.floor(e.y / TS); y1 = Math.floor((e.y + e.h - .01) / TS);
@@ -3642,6 +3650,7 @@ function moveBody(e, dt) {
     for (let tx = x0; tx <= x1; tx++) {
       if (solidAt(tx, y1) || (tileAt(tx, y1) === T.PLANK && prevBottom <= y1 * TS + .5)) { e.y = y1 * TS - e.h; e.vy = 0; e.onGround = true; break; }
     }
+    for (const k of blocks) if (prevBottom <= k.y + .5 && e.y + e.h > k.y && e.x < k.x + k.w && e.x + e.w > k.x) { e.y = k.y - e.h; e.vy = 0; e.onGround = true; }
   } else if (e.vy < 0) {
     for (let tx = x0; tx <= x1; tx++) {
       if (solidAt(tx, y0) && y0 >= 0) {
@@ -4293,7 +4302,7 @@ function updateEnts(dt) {
           if (sees && e.cd <= 0) { e.mode = 'cast'; e.t = 0; tone('sawtooth', 120, 360, .45, .025); }
         } else if (e.mode === 'cast') {
           // the flame in his hand swells and crackles before he throws it
-          if (Math.random() < .5) parts.push({ x: e.x + e.w / 2 - e.dir * 20 + (Math.random() - .5) * 14, y: e.y + 4 + (Math.random() - .5) * 14, vx: (Math.random() - .5) * 30, vy: -40 - Math.random() * 40, life: .4, max: .4, color: Math.random() < .5 ? '#7dff8a' : '#2ee860', size: 2.4, g: 0, gl: true });
+          if (Math.random() < .5) parts.push({ x: e.x + e.w / 2 + e.dir * 20 + (Math.random() - .5) * 14, y: e.y + 4 + (Math.random() - .5) * 14, vx: (Math.random() - .5) * 30, vy: -40 - Math.random() * 40, life: .4, max: .4, color: Math.random() < .5 ? '#7dff8a' : '#2ee860', size: 2.4, g: 0, gl: true });
           if (e.t >= DELF_CAST) {
             // hurls the ball of seiðr fire straight at Thor: it flies in a line towards where he stood
             e.mode = 'throw'; e.t = 0; SFX.whoosh(); tone('sawtooth', 420, 140, .25, .03);
