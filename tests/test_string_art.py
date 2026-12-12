@@ -175,3 +175,73 @@ def test_no_pattern_picked_when_week_is_full(monkeypatch):
     picks = {sp.pick_motif(cfg, {"posts": posted, "skipped": []}, random.Random(s), kind=None)["kind"]
              for s in range(40)}
     assert "illusion" not in picks
+
+
+def test_clean_template_white_background_and_light_midtones(tmp_path):
+    """Kontrastfilter (12.12.): Hintergrund rein weiss, Abstand Gesicht/Auge waechst."""
+    import numpy as np
+    import pytest
+    from PIL import Image
+
+    pytest.importorskip("cv2")
+    import string_art as sa
+
+    img = np.full((200, 200), 240, np.uint8)       # heller Studio-Hintergrund (leicht grau)
+    img[40:160, 50:150] = 150                       # Gesicht (Mittelton)
+    img[80:90, 70:90] = 20                          # Auge
+    img[80:90, 110:130] = 20
+    src, dst = tmp_path / "v.png", tmp_path / "f.png"
+    Image.fromarray(img).save(src)
+    bg_share = sa.clean_template(str(src), str(dst))
+    out = np.asarray(Image.open(dst))
+    assert 0.5 < bg_share < 0.8
+    assert out[5, 5] == 255                         # Hintergrund weiss
+    assert out[85, 80] < 40                         # Auge bleibt dunkel
+    assert int(out[100, 100]) - int(out[85, 80]) > 150 - 20  # mehr Kontrast als vorher
+
+
+def test_trends_rarely_and_enough_iconic_motifs():
+    """Ohne Ruhm-Merkmal (Maske, Helm, Hut, Zeichnung) erkennt die Bild-KI kaum jemanden (12.12.):
+    Trends seltener, genug freie Motive mit klarer Silhouette."""
+    cfg = _cfg()
+    w = cfg["weights"]
+    assert w["trending"] <= 1 < w["superhero"]
+    for mid in ("stormtrooper", "jack_skellington", "panda", "zebra", "chaplin", "thescream"):
+        assert any(m["id"] == mid for m in cfg["motifs"]), mid
+    assert "ONE instantly recognisable graphic feature" in sp.TREND_PROMPT
+
+
+def test_prompts_ask_for_light_faces_not_deep_shadows():
+    m = {"kind": "superhero", "subject": "Batman"}
+    p = sp.prompt_for(m)
+    assert "deep shadows" not in p and "no large dark shadows" in p
+    assert "solid black" in sp.prompt_for({"kind": "animal", "subject": "a panda"})
+
+
+def test_fallback_pattern_when_no_motif_is_recognisable(tmp_path, monkeypatch):
+    """12.12.: alle Motive unter der Qualitaetsgrenze -> kein Post. Jetzt: Muster als Ersatz."""
+    import sys
+
+    log_path = tmp_path / "log.json"
+    log_path.write_text(json.dumps({"posts": [], "skipped": []}))
+    monkeypatch.setattr(sp, "LOG", str(log_path))
+    monkeypatch.setattr(sp, "telegram", lambda: None)
+    monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [])
+    out = tmp_path / "out.txt"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+
+    def produce(m, rng, workdir, notify=None):
+        if m["kind"] != "illusion":
+            raise sp.QualityError(f"{m['title']}: 4/10")
+        video = os.path.join(workdir, "reel.mp4")
+        return video, {"motif": m["id"], "kind": m["kind"]}
+
+    monkeypatch.setattr(sp, "produce", produce)
+    target = (datetime.now(timezone.utc) + timedelta(hours=1)).strftime("%H:%M")
+    monkeypatch.setattr(sys, "argv", ["string_post.py", "--target", target, "--out", str(tmp_path)])
+    sp.main()
+    res = out.read_text()
+    assert "publish=true" in res
+    log = json.loads(log_path.read_text())
+    assert log["posts"][-1]["kind"] == "illusion" and log["posts"][-1]["fallback"]
+    assert len([e for e in log["skipped"] if e.get("reason") == "quality"]) == sp.MAX_REROLLS + 1

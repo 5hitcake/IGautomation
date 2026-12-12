@@ -26,7 +26,8 @@
     "haehnchen",
     "waschmittel",
     "nudeln",
-    "wasser_leitung"
+    "wasser_leitung",
+    "strom"
   ],
   "inflation_index": 4,
   "history": [
@@ -184,6 +185,11 @@
       "date": "2026-12-11",
       "kind": "product",
       "what": "wasser_leitung"
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "product",
+      "what": "strom"
     }
   ]
 }

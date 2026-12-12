@@ -214,6 +214,9 @@ def prepare(photo_path, out_path):
     g = cv2.cvtColor(np.asarray(crop), cv2.COLOR_RGB2GRAY)
     g = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(g)
     g = eye_detail(g, box)
+    # S-Kurve nur ueber die Person: Haut hell, Augen/Brauen/Haare/Brille kraeftig dunkel
+    fg = g < 245
+    g = np.where(fg, sa._tone_curve(g, fg, 0.5, 8.0), 255).astype(np.uint8)
     Image.fromarray(g).save(out_path)
     weight = face_weight(1024, box)
     np.save(os.path.splitext(out_path)[0] + "_gewicht.npy", weight)

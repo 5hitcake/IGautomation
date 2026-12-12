@@ -99,13 +99,50 @@ PORTRAIT_PRESETS = {
     "ultra":  dict(pre="sharpen", lo=0.16, gain=1.25, gamma=1.1, edge=0.5, dark=0.05, alpha=0.20,
                    width=0.5, nails=360, lines=11000, calibrate=True),
     # Kunden-Selfies (freigestellt auf Weiss): Tonwertausgleich nur ueber die Person, etwas heller
-    "selfie": dict(pre="sharpen", lo=0.22, gain=1.25, gamma=1.25, edge=0.5, dark=0.05, alpha=0.20,
-                   width=0.5, nails=360, lines=11000, calibrate=True, fg_equalize=True, offset=0.12),
+    # offset 0.12 -> 0.06, edge 0.5 -> 0.8 (12.12.): vorher brach die Rechnung schon nach ~3000 Faeden
+    # ab, Gesicht blass und Augen/Brille verschwommen
+    "selfie": dict(pre="sharpen", lo=0.22, gain=1.25, gamma=1.25, edge=0.8, dark=0.05, alpha=0.20,
+                   width=0.5, nails=360, lines=11000, calibrate=True, fg_equalize=True, offset=0.06),
     "fine":   dict(pre="sharpen", lo=0.20, gain=1.4, gamma=1.2, edge=0.8, dark=0.07, alpha=0.24,
                    width=0.5, nails=340, lines=8000, calibrate=True),
     "dense":  dict(pre="sharpen", lo=0.18, gain=1.35, gamma=1.15, edge=0.8, dark=0.06, alpha=0.24,
                    width=1.0, nails=360, lines=8000),
 }
+
+
+def _tone_curve(gray, fg, mid=0.5, steep=10.0):
+    """S-Kurve ueber das Motiv: mittlere Toene (Haut, Fell) werden hell, dunkle Merkmale (Augen,
+    Brauen, Bart, Maskenkanten) bleiben kraeftig dunkel. Bezugspunkt ist der Median des Motivs."""
+    g = gray.astype(np.float32) / 255.0
+    m = float(np.quantile(g[fg], mid)) if fg.sum() > 1000 else 0.5
+
+    def f(x):
+        return 1.0 / (1.0 + np.exp(-steep * (x - m)))
+
+    return np.clip((f(g) - f(0.0)) / (f(1.0) - f(0.0)) * 255, 0, 255).astype(np.uint8)
+
+
+def clean_template(src, dst, white=225, mid=0.5, steep=6.0):
+    """Vorlage fuer klaren Kontrast vorbereiten (vor style_portrait):
+    1. Hintergrund: die von den Raendern aus zusammenhaengende helle Flaeche wird reines Weiss
+       (sonst ziehen Faeden einen Grauschleier ueber den Hintergrund)
+    2. lokaler Kontrastausgleich (CLAHE) nur fuer Details im Motiv
+    3. S-Kurve: Flaechen hell, Erkennungsmerkmale dunkel
+    Vorher (12.12.): globaler Tonwertausgleich auf weissem Hintergrund schob das ganze Motiv ins
+    Dunkle -> 'dark face silhouette', Bild-KI 1-6/10. -> Anteil Hintergrund (0..1)"""
+    import cv2
+
+    g = np.asarray(Image.open(src).convert("L"))
+    light = (g > white).astype(np.uint8)
+    _, lab = cv2.connectedComponents(light)
+    border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    bg = np.isin(lab, list(border)).astype(np.uint8)
+    bg = cv2.morphologyEx(bg, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)).astype(bool)
+    fg = ~bg
+    cl = cv2.createCLAHE(clipLimit=2.5, tileGridSize=(8, 8)).apply(g)
+    toned = _tone_curve(cl, fg, mid, steep)
+    Image.fromarray(np.where(bg, 255, toned).astype(np.uint8)).save(dst)
+    return float(bg.mean())
 
 
 def portrait_target(path, shape="circle", center=(0.5, 0.45), scale=0.92, invert=False, preset="detail"):
