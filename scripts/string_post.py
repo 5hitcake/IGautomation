@@ -49,24 +49,29 @@ UA = {"User-Agent": "IGautomation-stringart/1.0 (GitHub Actions)"}
 
 # Fadenbilder brauchen Tiefe (Licht und Schatten auf einer 3D-Form). Flache 2D-/Comic-Bilder
 # werden zu unerkennbaren Flecken (Sonic 11.12.) -> immer fotorealistisch und plastisch verlangen.
-DEPTH = ("photorealistic with real three-dimensional depth and volume, strong light and shadow "
-         "modelling, not a cartoon, not a drawing, not anime, not flat 2D")
+DEPTH = ("photorealistic with real three-dimensional depth and volume, not a cartoon, not a drawing, "
+         "not anime, not flat 2D")
+# Licht: Seit 11.12. verlangten die Vorlagen "deep shadows" und starke Licht/Schatten-Modellierung.
+# Faeden machen daraus grosse dunkle Flaechen -> "dark face silhouette", Bild-KI 1-6/10 (12.12.).
+# Besser: Gesicht hell und gleichmaessig beleuchtet, nur die Erkennungsmerkmale tiefschwarz.
+CLEAR = ("bright even frontal light, the face itself light grey with no large dark shadows, the defining "
+         "features in solid black: eyes, eyebrows, hair outline, mask or costume edges, bold clean "
+         "graphic shapes")
 
 PORTRAIT_PROMPT = (
     "{subject}, photorealistic cinematic close-up portrait, head and shoulders, the face fills most of "
-    "the frame and is centered, dramatic high-contrast black and white photograph, strong soft key light "
-    "from the side, deep shadows, crisp details, plain pure white seamless studio background, no text, "
-    + DEPTH
+    "the frame and is centered, high-contrast black and white photograph, " + CLEAR + ", crisp details, "
+    "plain pure white seamless studio background, no text, " + DEPTH
 )
 SUPERHERO_PROMPT = (
     "realistic live-action movie still of {subject}, photorealistic close-up portrait, head and shoulders "
-    "centered and filling most of the frame, dramatic high-contrast black and white photograph, strong key "
-    "light, deep shadows, crisp details, plain pure white seamless studio background, no text, no logo, "
-    + DEPTH
+    "centered and filling most of the frame, high-contrast black and white photograph, " + CLEAR + ", "
+    "crisp details, plain pure white seamless studio background, no text, no logo, " + DEPTH
 )
 ANIMAL_PROMPT = (
     "{subject}, photorealistic close-up wildlife portrait, the head fills most of the frame and is centered, "
-    "dramatic high-contrast black and white photograph, crisp fur details, plain pure white background, "
+    "high-contrast black and white photograph, bright even light, the characteristic dark markings, eyes, "
+    "nose and outline in solid black, lighter fur in between, crisp details, plain pure white background, "
     + DEPTH
 )
 BUILDING_PROMPT = (
@@ -158,6 +163,9 @@ NOT allowed: politicians, people known for crimes, victims, people in the news b
 illness or scandal, minors, private persons, events, lists, countries, abstract topics, and
 characters that only exist as flat 2D cartoons, anime or comic drawings (string art needs real
 depth, light and shadow - flat drawings turn into unrecognisable blobs).
+Prefer subjects with ONE instantly recognisable graphic feature that survives in black thread
+(a mask, helmet, hat, famous silhouette, striking face paint or markings). Skip ordinary faces without
+such a feature: in thread they look like any face (Tyson Fury, Thor 12.12.: 3-4/10).
 For each pick give a short English visual description of the subject's typical look (hair, beard,
 glasses, costume...) without inventing details you are unsure about. For characters ALWAYS describe
 the photorealistic live-action / 3D movie version (e.g. Sonic as in the live-action Sonic movies with
@@ -313,6 +321,9 @@ def make_template(m, path, rng):
 # =========================================================================== Video + Text
 
 
+CROP_SCALE = 0.8   # Ausschnitt fuer Portraets/Tiere (vorher 0.85): Gesicht etwas groesser
+BG_PENALTY = 0.05  # Faeden durch den weissen Hintergrund lohnen sich nicht -> kein Grauschleier
+
 DARK_THREAD = (20, 20, 25)
 ILLUSION_PALETTES = [
     [(20, 20, 25), (40, 110, 180), (20, 20, 25), (200, 60, 45), (20, 20, 25)],
@@ -361,8 +372,12 @@ def build_spec(m, template, rng):
         return spec, "circle"
     # Tiere nur rund: auf dem Quadrat fuellt ein dunkler Tierkoerper zu viel Flaeche (Adler 30.11.)
     shape = "circle" if m["kind"] == "animal" or rng.random() < 0.75 else "square"
-    crop = (0.5, 0.5, 0.95) if m["kind"] == "building" else (0.5, 0.45, 0.85)
-    spec = sa.style_portrait(template, shape=shape, center=crop[:2], scale=crop[2], preset="ultra")
+    crop = (0.5, 0.5, 0.95) if m["kind"] == "building" else (0.5, 0.45, CROP_SCALE)
+    # Kontrastfilter: Hintergrund weiss, Flaechen hell, Erkennungsmerkmale dunkel (sa.clean_template)
+    clean = os.path.splitext(template)[0] + "_filter.png"
+    sa.clean_template(template, clean)
+    spec = sa.style_portrait(clean, shape=shape, center=crop[:2], scale=crop[2], preset="ultra",
+                             bg_penalty=BG_PENALTY)
     return spec, shape
 
 
@@ -565,8 +580,30 @@ def main():
             json.dump(log, f, ensure_ascii=False, indent=1)
         if decision == pr.REJECT or datetime.now(timezone.utc) >= deadline:
             break
-    if tg and any(e.get("reason") == "quality" for e in log["skipped"] if e.get("date") == now.isoformat(
-            timespec="seconds")):
+    quality_fail = any(e.get("reason") == "quality" for e in log["skipped"]
+                       if e.get("date") == now.isoformat(timespec="seconds"))
+    if quality_fail and not args.preview and datetime.now(timezone.utc) < deadline:
+        # Ersatz statt Ausfall: ein Muster (immer klar erkennbar, braucht keinen Qualitaetscheck)
+        pats = [x for x in cfg["motifs"] if x["kind"] == "illusion"]
+        m = rng.choice([x for x in pats if x["id"] not in recent_posts(log, 21)] or pats)
+        print(f"Ersatz-Motiv: {m['title']}")
+        try:
+            video, post = produce(m, rng, args.out)
+        except Exception as e:  # noqa: BLE001
+            print(f"Ersatz fehlgeschlagen: {e}")
+        else:
+            with open(os.path.join(args.out, "next_post.json"), "w", encoding="utf-8") as f:
+                json.dump(post, f, ensure_ascii=False, indent=2)
+            if tg:
+                tg.call("sendMessage", chat_id=tg.chat_id,
+                        text=f"🔁 Motive nicht gut erkennbar – stattdessen Muster: {m['title']}.")
+            log["posts"].append({"id": m["id"], "kind": m["kind"], "date": now.isoformat(timespec="seconds"),
+                                 "title": m["title"], "fallback": True})
+            with open(LOG, "w", encoding="utf-8") as f:
+                json.dump(log, f, ensure_ascii=False, indent=1)
+            write_output(publish="true", motif=m["id"], video=os.path.relpath(video, ROOT))
+            return
+    if tg and quality_fail:
         tg.call("sendMessage", chat_id=tg.chat_id,
                 text="⚠️ Kein Fadenbild-Post in diesem Termin: die Motive waren nicht gut erkennbar.")
     write_output(publish="false")
