@@ -37,9 +37,10 @@
   "1. Mose 22",
   "Matthäus 14,22-33",
   "Henoch 93; 91,12-17",
-  "1. Könige 17,1-6"
+  "1. Könige 17,1-6",
+  "Markus 2,1-12"
  ],
- "story_count": 16,
+ "story_count": 17,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -220,6 +221,11 @@
    "time": "2026-12-12T06:54+01:00",
    "kind": "verse",
    "id": "Philipper 4,19"
+  },
+  {
+   "time": "2026-12-12T16:25+01:00",
+   "kind": "story",
+   "id": "Markus 2,1-12"
   }
  ]
 }
