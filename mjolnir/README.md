@@ -75,13 +75,15 @@ stylesheet, and the game falls back to system fonts without it.)
   Nano Banana 2 restylings of the frost giant poses, built by `tools/build_giant.py firegiant`), stand their ground like the
   frost giants and hurl glowing lava boulders. Surtr with his flaming sword towers in the haze of all three backdrops
   (`assets/raw/bg_muspelheim*_surtr.png`).
-- **Svartalfheim**: forge flies (a Z-Image Turbo painting via Hugging Face, `assets/raw/forgefly_0.png`, the second frame
-  with motion-blurred wings) hover in the halls and buzz at Thor in a zigzag; stomp them.
-- **Niflheim**, the world of mist and ice: snow and drifting banks of fog; one backdrop now shows the dragon Níðhöggr
+- **Svartalfheim**: forge flies (a Z-Image Turbo painting via Hugging Face, `assets/raw/forgefly_0.png`, with a downstroke
+  frame and a knocked-out pose on its back by Nano Banana 2, `forgefly_1.png`, `forgefly_2.png`) hover in the halls and buzz at
+  Thor in a zigzag; stomp them.
+- **Niflheim**, the world of mist and ice: snow and drifting banks of fog; the first backdrop is now ice and fog instead of lightning (`assets/raw/bg_niflheim_v1_mist.png`),
+  the second shows the dragon Níðhöggr
   gnawing the root of Yggdrasil (FLUX.1 Kontext dev on Hugging Face, `assets/raw/bg_niflheim_nidhogg.png`), another the
   steaming spring Hvergelmir in its ice cave. The völva tells of both.
-- **Helheim**: the wolves are the hellhounds of Garmr, black and blood-stained with a broken chain (FLUX.1 Kontext dev
-  edits of the wolf sheets, `assets/raw/garm.png`, `assets/raw/garm2.png`).
+- **Helheim**: the wolves are the hellhounds of Garmr, black and blood-stained with a broken chain (a run cycle redrawn by
+  Nano Banana 2, `assets/raw/garm.png`, and FLUX.1 Kontext dev edits of the pounce sheet, `assets/raw/garm2.png`).
 - The bounce sheep are white in the bright realms and black sheep in the dark ones (Járnviðr, Muspelheim, Svartalfheim,
   Niflheim, Helheim).
 - **Vanaheim**: the main enemies are Freyja's golden-bristled battle boars, Hildisvíni and its kin (redrawn by Nano Banana 2 via
