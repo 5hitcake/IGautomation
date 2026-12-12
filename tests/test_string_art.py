@@ -120,17 +120,10 @@ def test_trend_names_reach_the_image_prompt(monkeypatch):
     assert leo["subject"] == "a snow leopard"
 
 
-def test_prompts_demand_3d_depth_not_cartoons():
-    for kind in ("superhero", "game", "animal", "icon", "trending"):
-        p = sp.prompt_for({"kind": kind, "subject": "X"})
-        assert "three-dimensional depth" in p and "not a cartoon" in p, kind
-    assert "live-action" in sp.TREND_PROMPT and "flat 2D cartoons" in sp.TREND_PROMPT
-    assert "actors" in sp.TREND_PROMPT  # echte Personen bleiben erlaubt
 
-
-def test_quality_bar_is_seven():
+def test_quality_bar_between_six_and_seven():
     import string_quality as sq
-    assert sq.MIN_SCORE == 7 and sp.TEMPLATE_TRIES == 3
+    assert sq.MIN_SCORE == 6.5 and sp.TEMPLATE_TRIES == 3
 
 
 def test_new_patterns_build_and_stay_sparse():
@@ -211,12 +204,6 @@ def test_trends_rarely_and_enough_iconic_motifs():
     assert "ONE instantly recognisable graphic feature" in sp.TREND_PROMPT
 
 
-def test_prompts_ask_for_light_faces_not_deep_shadows():
-    m = {"kind": "superhero", "subject": "Batman"}
-    p = sp.prompt_for(m)
-    assert "deep shadows" not in p and "no large dark shadows" in p
-    assert "solid black" in sp.prompt_for({"kind": "animal", "subject": "a panda"})
-
 
 def test_fallback_pattern_when_no_motif_is_recognisable(tmp_path, monkeypatch):
     """12.12.: alle Motive unter der Qualitaetsgrenze -> kein Post. Jetzt: Muster als Ersatz."""
@@ -245,3 +232,23 @@ def test_fallback_pattern_when_no_motif_is_recognisable(tmp_path, monkeypatch):
     log = json.loads(log_path.read_text())
     assert log["posts"][-1]["kind"] == "illusion" and log["posts"][-1]["fallback"]
     assert len([e for e in log["skipped"] if e.get("reason") == "quality"]) == sp.MAX_REROLLS + 1
+
+
+
+def test_template_style_matches_the_reference_posts():
+    """Vorbilder 4.-10.12. (Iron Man, Husky, Marilyn, Darth Vader, Tiger): dramatisches Licht,
+    tiefe Schatten, keine Zusaetze ('3D depth', 'bright even light'), kein Kontrastfilter."""
+    import inspect
+    for kind in ("superhero", "game", "icon", "trending"):
+        p = sp.prompt_for({"kind": kind, "subject": "X"})
+        assert "dramatic high-contrast" in p and "deep shadows" in p, kind
+        assert "three-dimensional" not in p and "bright even" not in p, kind
+    assert "dramatic high-contrast" in sp.prompt_for({"kind": "animal", "subject": "X"})
+    assert sp.CROP_SCALE == 0.85
+    assert "clean_template" not in inspect.getsource(sp.build_spec)
+    assert "live-action" in sp.TREND_PROMPT  # Figuren weiterhin in der Realfilm-Version
+
+
+def test_quality_check_insists_on_visible_eyes():
+    import string_quality as sq
+    assert "EYES" in sq.PROMPT and "below 6" in sq.PROMPT

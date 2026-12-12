@@ -37,7 +37,7 @@ def test_check_pass_fail_and_unavailable(board):
     # gar keine KI erreichbar -> blockiert nicht
     none = sq.check("Lion", "animal", board, askers=[("a", boom)])
     assert none["ok"] is None and "offline" in none["problem"]
-    assert "nicht verfügbar" in sq.summary(none) and "8/10" in sq.summary(good)
+    assert "nicht verfügbar" in sq.summary(none) and "8.0/10" in sq.summary(good)
 
 
 def test_prompt_does_not_leak_title_before_blind_description():
@@ -71,9 +71,9 @@ def test_bad_template_is_replaced(monkeypatch, tmp_path):
 
 
 def test_unrecognisable_motif_raises_for_next_motif(monkeypatch, tmp_path):
-    calls = _patch(monkeypatch, tmp_path, [2, 4, 6])
+    calls = _patch(monkeypatch, tmp_path, [2, 4, 5])
     m = {"id": "eagle", "title": "Eagle", "kind": "animal"}
-    with pytest.raises(sp.QualityError, match="6/10"):
+    with pytest.raises(sp.QualityError, match="5.0/10"):
         sp.quality_checked_spec(m, random.Random(1), str(tmp_path), calls["notes"].append)
     assert calls["templates"] == sp.TEMPLATE_TRIES and "anderes Motiv" in calls["notes"][-1]
 
@@ -91,3 +91,11 @@ def test_animals_only_on_round_board(tmp_path, monkeypatch):
     monkeypatch.setattr(sa, "clean_template", lambda *a, **k: 0.0)
     shapes = {sp.build_spec({"kind": "animal"}, "x", random.Random(s))[1] for s in range(40)}
     assert shapes == {"circle"}
+
+
+def test_decimal_scores_between_six_and_seven(board):
+    ask = lambda score: [("fake", lambda p, j: '{"seen": "x", "score": %s}' % score)]  # noqa: E731
+    assert sq.check("A", "animal", board, askers=ask(6.4))["ok"] is False
+    assert sq.check("A", "animal", board, askers=ask(6.5))["ok"] is True
+    assert "6.5/10" in sq.summary(sq.check("A", "animal", board, askers=ask(6.5)))
+    assert "one decimal" in sq.PROMPT
