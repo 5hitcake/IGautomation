@@ -1,0 +1,33 @@
+{
+  "slot": "11:13",
+  "rejected": false,
+  "persona": {
+    "gender": "woman",
+    "age": 29,
+    "age_range": [
+      20,
+      29
+    ],
+    "heritage": [
+      "Filipino",
+      "filipino"
+    ],
+    "name": "Rhea",
+    "hair": "long straight hair dyed electric blue",
+    "facial_hair": null,
+    "detail": "a gap between the front teeth",
+    "clothing": "a hoodie",
+    "setting": "on a rooftop",
+    "lighting": "bright midday sun with hard shadows",
+    "camera": "shot on Fujifilm X-T4, 56mm f/1.2",
+    "framing": "waist-up portrait",
+    "expression": "looking slightly away from the camera",
+    "attractive": null,
+    "traits": [],
+    "bold": true
+  },
+  "prompt": "Waist-up portrait photo of a 29-year-old young Filipino woman with long straight hair dyed electric blue and a gap between the front teeth, wearing a hoodie, looking slightly away from the camera, on a rooftop, bright midday sun with hard shadows, shot on Fujifilm X-T4, 56mm f/1.2, looks exactly 29 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "model": "@cf/black-forest-labs/flux-2-klein-9b",
+  "reserve": null,
+  "caption": "Say hi to someone who was never born.\n\nHow old is she? Guess in the comments before the end 👀\n\nPerson No. 0113 · \"Rhea\"\n\nIs this your doppelgänger? Drop a comment 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n29\n\n#thispersondoesnotexist #aiportrait #aigenerated #portraitphotography #fluxai"
+}
