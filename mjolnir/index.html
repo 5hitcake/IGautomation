@@ -586,6 +586,7 @@ function drawThor(g, x, y, o) {
 }
 
 function drawLoki(g, x, y, o) {
+  see('loki');
   if (!imgReady('loki')) { drawLokiDrawn(g, x, y, o); return; }
   // frames: 0 idle with seiðr flame, 1 run, 2 leap with the hammer, 3 straining to lift
   const fi = o.tug ? 3 : o.hammer ? 2 : (o.run || o.fly) ? 1 : 0;
@@ -929,6 +930,7 @@ function drawStag(g, e) {
   g.restore();
 }
 function drawOdin(g, x, y, t, pose) {
+  see('odin');
   // pose: 0 standing with Gungnir, 1 welcoming, 2 raising his horn, 3 drinking from it
   if (!imgReady('odin')) { drawOdinDrawn(g, x, y, t, pose >= 2); return; }
   glow(g, x, y - 60, 80, '255,220,150', .25);
@@ -1318,6 +1320,7 @@ function drawSquirrelDrawn(g, s, t) {
 }
 
 function drawValkyrie(g, x, y, t, a, dir = 1) {
+  see('valkyrie');
   if (imgReady('valkyrie')) {
     g.save(); g.globalAlpha = clamp(a, 0, 1);
     glow(g, x, y - 34, 70, '170,215,255', .45);
@@ -3516,6 +3519,13 @@ function writeSave() {
     realmFull: G.realmFull, realmDied: G.realmDied, taken: [...G.taken], order2: true };
   try { localStorage.setItem('mjolnir.save', JSON.stringify(sv)); return true; } catch (e) { return false; }
 }
+function startOver() {
+  // the quest is won: the journey starts again from Midgard 1-1, so 'Continue' leads into the second run (Valhalla
+  // and the trophies are won on that run)
+  const sv = { level: 0, stage: 0, checkpoint: -1, score: 0, coins: 0, lives: 3, lvlScore: 0, lvlCoins: 0, realmFull: false, realmDied: false, taken: [], order2: true };
+  try { localStorage.setItem('mjolnir.save', JSON.stringify(sv)); } catch (e) { /* storage unavailable */ }
+  G.sel = 0;
+}
 function clearSave() { try { localStorage.removeItem('mjolnir.save'); } catch (e) { /* storage unavailable */ } }
 function resumeSave() {
   const sv = loadSave(); if (!sv) return;
@@ -3531,10 +3541,10 @@ function resumeSave() {
 function newGame() {
   // a clean slate, as on the very first start: progress, the saved journey, trophies, stats and victories (and with
   // them Valhalla) are erased; only sound and language stay
-  for (const k of ['mjolnir.progress9', 'mjolnir.progress8', 'mjolnir.progress', 'mjolnir.realm', 'mjolnir.save', 'mjolnir.trophies', 'mjolnir.stats', 'mjolnir.won', 'mjolnir.wins']) {
+  for (const k of ['mjolnir.progress9', 'mjolnir.progress8', 'mjolnir.progress', 'mjolnir.realm', 'mjolnir.save', 'mjolnir.trophies', 'mjolnir.stats', 'mjolnir.won', 'mjolnir.wins', 'mjolnir.seen']) {
     try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ }
   }
-  G.progress = 0; G.unlocked = 0; G.wins = 0; G.trophies = new Set(); G.stats = {}; G.taken = new Set(); G.checkpoint = -1; G.sel = 0;
+  G.progress = 0; G.unlocked = 0; G.wins = 0; G.trophies = new Set(); G.stats = {}; G.seen = new Set(); G.taken = new Set(); G.checkpoint = -1; G.sel = 0;
   startGame(0);
 }
 function saveAndQuit() {
@@ -3543,6 +3553,98 @@ function saveAndQuit() {
   G.toasts.push({ t: 0, note: 'Journey saved. Pick Continue to go on.' });
 }
 
+/* ---------- Bestiary ---------- */
+// every figure Thor meets: a grey shape until he first sees it in the game, then the full painting with a note
+const BESTIARY = [
+  { id: "volva", img: "volva", fi: 0, look: null, realm: 0, name: "The Völva", note: "A wise seeress. She reads the runes and warns Thor of what lies ahead." },
+  { id: "wolf", img: "wolf", fi: 0, look: null, realm: 0, name: "Wolf of Fenrir’s blood", note: "Prowls the fjords of Midgard. Land on its head!" },
+  { id: "sheep", img: "critters", fi: 0, look: null, realm: 0, name: "Sheep", note: "Harmless and springy: bounce off its woolly back to reach high places." },
+  { id: "loki", img: "loki", fi: 0, look: null, realm: 0, name: "Loki", note: "The trickster who stole Mjölnir, always one realm ahead." },
+  { id: "valkyrie", img: "valkyrie", fi: 0, look: null, realm: 0, name: "Valkyrie", note: "Odin’s chooser of the slain. She keeps your place at every checkpoint." },
+  { id: "goats", img: "goatcart", fi: 2, look: null, realm: 0, name: "Tanngrisnir & Tanngnjóstr", note: "Thor’s two goats. They pull his chariot from realm to realm." },
+  { id: "raven", img: "raven", fi: 0, look: null, realm: 1, name: "Raven", note: "Swoops down from the dark trees. Stomp it in mid-air." },
+  { id: "rooster", img: "rooster", fi: 0, look: null, realm: 1, name: "Fjalarr", note: "The red rooster of the Iron Wood, whose crow will herald Ragnarök. He charges!" },
+  { id: "blacksheep", img: "critters", fi: 0, look: "black", realm: 1, name: "Black sheep", note: "Dark wool for the dark realms, and just as bouncy." },
+  { id: "whitewolf", img: "wolf", fi: 0, look: "white", realm: 2, name: "White wolf", note: "Snow wolves of the giant lands. Some of them leap at you!" },
+  { id: "eagle", img: "eagle", fi: 0, look: null, realm: 2, name: "Eagle of Hræsvelgr", note: "Circles high above, dives at you and drops stones." },
+  { id: "giant", img: "giant", fi: 0, look: null, realm: 2, name: "Frost giant", note: "Hurls boulders of ice. Far too big to stomp: dodge!" },
+  { id: "firegiant", img: "firegiant", fi: 0, look: null, realm: 3, name: "Fire giant", note: "Surtr’s kin hurl burning rocks across the lava." },
+  { id: "boar", img: "boar", fi: 0, look: null, realm: 3, name: "Fire boar", note: "Paws the ground, then charges with a trail of flame." },
+  { id: "snake", img: "snake", fi: 0, look: null, realm: 3, name: "Fire serpent", note: "Coils among the embers and strikes when you come near." },
+  { id: "dwarf", img: "axedwarf", fi: 0, look: null, realm: 4, name: "Dwarf", note: "A master smith. He throws his axe, then stands empty-handed." },
+  { id: "darkelf", img: "darkelf", fi: 0, look: null, realm: 4, name: "Dark elf", note: "Holds his ground and hurls green seiðr fire." },
+  { id: "forgefly", img: "forgefly", fi: 0, look: null, realm: 4, name: "Forge fly", note: "Stings like the fly that pestered Brokkr at the forge." },
+  { id: "narwhal", img: "sea", fi: 1, look: null, realm: 5, name: "Narwhal", note: "Leaps from the waves with its spear of a tusk." },
+  { id: "draugr", img: "draugr", fi: 0, look: null, realm: 6, name: "Draugr", note: "The restless dead of the mists. It takes two stomps." },
+  { id: "hellhound", img: "garm", fi: 0, look: null, realm: 7, name: "Hellhound of Garmr", note: "Garmr’s bloody, chained kin hunt by the river Gjöll." },
+  { id: "hildisvini", img: "hildisvini", fi: 0, look: null, realm: 8, name: "Hildisvíni", note: "Freyja’s golden-bristled war boar." },
+  { id: "cat", img: "cat_calico", fi: 0, look: null, realm: 8, name: "Freyja’s cats", note: "They pull her chariot. Startle them and they scratch." },
+  { id: "lightelf", img: "lightelf", fi: 0, look: null, realm: 9, name: "Light elf", note: "An archer of light who raises her sun shield." },
+  { id: "stag", img: "stag", fi: 0, look: null, realm: 9, name: "Stag of Yggdrasil", note: "One of the four stags that graze on the World Tree." },
+  { id: "odin", img: "odin", fi: 0, look: null, realm: 10, name: "Odin", note: "The one-eyed Allfather. He waits for Thor in Asgard." },
+  { id: "huginn", img: "huginn", fi: 0, look: null, realm: -1, name: "Huginn & Muninn", note: "Odin’s ravens, Thought and Memory, fly over Valhalla." }
+];
+const BEAST_IDS = new Set(BESTIARY.map(b => b.id));
+try { G.seen = new Set(JSON.parse(localStorage.getItem('mjolnir.seen') || '[]')); } catch (e) { G.seen = new Set(); }
+function see(id) {
+  if (G.state === 'title' || !id || G.seen.has(id) || !BEAST_IDS.has(id)) return;
+  G.seen.add(id);
+  try { localStorage.setItem('mjolnir.seen', JSON.stringify([...G.seen])); } catch (e) { /* storage unavailable */ }
+}
+function beastId(e) {
+  const th = L && L.def && L.def.theme;
+  switch (e.type) {
+    case 'wolf': return th === 'helheim' ? 'hellhound' : L.theme.ground === 'snow' || L.theme.ground === 'frost' ? 'whitewolf' : 'wolf';
+    case 'sheep': return DARK_SHEEP.has(th) ? 'blacksheep' : 'sheep';
+    case 'boar': return e.gold ? 'hildisvini' : 'boar';
+    case 'giant': return e.fire ? 'firegiant' : 'giant';
+    case 'narwhal': return e.mode === 'under' ? null : 'narwhal';
+    default: return e.type;
+  }
+}
+const BEAST_SHAPES = {};
+function beastImage(b, seen) {
+  // the sheet for a figure (its own look for the black sheep and the white wolf); unseen, every pixel greyed out
+  const base = b.look === 'black' ? (imgReady('sheep_black') ? IMG.sheep_black : tinted('critters', BLACK_SHEEP)) : b.look === 'white' ? tinted(b.img, WHITE_WOLF) : IMG[b.img];
+  if (seen) return base;
+  const k = b.id;
+  if (!BEAST_SHAPES[k]) {
+    const w = base.naturalWidth || base.width, h = base.naturalHeight || base.height, c = document.createElement('canvas'); c.width = w; c.height = h;
+    const gg = c.getContext('2d'); gg.drawImage(base, 0, 0); gg.globalCompositeOperation = 'source-in'; gg.fillStyle = '#4a4656'; gg.fillRect(0, 0, w, h);
+    BEAST_SHAPES[k] = c;
+  }
+  return BEAST_SHAPES[k];
+}
+function drawBeast(g, b, cx, by, bw, bh, seen) {
+  if (!imgReady(b.img) || !SPRITE_META[b.img]) return;
+  const f = SPRITE_META[b.img].frames[b.fi], s = Math.min(bw / f[2], bh / f[3]), w = f[2] * s, h = f[3] * s;
+  g.drawImage(beastImage(b, seen), f[0], f[1], f[2], f[3], cx - w / 2, by - h, w, h);
+}
+function drawBestiary(g) {
+  g.fillStyle = 'rgba(6,4,16,.7)'; g.fillRect(0, 0, VW, VH);
+  const w = Math.min(980, VW - 16), h = 556, x = (VW - w) / 2, y = 10;
+  panel(g, x, y, w, h);
+  const got = BESTIARY.filter(b => G.seen.has(b.id)).length;
+  txt(g, `Bestiary   ${got} / ${BESTIARY.length}`, VW / 2, y + 38, 28, '#f6ecd4', 'center', DISPLAY, 400, '#140a1e', 6);
+  const cols = w < 700 ? 3 : 5, rows = 2, per = cols * rows, cw = (w - 40) / cols, ch = 212, pages = Math.ceil(BESTIARY.length / per);
+  G.beastPage = clamp(G.beastPage || 0, 0, pages - 1);
+  BESTIARY.slice(G.beastPage * per, G.beastPage * per + per).forEach((b, i) => {
+    const cx = x + 20 + (i % cols) * cw, cy = y + 62 + Math.floor(i / cols) * ch, seen = G.seen.has(b.id);
+    g.fillStyle = seen ? 'rgba(80,56,24,.3)' : 'rgba(30,26,40,.6)'; rr(g, cx + 4, cy + 4, cw - 8, ch - 10, 10); g.fill();
+    g.strokeStyle = seen ? 'rgba(224,180,90,.7)' : 'rgba(120,110,100,.35)'; g.lineWidth = 1.5; rr(g, cx + 4, cy + 4, cw - 8, ch - 10, 10); g.stroke();
+    if (seen) glow(g, cx + cw / 2, cy + 66, 60, '255,210,140', .08);
+    drawBeast(g, b, cx + cw / 2, cy + 118, cw - 30, 104, seen);
+    const realm = b.realm < 0 ? 'Valhalla' : LEVELS[b.realm].name;
+    txt(g, seen ? b.name : '? ? ?', cx + cw / 2, cy + 134, fitSize(g, seen ? b.name : '? ? ?', 16, cw - 20), seen ? '#ffe2a0' : 'rgba(200,190,175,.6)', 'center', BODY, 800, null);
+    txt(g, realm, cx + cw / 2, cy + 152, 12, seen ? '#c9a045' : 'rgba(160,150,140,.6)', 'center', BODY, 800, null);
+    if (seen) { g.font = `500 12px ${BODY}`; wrapText(g, b.note, cw - 22).slice(0, 3).forEach((l, k) => txt(g, l, cx + cw / 2, cy + 170 + k * 14, 12, '#e9dcc0', 'center', BODY, 500, null)); }
+  });
+  button(g, VW / 2 - 80, y + h - 50, 160, 36, 'Back', false, () => { G.titleMode = null; });
+  button(g, VW / 2 - 275, y + h - 50, 175, 36, '◀  Prev', false, () => { G.beastPage = (G.beastPage + pages - 1) % pages; });
+  button(g, VW / 2 + 100, y + h - 50, 175, 36, 'Next  ▶', false, () => { G.beastPage = (G.beastPage + 1) % pages; });
+  txt(g, `Page ${G.beastPage + 1} / ${pages}`, VW / 2, y + h - 64, 14, 'rgba(224,180,90,.8)', 'center', BODY, 800, null);
+}
+const BEAST_PAGES = () => Math.ceil(BESTIARY.length / ((Math.min(980, VW - 16) < 700 ? 3 : 5) * 2));
 /* ---------- Trophies ---------- */
 const TROPHIES = [
   { id: 'worthy', name: 'Worthy of Mjölnir', desc: 'Finish the quest and take Mjölnir back for the first time.', rune: 'th' },
@@ -3827,6 +3929,7 @@ const CART_K = .42, CART_TUCK = 40;   // game px per atlas px; how far the team 
 function ridingChariot() { return L.chariot && (G.state === 'play' || G.state === 'intro') && imgReady('goatcart'); }
 function chariotFloor() { return (SPRITE_META.goatcart.h - SPRITE_META.goatcart.pts.floor) * CART_K; }
 function drawGoatCart(g, hx, hy, face, speed, air, part = 'all', spin = G.t) {
+  see('goats');
   // hx: where Thor stands in the cart, hy: the ground under the wheels. part 'back' is the cart body (drawn behind
   // Thor), 'front' the near side wall, the wheel and the galloping goats (drawn in front of him)
   if (!imgReady('goatcart')) return;
@@ -4984,7 +5087,7 @@ function updateCutscene(dt) {
       }
     }
     if (c.t > 7.2 + R + 1) {
-      G.state = 'victory'; G.st = 0; SFX.horn(); G.wins++; clearSave();
+      G.state = 'victory'; G.st = 0; SFX.horn(); G.wins++; startOver();
       try { localStorage.setItem('mjolnir.won', '1'); localStorage.setItem('mjolnir.wins', String(G.wins)); } catch (e) { /* storage unavailable */ }
     }
   }
@@ -5051,18 +5154,23 @@ function handleMenus() {
     if (input.down) G.pauseSel = (G.pauseSel + 1) % n;
     if (input.confirm) PAUSE_ITEMS[G.pauseSel][1]();
   } else if (G.state === 'title' && G.titleMode === 'map') {
-    const max = G.progress;
+    const max = G.wins >= 2 ? MAP_BONUS : G.progress;
     if (input.leftP) G.mapSel = Math.max(0, G.mapSel - 1);
     if (input.rightP) G.mapSel = Math.min(max, G.mapSel + 1);
     if (input.up) G.mapSel = Math.max(0, G.mapSel - STAGES);
     if (input.down) G.mapSel = Math.min(max, G.mapSel + STAGES);
+    if (G.mapSel > G.progress && G.mapSel !== MAP_BONUS) G.mapSel = G.wins >= 2 ? MAP_BONUS : G.progress;
     if (input.back) G.titleMode = null;
-    else if (input.confirm) startGame(Math.floor(G.mapSel / STAGES), G.mapSel % STAGES);
+    else if (input.confirm) { if (G.mapSel === MAP_BONUS) startBonus(); else startGame(Math.floor(G.mapSel / STAGES), G.mapSel % STAGES); }
   } else if (G.state === 'title' && G.titleMode === 'newgame') {
     if (input.leftP || input.rightP || input.up || input.down) G.confirmSel = 1 - G.confirmSel;
     if (input.back) G.titleMode = null;
     else if (input.confirm) { if (G.confirmSel === 0) newGame(); else G.titleMode = null; }
   } else if (G.state === 'title' && G.titleMode === 'install') {
+    if (input.back || input.confirm) G.titleMode = null;
+  } else if (G.state === 'title' && G.titleMode === 'bestiary') {
+    if (input.leftP) G.beastPage = Math.max(0, (G.beastPage || 0) - 1);
+    if (input.rightP) G.beastPage = Math.min(BEAST_PAGES() - 1, (G.beastPage || 0) + 1);
     if (input.back || input.confirm) G.titleMode = null;
   } else if (G.state === 'title' && G.titleMode === 'trophies') {
     if (input.leftP) G.trophyPage = Math.max(0, (G.trophyPage || 0) - 1);
@@ -5409,6 +5517,7 @@ function drawProp(g, d, th) {
 }
 
 function drawSign(g, s) {
+  see('volva');
   drawSquirrel(g, s, G.t);
   const near = Math.abs(P.x + P.w / 2 - s.x) < 160 && G.state === 'play';
   if (near && !s.chirped) { s.chirped = true; tone('triangle', 520, 700, .18, .04); tone('triangle', 780, 1040, .22, .03, .12); }
@@ -5500,6 +5609,36 @@ function drawGoal(g) {
 // every text on screen is written in English in the code and passes through tr() when it is drawn
 let LANG = (() => { try { return localStorage.getItem('mjolnir.lang') || 'es'; } catch (e) { return 'es'; } })();
 const ES = {
+  'Mjölnir is back in Thor’s hand! Play the journey again from Midgard to open Valhalla and win all the trophies.': '¡Mjölnir volvió a la mano de Thor! Jugá el viaje otra vez desde Midgard para abrir el Valhalla y ganar todos los trofeos.',
+  '? ? ?': '? ? ?',
+  "The Völva": "La Völva", "A wise seeress. She reads the runes and warns Thor of what lies ahead.": "Una sabia vidente. Lee las runas y le advierte a Thor lo que viene.",
+  "Wolf of Fenrir’s blood": "Lobo de la sangre de Fenrir", "Prowls the fjords of Midgard. Land on its head!": "Merodea los fiordos de Midgard. ¡Caele en la cabeza!",
+  "Sheep": "Oveja", "Harmless and springy: bounce off its woolly back to reach high places.": "Inofensiva y elástica: rebotá en su lomo para llegar alto.",
+  "Loki": "Loki", "The trickster who stole Mjölnir, always one realm ahead.": "El embaucador que robó Mjölnir, siempre un reino adelante.",
+  "Valkyrie": "Valquiria", "Odin’s chooser of the slain. She keeps your place at every checkpoint.": "La que elige a los caídos para Odín. Guarda tu lugar en cada punto de control.",
+  "Tanngrisnir & Tanngnjóstr": "Tanngrisnir y Tanngnjóstr", "Thor’s two goats. They pull his chariot from realm to realm.": "Las dos cabras de Thor. Tiran de su carro de reino en reino.",
+  "Raven": "Cuervo", "Swoops down from the dark trees. Stomp it in mid-air.": "Se lanza desde los árboles oscuros. Pisalo en el aire.",
+  "Fjalarr": "Fjalarr", "The red rooster of the Iron Wood, whose crow will herald Ragnarök. He charges!": "El gallo rojo del Bosque de Hierro, cuyo canto anunciará el Ragnarök. ¡Embiste!",
+  "Black sheep": "Oveja negra", "Dark wool for the dark realms, and just as bouncy.": "Lana oscura para los reinos oscuros, e igual de elástica.",
+  "White wolf": "Lobo blanco", "Snow wolves of the giant lands. Some of them leap at you!": "Lobos de nieve de la tierra de los gigantes. ¡Algunos saltan!",
+  "Eagle of Hræsvelgr": "Águila de Hræsvelgr", "Circles high above, dives at you and drops stones.": "Vuela en círculos, se lanza sobre vos y tira piedras.",
+  "Frost giant": "Gigante de escarcha", "Hurls boulders of ice. Far too big to stomp: dodge!": "Lanza rocas de hielo. Demasiado grande para pisarlo: ¡esquivá!",
+  "Fire giant": "Gigante de fuego", "Surtr’s kin hurl burning rocks across the lava.": "Los parientes de Surtr lanzan rocas ardientes sobre la lava.",
+  "Fire boar": "Jabalí de fuego", "Paws the ground, then charges with a trail of flame.": "Escarba el suelo y embiste dejando una estela de fuego.",
+  "Fire serpent": "Serpiente de fuego", "Coils among the embers and strikes when you come near.": "Se enrosca entre las brasas y ataca cuando te acercás.",
+  "Dwarf": "Enano", "A master smith. He throws his axe, then stands empty-handed.": "Un maestro herrero. Tira su hacha y queda con las manos vacías.",
+  "Dark elf": "Elfo oscuro", "Holds his ground and hurls green seiðr fire.": "Se queda quieto y lanza fuego verde de seiðr.",
+  "Forge fly": "Mosca de la forja", "Stings like the fly that pestered Brokkr at the forge.": "Pica como la mosca que molestó a Brokkr en la forja.",
+  "Narwhal": "Narval", "Leaps from the waves with its spear of a tusk.": "Salta de las olas con su colmillo como una lanza.",
+  "Draugr": "Draugr", "The restless dead of the mists. It takes two stomps.": "Un muerto sin descanso de la niebla. Hacen falta dos pisotones.",
+  "Hellhound of Garmr": "Perro infernal de Garmr", "Garmr’s bloody, chained kin hunt by the river Gjöll.": "La estirpe de Garmr, ensangrentada y encadenada, caza junto al río Gjöll.",
+  "Hildisvíni": "Hildisvíni", "Freyja’s golden-bristled war boar.": "El jabalí de guerra de Freyja, de cerdas doradas.",
+  "Freyja’s cats": "Gatos de Freyja", "They pull her chariot. Startle them and they scratch.": "Tiran de su carro. Si los asustás, arañan.",
+  "Light elf": "Elfo de luz", "An archer of light who raises her sun shield.": "Una arquera de luz que levanta su escudo solar.",
+  "Stag of Yggdrasil": "Ciervo de Yggdrasil", "One of the four stags that graze on the World Tree.": "Uno de los cuatro ciervos que pastan en el Árbol del Mundo.",
+  "Odin": "Odín", "The one-eyed Allfather. He waits for Thor in Asgard.": "El Padre de Todos, tuerto y sabio. Espera a Thor en Asgard.",
+  "Huginn & Muninn": "Huginn y Muninn", "Odin’s ravens, Thought and Memory, fly over Valhalla.": "Los cuervos de Odín, Pensamiento y Memoria, vuelan sobre el Valhalla.",
+
   // realms: subtitles, intros, Loki's taunts and where he flees
   'The Fjord of Beginnings': 'El fiordo de los comienzos',
   'Loki has stolen Mjölnir! Chase the trickster across the fjords of Midgard.': '¡Loki robó a Mjölnir! Perseguí al embaucador por los fiordos de Midgard.',
@@ -5678,6 +5817,7 @@ const ES = {
   'Allfather': 'Padre de Todos', 'Unlock every other trophy. You are unbeatable.': 'Desbloqueá todos los demás trofeos. Sos invencible.',
 };
 const ES_RX = [
+  [/^Bestiary +(\d+) ?\/ ?(\d+)$/, 'Bestiario  $1 / $2'],
   [/^Continue  (.+)$/, 'Continuar  $1'],
   [/^Trophy Hall +(\d+) ?\/ ?(\d+)$/, 'Salón de trofeos  $1 / $2'],
   [/^Page (\d+) \/ (\d+)$/, 'Página $1 / $2'],
@@ -5741,6 +5881,7 @@ function bubble(g, x, y, text, who) {
 }
 
 function drawEntity(g, e) {
+  if (!e.dead) see(beastId(e));
   switch (e.type) {
     case 'coin': {
       const y = e.y + 12 + Math.sin(G.t * 3 + e.ph) * 2;
@@ -6037,14 +6178,15 @@ function titleItems() {
   const begun = G.progress > 0 || G.wins > 0 || G.trophies.size > 0;
   if (!begun) items.push(['Begin the Quest', () => startGame(0)]);
   else {
-    if (!sv) { const p = Math.min(G.progress, LEVELS.length * STAGES - 1); items.push([`Continue  ${LEVELS[Math.floor(p / STAGES)].name} ${Math.floor(p / STAGES) + 1}-${p % STAGES + 1}`, () => startGame(Math.floor(p / STAGES), p % STAGES)]); }
+    if (!sv && G.wins > 0 && G.wins < 2) items.push([`Continue  ${LEVELS[0].name} 1-1`, () => startGame(0)]);
+    else if (!sv) { const p = Math.min(G.progress, LEVELS.length * STAGES - 1); items.push([`Continue  ${LEVELS[Math.floor(p / STAGES)].name} ${Math.floor(p / STAGES) + 1}-${p % STAGES + 1}`, () => startGame(Math.floor(p / STAGES), p % STAGES)]); }
     items.push(['New game', () => { G.titleMode = 'newgame'; G.confirmSel = 1; }]);
   }
   if (G.progress > 0) items.push(['Realm map', () => { G.titleMode = 'map'; G.mapSel = G.progress; }]);
-  if (G.wins >= 2) items.push(['Valhalla  (bonus)', startBonus]);
   if (canOfferInstall()) items.push(['Install as an app', installApp]);
   items.push([LANG === 'es' ? 'Idioma: Español' : 'Language: English', () => setLang(LANG === 'es' ? 'en' : 'es')]);
   if (G.trophies.has('worthy')) items.push([`Trophy Hall  ${G.trophies.size}/${TROPHIES.length}`, () => { G.titleMode = 'trophies'; }]);
+  items.push([`Bestiary  ${BESTIARY.filter(b => G.seen.has(b.id)).length}/${BESTIARY.length}`, () => { G.titleMode = 'bestiary'; G.beastPage = 0; }]);
   return items;
 }
 function runeWidth(key) { const R = RUNES[key]; return R ? Math.max(...R.map(s => Math.max(s[0], s[2]))) : .6; }
@@ -6134,6 +6276,7 @@ function drawToast(g) {
 }
 function drawTitle(g) {
   if (G.titleMode === 'trophies') { drawTrophies(g); return; }
+  if (G.titleMode === 'bestiary') { drawBestiary(g); return; }
   if (G.titleMode === 'install') { drawInstall(g); return; }
   if (G.titleMode === 'newgame') { drawNewGame(g); return; }
   if (G.titleMode === 'map') { drawMap(g); return; }
@@ -6156,9 +6299,10 @@ function drawTitle(g) {
   txt(g, 'The Lost Hammer of Thor', cx, 214, 26, '#ffd88a', 'center', DISPLAY, 400, '#140a1e', 6);
   drawMjolnir(g, cx - Math.min(300, VW * .33), 160, 1.5, -.35, 1);
   drawValknutSeal(g, cx + Math.min(345, VW * .37), 150, 112);
-  txt(g, 'Loki has stolen Mjölnir. Chase the trickster through nine realms, a dark forest and a stormy sea, and take it back!', cx, 258, 19, '#efe3c8');
-  const items = titleItems(), many = items.length >= 4, lots = items.length >= 6, packed = items.length >= 7, bw = 290, bh = packed ? 36 : lots ? 40 : many ? 44 : 50;
-  items.forEach(([label, fn], i) => button(g, cx - bw / 2, (lots ? 274 : many ? 280 : 286) + i * (packed ? 41 : lots ? 46 : many ? 52 : 58), bw, bh, label, G.sel === i, fn));
+  if (G.wins === 1) txt(g, 'Mjölnir is back in Thor’s hand! Play the journey again from Midgard to open Valhalla and win all the trophies.', cx, 258, 19, '#ffd88a');
+  else txt(g, 'Loki has stolen Mjölnir. Chase the trickster through nine realms, a dark forest and a stormy sea, and take it back!', cx, 258, 19, '#efe3c8');
+  const items = titleItems(), many = items.length >= 4, lots = items.length >= 6, packed = items.length >= 7, tight = items.length >= 8, bw = 290, bh = tight ? 32 : packed ? 36 : lots ? 40 : many ? 44 : 50;
+  items.forEach(([label, fn], i) => button(g, cx - bw / 2, (lots ? 274 : many ? 280 : 286) + i * (tight ? 36 : packed ? 41 : lots ? 46 : many ? 52 : 58), bw, bh, label, G.sel === i, fn));
   const touchUI = document.body.classList.contains('touch');
   if (!many) txt(g, touchUI ? 'Use the rune stones at the bottom: left and right to run, the arrow rune to jump.' : '← → / A D run  ·  SPACE / W jump  ·  SHIFT sprint  ·  P pause  ·  M sound', cx, VH - 70, 17, 'rgba(243,231,201,.9)');
   if (!many) txt(g, 'Stomp wolves, ravens and draugar · bounce on sheep · read the runes before the lightning strikes', cx, VH - 44, 16, 'rgba(255,216,138,.85)');
@@ -6187,14 +6331,15 @@ function drawComplete(g) {
   txt(g, `Coins ${G.coins}   ·   Score ${G.score}`, VW / 2, y + 194, 20, '#ffd88a', 'center', BODY, 800, null);
   if (G.st > .8) button(g, VW / 2 - 130, y + h - 64, 260, 44, 'Chase Loki  →', true, () => { input.confirm = true; });
 }
+const MAP_BONUS = 33;   // the map's Valhalla row: the slot right after Asgard 11-3
 function drawMap(g) {
   g.fillStyle = 'rgba(6,4,16,.6)'; g.fillRect(0, 0, VW, VH);
   const w = Math.min(760, VW - 24), h = 508, x = (VW - w) / 2, y = 34;
   panel(g, x, y, w, h);
   txt(g, 'Realm map', VW / 2, y + 44, 30, '#f6ecd4', 'center', DISPLAY, 400, '#140a1e', 6);
-  const colX = s => x + w * .4 + s * (w * .53 / (STAGES - 1));
+  const colX = s => x + w * .4 + s * (w * .53 / (STAGES - 1)), bonus = G.wins >= 2, sp = Math.min(74, bonus ? 330 / LEVELS.length : 320 / (LEVELS.length - 1));
   LEVELS.forEach((d, wi) => {
-    const sp = Math.min(74, 320 / (LEVELS.length - 1)), ks = Math.min(1, sp / 66), ry = y + 96 + wi * sp, open = wi * STAGES <= G.progress;
+    const ks = Math.min(1, sp / 66), ry = y + 96 + wi * sp, open = wi * STAGES <= G.progress;
     txt(g, d.name, x + 34, ry, 23 * ks, open ? '#f6ecd4' : 'rgba(200,190,170,.45)', 'left', DISPLAY, 400, null);
     g.strokeStyle = 'rgba(201,160,69,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(colX(0), ry); g.lineTo(colX(STAGES - 1), ry); g.stroke();
     for (let st = 0; st < STAGES; st++) {
@@ -6212,6 +6357,18 @@ function drawMap(g) {
       if (unlocked) uiButtons.push({ x: cx - 26, y: ry - 26, w: 52, h: 52, fn: () => startGame(wi, st) });
     }
   });
+  if (bonus) {
+    // Valhalla, the bonus realm, in gold at the very end of the map once it is open
+    const ry = y + 96 + LEVELS.length * sp, ks = Math.min(1, sp / 66), cx = colX(1), sel = G.mapSel === MAP_BONUS, a = .8 + Math.sin(G.t * 3) * .2;
+    txt(g, 'Valhalla  (bonus)', x + 34, ry, 23 * ks, '#ffd36a', 'left', DISPLAY, 400, null);
+    g.strokeStyle = 'rgba(255,211,106,.45)'; g.lineWidth = 2; g.beginPath(); g.moveTo(colX(0), ry); g.lineTo(colX(STAGES - 1), ry); g.stroke();
+    glow(g, cx, ry, sel ? 54 : 40, '255,200,90', (sel ? .45 : .25) * a);
+    g.beginPath(); g.arc(cx, ry, 16, 0, 7);
+    g.fillStyle = sel ? lgrad(g, 0, ry - 14, 0, ry + 14, ['#ffe9a0', '#c8901e']) : lgrad(g, 0, ry - 14, 0, ry + 14, ['#d8a73a', '#7a5212']); g.fill();
+    g.lineWidth = sel ? 3 : 2; g.strokeStyle = '#fff0b0'; g.stroke();
+    drawValknut(g, cx, ry, 11, sel ? '#5a3a08' : '#fff3c4', 1.6);
+    uiButtons.push({ x: cx - 30, y: ry - 26, w: 60, h: 52, fn: startBonus });
+  }
   button(g, VW / 2 - 90, y + h - 58, 180, 40, 'Back', false, () => { G.titleMode = null; });
 }
 function drawStageClear(g) {
