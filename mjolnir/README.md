@@ -17,8 +17,8 @@ fog, glowing runes and fireflies. Loki follows the old myths rather than Marvel:
 earthy colours: green mail, brown trousers and a burnt-orange cloak (`assets/raw/thor_earth.png`, `thorpose_earth.png`), with bright
 green eyes from `tools/eye_colour.py`. The soundtrack is seven recorded tracks (made with the music AI Donna, originals in `assets/raw/music/`), cut into
 seamless loops by `tools/build_music.py`: a menu theme (title screen: Google Lyria 3.5 via Pollinations, `assets/raw/music/menu_lyria.mp3`),
-Asgard's own triumphant theme for all three stages (ElevenLabs Music v2.5 via Pollinations, `assets/raw/music/asgard_elevenlabs.mp3`),
-a theme for the hidden Valhalla diamond realm (ElevenLabs Music v2.5 via Pollinations, `assets/raw/music/valhalla_elevenlabs.mp3`),
+Asgard's own theme for all three stages (song B of the ElevenLabs Music v2.5 takes via Pollinations, `assets/raw/music/asgard_elevenlabs.mp3`),
+a triumphant golden-halls theme for the hidden Valhalla diamond realm (ElevenLabs Music v2.5 via Pollinations, `assets/raw/music/valhalla_elevenlabs.mp3`),
 a hero theme (Asgard), an anthem for Midgard, adventure (Alfheim), Vanaheim's own playful theme, cold and death (Jötunheim, Járnviðr, Niflheim, Helheim), fire and storm (Muspelheim, Ægir's Sea,
 Svartalfheim), each realm playing its track a touch faster or slower, and a fast track for the Rainbow Rush.
 Thor's goat chariot, drawn by Tanngrisnir and Tanngnjóstr (two chubby, fluffy white goats with pointed dark patches around their
