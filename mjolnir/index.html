@@ -3831,16 +3831,16 @@ function rankButton(g, x, y, w) {
   // under the end screens, only for a Top 10 score: the dialog can be opened again if it was turned down
   if (!rankingOn()) return;
   if (G.rank.sentScore === G.score && G.score > 0) txt(g, 'Your name is on the Top 10 ✓', VW / 2, y + 19, 17, '#ffe28a', 'center', BODY, 800, '#140a1e', 4);
-  else if (G.rank.fits) button(g, x, y, w, 38, 'Add to online ranking', false, () => { openRankDialog(); });
+  else if (G.rank.fits) button(g, x, y, w, 38, 'Add to the Fame Hall', false, () => { openRankDialog(); });
 }
 function drawRanking(g) {
   g.fillStyle = 'rgba(6,4,16,.7)'; g.fillRect(0, 0, VW, VH);
   const w = Math.min(640, VW - 16), h = 556, x = (VW - w) / 2, y = 10;
   panel(g, x, y, w, h);
-  txt(g, 'Online ranking', VW / 2, y + 40, 30, '#f6ecd4', 'center', DISPLAY, 400, '#140a1e', 6);
+  txt(g, 'Fame Hall', VW / 2, y + 40, 30, '#f6ecd4', 'center', DISPLAY, 400, '#140a1e', 6);
   if (imgReady('scoreicon')) { drawFrame(g, 'scoreicon', 0, x + 70, y + 54, 34, false); drawFrame(g, 'scoreicon', 0, x + w - 70, y + 54, 34, false); }
   txt(g, 'Only the 10 best Vikings make it onto the board.', VW / 2, y + 80, 15, '#b9ab90', 'center', BODY, 600, null);
-  const msg = !rankingOn() ? 'The online ranking is not connected yet.' : G.rank.error ? G.rank.error : !G.rank.list ? 'Loading…' : !G.rank.list.length ? 'No scores yet. Be the first!' : null;
+  const msg = !rankingOn() ? 'The Fame Hall is not connected yet.' : G.rank.error ? G.rank.error : !G.rank.list ? 'Loading…' : !G.rank.list.length ? 'No scores yet. Be the first!' : null;
   if (!rankingOn() || (!G.rank.list && !G.rank.loading && !G.rank.error)) rankingFetch();
   if (msg) txt(g, msg, VW / 2, y + 230, 18, '#e3d6bc', 'center', BODY, 600, null);
   else {
@@ -5931,11 +5931,11 @@ function drawGoal(g) {
 // every text on screen is written in English in the code and passes through tr() when it is drawn
 let LANG = (() => { try { return localStorage.getItem('mjolnir.lang') || 'es'; } catch (e) { return 'es'; } })();
 const ES = {
-  'Online ranking': 'Ranking online', 'The online ranking is not connected yet.': 'El ranking online todavía no está conectado.',
+  'Fame Hall': 'Salón de la fama', 'The Fame Hall is not connected yet.': 'El Salón de la fama todavía no está conectado.',
   'Loading…': 'Cargando…', 'No scores yet. Be the first!': 'Todavía no hay puntajes. ¡Sé el primero!',
   'The ranking could not be loaded. Check your connection.': 'No se pudo cargar el ranking. Revisá tu conexión.',
-  'Your score is in the online ranking!': '¡Tu puntaje está en el ranking online!', 'Could not reach the ranking. Try again later.': 'No se pudo conectar con el ranking. Probá más tarde.',
-  'Add to online ranking': 'Subir al ranking online', 'Score sent ✓': 'Puntaje enviado ✓',
+  'Your score is in the Fame Hall!': '¡Tu puntaje está en el Salón de la fama!', 'Could not reach the ranking. Try again later.': 'No se pudo conectar con el ranking. Probá más tarde.',
+  'Add to the Fame Hall': 'Entrar al Salón de la fama', 'Score sent ✓': 'Puntaje enviado ✓',
   'New high score!': '¡Nuevo récord!', 'Your score makes the Top 10! Do you want to put your name on the board?': '¡Tu puntaje entra en el Top 10! ¿Querés anotar tu nombre en la tabla?',
   'Just a name of your choice, up to 16 characters. No email needed. Only the 10 best are shown, for everyone to see.': 'Solo un nombre a elección, hasta 16 caracteres. No hace falta email. Se muestran solo los 10 mejores, a la vista de todos.',
   'Your name': 'Tu nombre', 'No thanks': 'No, gracias', 'Add my name': 'Anotar mi nombre', 'Please type a name.': 'Escribí un nombre, por favor.',
@@ -6526,7 +6526,7 @@ function titleItems() {
   items.push([LANG === 'es' ? 'Idioma: Español' : 'Language: English', () => setLang(LANG === 'es' ? 'en' : 'es')]);
   if (G.trophies.has('worthy')) items.push([`Trophy Hall  ${G.trophies.size}/${TROPHIES.length}`, () => { G.titleMode = 'trophies'; }]);
   items.push([`Bestiary  ${BESTIARY.filter(b => G.seen.has(b.id)).length}/${BESTIARY.length}`, () => { G.titleMode = 'bestiary'; G.beastPage = 0; }]);
-  items.push(['Online ranking', () => { G.titleMode = 'ranking'; G.rank.list = null; G.rank.error = null; }]);
+  items.push(['Fame Hall', () => { G.titleMode = 'ranking'; G.rank.list = null; G.rank.error = null; }]);
   return items;
 }
 function runeWidth(key) { const R = RUNES[key]; return R ? Math.max(...R.map(s => Math.max(s[0], s[2]))) : .6; }
