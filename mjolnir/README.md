@@ -155,7 +155,7 @@ Myth pass 2 (details a Norse enthusiast would notice):
   apart with `tools/split_poses.py`).
 - The fire serpents are hoodless Norse ormr with dragon-like heads instead of cobras (`assets/raw/snake_ormr.png`).
 - Mjölnir has its famously short handle (the forge fly stung Brokkr's eyelid).
-- Glass lanterns are now torches on posts (`assets/raw/props_torch.png`; `tools/torch_unwhite.py` un-mixes the flame from its white background).
+- Glass lanterns are now torches on posts (`assets/raw/props_torch.png`; `tools/torch_unwhite.py` un-mixes the flame from its white background; in the game the flame flickers, stretches and sways and throws sparks, `drawTorch`).
 - Alfheim's halls are stave-church-style timber halls, Asgard's palace is a great Norse hall roofed with golden shields, and
   the stone tower by Ægir's sea is a beacon fire (`assets/raw/bg_*_norse.png`).
 - Texts: the hidden drink is a horn of mead throughout; draugar go back into their barrows; the dwarf smiths are Brokkr and
