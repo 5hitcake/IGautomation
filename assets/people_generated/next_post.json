@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261212_1713_0113.mp4",
-  "caption": "This person does not exist.\n\nHow old is he? Guess in the comments before the end 👀\n\nPerson No. 0113 · \"Lars\"\n\nDoes this face remind you of someone? Tell us who 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n39\n\n#thispersondoesnotexist #aiportrait #aigenerated #aiart #faces",
+  "file": "reel_20261212_2343_0114.mp4",
+  "caption": "Nobody has ever met this person. Nobody ever will.\n\nHow old is she? Guess in the comments before the end 👀\n\nPerson No. 0114 · \"Manon\"\n\nDo they look like someone you know? Tag them below 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n31\n\n#thispersondoesnotexist #aiportrait #aigenerated #digitalhuman #lookalike",
   "model": "@cf/black-forest-labs/flux-2-klein-9b",
-  "prompt": "Close-up headshot photo of a good-looking 39-year-old Northern European man with a shaved head, a handlebar moustache and a gap between the front teeth, wearing a puffer jacket, a confident gaze into the camera, on a busy city street, blue hour twilight, shot on Leica M6, 35mm, Ilford HP5 black and white film, looks exactly 39 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 113,
-  "name": "Lars",
-  "age": 39,
-  "image": "assets/people_generated/person_20261212_1713_0113.jpg",
+  "prompt": "Close-up headshot photo of a 31-year-old French woman with a voluminous afro and small hoop earrings, wearing nurse scrubs, a warm genuine smile, looking directly into the camera, in a sunflower field, neon city lights at night, shot on Kodak Portra 400 film, 35mm, looks exactly 31 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 114,
+  "name": "Manon",
+  "age": 31,
+  "image": "assets/people_generated/person_20261212_2343_0114.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }
