@@ -96,11 +96,11 @@ jobs:
               *" $acc "*) ;;
               *) echo "run=false" >> "$GITHUB_OUTPUT"; echo "'$acc' ist pausiert (STORY_ENABLED_ACCOUNTS)."; exit 0 ;;
             esac
-            # Schutz gegen doppelte geplante Läufe
+            # Schutz gegen doppelte geplante Läufe (2 h: Grusel postet 15:37 + 19:07 UTC, Abendlauf startet 17:52)
             last=$(git log -1 --grep="Story-Reel ($acc)" --format=%ct || true)
-            if [ -n "$last" ] && [ $(( $(date +%s) - last )) -lt 14400 ]; then
+            if [ -n "$last" ] && [ $(( $(date +%s) - last )) -lt 7200 ]; then
               echo "run=false" >> "$GITHUB_OUTPUT"
-              echo "Überspringe: letztes Reel für $acc ist weniger als 4 Stunden her."
+              echo "Überspringe: letztes Reel für $acc ist weniger als 2 Stunden her."
               exit 0
             fi
           fi
