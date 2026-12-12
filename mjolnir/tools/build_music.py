@@ -27,7 +27,8 @@ TRACKS = {
     'fire': ('feuer_und_sturm.mp3', 2.0, 112, 30, 4),
     'rainbow': ('regenbogen_bier.mp3', 13.0, 152, 7, 4),
     'menu': ('menu_lyria.mp3', 0.0, 120, 64, 4),  # title screen and Asgard 11-3: Google Lyria 3.5 via Pollinations
-    'valhalla': ('valhalla_elevenlabs.mp3', 0.0, 120, 40, 4),  # the hidden Valhalla diamond realm: ElevenLabs Music v2.5 via Pollinations
+    'valhalla': ('valhalla_elevenlabs.mp3', 0.0, 120, 40, 4),
+    'asgard': ('asgard_elevenlabs.mp3', 0.0, 112, 28, 4),  # Asgard, the last realm: its own triumphant theme, ElevenLabs Music v2.5 via Pollinations  # the hidden Valhalla diamond realm: ElevenLabs Music v2.5 via Pollinations
 }
 # hand-found seams (start s, loop length s) where a track's own repetition lines up: found by comparing
 # 6 s of spectrum and loudness around every pair of points and then aligning the beats at the best pair
@@ -40,6 +41,7 @@ SEAMS = {  # found with tools/find_loop.py
     'fire': (21.664, 47.0756),
     'menu': (33.588, 128.0),  # the seam found at 25.6 s, started 8 s later so the menu does not open on a hit
     'valhalla': (31.208, 80.0029),
+    'asgard': (35.689, 60.0033),
 }
 
 
