@@ -31,6 +31,9 @@ Only the thread forms the picture, so judge it like a pencil sketch, not like a 
 2. Then rate: would an average Instagram viewer recognise it as "{title}" ({hint}) within two
    seconds, without reading the caption? 0 = unrecognisable shapes, 5 = only with effort,
    10 = instantly obvious. Use one decimal (e.g. 6.4) to separate close cases.
+   The EYES matter most: for a face (person, character, animal) the eyes must be clearly visible
+   as distinct dark shapes. If the eyes are missing, blurred or lost in a dark mass, the score must
+   be below 6.
 
 Answer ONLY with JSON:
 {{"seen": "...", "score": 0.0-10.0, "problem": "short reason if score < 7, else empty"}}"""

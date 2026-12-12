@@ -49,30 +49,23 @@ UA = {"User-Agent": "IGautomation-stringart/1.0 (GitHub Actions)"}
 
 # Fadenbilder brauchen Tiefe (Licht und Schatten auf einer 3D-Form). Flache 2D-/Comic-Bilder
 # werden zu unerkennbaren Flecken (Sonic 11.12.) -> immer fotorealistisch und plastisch verlangen.
-DEPTH = ("photorealistic with real three-dimensional depth and volume, not a cartoon, not a drawing, "
-         "not anime, not flat 2D")
-# Licht: Seit 11.12. verlangten die Vorlagen "deep shadows" und starke Licht/Schatten-Modellierung.
-# Faeden machen daraus grosse dunkle Flaechen -> "dark face silhouette", Bild-KI 1-6/10 (12.12.).
-# Besser: Gesicht hell und gleichmaessig beleuchtet, nur die Erkennungsmerkmale tiefschwarz.
-CLEAR = ("bright even frontal light, the face itself light grey with no large dark shadows, the defining "
-         "features in solid black: eyes, eyebrows, hair outline, mask or costume edges, bold clean "
-         "graphic shapes")
-
+# Vorlagen-Stil = Stand 4.-10.12. (Iron Man, Husky, Marilyn, Darth Vader, Tiger - vom Nutzer als
+# "perfekt" markiert): dramatisches Seitenlicht, tiefe Schatten, Gesicht fuellt das Bild. Die spaeteren
+# Zusaetze ("3D depth"/"light and shadow modelling" 11.12., "bright even light" + Kontrastfilter 12.12.)
+# machten die Bilder schlechter und sind wieder raus. Nicht ohne Vergleich mit diesen Vorbildern aendern.
 PORTRAIT_PROMPT = (
     "{subject}, photorealistic cinematic close-up portrait, head and shoulders, the face fills most of "
-    "the frame and is centered, high-contrast black and white photograph, " + CLEAR + ", crisp details, "
-    "plain pure white seamless studio background, no text, " + DEPTH
+    "the frame and is centered, dramatic high-contrast black and white photograph, strong soft key light "
+    "from the side, deep shadows, crisp details, plain pure white seamless studio background, no text"
 )
 SUPERHERO_PROMPT = (
     "realistic live-action movie still of {subject}, photorealistic close-up portrait, head and shoulders "
-    "centered and filling most of the frame, high-contrast black and white photograph, " + CLEAR + ", "
-    "crisp details, plain pure white seamless studio background, no text, no logo, " + DEPTH
+    "centered and filling most of the frame, dramatic high-contrast black and white photograph, strong key "
+    "light, deep shadows, crisp details, plain pure white seamless studio background, no text, no logo"
 )
 ANIMAL_PROMPT = (
     "{subject}, photorealistic close-up wildlife portrait, the head fills most of the frame and is centered, "
-    "high-contrast black and white photograph, bright even light, the characteristic dark markings, eyes, "
-    "nose and outline in solid black, lighter fur in between, crisp details, plain pure white background, "
-    + DEPTH
+    "dramatic high-contrast black and white photograph, crisp fur details, plain pure white background"
 )
 BUILDING_PROMPT = (
     "{subject}, dramatic high-contrast black and white photograph, centered, crisp architectural details, "
@@ -321,8 +314,7 @@ def make_template(m, path, rng):
 # =========================================================================== Video + Text
 
 
-CROP_SCALE = 0.8   # Ausschnitt fuer Portraets/Tiere (vorher 0.85): Gesicht etwas groesser
-BG_PENALTY = 0.05  # Faeden durch den weissen Hintergrund lohnen sich nicht -> kein Grauschleier
+CROP_SCALE = 0.85  # Ausschnitt wie bei den Vorbildern (4.-10.12.)
 
 DARK_THREAD = (20, 20, 25)
 ILLUSION_PALETTES = [
@@ -373,11 +365,9 @@ def build_spec(m, template, rng):
     # Tiere nur rund: auf dem Quadrat fuellt ein dunkler Tierkoerper zu viel Flaeche (Adler 30.11.)
     shape = "circle" if m["kind"] == "animal" or rng.random() < 0.75 else "square"
     crop = (0.5, 0.5, 0.95) if m["kind"] == "building" else (0.5, 0.45, CROP_SCALE)
-    # Kontrastfilter: Hintergrund weiss, Flaechen hell, Erkennungsmerkmale dunkel (sa.clean_template)
-    clean = os.path.splitext(template)[0] + "_filter.png"
-    sa.clean_template(template, clean)
-    spec = sa.style_portrait(clean, shape=shape, center=crop[:2], scale=crop[2], preset="ultra",
-                             bg_penalty=BG_PENALTY)
+    # Wie bei den Vorbildern: Vorlage direkt, ohne Kontrastfilter/Hintergrund-Strafe (12.12. getestet:
+    # Gesichter wurden blass, Augen schwach)
+    spec = sa.style_portrait(template, shape=shape, center=crop[:2], scale=crop[2], preset="ultra")
     return spec, shape
 
 
