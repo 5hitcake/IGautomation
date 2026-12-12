@@ -3596,7 +3596,8 @@ const BEAST_IDS = new Set(BESTIARY.map(b => b.id));
 try { G.seen = new Set(JSON.parse(localStorage.getItem('mjolnir.seen') || '[]')); } catch (e) { G.seen = new Set(); }
 try { G.valhallaDone = !!localStorage.getItem('mjolnir.valhalla'); } catch (e) { G.valhallaDone = false; }
 function see(id) {
-  if (G.state === 'title' || !id || G.seen.has(id) || !BEAST_IDS.has(id)) return;
+  // only what Thor meets in the game counts: not the title screen, not the realm card shown before a stage starts
+  if ((G.state !== 'play' && G.state !== 'cutscene') || !id || G.seen.has(id) || !BEAST_IDS.has(id)) return;
   G.seen.add(id);
   try { localStorage.setItem('mjolnir.seen', JSON.stringify([...G.seen])); } catch (e) { /* storage unavailable */ }
 }
@@ -5374,7 +5375,8 @@ function drawTiles(g, cx) {
     const px = tx * TS, py = ty * TS - (L.bump[i] > 0 ? Math.sin(L.bump[i] / .2 * Math.PI) * 10 : 0), v = (tx * 7 + ty * 13) & 3;
     switch (t) {
       case T.GROUND: {
-        const top = ty === 0 || L.grid[i - L.w] !== T.GROUND;
+        // on the title screen only the bottom two rows are drawn, so the ground there always shows its grassy top
+        const top = ty === 0 || L.grid[i - L.w] !== T.GROUND || (G.state === 'title' && ty === ROWS - 2);
         if (top) g.drawImage(tiles.top[v], px, py - TOP_PAD); else g.drawImage(tiles.inner[v], px, py);
         let depth = 0; for (let k = ty - 1; k >= 0 && L.grid[k * L.w + tx] === T.GROUND; k--) depth++;
         if (depth) { g.fillStyle = `rgba(6,4,14,${Math.min(.55, depth * .18)})`; g.fillRect(px, py, TS, TS); }
@@ -5975,7 +5977,8 @@ function drawWorld(g) {
   drawLayer(g, layers.fog, cx + G.t * 40 / .7, .7, VH - 230);
   g.save(); g.translate(-cx + sx, sy);
   for (const s of L.storms) drawStormClouds(g, s);
-  for (const d of L.decor) if (d.x > cx - 60 && d.x < cx + VW + 60) drawProp(g, d, th);
+  // (on the title screen hills are hidden, so only the props standing on the bottom ground are shown)
+  for (const d of L.decor) if (d.x > cx - 60 && d.x < cx + VW + 60 && (G.state !== 'title' || d.y === (ROWS - 2) * TS)) drawProp(g, d, th);
   for (const c of L.checks) if (c.x > cx - 80 && c.x < cx + VW + 80) drawCheck(g, c);
   drawTiles(g, cx);
   drawGoal(g);
