@@ -96,9 +96,9 @@ def test_animals_only_on_round_board(tmp_path, monkeypatch):
 
 def test_decimal_scores_between_six_and_seven(board):
     ask = lambda score: [("fake", lambda p, j: '{"seen": "x", "score": %s}' % score)]  # noqa: E731
-    assert sq.check("A", "animal", board, askers=ask(6.4))["ok"] is False
-    assert sq.check("A", "animal", board, askers=ask(6.5))["ok"] is True
-    assert "6.5/10" in sq.summary(sq.check("A", "animal", board, askers=ask(6.5)))
+    assert sq.check("A", "animal", board, askers=ask(5.9))["ok"] is False
+    assert sq.check("A", "animal", board, askers=ask(6.0))["ok"] is True
+    assert "6.0/10" in sq.summary(sq.check("A", "animal", board, askers=ask(6.0)))
     assert "one decimal" in sq.PROMPT
 
 

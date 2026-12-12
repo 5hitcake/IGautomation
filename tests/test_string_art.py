@@ -123,7 +123,7 @@ def test_trend_names_reach_the_image_prompt(monkeypatch):
 
 def test_quality_bar_between_six_and_seven():
     import string_quality as sq
-    assert sq.MIN_SCORE == 6.5 and sp.TEMPLATE_TRIES == 3
+    assert sq.MIN_QUALITY == 6.0 and sq.MIN_MATCH == 5.0 and sp.TEMPLATE_TRIES == 3
 
 
 def test_new_patterns_build_and_stay_sparse():

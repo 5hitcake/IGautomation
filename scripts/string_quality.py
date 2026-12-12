@@ -27,7 +27,10 @@ from PIL import Image
 # missing" - also gar kein Qualitaetsproblem. Jetzt getrennt:
 #   quality: ist es ein klares, gelungenes Fadenportraet (Gesicht lesbar, AUGEN deutlich)?
 #   match:   passt es zu <Titel> (sieht aus wie, widerspricht nicht)?
-MIN_QUALITY = 6.5  # das eigentliche Qualitaetsziel (Augen!), mit Nachkommastelle
+# Test 12.12. (Harley, Scream, Black Panther, Panda, Wednesday, Gandalf): "quality" liegt fast immer
+# bei 6,0-6,4 - darueber trennt die KI kaum. Die Aussortierung leistet jetzt vor allem "match"
+# (Harley 2,8-4,2, Black Panther 4,8 raus; Wednesday 6,0, Panda 6,3 durch).
+MIN_QUALITY = 6.0  # klares Portraet, Augen sichtbar (mit Nachkommastelle)
 MIN_MATCH = 5.0    # "koennte <Titel> sein" reicht - Farben/Kostuemdetails kann Faden nicht zeigen
 MIN_SCORE = MIN_QUALITY  # fuer Anzeigen/Altcode
 
