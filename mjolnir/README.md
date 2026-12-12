@@ -146,6 +146,23 @@ stylesheet, and the game falls back to system fonts without it.)
   Hoard, Mímir's Eye, Baldr's Blessing, Gullinbursti's Fall, Rán's Net, Brísingamen, Einherjar's Feast and more), plus one cursed trophy, the Angel of
   Death, for losing 5 lives in a single stage, and the Allfather's trophy for earning all the others, the cursed one included. Locked trophies are greyed out but say how to earn them.
 
+Myth pass 2 (details a Norse enthusiast would notice):
+- The eagles of Hræsvelgr are Scandinavian white-tailed eagles (havørn) with buff-brown heads, not American bald eagles
+  (`assets/raw/eagle_havorn.png`, heads toned by `tools/havorn_heads.py`).
+- Odin wears a deep blue hood (Síðhöttr, "deep hood") instead of a winged helmet, standing (`assets/raw/odin_hood.png`) and riding;
+  Sleipnir under him shows all eight legs (`assets/raw/odin_sleipnir_hood.png`, legs doubled by `tools/odinride_legs.py`).
+- The axe dwarves wear Viking-age spangenhelms with nose guards, no horns (`assets/raw/axedwarf_spangen.png`, poses pulled
+  apart with `tools/split_poses.py`).
+- The fire serpents are hoodless Norse ormr with dragon-like heads instead of cobras (`assets/raw/snake_ormr.png`).
+- Mjölnir has its famously short handle (the forge fly stung Brokkr's eyelid).
+- Glass lanterns are now torches on posts (`assets/raw/props_torch.png`).
+- Alfheim's halls are stave-church-style timber halls, Asgard's palace is a great Norse hall roofed with golden shields, and
+  the stone tower by Ægir's sea is a beacon fire (`assets/raw/bg_*_norse.png`).
+- Texts: the hidden drink is a horn of mead throughout; draugar go back into their barrows; the dwarf smiths are Brokkr and
+  Eitri (often called Sindri), with Sindri's golden hall at Niðavellir; the rune line spells Ægir correctly.
+- The level generator no longer slips stray wolves or ravens into realms that have none.
+
+
 ## Painted art
 
 Some art is generated (Higgsfield GPT Image 2.5 and Google Gemini) and lives in `assets/` as WebP: the Thor, Loki, wolf, raven
