@@ -144,6 +144,13 @@
    "id": "wolverine",
    "date": "2026-12-11T18:02:37+00:00",
    "title": "Wolverine"
+  },
+  {
+   "id": "hypno",
+   "kind": "illusion",
+   "date": "2026-12-12T15:03:43+00:00",
+   "title": "Hypno Spiral",
+   "fallback": true
   }
  ],
  "skipped": [
@@ -174,6 +181,26 @@
   {
    "id": "wonderwoman",
    "date": "2026-12-11T15:53:18+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "jack_skellington",
+   "date": "2026-12-12T15:03:43+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "chaplin",
+   "date": "2026-12-12T15:03:43+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_the_simpsons_hit_run",
+   "date": "2026-12-12T15:03:43+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "deadpool",
+   "date": "2026-12-12T15:03:43+00:00",
    "reason": "quality"
   }
  ]
