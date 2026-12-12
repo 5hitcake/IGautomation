@@ -286,3 +286,10 @@ def test_ready_reel_is_used_once(tmp_path, monkeypatch):
     assert os.path.exists(video) and post["title"] == "Yoda" and m["id"] == "yoda"
     assert not ready_json.exists()  # nur einmal
     assert sp.load_ready(str(tmp_path / "dl"), str(out), _cfg()) is None
+
+
+def test_live_action_characters_name_the_actor():
+    """Gandalf 12.12. sah nicht nach dem Film aus: bei Figuren ohne Maske Schauspieler/Film nennen."""
+    subj = {m["id"]: m.get("subject", "") for m in _cfg()["motifs"]}
+    assert "Ian McKellen" in subj["gandalf"] and "Jenna Ortega" in subj["wednesday"]
+    assert "Margot Robbie" in subj["harleyquinn"]
