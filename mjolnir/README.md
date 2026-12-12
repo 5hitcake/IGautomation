@@ -196,8 +196,10 @@ Polish pass:
   block every journey, never beyond 80 % of a stage.
 - Finishing the quest adds 100 points per shield and 1000 per life left.
 - Online ranking (main menu): after a game over or the victory a player can send the score under a public name. The game
-  talks to a `mjolnir_scores` table over a REST endpoint (`RANKING` in `index.html`); until that is filled in, the screen
-  says the ranking is not connected.
+  talks to a Cloudflare Worker (`ranking/worker.js`, URL in `RANKING` in `index.html`) backed by a D1 database
+  (`ranking/schema.sql`). The worker serves the top 20 (`GET /scores`) and checks new entries (`POST /scores`): names of
+  1-16 characters, whole scores up to 99,999,999, and one entry per sender every 20 seconds (senders are stored only as a
+  salted hash of the IP address).
 - On phones the game vibrates on hits, stomps, nearby lightning, gems, extra lives and the victory.
 
 ## Painted art

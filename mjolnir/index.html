@@ -3678,15 +3678,16 @@ const BEAST_PAGES = () => Math.ceil(BESTIARY.length / ((Math.min(980, VW - 16) <
 /* ---------- Online ranking ---------- */
 // scores go to a small table (mjolnir_scores: name, score, realm, won, created_at) behind a public, insert-and-read-only
 // REST endpoint; until it is configured the ranking screen says so and nothing is sent
-const RANKING = { url: '', key: '' };
-const rankingOn = () => !!(RANKING.url && RANKING.key);
-const rankHeaders = () => ({ apikey: RANKING.key, Authorization: 'Bearer ' + RANKING.key, 'Content-Type': 'application/json' });
+// the scores live in a small Cloudflare Worker with a D1 database (source in ranking/worker.js)
+const RANKING = { url: 'https://mjolnir-ranking.5hitcake92.workers.dev' };
+const rankingOn = () => !!RANKING.url;
+const rankHeaders = () => ({ 'Content-Type': 'application/json' });
 G.rank = { list: null, error: null, loading: false };
 async function rankingFetch() {
   if (!rankingOn() || G.rank.loading) return;
   G.rank.loading = true; G.rank.error = null;
   try {
-    const r = await fetch(RANKING.url + '/rest/v1/mjolnir_scores?select=name,score,realm,won,created_at&order=score.desc&limit=20', { headers: rankHeaders() });
+    const r = await fetch(RANKING.url + '/scores');
     if (!r.ok) throw new Error(r.status);
     G.rank.list = await r.json();
   } catch (e) { G.rank.error = 'The ranking could not be loaded. Check your connection.'; }
@@ -3702,7 +3703,7 @@ async function rankingSubmit() {
   try { localStorage.setItem('mjolnir.rankname', name); } catch (e) { /* storage unavailable */ }
   G.submitted = true;
   try {
-    const r = await fetch(RANKING.url + '/rest/v1/mjolnir_scores', { method: 'POST', headers: { ...rankHeaders(), Prefer: 'return=minimal' },
+    const r = await fetch(RANKING.url + '/scores', { method: 'POST', headers: rankHeaders(),
       body: JSON.stringify({ name, score: Math.min(G.score, 99999999), realm: G.level === BONUS ? LEVELS.length : G.level, won: G.wins > 0 }) });
     if (!r.ok) throw new Error(r.status);
     G.toasts.push({ t: 0, note: 'Your score is in the online ranking!' }); G.rank.list = null;
