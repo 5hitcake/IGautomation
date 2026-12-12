@@ -49,6 +49,10 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Fuer die 4-Stunden-Sperre: ohne Verlauf sieht git log nur den letzten Commit, und der ist
+          # meist ein Story-Reel -> Sperre griff nicht (12.12.)
+          fetch-depth: 50
 
       - name: Modus bestimmen
         id: mode
