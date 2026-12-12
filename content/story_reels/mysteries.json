@@ -2929,6 +2929,102 @@
       },
       "source": "https://de.wikipedia.org/wiki/Skull_%26_Bones",
       "generated": "2026-12-11"
+    },
+    {
+      "id": "bohemian_grove",
+      "hook": {
+        "text": "Jedes Jahr treffen sich die mächtigsten Männer der USA im *Bohemian Grove*.",
+        "image": "men in suits walking in a forest, 2000s California, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Das Bohemian Grove ist ein 11 Quadratkilometer großes Gelände in Kalifornien.",
+          "image": "large forest area in California, aerial view, summer"
+        },
+        {
+          "text": "Seit 1899 kommen die Mitglieder des *Bohemian Club* hierher.",
+          "image": "men in old-fashioned suits walking in the forest, 1900s California, black and white"
+        },
+        {
+          "text": "Die Mitglieder sind aus der US-Elite: Politik, Wirtschaft, Kunst und Medien.",
+          "image": "men in suits shaking hands, 2000s California, formal event"
+        },
+        {
+          "text": "Die Treffen sind geheim und finden im Juli statt.",
+          "image": "men in suits sitting around a campfire, 2000s California, night"
+        },
+        {
+          "text": "Es gibt *Verschwörungstheorien*: Die Mitglieder lenken die USA oder führen *satanistische Rituale* durch.",
+          "image": "men in robes standing in a circle, mysterious forest, night"
+        },
+        {
+          "text": "2002 drang ein bewaffneter Mann auf das Gelände vor, um die vermutete Gewalt zu beenden.",
+          "image": "police car driving on a forest road, 2000s California, sunny day"
+        }
+      ],
+      "question": "Macht oder Mythos?",
+      "tags": [
+        "#BohemianGrove",
+        "#Verschwoerungstheorien",
+        "#Elite"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Bohemian_Grove",
+      "generated": "2026-12-12"
+    },
+    {
+      "id": "illuminatenorden",
+      "hook": {
+        "text": "Eine geheime Gesellschaft mit dem Ziel, die Herrschaft von Menschen über Menschen zu beenden.",
+        "image": "18th century Bavarian landscape with a subtle image of the owl of Minerva in the background, sunrise"
+      },
+      "scenes": [
+        {
+          "text": "Der Illuminatenorden wurde 1776 von Adam Weishaupt in Ingolstadt gegründet.",
+          "image": "Adam Weishaupt, a man in his 30s, 18th century Germany, portrait",
+          "ref": false
+        },
+        {
+          "text": "Das Symbol des Bundes war die *Eule der Minerva*, die Weisheit verkörpert.",
+          "image": "the original insignia of the Bavarian Illuminati, an owl of Minerva on top of an opened book, 18th century",
+          "ref": true
+        },
+        {
+          "text": "Der Orden hatte etwa 60 Mitglieder und verfolgte das Ziel, durch Aufklärung und sittliche Verbesserung die Gesellschaft zu verändern.",
+          "image": "a group of men in their 30s and 40s, 18th century Germany, discussing in a room",
+          "ref": false
+        },
+        {
+          "text": "Der Orden unterwanderte auch einige Freimaurerlogen und gewann prominente Mitglieder.",
+          "image": "a Freemason lodge, 18th century Germany, with men in their 30s and 40s, discussing",
+          "ref": false
+        },
+        {
+          "text": "Der Orden war jedoch nicht ohne Konflikte und hatte mit internen Streitigkeiten zu kämpfen.",
+          "image": "a group of men in their 30s and 40s, 18th century Germany, arguing in a room",
+          "ref": false
+        },
+        {
+          "text": "1784/85 wurde der Orden schließlich verboten, aber die Legende um den Illuminatenorden lebt weiter.",
+          "image": "a closed door with a sign that says 'Verboten', 18th century Germany, dusk",
+          "ref": false
+        }
+      ],
+      "question": "Aufklärung oder Verschwörung?",
+      "tags": [
+        "#Illuminatenorden",
+        "#Geheimgesellschaft",
+        "#Aufklärung"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Minerval_insignia.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Minerval_insignia.png",
+        "author": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "description": "From Das verbesserte System der Illuminaten. This is the original insignia of the Bavarian Illuminati. It pictures the owl of Minerva - symbolising wisdom - on top of an opened book. This version of the owl comes from an early pamphlet, printed around 1788.",
+        "page": "https://commons.wikimedia.org/wiki/File:Minerval_insignia.png"
+      },
+      "source": "https://de.wikipedia.org/wiki/Illuminatenorden",
+      "generated": "2026-12-12"
     }
   ]
 }
