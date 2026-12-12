@@ -444,7 +444,7 @@ def build_segments(account_cfg, story, rng=random):
     elif part:
         kicker = f"Teil {part}"
     else:
-        kicker = "Echtes Foto" if story.get("_original") else rng.choice(account_cfg["kickers"])
+        kicker = rng.choice(account_cfg["kickers"])
     segs = [{"kind": "hook", "text": story["hook"]["text"], "kicker": kicker, "image": 0}]
     for i, scene in enumerate(story["scenes"]):
         segs.append({"kind": "scene", "text": scene["text"], "image": i + 1})
