@@ -6,7 +6,8 @@ das Motiv in zwei Sekunden erkennt. Deshalb "schaut" eine Bild-KI auf das fertig
 Fadenbild (vor dem teuren Video-Rendern) und bewertet es.
 
 Ablauf: zuerst blind beschreiben lassen (ohne den Titel zu verraten), dann bewerten, ob es klar
-als das gewuenschte Motiv erkennbar ist (0-10). Ab MIN_SCORE (6,5) gilt das Bild als gut.
+als das gewuenschte Motiv erkennbar ist. Zwei Werte: quality (klares Portraet, Augen) und match
+(passt zum Titel) - siehe MIN_QUALITY / MIN_MATCH.
 Ist keine Bild-KI erreichbar, blockiert der Check nicht (ok=None) - dann entscheidet wie bisher
 die Telegram-Vorschau.
 """
@@ -20,23 +21,31 @@ import re
 import requests
 from PIL import Image
 
-# 7 liess kaum noch etwas durch, 6 liess knappe Faelle durch (Sonic, Wolverine) -> dazwischen.
-# Die KI bewertet dafuer mit einer Nachkommastelle.
-MIN_SCORE = 6.5
+# Bewertung in ZWEI Teilen (12.12.): Vorher fragte der Check "erkennt man in 2 Sekunden OHNE Text,
+# dass es <Titel> ist?". Das ist fuer schwarzen Faden kaum zu schaffen: 47 Checks, Mittel 4,5/10,
+# nur Darth Vader/Joker/Tiger ueber 7. Haeufigste Gruende: "generic face", "signature colours
+# missing" - also gar kein Qualitaetsproblem. Jetzt getrennt:
+#   quality: ist es ein klares, gelungenes Fadenportraet (Gesicht lesbar, AUGEN deutlich)?
+#   match:   passt es zu <Titel> (sieht aus wie, widerspricht nicht)?
+MIN_QUALITY = 6.5  # das eigentliche Qualitaetsziel (Augen!), mit Nachkommastelle
+MIN_MATCH = 5.0    # "koennte <Titel> sein" reicht - Farben/Kostuemdetails kann Faden nicht zeigen
+MIN_SCORE = MIN_QUALITY  # fuer Anzeigen/Altcode
 
 PROMPT = """This photo shows a piece of STRING ART: black thread stretched between nails on a board.
-Only the thread forms the picture, so judge it like a pencil sketch, not like a photo.
+Only the thread forms the picture, so judge it like a black-and-white pencil sketch, not a photo.
+Colours can never be shown - never mark it down for missing colours.
 
-1. First, describe in a few words what you see, without being told what it should be.
-2. Then rate: would an average Instagram viewer recognise it as "{title}" ({hint}) within two
-   seconds, without reading the caption? 0 = unrecognisable shapes, 5 = only with effort,
-   10 = instantly obvious. Use one decimal (e.g. 6.4) to separate close cases.
-   The EYES matter most: for a face (person, character, animal) the eyes must be clearly visible
-   as distinct dark shapes. If the eyes are missing, blurred or lost in a dark mass, the score must
-   be below 6.
+1. "seen": describe in a few words what you see, without being told what it should be.
+2. "quality" (0.0-10.0, one decimal): is this a clear, good-looking string-art portrait?
+   10 = crisp, clearly structured face or head; 5 = readable with effort; 0 = abstract lines/blob.
+   The EYES matter most: for a face (person, character, animal) the eyes must be clearly visible as
+   distinct dark shapes. Eyes missing, blurred or lost in a dark mass -> quality below 6.
+3. "match" (0.0-10.0, one decimal): it is meant to show "{title}" ({hint}). Knowing that, does it
+   plausibly look like it (hair, silhouette, mask, typical features)? 10 = clearly them,
+   5 = could be them, 0 = clearly something else.
 
 Answer ONLY with JSON:
-{{"seen": "...", "score": 0.0-10.0, "problem": "short reason if score < 7, else empty"}}"""
+{{"seen": "...", "quality": 0.0, "match": 0.0, "problem": "short reason if quality < 7 or match < 5"}}"""
 
 
 def preview_jpeg(board_png_path, size=768):
@@ -55,8 +64,10 @@ def parse_answer(text):
     if not m:
         raise ValueError(f"keine JSON-Antwort: {text[:120]!r}")
     data = json.loads(m.group(0))
-    score = float(data.get("score", 0))
-    return {"seen": str(data.get("seen", ""))[:160], "score": max(0.0, min(10.0, score)),
+    clip = lambda v: max(0.0, min(10.0, float(v)))  # noqa: E731
+    quality = clip(data.get("quality", data.get("score", 0)))
+    match = clip(data.get("match", quality))  # alte Antwortform ohne "match": wie quality
+    return {"seen": str(data.get("seen", ""))[:160], "score": quality, "match": match,
             "problem": str(data.get("problem", ""))[:160]}
 
 
@@ -100,15 +111,17 @@ def check(title, kind, board_png_path, askers=None):
     for name, ask in (askers or (("pollinations", _ask_pollinations), ("cloudflare", _ask_cloudflare))):
         try:
             res = parse_answer(ask(prompt, jpeg))
-            res.update(ok=res["score"] >= MIN_SCORE, by=name)
+            res.update(ok=res["score"] >= MIN_QUALITY and res["match"] >= MIN_MATCH, by=name)
             return res
         except Exception as e:  # noqa: BLE001 - naechste KI probieren
             errors.append(f"{name}: {e}")
-    return {"ok": None, "score": None, "seen": "", "problem": "; ".join(errors)[:200], "by": None}
+    return {"ok": None, "score": None, "match": None, "seen": "", "problem": "; ".join(errors)[:200],
+            "by": None}
 
 
 def summary(res):
     if res["ok"] is None:
         return "🤖 Qualitätscheck nicht verfügbar"
     mark = "✅" if res["ok"] else "⚠️"
-    return f"🤖 Qualitätscheck {mark} {res['score']:.1f}/10 – erkannt: „{res['seen']}“"
+    return (f"🤖 Qualitätscheck {mark} Qualität {res['score']:.1f}/10 · passt {res.get('match', 0):.1f}/10"
+            f" – erkannt: „{res['seen']}“")

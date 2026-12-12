@@ -16,7 +16,7 @@ def board(tmp_path):
 
 def test_parse_answer_with_text_around():
     res = sq.parse_answer('Sure! {"seen": "a lion face", "score": 8, "problem": ""} hope that helps')
-    assert res == {"seen": "a lion face", "score": 8.0, "problem": ""}
+    assert res == {"seen": "a lion face", "score": 8.0, "match": 8.0, "problem": ""}
     assert sq.parse_answer('{"seen": "x", "score": 42}')["score"] == 10.0
     with pytest.raises(ValueError):
         sq.parse_answer("no json here")
@@ -67,7 +67,7 @@ def test_bad_template_is_replaced(monkeypatch, tmp_path):
     m = {"id": "eagle", "title": "Eagle", "kind": "animal"}
     *_, q = sp.quality_checked_spec(m, random.Random(1), str(tmp_path), calls["notes"].append)
     assert calls["templates"] == 2 and q["score"] == 8
-    assert "kaum erkennbar" in calls["notes"][0] and "neue Vorlage" in calls["notes"][0]
+    assert "nicht gut genug" in calls["notes"][0] and "neue Vorlage" in calls["notes"][0]
 
 
 def test_unrecognisable_motif_raises_for_next_motif(monkeypatch, tmp_path):
@@ -99,3 +99,15 @@ def test_decimal_scores_between_six_and_seven(board):
     assert sq.check("A", "animal", board, askers=ask(6.5))["ok"] is True
     assert "6.5/10" in sq.summary(sq.check("A", "animal", board, askers=ask(6.5)))
     assert "one decimal" in sq.PROMPT
+
+
+def test_two_part_rating_quality_and_match(board):
+    def ask(q, m):
+        return [("fake", lambda p, j: '{"seen": "face", "quality": %s, "match": %s}' % (q, m))]
+    assert sq.check("A", "superhero", board, askers=ask(7.5, 6))["ok"] is True     # klar + passt
+    assert sq.check("A", "superhero", board, askers=ask(7.5, 3))["ok"] is False    # klar, aber falsch
+    assert sq.check("A", "superhero", board, askers=ask(5.5, 9))["ok"] is False    # passt, aber unklar
+    res = sq.check("A", "superhero", board, askers=ask(7.5, 6))
+    assert "Qualität 7.5/10" in sq.summary(res) and "passt 6.0/10" in sq.summary(res)
+    assert "never mark it down for missing colours" in sq.PROMPT
+    assert "two seconds" not in sq.PROMPT  # alte, zu strenge Frage

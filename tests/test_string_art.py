@@ -251,4 +251,4 @@ def test_template_style_matches_the_reference_posts():
 
 def test_quality_check_insists_on_visible_eyes():
     import string_quality as sq
-    assert "EYES" in sq.PROMPT and "below 6" in sq.PROMPT
+    assert "EYES" in sq.PROMPT and "quality below 6" in sq.PROMPT

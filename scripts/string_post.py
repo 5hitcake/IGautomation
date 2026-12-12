@@ -428,7 +428,8 @@ def quality_checked_spec(m, rng, workdir, notify=None):
         if best is None or q["score"] > best[4]["score"]:
             best = (template, source, spec, shape, q)
         if notify:
-            notify(f"🤖 {m['title']}: Fadenbild kaum erkennbar ({q['score']:.1f}/10, „{q['seen']}“) – "
+            notify(f"🤖 {m['title']}: Fadenbild nicht gut genug (Qualität {q['score']:.1f}, passt "
+                   f"{q.get('match', 0):.1f}, „{q['seen']}“) – "
                    f"{'neue Vorlage' if n + 1 < TEMPLATE_TRIES else 'nehme ein anderes Motiv'}.")
     raise QualityError(f"{m['title']}: {best[4]['score']:.1f}/10 – {best[4]['problem'] or best[4]['seen']}")
 

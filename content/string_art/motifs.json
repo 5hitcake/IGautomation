@@ -14,7 +14,7 @@
     "illusion": 2.5
   },
   "motifs": [
-    {"id": "spiderman", "kind": "superhero", "title": "Spider-Man", "subject": "Spider-Man in his iconic red and blue mask with web pattern and big white eyes", "tags": ["spiderman", "marvel"]},
+    {"id": "spiderman", "kind": "superhero", "title": "Spider-Man", "subject": "Spider-Man mask with the bold black web pattern lines all over and big white eye lenses outlined in thick black", "tags": ["spiderman", "marvel"]},
     {"id": "batman", "kind": "superhero", "title": "Batman", "subject": "Batman wearing his black cowl with pointed ears, intense eyes, gritty", "tags": ["batman", "dc"]},
     {"id": "joker", "kind": "superhero", "title": "Joker", "subject": "the Joker with messy green hair, pale face paint and an unsettling smile", "tags": ["joker", "dc"]},
     {"id": "ironman", "kind": "superhero", "title": "Iron Man", "subject": "Iron Man helmet with glowing eyes, metallic armor reflections", "tags": ["ironman", "marvel"]},
@@ -24,8 +24,8 @@
     {"id": "superman", "kind": "superhero", "title": "Superman", "subject": "Superman with his iconic hair curl and the S emblem on his chest", "tags": ["superman", "dc"]},
     {"id": "blackpanther", "kind": "superhero", "title": "Black Panther", "subject": "Black Panther in his sleek black panther mask with silver details", "tags": ["blackpanther", "marvel", "wakanda"]},
     {"id": "deadpool", "kind": "superhero", "title": "Deadpool", "subject": "Deadpool in his mask with large white eyes outlined in black", "tags": ["deadpool", "marvel"]},
-    {"id": "harleyquinn", "kind": "superhero", "title": "Harley Quinn", "subject": "Harley Quinn with pigtails, smudged makeup and a mischievous grin", "tags": ["harleyquinn", "dc"]},
-    {"id": "captainamerica", "kind": "superhero", "title": "Captain America", "subject": "Captain America in his helmet with the A and wings, determined look", "tags": ["captainamerica", "marvel"]},
+    {"id": "harleyquinn", "kind": "superhero", "title": "Harley Quinn", "subject": "Harley Quinn with two high pigtails, a small heart tattoo under one eye, heavy dark smudged eye makeup, dark lips, a choker and a mischievous grin", "tags": ["harleyquinn", "dc"]},
+    {"id": "captainamerica", "kind": "superhero", "title": "Captain America", "subject": "Captain America in his helmet with a large bold letter A on the forehead and small wings on the sides, determined look", "tags": ["captainamerica", "marvel"]},
     {"id": "venom", "kind": "superhero", "title": "Venom", "subject": "Venom with huge white eyes, sharp teeth and a long tongue", "tags": ["venom", "marvel"]},
     {"id": "hulk", "kind": "superhero", "title": "Hulk", "subject": "the Hulk with an angry face, heavy brow and messy hair, muscular", "tags": ["hulk", "marvel"]},
     {"id": "darthvader", "kind": "superhero", "title": "Darth Vader", "subject": "Darth Vader helmet and mask, glossy black", "tags": ["darthvader", "starwars"]},
