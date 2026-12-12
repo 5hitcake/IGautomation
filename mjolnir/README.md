@@ -186,6 +186,20 @@ Polish pass:
 
 
 
+## Points, lives and the online ranking
+
+- Coins: wooden rune coins 1, gold coins 10, hidden gems 100; every 1000 coins earn an extra life (the völva says so in Midgard 1-1).
+- Points for each foe beaten, by how hard it is and how late it appears (`KILL_PTS`): Fjalarr and forge flies 100, wolves,
+  ravens and cats 200, serpents, fire boars and white wolves 250, eagles and dwarves 300, dark elves, hellhounds and
+  Hildisvíni 350, narwhals, draugar and stags 400, light elves 500. The score sits under a skull and crossbones in the HUD.
+- The horn of mead gives a shield, or 100 points when all three shields are whole. The hidden Bifröst ale is in a random
+  block every journey, never beyond 80 % of a stage.
+- Finishing the quest adds 100 points per shield and 1000 per life left.
+- Online ranking (main menu): after a game over or the victory a player can send the score under a public name. The game
+  talks to a `mjolnir_scores` table over a REST endpoint (`RANKING` in `index.html`); until that is filled in, the screen
+  says the ranking is not connected.
+- On phones the game vibrates on hits, stomps, nearby lightning, gems, extra lives and the victory.
+
 ## Painted art
 
 Some art is generated (Higgsfield GPT Image 2.5 and Google Gemini) and lives in `assets/` as WebP: the Thor, Loki, wolf, raven

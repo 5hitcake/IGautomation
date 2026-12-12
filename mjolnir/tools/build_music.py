@@ -6,7 +6,7 @@ Writes assets/sounds/music_<name>.mp3 (stereo, 80 kbit/s) and assets/sounds/musi
 length in seconds; tools/embed_assets.py then embeds both into index.html.
 Usage: python3 mjolnir/tools/build_music.py
 """
-import json
+import re, json
 import pathlib
 import subprocess
 
@@ -17,6 +17,7 @@ RAW = ROOT / 'assets' / 'raw' / 'music'
 OUT = ROOT / 'assets' / 'sounds'
 SR = 44100
 LOOP_XF = 1.5
+TARGET_LUFS = -12.0
 # name: (source, start s, bpm, bars, beats per bar)
 TRACKS = {
     'hero': ('heldenthema_b.mp3', 4.0, 103, 28, 4),
@@ -27,7 +28,7 @@ TRACKS = {
     'fire': ('feuer_und_sturm.mp3', 2.0, 112, 30, 4),
     'rainbow': ('regenbogen_bier.mp3', 13.0, 152, 7, 4),
     'menu': ('menu_lyria.mp3', 0.0, 120, 64, 4),  # title screen: Google Lyria 3.5 via Pollinations
-    'asgard': ('asgard_elevenlabs.mp3', 0.0, 120, 40, 4),  # Asgard, the last realm: song B of the Dec 7 takes (ElevenLabs Music v2.5 via Pollinations), chosen for Asgard
+    'asgard': ('asgard_elevenlabs.mp3', 0.0, 96, 24, 4),  # Asgard, the last realm: epic but warm, the homecoming at the end of the adventure (ElevenLabs Music v2.5 via Pollinations)
     'valhalla': ('valhalla_elevenlabs.mp3', 0.0, 112, 28, 4),  # the hidden Valhalla diamond realm: a triumphant golden-halls theme, ElevenLabs Music v2.5 via Pollinations
     # every realm has its own track now (ElevenLabs Music v2.5 via Pollinations); the two older recordings keep only
     # the realm they fit best, at their own pitch: 'cold' for Niflheim, 'fire' for Muspelheim
@@ -47,7 +48,7 @@ SEAMS = {  # found with tools/find_loop.py
     'cold': (20.0, 43.1844),  # the build-up to the final climax made the bar-count loop jump from loud to quiet
     'fire': (21.664, 47.0756),
     'menu': (33.588, 128.0),  # the seam found at 25.6 s, started 8 s later so the menu does not open on a hit
-    'asgard': (31.208, 80.0029),
+    'asgard': (35.132, 59.9989),
     'valhalla': (35.689, 60.0033),
     'jotunheim': (41.401, 57.6044),
     'ironwood': (8.104, 57.7669),
@@ -75,7 +76,15 @@ for name, (src, start, bpm, bars, bpb) in TRACKS.items():
     out = seg[:L].copy()
     t = np.linspace(0, np.pi / 2, xf)[:, None]
     out[:xf] = seg[:xf] * np.sin(t) + seg[L:L + xf] * np.cos(t)
+    # every track at the same loudness (-12 LUFS integrated), so no realm sounds quieter than the next; the few peaks
+    # that would pass 0.9 are rounded off softly instead of clipping
     out *= .92 / max(1e-6, np.abs(out).max())
+    m = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'],
+                       input=out.astype(np.float32).tobytes(), capture_output=True).stderr.decode()
+    lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1])
+    out *= 10 ** ((TARGET_LUFS - lufs) / 20)
+    hot = np.abs(out) > .9
+    out[hot] = np.sign(out[hot]) * (.9 + .09 * np.tanh((np.abs(out[hot]) - .9) / .09))
     dst = OUT / f'music_{name}.mp3'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-',
                     '-b:a', '80k', '-ar', str(SR), str(dst)], input=out.astype(np.float32).tobytes(), check=True)
