@@ -83,8 +83,10 @@ stylesheet, and the game falls back to system fonts without it.)
   gnawing the root of Yggdrasil (FLUX.1 Kontext dev on Hugging Face, `assets/raw/bg_niflheim_nidhogg.png`), another the
   steaming spring Hvergelmir in its ice cave. The völva tells of both.
 - **Helheim**: the wolves are hellhounds of Garmr, the blood-stained hound of Gnipahellir: lean, short-haired black hounds
-  with curled ram horns, ember eyes, a bloody chest and a broken chain (an original design by Nano Banana 2 via Pollinations,
-  `assets/raw/garm_design.png`, carried over to the run sheet `garm.png` and the crouch/pounce/knocked-out sheet `garm2.png`).
+  with natural drooping Doberman ears, two long straight horns, a long whip tail with an arrowhead tip, ember eyes, a bloody
+  chest and a broken chain (an original design by Nano Banana 2 via Pollinations, `assets/raw/garm_design.png`, carried over
+  to the run sheet `garm.png` and the crouch/pounce/knocked-out sheet `garm2.png`; `tools/split_poses.py` pulls the poses
+  apart where their tails reach under a neighbour and clears the light gaps between their legs).
 - The bounce sheep are white in the bright realms and black sheep in the dark ones (Járnviðr, Muspelheim, Svartalfheim,
   Niflheim, Helheim).
 - **Vanaheim**: the main enemies are Freyja's golden-bristled battle boars, Hildisvíni and its kin (redrawn by Nano Banana 2 via
