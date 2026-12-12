@@ -1064,19 +1064,40 @@ function drawRooster(g, e) {
   } else { g.beginPath(); g.arc(x, y - 18, 14, 0, 7); ink(g, '#8a1a1a'); }
   g.restore();
 }
+const DELF_RANGE = 520, DELF_CAST = .75, DELF_RELOAD = 1.7, DELF_FIRE_V = 300;
 function drawDarkElf(g, e) {
-  // the dark elf: two running frames and one knocked flat when stomped; his green seiðr flame glows
+  // the dark elf stands his ground: his green seiðr flame swells while he gathers it, then he hurls it (stride frame);
+  // knocked flat when stomped
   const out = e.dead === 'squash', x = e.x + e.w / 2, y = e.y + e.h + 2;
   g.save();
   if (out) g.globalAlpha = clamp(2.2 - e.dt * 1.6, 0, 1);
   if (e.dead === 'fall') { g.translate(0, e.y + e.h / 2); g.scale(1, -1); g.translate(0, -(e.y + e.h / 2)); }
   if (imgReady('darkelf')) {
-    const fi = out ? 2 : Math.floor(e.ph) % 2, bob = out ? 0 : -Math.abs(Math.sin(e.ph * Math.PI)) * 3;
+    const fi = out ? 2 : e.mode === 'throw' ? 1 : 0, bob = out ? 0 : Math.sin(G.t * 2.4 + e.ph) * 1.2;
     const m = SPRITE_META.darkelf, hh = out ? 72 * m.frames[2][3] / m.frames[0][3] : 72;
     drawSprite(g, 'darkelf', fi, x, y + bob, hh * m.h / m.frames[fi][3], e.dir < 0);
-    if (!out && !e.dead) glow(g, x - (e.dir < 0 ? 1 : -1) * 26, y - 44 + bob, 20 + (e.dash ? 8 : 0), '90,255,120', .3 + Math.sin(G.t * 9 + e.ph) * .08);
+    if (!out && !e.dead) {
+      const k = e.mode === 'cast' ? clamp(e.t / DELF_CAST, 0, 1) : 0, flick = Math.sin(G.t * 9 + e.ph) * .08;
+      glow(g, x - (e.dir < 0 ? 1 : -1) * 26, y - 44 + bob, 20 + k * 22, '90,255,120', .3 + k * .35 + flick);
+    }
   } else { g.beginPath(); g.arc(x, y - 20, 14, 0, 7); ink(g, '#2a4a40'); }
-  if (e.dash && !e.dead && Math.random() < .4) parts.push({ x: x - e.dir * 12, y: y - 4, vx: -e.dir * 40, vy: -20, life: .35, max: .35, color: 'rgba(160,150,170,.6)', size: 4, g: 0 });
+  g.restore();
+}
+function drawSeidFire(g, e) {
+  // a ball of green seiðr flame: a flickering core with tongues of fire licking backwards
+  const x = e.x + e.w / 2, y = e.y + e.h / 2, d = Math.sign(e.vx) || 1;
+  glow(g, x, y, 46, '80,255,120', .6);
+  for (let i = 0; i < 5; i++) {
+    // tongues of flame streaming back from the ball
+    const a = e.ph * 16 + i * 2.1, l = 16 + Math.sin(a) * 5 + i * 2, w = 6 - i * .6, oy = (i - 2) * 3.2 + Math.cos(a) * 2;
+    g.fillStyle = i % 2 ? 'rgba(30,190,80,.75)' : 'rgba(90,240,120,.7)';
+    g.beginPath(); g.moveTo(x + d * 4, y + oy - w); g.quadraticCurveTo(x - d * l * .6, y + oy - w * .6, x - d * l, y + oy + Math.sin(a) * 2); g.quadraticCurveTo(x - d * l * .6, y + oy + w * .6, x + d * 4, y + oy + w); g.fill();
+  }
+  const r = 11 + Math.sin(e.ph * 22) * 1.2;
+  g.fillStyle = rgrad(g, x + d * 2, y - 2, 0, r, ['#f4fff0', '#9dff9a', '#22c85a', 'rgba(20,120,50,.9)']);
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  g.save(); g.globalCompositeOperation = 'lighter';
+  g.fillStyle = 'rgba(200,255,200,.5)'; g.beginPath(); g.arc(x + d * 2, y - 2, r * .45, 0, 7); g.fill();
   g.restore();
 }
 function drawForgeFly(g, e) {
@@ -2259,7 +2280,7 @@ const LEVELS = [
     next: 'Loki stole a longship and fled across the stormy sea of Ægir.',
     build(b) {
       b.start(3); b.floor(0, 30);
-      b.sign(5, 'Svartalfheim, home of the dwarves! Here the dwarf brothers Brokkr and Eitri (often called Sindri) forged Mjölnir in their furnaces, and in the north, at Niðavellir, stands the golden hall of Sindri’s kin. Dark elves rush at you and the dwarves throw their axes: jump over them, then stomp them. Mind the stalactites, keep away from the anvils when they spray sparks, and swat the buzzing forge flies: they sting like the fly that pestered Brokkr at the forge!');
+      b.sign(5, 'Svartalfheim, where the dwarves forged Mjölnir! Dodge the dark elves’ green fire and the dwarves’ axes, then stomp them.');
       b.darkelf(20);
       b.q(19, 6); b.brick(20, 6); b.q(21, 6, 'mead'); b.brick(22, 6); b.q(23, 6);
       b.stalactite(26);
@@ -2782,8 +2803,8 @@ function buildLevel(idx, stage = 0) {
       L.ents.push({ type: 'forgefly', x: x * TS + 4, y: cy, hx: x * TS + 4, hy: cy, w: 40, h: 30, vx: 0, vy: 0, t: 0, ph: x * 1.7, mode: 'hover', dir: -1 });
     },
     darkelf(x) {
-      // a dark elf (dökkálfr) of Svartalfheim, seiðr fire in his hand: prowls, then rushes at Thor when he sees him
-      L.ents.push({ type: 'darkelf', x: x * TS + 10, y: standY(3) - 46, w: 28, h: 46, vx: 0, vy: 0, dir: -1, speed: 60, ph: x });
+      // a dark elf (dökkálfr) of Svartalfheim, seiðr fire in his hand: he holds his ground and hurls green flame at Thor
+      L.ents.push({ type: 'darkelf', x: x * TS + 10, y: standY(3) - 46, w: 28, h: 46, vx: 0, vy: 0, dir: -1, ph: x, mode: 'ready', t: 0, cd: .6 + (x % 5) * .15 });
     },
     lightelf(x) {
       // a light elf (ljósálfr) of Alfheim, an archer: stands her ground, turns to Thor, draws and looses arrows of light
@@ -4264,20 +4285,35 @@ function updateEnts(dt) {
       case 'darkelf': {
         if (!near && !e.awake) break;
         e.awake = true;
-        const dx = (P.x + P.w / 2) - (e.x + e.w / 2), level = Math.abs(P.y - e.y) < 90;
-        e.dash = Math.abs(dx) < 380 && level && G.state === 'play';
-        if (e.dash && !e.wasDash) { e.dir = Math.sign(dx) || e.dir; SFX.whoosh(); }
-        e.wasDash = e.dash;
-        if (e.onGround) e.vx = e.dir * (e.dash ? 235 : e.speed);
-        e.vy = Math.min(e.vy + GRAV * dt, 1000);
+        const dx = (P.x + P.w / 2) - (e.x + e.w / 2), sees = Math.abs(dx) < DELF_RANGE && Math.abs(P.y + P.h - (e.y + e.h)) < 200 && G.state === 'play';
+        e.t += dt;
+        if (sees && e.mode !== 'throw') e.dir = Math.sign(dx) || e.dir;
+        if (e.mode === 'ready') {
+          e.cd -= dt;
+          if (sees && e.cd <= 0) { e.mode = 'cast'; e.t = 0; tone('sawtooth', 120, 360, .45, .025); }
+        } else if (e.mode === 'cast') {
+          // the flame in his hand swells and crackles before he throws it
+          if (Math.random() < .5) parts.push({ x: e.x + e.w / 2 - e.dir * 20 + (Math.random() - .5) * 14, y: e.y + 4 + (Math.random() - .5) * 14, vx: (Math.random() - .5) * 30, vy: -40 - Math.random() * 40, life: .4, max: .4, color: Math.random() < .5 ? '#7dff8a' : '#2ee860', size: 2.4, g: 0, gl: true });
+          if (e.t >= DELF_CAST) {
+            // hurls the ball of seiðr fire straight at Thor: it flies in a line towards where he stood
+            e.mode = 'throw'; e.t = 0; SFX.whoosh(); tone('sawtooth', 420, 140, .25, .03);
+            const sx = e.x + e.w / 2 + e.dir * 18, sy = e.y + 6, tx = P.x + P.w / 2, ty = P.y + P.h * .45;
+            const ang = Math.atan2(clamp(ty - sy, -.45 * Math.abs(tx - sx) - 1, .45 * Math.abs(tx - sx) + 1), Math.abs(tx - sx) + 1);
+            L.ents.push({ type: 'seidfire', x: sx - 11, y: sy - 11, w: 22, h: 22, vx: e.dir * Math.cos(ang) * DELF_FIRE_V, vy: Math.sin(ang) * DELF_FIRE_V, life: 2.6, ph: Math.random() * 7 });
+          }
+        } else if (e.mode === 'throw' && e.t >= .45) { e.mode = 'ready'; e.t = 0; e.cd = DELF_RELOAD + Math.random() * .7; }
+        e.vx = 0; e.vy = Math.min(e.vy + GRAV * dt, 1000);
         moveBody(e, dt);
-        if (e.hitX) e.dir = -e.hitX;
-        if (e.onGround) {
-          const ahead = e.dir > 0 ? e.x + e.w + 2 : e.x - 2, fy = Math.floor((e.y + e.h + 4) / TS), fx2 = Math.floor(ahead / TS);
-          if ((!solidAt(fx2, fy) && tileAt(fx2, fy) !== T.PLANK) || tileAt(fx2, Math.floor((e.y + e.h - 4) / TS)) === T.SPIKE) e.dir = -e.dir;
-        }
-        e.ph += dt * Math.abs(e.vx) * .12;
+        e.ph += dt;
         if (e.y > VH + 60) e.gone = true;
+        break;
+      }
+      case 'seidfire': {
+        e.life -= dt; e.x += e.vx * dt; e.y += e.vy * dt; e.ph += dt;
+        if (Math.random() < .8) parts.push({ x: e.x + e.w / 2 + (Math.random() - .5) * 10, y: e.y + e.h / 2 + (Math.random() - .5) * 10, vx: -e.vx * .15 + (Math.random() - .5) * 30, vy: -30 - Math.random() * 40, life: .45, max: .45, color: Math.random() < .5 ? '#6dff7e' : '#1fd35a', size: 3, g: 0, gl: true });
+        if (solidAt(Math.floor((e.x + e.w / 2) / TS), Math.floor((e.y + e.h / 2) / TS)) || e.life <= 0) {
+          e.gone = true; burst(e.x + e.w / 2, e.y + e.h / 2, 12, '#7dff8a', 170, .4, 3, 0, true);
+        }
         break;
       }
       case 'lightelf': {
@@ -4499,6 +4535,7 @@ function collideEnts() {
         if (P.rainbow <= 0) hurt(e.x + e.w / 2);
         break;
       case 'lightarrow':
+      case 'seidfire':
       case 'pickaxe':
         if (P.rainbow > 0 || P.invuln <= 0) e.gone = true;
         if (P.rainbow <= 0) hurt(e.x + e.w / 2);
@@ -4808,7 +4845,7 @@ function startCutscene() {
   // chase away enemies near the hammer
   for (const e of L.ents) {
     if (FOES.has(e.type) && Math.abs(e.x - L.goal.x) < VW) { e.dead = 'fall'; e.vy = -300; e.dt = 0; }
-    if (e.type === 'wave' || e.type === 'fireball' || e.type === 'pickaxe' || e.type === 'lightarrow' || e.type === 'stalactite' || e.type === 'rock' || e.type === 'iceboulder') e.gone = true;
+    if (e.type === 'wave' || e.type === 'fireball' || e.type === 'pickaxe' || e.type === 'lightarrow' || e.type === 'seidfire' || e.type === 'stalactite' || e.type === 'rock' || e.type === 'iceboulder') e.gone = true;
   }
 }
 function updateFeast(dt) {
@@ -5519,7 +5556,7 @@ const ES = {
   'The planks over the lava will not hold for long. Keep moving!': 'Las tablas sobre la lava no aguantan mucho. ¡No te detengas!',
   'The sea of Ægir! Jump into the longship and sail on. Jump over the great waves, and watch out for leaping narwhals!': '¡El mar de Ægir! Subí al drakkar y navegá. Saltá las olas gigantes y ojo con los narvales que saltan.',
   "Freyja's cats! They pull her chariot, and right now they are busy grooming. Come too close and they leap about in fright and scratch. Stomp them to knock them out.": '¡Los gatos de Freyja! Tiran de su carro y ahora están ocupados lamiéndose. Si te acercás demasiado, saltan asustados para todos lados y arañan. Pisalos para noquearlos.',
-  'Svartalfheim, home of the dwarves! Here the dwarf brothers Brokkr and Eitri (often called Sindri) forged Mjölnir in their furnaces, and in the north, at Niðavellir, stands the golden hall of Sindri\'s kin. Dark elves rush at you and the dwarves throw their axes: jump over them, then stomp them. Mind the stalactites, keep away from the anvils when they spray sparks, and swat the buzzing forge flies: they sting like the fly that pestered Brokkr at the forge!': '¡Svartalfheim, hogar de los enanos! Aquí los hermanos enanos Brokkr y Eitri (a menudo llamado Sindri) forjaron a Mjölnir en sus hornos, y en el norte, en Niðavellir, se alza la sala dorada del linaje de Sindri. Los elfos oscuros corren hacia vos y los enanos tiran sus hachas: saltalos y después pisalos. ¡Cuidado con las estalactitas, alejate de los yunques cuando echan chispas y aplastá a las moscas de la forja que zumban: pican como la mosca que molestó a Brokkr en la forja!',
+  'Svartalfheim, where the dwarves forged Mjölnir! Dodge the dark elves\u2019 green fire and the dwarves\u2019 axes, then stomp them.': '¡Svartalfheim, donde los enanos forjaron Mjölnir! Esquivá el fuego verde de los elfos oscuros y las hachas de los enanos, y después pisalos.',
   'The eagles of Hræsvelgr, the giant in eagle’s shape whose wings make the winds! They circle above, swoop down at you and drop stones. Dodge them or stomp them!': '¡Las águilas de Hræsvelgr, el gigante con forma de águila cuyas alas hacen los vientos! Vuelan en círculos, se lanzan sobre vos y tiran piedras. ¡Esquivalas o pisalas!',
   'Too hot for you, Redbeard? The dwarves forged your hammer. Let\'s see if they can break it!': '¿Mucho calor, Barbarroja? Los enanos forjaron tu martillo. ¡A ver si lo pueden romper!',
   'Wet beard, Thunderer? Up into the endless storms of Niflheim with you!': '¿Barba mojada, Tronador? ¡Arriba, a las tormentas eternas de Niflheim!',
@@ -5704,6 +5741,7 @@ function drawEntity(g, e) {
     case 'lightelf': drawLightElf(g, e); break;
     case 'forgefly': drawForgeFly(g, e); break;
     case 'lightarrow': drawLightArrow(g, e); break;
+    case 'seidfire': drawSeidFire(g, e); break;
     case 'anvil': drawAnvil(g, e); break;
     case 'cat': drawCat(g, e); break;
     case 'eagle': drawEagle(g, e, G.t); break;
