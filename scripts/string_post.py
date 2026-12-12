@@ -438,9 +438,9 @@ def quality_checked_spec(m, rng, workdir, notify=None):
         if best is None or q["score"] > best[4]["score"]:
             best = (template, source, spec, shape, q)
         if notify:
-            notify(f"🤖 {m['title']}: Fadenbild kaum erkennbar ({q['score']:.0f}/10, „{q['seen']}“) – "
+            notify(f"🤖 {m['title']}: Fadenbild kaum erkennbar ({q['score']:.1f}/10, „{q['seen']}“) – "
                    f"{'neue Vorlage' if n + 1 < TEMPLATE_TRIES else 'nehme ein anderes Motiv'}.")
-    raise QualityError(f"{m['title']}: {best[4]['score']:.0f}/10 – {best[4]['problem'] or best[4]['seen']}")
+    raise QualityError(f"{m['title']}: {best[4]['score']:.1f}/10 – {best[4]['problem'] or best[4]['seen']}")
 
 
 def produce(m, rng, workdir, notify=None):

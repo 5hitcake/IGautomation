@@ -128,9 +128,9 @@ def test_prompts_demand_3d_depth_not_cartoons():
     assert "actors" in sp.TREND_PROMPT  # echte Personen bleiben erlaubt
 
 
-def test_quality_bar_is_six():
+def test_quality_bar_between_six_and_seven():
     import string_quality as sq
-    assert sq.MIN_SCORE == 6 and sp.TEMPLATE_TRIES == 3
+    assert sq.MIN_SCORE == 6.5 and sp.TEMPLATE_TRIES == 3
 
 
 def test_new_patterns_build_and_stay_sparse():

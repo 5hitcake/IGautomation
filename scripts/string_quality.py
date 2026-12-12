@@ -6,7 +6,7 @@ das Motiv in zwei Sekunden erkennt. Deshalb "schaut" eine Bild-KI auf das fertig
 Fadenbild (vor dem teuren Video-Rendern) und bewertet es.
 
 Ablauf: zuerst blind beschreiben lassen (ohne den Titel zu verraten), dann bewerten, ob es klar
-als das gewuenschte Motiv erkennbar ist (0-10). Ab MIN_SCORE (6) gilt das Bild als gut.
+als das gewuenschte Motiv erkennbar ist (0-10). Ab MIN_SCORE (6,5) gilt das Bild als gut.
 Ist keine Bild-KI erreichbar, blockiert der Check nicht (ok=None) - dann entscheidet wie bisher
 die Telegram-Vorschau.
 """
@@ -20,7 +20,9 @@ import re
 import requests
 from PIL import Image
 
-MIN_SCORE = 6  # 7 liess kaum noch etwas durch (12.12.) - zurueck auf 6
+# 7 liess kaum noch etwas durch, 6 liess knappe Faelle durch (Sonic, Wolverine) -> dazwischen.
+# Die KI bewertet dafuer mit einer Nachkommastelle.
+MIN_SCORE = 6.5
 
 PROMPT = """This photo shows a piece of STRING ART: black thread stretched between nails on a board.
 Only the thread forms the picture, so judge it like a pencil sketch, not like a photo.
@@ -28,9 +30,10 @@ Only the thread forms the picture, so judge it like a pencil sketch, not like a 
 1. First, describe in a few words what you see, without being told what it should be.
 2. Then rate: would an average Instagram viewer recognise it as "{title}" ({hint}) within two
    seconds, without reading the caption? 0 = unrecognisable shapes, 5 = only with effort,
-   10 = instantly obvious.
+   10 = instantly obvious. Use one decimal (e.g. 6.4) to separate close cases.
 
-Answer ONLY with JSON: {{"seen": "...", "score": 0-10, "problem": "short reason if score < 7, else empty"}}"""
+Answer ONLY with JSON:
+{{"seen": "...", "score": 0.0-10.0, "problem": "short reason if score < 7, else empty"}}"""
 
 
 def preview_jpeg(board_png_path, size=768):
@@ -105,4 +108,4 @@ def summary(res):
     if res["ok"] is None:
         return "🤖 Qualitätscheck nicht verfügbar"
     mark = "✅" if res["ok"] else "⚠️"
-    return f"🤖 Qualitätscheck {mark} {res['score']:.0f}/10 – erkannt: „{res['seen']}“"
+    return f"🤖 Qualitätscheck {mark} {res['score']:.1f}/10 – erkannt: „{res['seen']}“"
