@@ -6347,13 +6347,13 @@ function drawMap(g) {
       // each stage is a rounded rune-stone pill sized to its number, so '10-3' fits as well as '1-1'
       const label = `${wi + 1}-${st + 1}`, ph = Math.min(28, sp - 4), fs = Math.min(15, ph * .58);
       g.font = `800 ${fs}px ${BODY}`;
-      const pw = Math.max(ph + (boss ? 6 : 0), g.measureText(label).width + 14);
+      const pw = g.measureText(`${LEVELS.length}-${STAGES}`).width + 16;   // one size for every stage: wide enough for the longest number
       if (sel) glow(g, cx, ry, 44, '255,180,90', .35);
       rr(g, cx - pw / 2, ry - ph / 2, pw, ph, ph / 2);
       g.fillStyle = sel ? '#8e1f2c' : unlocked ? 'rgba(36,30,54,.95)' : 'rgba(30,26,36,.8)'; g.fill();
       g.lineWidth = sel ? 3 : 2; g.strokeStyle = unlocked ? '#e0b54c' : 'rgba(120,110,100,.5)'; rr(g, cx - pw / 2, ry - ph / 2, pw, ph, ph / 2); g.stroke();
       if (unlocked) txt(g, label, cx, ry + 1, fs, '#f6ecd4', 'center', BODY, 800, null);
-      else drawRune(g, 'i', cx - 3, ry - ph * .35, ph * .7, 'rgba(150,140,130,.6)', 2);
+      else { g.strokeStyle = 'rgba(150,140,130,.6)'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx, ry - ph * .3); g.lineTo(cx, ry + ph * .3); g.stroke(); }   // the rune Isa, ice: still locked
       // a realm is ticked off with Mjölnir beside its last stage once it is beaten (the last realm once Mjölnir is won back,
       // even if the victory scene was skipped)
       const done = wi < LEVELS.length - 1 ? G.progress >= (wi + 1) * STAGES : G.wins > 0 || G.trophies.has('worthy');   // Asgard: once Thor has lifted Mjölnir
