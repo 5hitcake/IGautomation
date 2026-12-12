@@ -162,6 +162,22 @@ Myth pass 2 (details a Norse enthusiast would notice):
   Eitri (often called Sindri), with Sindri's golden hall at Niðavellir; the rune line spells Ægir correctly.
 - The level generator no longer slips stray wolves or ravens into realms that have none.
 
+Polish pass:
+- Thor and Loki: leftover pale specks along their outlines (Loki's black hair) are repainted from their neighbours
+  (`tools/despeckle_edges.py thor thorpose loki`).
+- The black sheep is the same sheep with only its wool repainted black (`assets/raw/sheep_black.png`, `assets/sheep_black.webp`).
+- The golden rune crate lost its cream halo (`tools/crate_halo.py`).
+- The Valkyrie has pale platinum-blonde hair (`assets/raw/valkyrie_platinum.png`); the light elves a golden-yellow blonde.
+- Fjalarr is an enemy in Járnviðr: he struts, crows when he spots Thor, charges and leaps spurs first; stomp him
+  (`assets/raw/fjalarr_enemy.png`, sprite 'rooster').
+- Huginn and Muninn have golden eyes and Odin's golden rune collar with a blue valknut pendant (`assets/raw/huginn.png`);
+  the enemy ravens keep blue eyes that turn red when they dive.
+- The goat chariot glides in at an even speed, brakes only at the end and takes off at once.
+- Difficulty rises through the whole journey: the realms' tiers run Midgard 0 to Asgard 6 (Ægir's Sea had been left at
+  6), and the generator's difficulty follows progress through all 33 stages, not just the stage number.
+- Niflheim (Niflhel, abode of the dead) has draugar instead of wolves; Muspelheim no ravens.
+
+
 
 ## Painted art
 
