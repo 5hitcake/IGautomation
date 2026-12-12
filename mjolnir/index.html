@@ -33,10 +33,70 @@
       color:var(--fg);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
   .ib svg{width:20px;height:20px;fill:var(--fg)}
   .ib:focus-visible,.tb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  /* arcade-style name entry for the online Top 10, shown at the end of a game */
+  #rankDlg{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,4,12,.62)}
+  #rankDlg.on{display:flex}
+  .rd{width:min(440px,100%);max-height:calc(100% - 8px);overflow:auto;box-sizing:border-box;padding:18px 20px 16px;text-align:center;
+      background:linear-gradient(#211a34,#120e1e);border:2px solid var(--gold);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.65);
+      font-family:"Alegreya Sans","Trebuchet MS",system-ui,sans-serif;color:#e3d6bc}
+  .rd img{height:46px}
+  .rd h2{margin:2px 0 4px;font:400 30px "Uncial Antiqua","Palatino Linotype",Georgia,serif;color:#f6ecd4;text-shadow:0 2px 0 #140a1e}
+  .rd .sc{font-weight:800;font-size:28px;color:#ffe28a;letter-spacing:.06em}
+  .rd p{margin:8px 0;font-size:16px;line-height:1.35}
+  .rd .hint{font-size:13.5px;color:#b9ab90}
+  .rd input{width:100%;box-sizing:border-box;margin:6px 0 4px;padding:10px 12px;font:800 24px "Alegreya Sans",system-ui,sans-serif;text-align:center;
+      letter-spacing:.08em;color:#fff0c8;background:#0b0913;border:2px solid rgba(224,169,59,.65);border-radius:8px;outline:none;
+      -webkit-user-select:text;user-select:text;touch-action:auto}
+  .rd input:focus{border-color:#ffd36a;box-shadow:0 0 0 3px rgba(255,200,100,.25)}
+  .rd .btns{display:flex;gap:10px;margin-top:10px}
+  .rd button{flex:1;padding:11px 8px;border-radius:9px;font:800 17px "Alegreya Sans",system-ui,sans-serif;cursor:pointer;
+      border:2px solid rgba(224,169,59,.7);background:#1b1628;color:#f3e7c9}
+  .rd button.go{background:linear-gradient(#e7b54a,#b9822a);color:#1a1008;border-color:#ffd98a}
+  .rd button:disabled{opacity:.55;cursor:default}
+  .rd button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .rd .msg{min-height:20px;font-size:14.5px;font-weight:700;color:#ff9a7a;margin:4px 0 0}
+  .rd ol{list-style:none;margin:8px 0 4px;padding:0;text-align:left}
+  .rd li{display:flex;gap:10px;padding:5px 10px;border-radius:6px;font-weight:700;font-size:16px}
+  .rd li:nth-child(odd){background:rgba(255,230,170,.05)}
+  .rd li b{width:26px;text-align:right;color:#c9a045}
+  .rd li span{flex:1;color:#f3e7c9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rd li i{font-style:normal;color:#ffe28a}
+  .rd li.me{background:rgba(255,200,90,.22);outline:1px solid rgba(255,211,106,.7)}
+  .rd li.me span{color:#fff7dc}
+  @media (max-height:520px){
+    #rankDlg{padding:8px}
+    .rd{padding:10px 16px 10px;width:min(560px,100%)}
+    .rd img{display:none}
+    .rd h2{font-size:22px;margin:0 0 2px}
+    .rd .sc{font-size:21px}
+    .rd p{margin:4px 0;font-size:14.5px}
+    .rd .hint{font-size:12.5px}
+    .rd input{padding:6px 10px;font-size:20px;margin:4px 0 2px}
+    .rd .btns{margin-top:6px}
+    .rd button{padding:8px}
+    .rd .msg{min-height:0}
+    .rd ol{columns:2;column-gap:10px;margin:4px 0 2px}
+    .rd li{padding:3px 8px;font-size:14px;break-inside:avoid}
+  }
 </style>
 </head>
 <body>
 <canvas id="c" tabindex="0" aria-label="Mjölnir Lost, a Viking platformer"></canvas>
+<div id="rankDlg" role="dialog" aria-modal="true" aria-labelledby="rdTitle">
+  <form class="rd" id="rdForm" autocomplete="off" novalidate>
+    <img id="rdIcon" alt="">
+    <h2 id="rdTitle"></h2>
+    <div class="sc" id="rdScore"></div>
+    <div id="rdAsk">
+      <p id="rdText"></p>
+      <input id="rdName" maxlength="16" spellcheck="false" autocapitalize="words" enterkeyhint="done" aria-describedby="rdHint">
+      <p class="hint" id="rdHint"></p>
+    </div>
+    <ol id="rdList" hidden></ol>
+    <p class="msg" id="rdMsg" role="status"></p>
+    <div class="btns"><button type="button" id="rdNo"></button><button type="submit" class="go" id="rdYes"></button></div>
+  </form>
+</div>
 <div id="top">
   <button class="ib" id="bSound" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path id="sndPath" d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#f3e7c9" stroke-width="2" fill="#f3e7c9"/></svg></button>
   <button class="ib" id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button>
@@ -3402,6 +3462,7 @@ function syncInput() {
   input.jump = k('jump') || touch.jump; input.run = k('run') || touch.run;
 }
 window.addEventListener('keydown', e => {
+  if (RD.open) return;
   unlockAudio();
   const a = KEYMAP[e.code];
   if (a) { if (a === 'jump' && !keys[e.code]) input.jumpPressed = true; keys[e.code] = true; e.preventDefault(); }
@@ -3526,7 +3587,7 @@ function loadLevel(i, keepCheckpoint) {
   initWeather(th);
 }
 function startGame(realm, stage = 0) {
-  G.realmFull = false; G.mugAt = {}; G.submitted = false;
+  G.realmFull = false; G.mugAt = {}; G.rank.sentScore = -1;
   G.score = 0; G.coins = 0; G.lives = 3; G.hearts = 3; G.titleMode = null;
   beginStage(realm, stage);
 }
@@ -3682,37 +3743,97 @@ const BEAST_PAGES = () => Math.ceil(BESTIARY.length / ((Math.min(980, VW - 16) <
 const RANKING = { url: 'https://mjolnir-ranking.5hitcake92.workers.dev' };
 const rankingOn = () => !!RANKING.url;
 const rankHeaders = () => ({ 'Content-Type': 'application/json' });
-G.rank = { list: null, error: null, loading: false };
+G.rank = { list: null, error: null, loading: false, sentScore: -1, short: 0, fits: false };
 async function rankingFetch() {
   if (!rankingOn() || G.rank.loading) return;
   G.rank.loading = true; G.rank.error = null;
   try {
     const r = await fetch(RANKING.url + '/scores');
     if (!r.ok) throw new Error(r.status);
-    G.rank.list = await r.json();
+    G.rank.list = (await r.json()).slice(0, 10);
   } catch (e) { G.rank.error = 'The ranking could not be loaded. Check your connection.'; }
   G.rank.loading = false;
 }
-async function rankingSubmit() {
-  // a run's score is sent once, under a name the player types (remembered for next time)
-  if (!rankingOn() || G.submitted) return;
+// At the end of a game (game over, victory, Valhalla feast) the score is checked against the online Top 10, like
+// an old arcade cabinet: if it makes the board, the player is asked for a name (any name, no email) right away.
+const RD = { open: false, sending: false, done: false };
+const rdEl = id => document.getElementById(id);
+const rankQualifies = list => G.score > 0 && (list.length < 10 || G.score > list[list.length - 1].score);
+async function rankingOffer() {
+  const key = G.state + ':' + G.score + ':' + G.wins;
+  if (!rankingOn() || G.rank.offerKey === key) return;
+  G.rank.offerKey = key; G.rank.short = 0; G.rank.fits = false;
+  if (G.score <= 0 || G.rank.sentScore === G.score) return;
+  G.rank.list = null; await rankingFetch();
+  if (!G.rank.list || G.rank.offerKey !== key) return;
+  if (rankQualifies(G.rank.list)) { G.rank.fits = true; openRankDialog(); }
+  else G.rank.short = G.rank.list[G.rank.list.length - 1].score - G.score + 1;
+}
+function rankListHtml(list, mine) {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  let marked = false;
+  return list.map((r, i) => {
+    const me = !marked && mine && r.name === mine.name && r.score === mine.score; if (me) marked = true;
+    return `<li${me ? ' class="me"' : ''}><b>${i + 1}.</b><span>${esc(r.name)}</span><i>${String(r.score).padStart(7, '0')}</i></li>`;
+  }).join('');
+}
+function openRankDialog() {
+  if (RD.open) return;
+  RD.open = true; RD.sending = false; RD.done = false;
   let last = ''; try { last = localStorage.getItem('mjolnir.rankname') || ''; } catch (e) { /* storage unavailable */ }
-  const raw = window.prompt(tr('Your name for the online ranking (it will be public):'), last);
-  const name = (raw || '').replace(/[<>]/g, '').trim().slice(0, 16);
-  if (!name) return;
+  if (ASSET_DATA.scoreicon) rdEl('rdIcon').src = ASSET_DATA.scoreicon;
+  rdEl('rdTitle').textContent = tr('New high score!');
+  rdEl('rdScore').textContent = String(G.score).padStart(7, '0');
+  rdEl('rdText').textContent = tr('Your score makes the Top 10! Do you want to put your name on the board?');
+  rdEl('rdHint').textContent = tr('Just a name of your choice, up to 16 characters. No email needed. Only the 10 best are shown, for everyone to see.');
+  rdEl('rdName').placeholder = tr('Your name'); rdEl('rdName').value = last;
+  rdEl('rdAsk').hidden = false; rdEl('rdList').hidden = true; rdEl('rdMsg').textContent = '';
+  rdEl('rdNo').hidden = false; rdEl('rdNo').textContent = tr('No thanks'); rdEl('rdYes').textContent = tr('Add my name');
+  rdEl('rdNo').disabled = rdEl('rdYes').disabled = false;
+  rdEl('rankDlg').classList.add('on');
+  setTimeout(() => { try { rdEl('rdName').focus(); } catch (e) { /* not focusable */ } }, 60);
+}
+function closeRankDialog() {
+  RD.open = false; rdEl('rankDlg').classList.remove('on');
+  try { cv.focus(); } catch (e) { /* not focusable */ }
+}
+async function rankingSubmit() {
+  if (RD.sending) return;
+  if (RD.done) { closeRankDialog(); return; }
+  const name = rdEl('rdName').value.replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 16);
+  if (!name) { rdEl('rdMsg').textContent = tr('Please type a name.'); rdEl('rdName').focus(); return; }
   try { localStorage.setItem('mjolnir.rankname', name); } catch (e) { /* storage unavailable */ }
-  G.submitted = true;
+  RD.sending = true; rdEl('rdNo').disabled = rdEl('rdYes').disabled = true; rdEl('rdMsg').textContent = tr('Sending…');
+  const score = Math.min(G.score, 99999999);
   try {
     const r = await fetch(RANKING.url + '/scores', { method: 'POST', headers: rankHeaders(),
-      body: JSON.stringify({ name, score: Math.min(G.score, 99999999), realm: G.level === BONUS ? LEVELS.length : G.level, won: G.wins > 0 }) });
+      body: JSON.stringify({ name, score, realm: G.level === BONUS ? LEVELS.length : G.level, won: G.wins > 0 }) });
+    if (r.status === 429) throw new Error('fast');
     if (!r.ok) throw new Error(r.status);
-    G.toasts.push({ t: 0, note: 'Your score is in the online ranking!' }); G.rank.list = null;
-  } catch (e) { G.submitted = false; G.toasts.push({ t: 0, note: 'Could not reach the ranking. Try again later.' }); }
+    G.rank.sentScore = G.score; G.rank.mine = { name, score }; G.rank.fits = false;
+    G.rank.list = null; await rankingFetch();
+    // arcade style: show the board with the new name on it
+    rdEl('rdTitle').textContent = tr('The 10 best Vikings');
+    rdEl('rdAsk').hidden = true; rdEl('rdMsg').textContent = '';
+    if (G.rank.list) { rdEl('rdList').innerHTML = rankListHtml(G.rank.list, G.rank.mine); rdEl('rdList').hidden = false; }
+    rdEl('rdNo').hidden = true; rdEl('rdYes').textContent = tr('Continue'); rdEl('rdYes').disabled = false;
+    RD.done = true; buzz(60);
+  } catch (e) {
+    rdEl('rdMsg').textContent = tr(e.message === 'fast' ? 'Too fast. Try again in a few seconds.' : 'Could not reach the ranking. Try again later.');
+    rdEl('rdNo').disabled = rdEl('rdYes').disabled = false;
+  }
+  RD.sending = false;
 }
+rdEl('rdForm').addEventListener('submit', e => { e.preventDefault(); rankingSubmit(); });
+rdEl('rdNo').addEventListener('click', () => { if (!RD.sending) closeRankDialog(); });
+rdEl('rankDlg').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape' && !RD.sending) closeRankDialog(); });
+rdEl('rankDlg').addEventListener('keyup', e => e.stopPropagation());
 function rankButton(g, x, y, w) {
-  // on the end screens: put this run's score into the online ranking
+  // under the end screens: the dialog can be opened again if it was turned down; otherwise how far the Top 10 is
   if (!rankingOn()) return;
-  button(g, x, y, w, 38, G.submitted ? 'Score sent ✓' : 'Add to online ranking', false, () => { rankingSubmit(); });
+  if (G.rank.sentScore === G.score && G.score > 0) txt(g, 'Your name is on the Top 10 ✓', VW / 2, y + 19, 17, '#ffe28a', 'center', BODY, 800, '#140a1e', 4);
+  else if (G.rank.fits) button(g, x, y, w, 38, 'Add to online ranking', false, () => { openRankDialog(); });
+  else if (G.rank.short > 0) txt(g, `${G.rank.short} points short of the online Top 10`, VW / 2, y + 19, 16, '#e3d6bc', 'center', BODY, 700, '#140a1e', 4);
 }
 function drawRanking(g) {
   g.fillStyle = 'rgba(6,4,16,.7)'; g.fillRect(0, 0, VW, VH);
@@ -3720,17 +3841,22 @@ function drawRanking(g) {
   panel(g, x, y, w, h);
   txt(g, 'Online ranking', VW / 2, y + 40, 30, '#f6ecd4', 'center', DISPLAY, 400, '#140a1e', 6);
   if (imgReady('scoreicon')) { drawFrame(g, 'scoreicon', 0, x + 70, y + 54, 34, false); drawFrame(g, 'scoreicon', 0, x + w - 70, y + 54, 34, false); }
+  txt(g, 'Only the 10 best Vikings make it onto the board.', VW / 2, y + 80, 15, '#b9ab90', 'center', BODY, 600, null);
   const msg = !rankingOn() ? 'The online ranking is not connected yet.' : G.rank.error ? G.rank.error : !G.rank.list ? 'Loading…' : !G.rank.list.length ? 'No scores yet. Be the first!' : null;
   if (!rankingOn() || (!G.rank.list && !G.rank.loading && !G.rank.error)) rankingFetch();
   if (msg) txt(g, msg, VW / 2, y + 230, 18, '#e3d6bc', 'center', BODY, 600, null);
-  else G.rank.list.forEach((r, i) => {
-    const ry = y + 92 + i * 21.5, top = i < 3;
-    if (i % 2 === 0) { g.fillStyle = 'rgba(255,230,170,.05)'; g.fillRect(x + 30, ry - 10, w - 60, 21); }
-    txt(g, `${i + 1}.`, x + 64, ry, 15, top ? '#ffd36a' : '#c9a045', 'right', BODY, 800, null);
-    txt(g, String(r.name).slice(0, 16), x + 78, ry, 15, top ? '#fff0c8' : '#f3e7c9', 'left', BODY, 700, null);
-    txt(g, r.won ? 'Mjölnir ✓' : (LEVELS[r.realm] ? LEVELS[r.realm].name : 'Valhalla'), x + w * .6, ry, 13, '#c9a045', 'center', BODY, 600, null);
-    txt(g, String(r.score).padStart(7, '0'), x + w - 40, ry, 15, '#ffe28a', 'right', BODY, 800, null);
-  });
+  else {
+    let marked = false;
+    G.rank.list.slice(0, 10).forEach((r, i) => {
+      const ry = y + 122 + i * 36, top = i < 3, mine = G.rank.mine;
+      const me = !marked && mine && r.name === mine.name && r.score === mine.score; if (me) marked = true;
+      if (me || i % 2 === 0) { g.fillStyle = me ? 'rgba(255,200,90,.22)' : 'rgba(255,230,170,.05)'; g.fillRect(x + 30, ry - 16, w - 60, 33); }
+      txt(g, `${i + 1}.`, x + 70, ry, 20, top ? '#ffd36a' : '#c9a045', 'right', BODY, 800, null);
+      txt(g, String(r.name).slice(0, 16), x + 84, ry, 20, me || top ? '#fff0c8' : '#f3e7c9', 'left', BODY, 700, null);
+      txt(g, r.won ? 'Mjölnir ✓' : (LEVELS[r.realm] ? LEVELS[r.realm].name : 'Valhalla'), x + w * .62, ry, 15, '#c9a045', 'center', BODY, 600, null);
+      txt(g, String(r.score).padStart(7, '0'), x + w - 44, ry, 20, '#ffe28a', 'right', BODY, 800, null);
+    });
+  }
   button(g, VW / 2 - 80, y + h - 50, 160, 36, 'Back', false, () => { G.titleMode = null; });
 }
 /* ---------- Trophies ---------- */
@@ -5337,7 +5463,7 @@ function handleMenus() {
   } else if (G.state === 'complete') {
     if (input.confirm && G.st > .8) { beginStage(G.level + 1, 0); }
   } else if (G.state === 'gameover') {
-    if (input.confirm && G.st > .8) { G.score = G.lvlScore; G.coins = G.lvlCoins; G.lives = 3; G.submitted = false; beginStage(G.level, G.stage); }
+    if (input.confirm && G.st > .8) { G.score = G.lvlScore; G.coins = G.lvlCoins; G.lives = 3; beginStage(G.level, G.stage); }
   } else if (G.state === 'victory') {
     if (input.confirm && G.st > 1.5) {
       if (G.wins >= 2) startBonus();
@@ -5346,6 +5472,7 @@ function handleMenus() {
   } else if (G.state === 'feast') {
     if (input.confirm && G.st > 1.5) { G.state = 'title'; G.sel = 0; G.stage = 0; loadLevel(0, false); }
   }
+  if ((G.state === 'gameover' && G.st > .8) || ((G.state === 'victory' || G.state === 'feast') && G.st > 1.5)) rankingOffer();
   input.confirm = false; input.up = false; input.down = false; input.leftP = false; input.rightP = false; input.back = false;
 }
 
@@ -5809,9 +5936,14 @@ const ES = {
   'Online ranking': 'Ranking online', 'The online ranking is not connected yet.': 'El ranking online todavía no está conectado.',
   'Loading…': 'Cargando…', 'No scores yet. Be the first!': 'Todavía no hay puntajes. ¡Sé el primero!',
   'The ranking could not be loaded. Check your connection.': 'No se pudo cargar el ranking. Revisá tu conexión.',
-  'Your name for the online ranking (it will be public):': 'Tu nombre para el ranking online (será público):',
   'Your score is in the online ranking!': '¡Tu puntaje está en el ranking online!', 'Could not reach the ranking. Try again later.': 'No se pudo conectar con el ranking. Probá más tarde.',
   'Add to online ranking': 'Subir al ranking online', 'Score sent ✓': 'Puntaje enviado ✓',
+  'New high score!': '¡Nuevo récord!', 'Your score makes the Top 10! Do you want to put your name on the board?': '¡Tu puntaje entra en el Top 10! ¿Querés anotar tu nombre en la tabla?',
+  'Just a name of your choice, up to 16 characters. No email needed. Only the 10 best are shown, for everyone to see.': 'Solo un nombre a elección, hasta 16 caracteres. No hace falta email. Se muestran solo los 10 mejores, a la vista de todos.',
+  'Your name': 'Tu nombre', 'No thanks': 'No, gracias', 'Add my name': 'Anotar mi nombre', 'Please type a name.': 'Escribí un nombre, por favor.',
+  'Sending…': 'Enviando…', 'Too fast. Try again in a few seconds.': 'Muy rápido. Probá de nuevo en unos segundos.',
+  'The 10 best Vikings': 'Los 10 mejores vikingos', 'Your name is on the Top 10 ✓': 'Tu nombre está en el Top 10 ✓',
+  'Only the 10 best Vikings make it onto the board.': 'Solo los 10 mejores vikingos entran en la tabla.',
   'Gather the rune coins: every 1000 brings you an extra life! And look out for hidden gems, each worth 100 coins.': '¡Juntá las monedas rúnicas: cada 1000 te dan una vida extra! Y buscá las gemas escondidas, cada una vale 100 monedas.',
   'SKÁL! +100': '¡SKÁL! +100',
   'Mjölnir is back in Thor’s hand! Play the journey again from Midgard to open Valhalla and win all the trophies.': '¡Mjölnir volvió a la mano de Thor! Jugá el viaje otra vez desde Midgard para abrir el Valhalla y ganar todos los trofeos.',
@@ -6025,6 +6157,7 @@ const ES_RX = [
   [/^Bonus: (\d+) shields × 100 \+ (\d+) lives × 1000 = (\d+)$/, 'Bonus: $1 escudos × 100 + $2 vidas × 1000 = $3'],
   [/^Bestiary +(\d+) ?\/ ?(\d+)$/, 'Bestiario  $1 / $2'],
   [/^Continue  (.+)$/, 'Continuar  $1'],
+  [/^(\d+) points short of the online Top 10$/, 'Te faltan $1 puntos para el Top 10 online'],
   [/^Trophy Hall +(\d+) ?\/ ?(\d+)$/, 'Salón de trofeos  $1 / $2'],
   [/^Page (\d+) \/ (\d+)$/, 'Página $1 / $2'],
   [/^(.+) cleared$/, '$1 superado'],

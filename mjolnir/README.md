@@ -195,9 +195,11 @@ Polish pass:
 - The horn of mead gives a shield, or 100 points when all three shields are whole. The hidden Bifröst ale is in a random
   block every journey, never beyond 80 % of a stage.
 - Finishing the quest adds 100 points per shield and 1000 per life left.
-- Online ranking (main menu): after a game over or the victory a player can send the score under a public name. The game
+- Online ranking (main menu, Top 10 only): at the end of a game (game over, victory, Valhalla feast) the score is checked
+  against the Top 10, arcade style. If it makes the board, a dialog asks for a name (any name up to 16 characters, no
+  email) and then shows the board with the new entry; otherwise the end screen says how many points are missing. The game
   talks to a Cloudflare Worker (`ranking/worker.js`, URL in `RANKING` in `index.html`) backed by a D1 database
-  (`ranking/schema.sql`). The worker serves the top 20 (`GET /scores`) and checks new entries (`POST /scores`): names of
+  (`ranking/schema.sql`). The worker serves the top 10 (`GET /scores`) and checks new entries (`POST /scores`): names of
   1-16 characters, whole scores up to 99,999,999, and one entry per sender every 20 seconds (senders are stored only as a
   salted hash of the IP address).
 - On phones the game vibrates on hits, stomps, nearby lightning, gems, extra lives and the victory.

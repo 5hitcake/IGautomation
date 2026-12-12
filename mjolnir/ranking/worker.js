@@ -1,5 +1,5 @@
 // Mjölnir Lost online ranking: a Cloudflare Worker in front of a D1 database (binding DB).
-//   GET  /scores  -> the top 20 [{ name, score, realm, won, created_at }]
+//   GET  /scores  -> the top 10 [{ name, score, realm, won, created_at }]
 //   POST /scores  { name, score, realm, won } -> adds one entry
 // Names are 1-16 plain characters, scores whole numbers up to 99,999,999, and each sender
 // (a salted hash of the IP address, never the address itself) may add one entry every 20 seconds.
@@ -19,7 +19,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (url.pathname !== '/scores') return json({ error: 'not found' }, 404);
     if (req.method === 'GET') {
-      const { results } = await env.DB.prepare('SELECT name, score, realm, won, created_at FROM scores ORDER BY score DESC, id ASC LIMIT 20').all();
+      const { results } = await env.DB.prepare('SELECT name, score, realm, won, created_at FROM scores ORDER BY score DESC, id ASC LIMIT 10').all();
       return json(results.map(r => ({ ...r, won: !!r.won })));
     }
     if (req.method !== 'POST') return json({ error: 'method not allowed' }, 405);
