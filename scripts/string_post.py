@@ -43,6 +43,9 @@ ROOT = sa.ROOT
 CONFIG = os.path.join(ROOT, "content", "string_art", "motifs.json")
 LOG = os.path.join(ROOT, "string_art_posted_log.json")
 OUT = os.path.join(ROOT, "assets", "string_art", "out")
+# Fertiges Reel aus einem frueheren Vorschau-Lauf, das beim naechsten Termin gepostet werden soll
+# (z. B. "Yoda ist super geworden"). Der Workflow holt das Video aus den Artifacts dieses Laufs.
+READY = os.path.join(ROOT, "assets", "string_art", "queue", "ready.json")
 MEDIA_BRANCH = "string-art-media"
 MAX_REROLLS = 3
 NO_REPEAT_DAYS = 30
@@ -509,6 +512,36 @@ def telegram():
     return TG(token, chat)
 
 
+def load_ready(ready_dir, out, cfg):
+    """Vorgemerktes Vorschau-Reel (READY) -> (video, post, motiv) oder None. ready.json wird dabei
+    entfernt, damit das Reel nur einmal verwendet wird."""
+    if not os.path.exists(READY):
+        return None
+    with open(READY, encoding="utf-8") as f:
+        want = json.load(f)
+    os.remove(READY)
+    if not ready_dir or not os.path.isdir(ready_dir):
+        print("Vorgemerktes Reel nicht heruntergeladen - normales Motiv.")
+        return None
+    for root, _, files in os.walk(ready_dir):
+        if "next_post.json" in files:
+            with open(os.path.join(root, "next_post.json"), encoding="utf-8") as f:
+                post = json.load(f)
+            src = os.path.join(root, post["file"])
+            if post.get("motif") == want.get("motif") and os.path.exists(src):
+                os.makedirs(out, exist_ok=True)
+                video = os.path.join(out, post["file"])
+                if os.path.abspath(src) != os.path.abspath(video):
+                    import shutil
+                    shutil.copy(src, video)
+                m = next((x for x in cfg["motifs"] if x["id"] == post["motif"]),
+                         {"id": post["motif"], "kind": post.get("kind", "superhero"), "title": post["title"]})
+                post["created_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+                return video, post, m
+    print(f"Vorgemerktes Reel {want.get('motif')} nicht gefunden - normales Motiv.")
+    return None
+
+
 def write_output(**kv):
     path = os.environ.get("GITHUB_OUTPUT")
     if path:
@@ -528,6 +561,7 @@ def main():
     ap.add_argument("--motif")
     ap.add_argument("--kind")
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--ready-dir", help="Ordner mit dem heruntergeladenen Vorschau-Reel (siehe READY)")
     args = ap.parse_args()
 
     cfg = load_json(CONFIG, {})
@@ -552,8 +586,14 @@ def main():
         tried.append(m["id"])
         print(f"Motiv: {m['title']} ({m['kind']})")
         notify = (lambda text: tg.call("sendMessage", chat_id=tg.chat_id, text=text)) if tg else None
+        ready = load_ready(args.ready_dir, args.out, cfg) if attempt == 0 and not args.preview else None
+        if ready:
+            video, post, m = ready
+            tried[-1] = m["id"]
+            print(f"Fertiges Reel aus der Vorschau: {m['title']}")
         try:
-            video, post = produce(m, rng, args.out, notify)
+            if not ready:
+                video, post = produce(m, rng, args.out, notify)
         except QualityError as e:
             print(f"Qualitaetscheck: {e} - anderes Motiv")
             log["skipped"].append({"id": m["id"], "date": now.isoformat(timespec="seconds"),

@@ -34,6 +34,7 @@ on:
 
 permissions:
   contents: write
+  actions: read   # vorgemerktes Reel aus den Artifacts eines frueheren Laufs holen
 
 env:
   # Automatisches Posten nach Zeitplan erst einschalten, wenn alles passt ("true").
@@ -89,6 +90,24 @@ jobs:
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           pip install -q requests Pillow numpy scipy "opencv-python-headless<5" shapely
 
+      # Vorgemerktes Reel (assets/string_art/queue/ready.json, z. B. eine gelungene Vorschau)
+      - name: Vorgemerktes Reel suchen
+        id: ready
+        if: steps.mode.outputs.run == 'true' && github.event_name != 'push'
+        run: |
+          if [ -f assets/string_art/queue/ready.json ]; then
+            echo "run_id=$(python -c "import json;print(json.load(open('assets/string_art/queue/ready.json'))['run_id'])")" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Vorgemerktes Reel herunterladen
+        if: steps.ready.outputs.run_id != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: fadenbild-reel
+          run-id: ${{ steps.ready.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ready
+
       - name: Reel erstellen (+ Freigabe per Telegram)
         id: make
         if: steps.mode.outputs.run == 'true'
@@ -100,8 +119,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.STORY_TELEGRAM_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           STRINGART_QUEUE: "1"
+          READY_DIR: ${{ runner.temp }}/ready
         run: |
-          args=""
+          args="--ready-dir $READY_DIR"
           [ -n "${{ github.event.inputs.motif }}" ] && args="$args --motif ${{ github.event.inputs.motif }}"
           [ -n "${{ github.event.inputs.kind }}" ] && args="$args --kind ${{ github.event.inputs.kind }}"
           if [ "${{ github.event_name }}" = "push" ]; then
@@ -170,7 +190,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add string_art_posted_log.json assets/string_art/out/next_post.json assets/string_art/queue/queued.json
+          git add -A string_art_posted_log.json assets/string_art/out/next_post.json assets/string_art/queue
           git commit -m "Fadenbild-Reel: ${{ steps.make.outputs.motif }} $(date -u +'%Y-%m-%d %H:%M')" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
 

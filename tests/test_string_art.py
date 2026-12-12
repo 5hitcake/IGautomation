@@ -214,6 +214,7 @@ def test_fallback_pattern_when_no_motif_is_recognisable(tmp_path, monkeypatch):
     monkeypatch.setattr(sp, "LOG", str(log_path))
     monkeypatch.setattr(sp, "telegram", lambda: None)
     monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [])
+    monkeypatch.setattr(sp, "READY", str(tmp_path / "ready.json"))  # echtes ready.json nicht anfassen
     out = tmp_path / "out.txt"
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
 
@@ -269,3 +270,19 @@ def test_eyes_emphasized_on_ai_templates(tmp_path):
     blank = tmp_path / "b.png"
     Image.new("L", (1024, 1024), 255).save(blank)
     assert sp.emphasize_eyes(str(blank)) == (str(blank), None)
+
+
+def test_ready_reel_is_used_once(tmp_path, monkeypatch):
+    ready_json = tmp_path / "ready.json"
+    ready_json.write_text(json.dumps({"run_id": 1, "motif": "yoda"}))
+    monkeypatch.setattr(sp, "READY", str(ready_json))
+    dl = tmp_path / "dl" / "assets" / "string_art" / "out"
+    dl.mkdir(parents=True)
+    (dl / "reel_yoda_x.mp4").write_bytes(b"v")
+    (dl / "next_post.json").write_text(json.dumps({"file": "reel_yoda_x.mp4", "motif": "yoda",
+                                                   "kind": "superhero", "title": "Yoda", "caption": "c"}))
+    out = tmp_path / "out"
+    video, post, m = sp.load_ready(str(tmp_path / "dl"), str(out), _cfg())
+    assert os.path.exists(video) and post["title"] == "Yoda" and m["id"] == "yoda"
+    assert not ready_json.exists()  # nur einmal
+    assert sp.load_ready(str(tmp_path / "dl"), str(out), _cfg()) is None
