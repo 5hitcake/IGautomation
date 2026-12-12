@@ -23,6 +23,9 @@ an anthem for Midgard, adventure (Alfheim), Vanaheim's own playful theme, cold a
 (Muspelheim), and own themes for Jötunheim, Járnviðr, Helheim, Ægir's Sea and Svartalfheim (ElevenLabs Music v2.5 via
 Pollinations, `assets/raw/music/<realm>_elevenlabs.mp3`): every realm has its own track at its own pitch. The hero theme
 is kept for when the recorded tracks are missing; a fast track plays for the Rainbow Rush.
+Lightning strikes on the beat: `tools/beat_grid.py` measures each loop's beat grid (`assets/sounds/music_beats.json`,
+embedded as `MUSIC_BEAT`), and every storm volley lands on the next beat of the playing track (the warning is never
+shorter than before, at most one beat longer). Without sound the storms keep their own timing.
 Thor's goat chariot, drawn by Tanngrisnir and Tanngnjóstr (two chubby, fluffy white goats with pointed dark patches around their
 angry red eyes and a different pair of horns each, a Z-Image Turbo painting cut by `tools/build_goatcart.py` from `assets/raw/goatcart.png`, with the team's faces, horns and
 gallop and standing poses from Nano Banana 2 and FLUX.1 Kontext edits via Pollinations, `assets/raw/goatcart_team_*.png`), fetches him at the end of every
