@@ -45,7 +45,8 @@ def test_prompts_ask_for_contrast_and_white_background():
         if m["kind"] == "illusion":
             continue
         p = sp.prompt_for(m)
-        assert "black and white" in p and "white" in p.split("black and white", 1)[1]
+        bg = "solid black" if m.get("bg") == "dark" else "white"  # weisse Masken: dunkler Grund
+        assert "black and white" in p and bg in p.split("black and white", 1)[1]
 
 
 def test_caption_has_hook_counts_and_hashtags():
@@ -123,7 +124,7 @@ def test_trend_names_reach_the_image_prompt(monkeypatch):
 
 def test_quality_bar_between_six_and_seven():
     import string_quality as sq
-    assert sq.MIN_SCORE == 6.5 and sp.TEMPLATE_TRIES == 3
+    assert sq.MIN_QUALITY == 6.0 and sq.MIN_MATCH == 5.0 and sp.TEMPLATE_TRIES == 3
 
 
 def test_new_patterns_build_and_stay_sparse():
@@ -214,6 +215,7 @@ def test_fallback_pattern_when_no_motif_is_recognisable(tmp_path, monkeypatch):
     monkeypatch.setattr(sp, "LOG", str(log_path))
     monkeypatch.setattr(sp, "telegram", lambda: None)
     monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [])
+    monkeypatch.setattr(sp, "READY", str(tmp_path / "ready.json"))  # echtes ready.json nicht anfassen
     out = tmp_path / "out.txt"
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
 
@@ -251,4 +253,55 @@ def test_template_style_matches_the_reference_posts():
 
 def test_quality_check_insists_on_visible_eyes():
     import string_quality as sq
-    assert "EYES" in sq.PROMPT and "below 6" in sq.PROMPT
+    assert "EYES" in sq.PROMPT and "quality below 6" in sq.PROMPT
+
+
+def test_eyes_emphasized_on_ai_templates(tmp_path):
+    """Selfie-Augenlogik auch fuer KI-Vorlagen: Gesicht gefunden -> Augen betont + gewichtet;
+    kein Gesicht (Maske, Helm) -> Vorlage unveraendert."""
+    import pytest
+    from PIL import Image, ImageOps
+    pytest.importorskip("cv2")
+    src_img = os.path.join(ROOT, "assets", "string_art", "motifs", "real_face_woman.jpg")
+    face = ImageOps.fit(Image.open(src_img), (1024, 1024), centering=(0.5, 0.4))
+    p = tmp_path / "t.png"
+    face.save(p)
+    src, w = sp.emphasize_eyes(str(p))
+    assert src.endswith("_augen.png") and w is not None and w.max() > 2
+    blank = tmp_path / "b.png"
+    Image.new("L", (1024, 1024), 255).save(blank)
+    assert sp.emphasize_eyes(str(blank)) == (str(blank), None)
+
+
+def test_ready_reel_is_used_once(tmp_path, monkeypatch):
+    ready_json = tmp_path / "ready.json"
+    ready_json.write_text(json.dumps({"run_id": 1, "motif": "yoda"}))
+    monkeypatch.setattr(sp, "READY", str(ready_json))
+    dl = tmp_path / "dl" / "assets" / "string_art" / "out"
+    dl.mkdir(parents=True)
+    (dl / "reel_yoda_x.mp4").write_bytes(b"v")
+    (dl / "next_post.json").write_text(json.dumps({"file": "reel_yoda_x.mp4", "motif": "yoda",
+                                                   "kind": "superhero", "title": "Yoda", "caption": "c"}))
+    out = tmp_path / "out"
+    video, post, m = sp.load_ready(str(tmp_path / "dl"), str(out), _cfg())
+    assert os.path.exists(video) and post["title"] == "Yoda" and m["id"] == "yoda"
+    assert not ready_json.exists()  # nur einmal
+    assert sp.load_ready(str(tmp_path / "dl"), str(out), _cfg()) is None
+
+
+def test_live_action_characters_name_the_actor():
+    """Gandalf 12.12. sah nicht nach dem Film aus: bei Figuren ohne Maske Schauspieler/Film nennen."""
+    subj = {m["id"]: m.get("subject", "") for m in _cfg()["motifs"]}
+    assert "Ian McKellen" in subj["gandalf"] and "Jenna Ortega" in subj["wednesday"]
+    assert "Margot Robbie" in subj["harleyquinn"]
+
+
+def test_eyes_lit_but_not_in_helmets_and_dark_background_for_white_masks():
+    motifs = {m["id"]: m for m in _cfg()["motifs"]}
+    assert "catchlight" in sp.prompt_for(motifs["tiger"])
+    assert "catchlight" in sp.prompt_for(motifs["gandalf"])
+    assert "catchlight" not in sp.prompt_for(motifs["darthvader"])  # bestes Vorbild unveraendert
+    jack = sp.prompt_for(motifs["jack_skellington"])
+    assert "solid black" in jack and "pure white" not in jack
+    assert "pure white" in sp.prompt_for(motifs["batman"])
+    assert "deep shadows" in sp.prompt_for(motifs["batman"])  # Stil der Vorbilder bleibt
