@@ -265,10 +265,27 @@ def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=()):
 # =========================================================================== Vorlage erzeugen
 
 
+# Analyse 12.12. (82 Bewertungen): 37x Kritik an den Augen, davon oft "in dark shadow / dark mass".
+# Der dramatische Stil der Vorbilder bleibt - nur die Augen bekommen Licht (wie bei klassischem
+# Portraetlicht mit Lichtreflex im Auge).
+EYES = "both eyes clearly lit with a bright catchlight and in sharp focus"
+# Weisse Masken/Gesichter auf weissem Grund haben im Faden keine Kontur (Jack Skellington 4/10, wie
+# der Weisskopfseeadler 30.11.) -> fuer diese Motive ("bg": "dark") schwarzer Hintergrund: der Faden
+# fuellt den Hintergrund und das helle Gesicht bleibt als klare Silhouette frei.
+WHITE_BG = ("plain pure white seamless studio background", "plain pure white background")
+DARK_BG = "plain solid black seamless studio background"
+
+
 def prompt_for(m):
     tmpl = {"superhero": SUPERHERO_PROMPT, "game": PORTRAIT_PROMPT, "animal": ANIMAL_PROMPT,
             "building": BUILDING_PROMPT}.get(m["kind"], PORTRAIT_PROMPT)
-    return tmpl.format(subject=m["subject"])
+    p = tmpl.format(subject=m["subject"])
+    if m["kind"] != "building" and not m.get("mask"):  # Helme/Masken: keine Augen hineinmalen
+        p = p.replace(", crisp", f", {EYES}, crisp", 1)
+    if m.get("bg") == "dark":
+        for w in WHITE_BG:
+            p = p.replace(w, DARK_BG)
+    return p
 
 
 def gen_pollinations(prompt, model, seed):

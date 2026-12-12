@@ -45,7 +45,8 @@ def test_prompts_ask_for_contrast_and_white_background():
         if m["kind"] == "illusion":
             continue
         p = sp.prompt_for(m)
-        assert "black and white" in p and "white" in p.split("black and white", 1)[1]
+        bg = "solid black" if m.get("bg") == "dark" else "white"  # weisse Masken: dunkler Grund
+        assert "black and white" in p and bg in p.split("black and white", 1)[1]
 
 
 def test_caption_has_hook_counts_and_hashtags():
@@ -293,3 +294,14 @@ def test_live_action_characters_name_the_actor():
     subj = {m["id"]: m.get("subject", "") for m in _cfg()["motifs"]}
     assert "Ian McKellen" in subj["gandalf"] and "Jenna Ortega" in subj["wednesday"]
     assert "Margot Robbie" in subj["harleyquinn"]
+
+
+def test_eyes_lit_but_not_in_helmets_and_dark_background_for_white_masks():
+    motifs = {m["id"]: m for m in _cfg()["motifs"]}
+    assert "catchlight" in sp.prompt_for(motifs["tiger"])
+    assert "catchlight" in sp.prompt_for(motifs["gandalf"])
+    assert "catchlight" not in sp.prompt_for(motifs["darthvader"])  # bestes Vorbild unveraendert
+    jack = sp.prompt_for(motifs["jack_skellington"])
+    assert "solid black" in jack and "pure white" not in jack
+    assert "pure white" in sp.prompt_for(motifs["batman"])
+    assert "deep shadows" in sp.prompt_for(motifs["batman"])  # Stil der Vorbilder bleibt
