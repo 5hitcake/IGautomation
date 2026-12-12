@@ -3541,10 +3541,10 @@ function resumeSave() {
 function newGame() {
   // a clean slate, as on the very first start: progress, the saved journey, trophies, stats and victories (and with
   // them Valhalla) are erased; only sound and language stay
-  for (const k of ['mjolnir.progress9', 'mjolnir.progress8', 'mjolnir.progress', 'mjolnir.realm', 'mjolnir.save', 'mjolnir.trophies', 'mjolnir.stats', 'mjolnir.won', 'mjolnir.wins', 'mjolnir.seen']) {
+  for (const k of ['mjolnir.progress9', 'mjolnir.progress8', 'mjolnir.progress', 'mjolnir.realm', 'mjolnir.save', 'mjolnir.trophies', 'mjolnir.stats', 'mjolnir.won', 'mjolnir.wins', 'mjolnir.seen', 'mjolnir.valhalla']) {
     try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ }
   }
-  G.progress = 0; G.unlocked = 0; G.wins = 0; G.trophies = new Set(); G.stats = {}; G.seen = new Set(); G.taken = new Set(); G.checkpoint = -1; G.sel = 0;
+  G.progress = 0; G.unlocked = 0; G.wins = 0; G.trophies = new Set(); G.stats = {}; G.seen = new Set(); G.valhallaDone = false; G.taken = new Set(); G.checkpoint = -1; G.sel = 0;
   startGame(0);
 }
 function saveAndQuit() {
@@ -3586,6 +3586,7 @@ const BESTIARY = [
 ];
 const BEAST_IDS = new Set(BESTIARY.map(b => b.id));
 try { G.seen = new Set(JSON.parse(localStorage.getItem('mjolnir.seen') || '[]')); } catch (e) { G.seen = new Set(); }
+try { G.valhallaDone = !!localStorage.getItem('mjolnir.valhalla'); } catch (e) { G.valhallaDone = false; }
 function see(id) {
   if (G.state === 'title' || !id || G.seen.has(id) || !BEAST_IDS.has(id)) return;
   G.seen.add(id);
@@ -4982,7 +4983,7 @@ function updateFeast(dt) {
   if (c.t > 2.4 && c.t < 3.6) { c.bubble = { who: 'thor', text: 'Then let us drink, Father!' }; c.raise = true; }
   if (c.t > 3.6 && !c.clink) { c.clink = true; c.bubble = { who: 'odin', text: 'SKÁL!' }; SFX.mead(); SFX.horn(); burst(imgReady('odin') ? ox + 38 : ox - 52, L.odin.y - 100, 24, '#ffe7a0', 220, .6, 3, 200, true); }
   if (c.t > 4.2) { c.drink = true; c.bubble = null; }
-  if (c.t > 6 && !c.awarded) { c.awarded = true; award('valhalla'); SFX.fanfare(); G.flash = .6; }
+  if (c.t > 6 && !c.awarded) { c.awarded = true; award('valhalla'); G.valhallaDone = true; try { localStorage.setItem('mjolnir.valhalla', '1'); } catch (e) { /* storage unavailable */ } SFX.fanfare(); G.flash = .6; }
   if (c.t > 7.4) { G.state = 'feast'; G.st = 0; SFX.horn(); }
   P.raise = !!c.raise;
   const saveRun = input.run; input.run = false;
@@ -6337,7 +6338,7 @@ function drawMap(g) {
   const w = Math.min(760, VW - 24), h = 508, x = (VW - w) / 2, y = 34;
   panel(g, x, y, w, h);
   txt(g, 'Realm map', VW / 2, y + 44, 30, '#f6ecd4', 'center', DISPLAY, 400, '#140a1e', 6);
-  const colX = s => x + w * .4 + s * (w * .53 / (STAGES - 1)), bonus = G.wins >= 2, sp = Math.min(74, bonus ? 330 / LEVELS.length : 320 / (LEVELS.length - 1));
+  const colX = s => x + w * .4 + s * (w * .53 / (STAGES - 1)), bonus = G.wins >= 2, sp = Math.min(74, bonus ? 320 / LEVELS.length : 320 / (LEVELS.length - 1));
   LEVELS.forEach((d, wi) => {
     const ks = Math.min(1, sp / 66), ry = y + 96 + wi * sp, open = wi * STAGES <= G.progress;
     txt(g, d.name, x + 34, ry, 23 * ks, open ? '#f6ecd4' : 'rgba(200,190,170,.45)', 'left', DISPLAY, 400, null);
@@ -6363,7 +6364,7 @@ function drawMap(g) {
   });
   if (bonus) {
     // Valhalla, the bonus realm, in gold at the very end of the map once it is open
-    const ry = y + 96 + LEVELS.length * sp, ks = Math.min(1, sp / 66), cx = colX(1), sel = G.mapSel === MAP_BONUS, a = .8 + Math.sin(G.t * 3) * .2;
+    const ry = y + 96 + LEVELS.length * sp + 10, ks = Math.min(1, sp / 66), cx = colX(1), sel = G.mapSel === MAP_BONUS, a = .8 + Math.sin(G.t * 3) * .2;
     txt(g, 'Valhalla  (bonus)', x + 34, ry, 23 * ks, '#ffd36a', 'left', DISPLAY, 400, null);
     g.strokeStyle = 'rgba(255,211,106,.45)'; g.lineWidth = 2; g.beginPath(); g.moveTo(colX(0), ry); g.lineTo(colX(STAGES - 1), ry); g.stroke();
     glow(g, cx, ry, sel ? 54 : 40, '255,200,90', (sel ? .45 : .25) * a);
@@ -6371,6 +6372,8 @@ function drawMap(g) {
     g.fillStyle = sel ? lgrad(g, 0, ry - 14, 0, ry + 14, ['#ffe9a0', '#c8901e']) : lgrad(g, 0, ry - 14, 0, ry + 14, ['#d8a73a', '#7a5212']); g.fill();
     g.lineWidth = sel ? 3 : 2; g.strokeStyle = '#fff0b0'; g.stroke();
     drawValknut(g, cx, ry, 11, sel ? '#5a3a08' : '#fff3c4', 1.6);
+    // crossed once (the feast with Odin reached): Mjölnir at the end of the line, as for every finished realm
+    if (G.valhallaDone || G.trophies.has('valhalla')) drawMjolnir(g, colX(STAGES - 1) + 36, ry - 2, .36, .35, .6);
     uiButtons.push({ x: cx - 30, y: ry - 26, w: 60, h: 52, fn: startBonus });
   }
   button(g, VW / 2 - 90, y + h - 58, 180, 40, 'Back', false, () => { G.titleMode = null; });
