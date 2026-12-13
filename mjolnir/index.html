@@ -316,12 +316,12 @@ function drawHero(g, x, y, o) {
     const H = 84 * (o.scale || 1) * m.h / m.frames[1][3], s = H / m.h, sx = o.face < 0 ? -1 : 1;
     const sh = pi === 1 ? Math.sin(o.t * 30) * 1.2 : 0, bob = pi === 2 ? Math.sin(o.t * 5) * 1.5 : 0;
     const fp = (m.pts || {})[0] || {};
+    drawSprite(g, 'thorpose', pi, x + sh, y + bob, H, o.face < 0, o.squash || 0);
     if (o.toast && !o.drinking && pi === 0 && fp.fist && imgReady('mug')) {
-      // toast: the tankard held up by its handle in the raised fist
-      const fx = x + sh + (fp.fist[0] * f[2] - f[4]) * s * sx, fy = y + bob - f[3] * s + fp.fist[1] * f[3] * s + 6;
+      // toast: the tankard held up high, its handle resting on the raised fist
+      const fx = x + sh + (fp.fist[0] * f[2] - f[4]) * s * sx, fy = y + bob - f[3] * s + fp.fist[1] * f[3] * s - 8;
       drawMugByHandle(g, fx, fy, .62 * (o.scale || 1), -.12, sx);
     }
-    drawSprite(g, 'thorpose', pi, x + sh, y + bob, H, o.face < 0, o.squash || 0);
     if (o.drinking && pi === 3) {
       // drinking: the foamy rim stays at his mouth and the bottom of the tankard tips up over his raised arm
       const mx = x + sh + (.77 * f[2] - f[4]) * s * sx, my = y + bob - f[3] * s + .31 * f[3] * s;
