@@ -3686,8 +3686,8 @@ const BESTIARY = [
   { id: "cat", img: "cat_calico", fi: 0, look: null, realm: 8, name: "Freyja’s cats", note: "They pull her chariot. Startle them and they scratch." },
   { id: "lightelf", img: "lightelf", fi: 0, look: null, realm: 9, name: "Light elf", note: "An archer of light who raises her sun shield." },
   { id: "stag", img: "stag", fi: 0, look: null, realm: 9, name: "Stag of Yggdrasil", note: "One of the four stags that graze on the World Tree." },
-  { id: "odin", img: "odin", fi: 0, look: null, realm: -1, name: "Odin", note: "The one-eyed Allfather. He waits for Thor in Asgard." },
-  { id: "huginn", img: "huginn", fi: 0, look: null, realm: -1, name: "Huginn & Muninn", note: "Odin’s ravens, Thought and Memory, fly over Valhalla." }
+  { id: "huginn", img: "huginn", fi: 0, look: null, realm: -1, name: "Huginn & Muninn", note: "Odin’s ravens, Thought and Memory, fly over Valhalla." },
+  { id: "odin", img: "odin", fi: 0, look: null, realm: -1, name: "Odin", note: "The one-eyed Allfather. He waits for Thor in Asgard." }
 ];
 const BEAST_IDS = new Set(BESTIARY.map(b => b.id));
 try { G.seen = new Set(JSON.parse(localStorage.getItem('mjolnir.seen') || '[]')); } catch (e) { G.seen = new Set(); }
