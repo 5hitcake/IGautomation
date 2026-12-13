@@ -19,7 +19,8 @@
   "Sprüche 3,5-6",
   "Psalm 127,1",
   "Jesaja 9,5",
-  "Philipper 4,19"
+  "Philipper 4,19",
+  "Sprüche 10,12"
  ],
  "stories": [
   "Daniel 6",
@@ -226,6 +227,11 @@
    "time": "2026-12-12T16:25+01:00",
    "kind": "story",
    "id": "Markus 2,1-12"
+  },
+  {
+   "time": "2026-12-13T06:54+01:00",
+   "kind": "verse",
+   "id": "Sprüche 10,12"
   }
  ]
 }
