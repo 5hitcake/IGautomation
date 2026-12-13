@@ -3895,7 +3895,8 @@ const trophiesOpen = () => G.trophies.has('worthy');
 // how many times the quest has been finished; the second victory opens Valhalla
 try { G.wins = parseInt(localStorage.getItem('mjolnir.wins') || '', 10) || (localStorage.getItem('mjolnir.won') ? 1 : 0); } catch (e) { G.wins = 0; }
 function startBonus() {
-  G.realmFull = false; G.score = 0; G.coins = 0; G.lives = 3; G.hearts = 3; G.titleMode = null;
+  // the score of the run just won comes along into Valhalla; the coin counter there counts the gems
+  G.realmFull = false; G.coins = 0; G.lives = 3; G.hearts = 3; G.titleMode = null;
   beginStage(BONUS, 0);
 }
 if (!trophiesOpen()) {
@@ -4002,11 +4003,12 @@ function floatText(x, y, text, color = '#ffe28a') { floats.push({ x, y, text, co
    Gameplay
    ============================================================ */
 function addScore(n, x, y) { G.score += n; if (x != null) floatText(x, y, '+' + n); }
-// wooden rune coins are worth 1, gold coins 10, hidden gems 100; every 1000 earns a life
+// wooden rune coins are worth 1, gold coins 10, hidden gems 100; every 1000 earns a life. Coins give no points:
+// the score comes only from foes beaten and the end bonus
 const TREASURE = { wood: 1, gold: 10, gem: 100 };
 function addCoin(x, y, kind = 'wood') {
   const v = TREASURE[kind], before = G.coins;
-  G.coins += v; addScore(v * 10); bumpStat('treasure', v); if (kind === 'gem') bumpStat('gem', 1);
+  G.coins += v; bumpStat('treasure', v); if (kind === 'gem') bumpStat('gem', 1);
   if (kind === 'wood') SFX.coin(); else if (kind === 'gold') SFX.gold(); else { SFX.gem(); buzz([30, 40, 60]); }
   if (kind !== 'wood') floatText(x - 6, y - 4, kind === 'gem' ? (L && L.def.bonus ? '+100' : 'SECRET GEM +100') : '+10', kind === 'gem' ? '#9ff0ff' : '#ffe28a');
   if (!(L && L.def.bonus) && Math.floor(G.coins / 1000) > Math.floor(before / 1000)) { G.lives++; buzz([40, 50, 40, 50, 80]); floatText(x, y - 26, '+1 LIFE', '#9fe3ff'); SFX.horn(); }
