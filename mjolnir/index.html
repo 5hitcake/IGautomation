@@ -3611,7 +3611,8 @@ function writeSave() {
 function startOver() {
   // the quest is won: the journey starts again from Midgard 1-1, so 'Continue' leads into the second run (Valhalla
   // and the trophies are won on that run)
-  const sv = { level: 0, stage: 0, checkpoint: -1, score: 0, coins: 0, lives: 3, lvlScore: 0, lvlCoins: 0, realmFull: false, realmDied: false, taken: [], order2: true };
+  // the coins of the finished run are kept (a shop for more playable heroes will spend them later)
+  const sv = { level: 0, stage: 0, checkpoint: -1, score: 0, coins: G.coins, lives: 3, lvlScore: 0, lvlCoins: G.coins, realmFull: false, realmDied: false, taken: [], order2: true };
   try { localStorage.setItem('mjolnir.save', JSON.stringify(sv)); } catch (e) { /* storage unavailable */ }
   G.sel = 0;
 }
@@ -6440,8 +6441,10 @@ function drawHUD(g) {
   drawCoin(g, 204, 34, G.t, G.t * 2.5);
   txt(g, '×' + G.coins, 219, 35, 18, '#f3e7c9', 'left');
   // points (from foes beaten, coins and the end bonus) under a skull and crossbones
-  if (imgReady('scoreicon')) drawFrame(g, 'scoreicon', 0, 312, 34 + 15, 30, false);
-  txt(g, String(G.score).padStart(7, '0'), 418, 35, 18, '#ffe28a', 'right');
+  const scoreStr = String(G.score).padStart(7, '0');
+  g.font = `800 18px ${BODY}`; const scoreW = g.measureText(scoreStr).width;
+  if (imgReady('scoreicon')) drawFrame(g, 'scoreicon', 0, 418 - scoreW - 22, 34 + 15, 30, false);
+  txt(g, scoreStr, 418, 35, 18, '#ffe28a', 'right');
   if (VW > 760) {
     txt(g, G.level === BONUS ? 'Valhalla' : `${LEVELS[G.level].name}  ${G.level + 1}-${G.stage + 1}`, VW / 2, 26, 23, '#f3e7c9', 'center', DISPLAY, 400);
     drawRuneText(g, realmDef(G.level).rune || realmDef(G.level).name, VW / 2, 42, 11, 'rgba(224,169,59,.9)', 1.6);
