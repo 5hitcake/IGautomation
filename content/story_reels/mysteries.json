@@ -3123,6 +3123,47 @@
       },
       "source": "https://de.wikipedia.org/wiki/Wow!-Signal",
       "generated": "2026-12-13"
+    },
+    {
+      "id": "tunguska_ereignis",
+      "hook": {
+        "text": "Eine riesige Explosion in Sibirien, 1908, ohne erkennbare Ursache.",
+        "image": "aerial view of a vast, devastated forest in 1908 Siberia, early morning"
+      },
+      "scenes": [
+        {
+          "text": "Am 30. Juni 1908, um 7:15 Uhr, explodierte etwas in der Luft.",
+          "image": "a massive explosion in the sky, seen from a distance, 1908 Siberia, morning"
+        },
+        {
+          "text": "Bäume wurden bis 30 Kilometer entfernt entwurzelt, Fenster eingedrückt.",
+          "image": "uprooted trees in a large area, 1908 Siberia, daytime"
+        },
+        {
+          "text": "Ein heller Feuerschein, starke Erschütterung und Donnergeräusch, 500 km entfernt.",
+          "image": "a bright fireball in the sky, seen from a distance, 1908 Siberia, morning"
+        },
+        {
+          "text": "Die Einwohner von Kirensk sahen eine Fontäne aufsteigen, 20 km hoch.",
+          "image": "a massive plume rising into the air, 1908 Siberia, morning"
+        },
+        {
+          "text": "Seismographen registrierten die Erschütterung in Europa und Nordamerika.",
+          "image": "seismograph machines recording the shockwave, 1908 Europe, daytime"
+        },
+        {
+          "text": "Die Ursache bleibt ungeklärt: Asteroid, Komet oder vulkanische Eruption?",
+          "image": "a scientist studying a seismograph, 1908 Europe, daytime"
+        }
+      ],
+      "question": "Asteroid oder Komet?",
+      "tags": [
+        "#TunguskaEreignis",
+        "#Sibirien",
+        "#Explosion"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Tunguska-Ereignis",
+      "generated": "2026-12-13"
     }
   ]
 }
