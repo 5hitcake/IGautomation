@@ -4,7 +4,8 @@ name: Fadenbild-Reels (String Art)
 #   1. Motiv waehlen (Trends, Superhelden, GTA 6, Tiere, Ikonen, Bauwerke, Illusionen)
 #   2. Vorlage erzeugen (Pollinations), Fadenbild-Video mit Ton rendern
 #   3. Vorschau per Telegram (✅ / 🔄 anderes Motiv / ❌), ohne Antwort zum Termin automatisch freigeben
-#   4. Zum Termin: Aufloesung des letzten Raetsels als Reel + neues Motiv als Raetsel-Story
+#   4. Zum Termin: Reel aus der Warteschlange posten, neues Motiv einreihen
+#   5. Morgens (06:52 UTC): Raetsel-Story (Quiz des Tages) zum Reel, das um 11:07 UTC aufgeloest wird
 #      (halb fertiges Fadenbild, "Who is it?"); das neue Reel wartet bis zum naechsten Termin
 # Termine (UTC, Winter: DE = UTC+1):  11:07 und 17:07 UTC  (12:07 + 18:07 DE)
 # Gestartet vom Cloudflare-Zeitgeber (cloudflare/people_scheduler) per workflow_dispatch mit "slot".
@@ -57,10 +58,19 @@ jobs:
           SLOT: ${{ github.event.inputs.slot }}
         run: |
           target=""
+          teaser=false
           case "$SLOT" in
+            "52 6 * * *")  teaser=true ;;   # morgens nur die Raetsel-Story (Quiz des Tages)
             "52 9 * * *")  target=11:07 ;;
             "52 15 * * *") target=17:07 ;;
           esac
+          if [ "$teaser" = "true" ]; then
+            run=false
+            [ "$STRINGART_ENABLED" != "true" ] && teaser=false
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "teaser=$teaser" >> "$GITHUB_OUTPUT"; echo "Morgens: nur Raetsel-Story"
+            exit 0
+          fi
           publish="${{ github.event.inputs.publish }}"
           [ "${{ github.event_name }}" = "push" ] && publish=false
           run=true
@@ -80,12 +90,12 @@ jobs:
           echo "run=$run publish=$publish target=${target:-sofort}"
 
       - uses: actions/setup-python@v5
-        if: steps.mode.outputs.run == 'true'
+        if: steps.mode.outputs.run == 'true' || steps.mode.outputs.teaser == 'true'
         with:
           python-version: "3.12"
 
       - name: Install dependencies
-        if: steps.mode.outputs.run == 'true'
+        if: steps.mode.outputs.run == 'true' || steps.mode.outputs.teaser == 'true'
         run: |
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           pip install -q requests Pillow numpy scipy "opencv-python-headless<5" shapely
@@ -171,8 +181,8 @@ jobs:
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
 
       # Raetsel-Ablauf (scripts/string_queue.py): Das Reel aus der Warteschlange wird jetzt als
-      # Aufloesung gepostet, das neue Reel kommt in die Warteschlange und wird als Raetsel-Story
-      # (halb fertiges Fadenbild) angekuendigt. Erster Lauf: nur die Raetsel-Story.
+      # Aufloesung gepostet, das neue Reel kommt in die Warteschlange. Die Raetsel-Story dazu kommt
+      # morgens (siehe unten), nicht mehr zum Termin.
       - name: Warteschlange - Aufloesung holen, neues Reel einreihen
         id: queue
         if: steps.make.outputs.publish == 'true'
@@ -234,11 +244,39 @@ jobs:
             sleep 90
           done
 
-      - name: Raetsel-Story veröffentlichen
-        if: "!cancelled() && steps.make.outputs.publish == 'true' && steps.queue.outcome == 'success' && steps.queue.outputs.teaser != ''"
+      # Quiz des Tages (morgens, 06:52 UTC): Raetsel-Story mit dem halb fertigen Bild des Reels, das
+      # um 11:07 UTC als Aufloesung kommt. Bei den Terminen gibt es keine Raetsel-Story mehr.
+      - name: Raetsel-Story vorbereiten (morgens)
+        id: teaser
+        if: steps.mode.outputs.teaser == 'true'
+        run: |
+          out=assets/string_art/out
+          mkdir -p "$out"
+          if [ -f assets/string_art/queue/queued.json ]; then
+            file=$(python -c "import json;print(json.load(open('assets/string_art/queue/queued.json'))['file'])")
+            git fetch -q --depth 1 origin string-art-queue && git show "origin/string-art-queue:$file" > "$out/$file" || rm -f "$out/$file"
+          fi
+          python scripts/string_queue.py teaser "$out"
+
+      - name: Raetsel-Story veröffentlichen (morgens)
+        if: steps.mode.outputs.teaser == 'true' && steps.teaser.outputs.teaser != ''
         env:
+          GH_TOKEN: ${{ github.token }}
+          TEASER: ${{ steps.teaser.outputs.teaser }}
           IG_ACCESS_TOKEN: ${{ secrets.STRINGART_IG_ACCESS_TOKEN || secrets.JOTALABS_IG_ACCESS_TOKEN }}
           IG_ACCOUNT_ID: ${{ secrets.STRINGART_IG_ACCOUNT_ID || secrets.JOTALABS_IG_ACCOUNT_ID }}
         run: |
+          out="$PWD/assets/string_art/out"
+          tmp=$(mktemp -d)
+          cp "$out/$TEASER" "$tmp/"
+          (cd "$tmp" && git init -q -b string-art-media && git add . \
+            && git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -qm string-art-media \
+            && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" string-art-media)
+          sleep 20  # raw.githubusercontent.com braucht einen Moment
           expected=$(python -c "import json;print(json.load(open('content/string_art/motifs.json'))['account']['instagram_username'])")
           python scripts/publish.py --post-file assets/string_art/out/teaser_story.json --expect-username "$expected"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/string_art/queue/queued.json
+          git commit -qm "Fadenbild: Raetsel-Story $(date -u +'%Y-%m-%d')" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

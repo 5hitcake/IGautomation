@@ -30,7 +30,9 @@ export const STORY_SLOTS = {
 // Fadenbild-Reels (string_art.yml): Vorschau 75 Min. vor dem Termin, Termine 11:07 + 17:07 UTC.
 // Fenster 09:52-11:07 und 15:52-17:07 ueberschneiden sich nicht mit den Story-Reel-Freigaben.
 export const STRING_WORKFLOW = "string_art.yml";
+// 06:52 UTC (07:52 DE Winter / 08:52 Sommer): nur die Raetsel-Story fuer das Reel um 11:07 UTC.
 export const STRING_SLOTS = {
+  "06:52": "52 6 * * *",
   "09:52": "52 9 * * *",
   "15:52": "52 15 * * *",
 };
