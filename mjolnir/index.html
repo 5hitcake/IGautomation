@@ -4491,9 +4491,9 @@ function updateEnts(dt) {
         const o = L.odin, k = e.k;
         let tx, ty;
         if (o && (o.ride || o.here)) {
-          // the Allfather is here: they stay with Thor, hovering at either side of him at shoulder height (clear of the speech bubbles)
+          // the Allfather is here: they fly to him and hover at his shoulders, looking back at Thor
           if (e.mode !== 'odin') { e.mode = 'odin'; if (k === 0) SFX.caw(); }
-          tx = P.x + P.w / 2 + (k ? 58 : -58) + Math.cos(e.ph * 1.6 + k * 3) * 6; ty = P.y + (k ? -4 : 4) + Math.sin(e.ph * 2.2 + k) * 5;
+          tx = o.x + (k ? 46 : -34); ty = o.y - (k ? 178 : 158) + Math.sin(e.ph * 2.2) * 4;
         } else if (e.mode === 'wait') {
           tx = e.x; ty = e.y + Math.sin(e.ph * 2.2) * .6;
           if (P.x > e.x - (k ? 40 : -20) + 40 && G.state === 'play') { e.mode = 'guide'; if (k === 1) SFX.caw(); }
@@ -4511,7 +4511,7 @@ function updateEnts(dt) {
         const sp = Math.hypot(e.vx, e.vy), mx = 560; if (sp > mx) { e.vx *= mx / sp; e.vy *= mx / sp; }
         if (Math.abs(tx - e.x) > VW * 1.5) { e.x = tx - Math.sign(tx - e.x) * VW; }   // left far behind: catch up off screen
         e.x += e.vx * dt; e.y += e.vy * dt;
-        e.face = e.mode === 'odin' && Math.abs(tx - e.x) < 30 ? (L.odin.x < e.x ? -1 : 1) : Math.abs(e.vx) > 12 ? Math.sign(e.vx) : e.face;
+        e.face = e.mode === 'odin' && Math.abs(tx - e.x) < 30 ? (P.x < e.x ? -1 : 1) : Math.abs(e.vx) > 12 ? Math.sign(e.vx) : e.face;
         break;
       }
       case 'giant': {
