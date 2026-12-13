@@ -5211,7 +5211,7 @@ function updatePlanks(dt) {
     for (let tx = x0; tx <= x1; tx++) if (tileAt(tx, ty) === T.PLANK) {
       // the whole board (connected planks in this row) starts to give way
       let a = tx, z = tx; while (tileAt(a - 1, ty) === T.PLANK) a--; while (tileAt(z + 1, ty) === T.PLANK) z++;
-      for (let k = a; k <= z; k++) { const i = ty * L.w + k; if (!L.plankT.has(i)) { L.plankT.set(i, PLANK_HOLD); if (k === a) SFX.creak(); } }
+      for (let k = a; k <= z; k++) { const i = ty * L.w + k; if (!L.plankT.has(i)) { L.plankT.set(i, PLANK_HOLD); if (k === a && L.def.theme !== 'asgard') SFX.creak(); } }   // Asgard's golden shields don't creak like boards
     }
   }
   for (const [i, t] of L.plankT) {
@@ -6788,15 +6788,15 @@ function drawGameOver(g) {
 }
 function drawVictory(g) {
   g.fillStyle = 'rgba(6,4,12,.45)'; g.fillRect(0, 0, VW, VH);
-  const w = Math.min(660, VW - 40), h = 310, x = (VW - w) / 2, y = 85;
+  const w = Math.min(660, VW - 40), h = 372, x = (VW - w) / 2, y = 62;
   panel(g, x, y, w, h);
   drawMjolnir(g, VW / 2, y + 80, 1.3, Math.sin(G.t * 2) * .1, 1);
   txt(g, 'Mjölnir is yours again!', VW / 2, y + 142, 38, '#f6ecd4', 'center', DISPLAY, 400, '#140a1e', 6);
   g.font = `500 18px ${BODY}`;
   wrapText(g, 'Loki slinks off to plot his next trick. Asgard is safe, and the thunder answers to Thor once more.', w - 90).forEach((l, i) => txt(g, l, VW / 2, y + 180 + i * 22, 18, '#e3d6bc', 'center', BODY, 500, null));
-  if (G.endBonus) txt(g, `Bonus: ${G.endBonus[0]} shields × 100 + ${G.endBonus[1]} lives × 1000 = ${G.endBonus[2]}`, VW / 2, y + 210, 16, '#9fe3ff', 'center', BODY, 800, null);
-  txt(g, `Final score ${G.score}   ·   Coins ${G.coins}`, VW / 2, y + 236, 21, '#ffd88a', 'center', BODY, 800, null);
-  if (G.st > 1.5) button(g, VW / 2 - 110, y + h - 62, 220, 46, G.wins >= 2 ? 'To Valhalla!' : 'Skál!', true, () => { input.confirm = true; });
+  if (G.endBonus) txt(g, `Bonus: ${G.endBonus[0]} shields × 100 + ${G.endBonus[1]} lives × 1000 = ${G.endBonus[2]}`, VW / 2, y + 240, 16, '#9fe3ff', 'center', BODY, 800, null);
+  txt(g, `Final score ${G.score}   ·   Coins ${G.coins}`, VW / 2, y + 268, 21, '#ffd88a', 'center', BODY, 800, null);
+  if (G.st > 1.5) button(g, VW / 2 - 110, y + h - 82, 220, 46, G.wins >= 2 ? 'To Valhalla!' : 'Skál!', true, () => { input.confirm = true; });
   if (G.st > 1.5) rankButton(g, VW / 2 - 130, y + h + 10, 260);
 }
 function drawFeast(g) {
