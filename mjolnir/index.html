@@ -2982,7 +2982,14 @@ function buildLevel(idx, stage = 0) {
   for (let x = 2; x < w - 2; x++) {
     for (let ty = 1; ty < ROWS; ty++) {
       if (L.grid[ty * w + x] === T.GROUND && L.grid[(ty - 1) * w + x] === T.EMPTY) {
-        if (R() < .22) L.decor.push({ x: x * TS + 8 + R() * 32, y: ty * TS, type: props[Math.floor(R() * props.length)], s: .8 + R() * .4, r: R() });
+        if (R() < .22) {
+          const d = { x: x * TS + 8 + R() * 32, y: ty * TS, type: props[Math.floor(R() * props.length)], s: .8 + R() * .4, r: R() };
+          // the whole prop has to stand on ground: find this stretch of open-topped ground and keep the prop inside it
+          const top = c => c >= 0 && c < w && L.grid[ty * w + c] === T.GROUND && L.grid[(ty - 1) * w + c] === T.EMPTY;
+          let a = x, z = x; while (top(a - 1)) a--; while (top(z + 1)) z++;
+          const hw = propHalfWidth(d) + 3, lo = a * TS + hw, hi = (z + 1) * TS - hw;
+          if (lo <= hi) { d.x = clamp(d.x, lo, hi); L.decor.push(d); }
+        }
         break;
       }
     }
@@ -5741,6 +5748,13 @@ function drawBrazier(g, x, y, H, r) {
 }
 const PROP_ART = { runestone: [0, 54], glowshroom: [1, 32], mushroom: [2, 28], lantern: [3, 64], bones: [4, 24], crystal: [5, 36], brazier: [4, 44, 'asgard'], shieldrack: [5, 40, 'asgard'], goldshrub: [6, 30, 'asgard'], fern: [0, 30, 'props2'], rock: [1, 24, 'props2'], snowmound: [2, 22, 'props2'], frostgrass: [3, 26, 'props2'] };
 const FJALARR_H = 92;
+function propHalfWidth(d) {
+  // about half the drawn width of a ground prop (painted ones from their sprite frame, drawn ones roughly)
+  const art = PROP_ART[d.type];
+  if (art && SPRITE_META[art[2] || 'props']) { const f = SPRITE_META[art[2] || 'props'].frames[art[0]]; return art[1] * d.s * f[2] / f[3] / 2; }
+  if (d.type === 'flower' && SPRITE_META.flowers) return 26 * d.s;
+  return 16 * d.s;
+}
 function drawProp(g, d, th) {
   const x = d.x, y = d.y, s = d.s, art = PROP_ART[d.type];
   if (d.type === 'fjalarr') {
