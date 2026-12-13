@@ -305,3 +305,24 @@ def test_eyes_lit_but_not_in_helmets_and_dark_background_for_white_masks():
     assert "solid black" in jack and "pure white" not in jack
     assert "pure white" in sp.prompt_for(motifs["batman"])
     assert "deep shadows" in sp.prompt_for(motifs["batman"])  # Stil der Vorbilder bleibt
+
+
+def test_enqueue_ready_writes_next_post(tmp_path, monkeypatch):
+    import sys
+    ready_json = tmp_path / "ready.json"
+    ready_json.write_text(json.dumps({"run_id": 1, "motif": "yoda"}))
+    monkeypatch.setattr(sp, "READY", str(ready_json))
+    log = tmp_path / "log.json"
+    log.write_text(json.dumps({"posts": [], "skipped": []}))
+    monkeypatch.setattr(sp, "LOG", str(log))
+    dl = tmp_path / "dl"
+    dl.mkdir()
+    (dl / "reel_yoda.mp4").write_bytes(b"v")
+    (dl / "next_post.json").write_text(json.dumps({"file": "reel_yoda.mp4", "motif": "yoda",
+                                                   "kind": "superhero", "title": "Yoda", "caption": "c"}))
+    out = tmp_path / "out"
+    monkeypatch.setattr(sys, "argv", ["x", "--enqueue-ready", "--ready-dir", str(dl), "--out", str(out)])
+    sp.main()
+    assert json.loads((out / "next_post.json").read_text())["title"] == "Yoda"
+    assert (out / "reel_yoda.mp4").exists() and not ready_json.exists()
+    assert json.loads(log.read_text())["posts"][-1]["id"] == "yoda"  # nie doppelt

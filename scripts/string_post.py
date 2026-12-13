@@ -579,7 +579,23 @@ def main():
     ap.add_argument("--kind")
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--ready-dir", help="Ordner mit dem heruntergeladenen Vorschau-Reel (siehe READY)")
+    ap.add_argument("--enqueue-ready", action="store_true",
+                    help="nur das vorgemerkte Reel als next_post.json bereitlegen (fuer riddle_now)")
     args = ap.parse_args()
+    if args.enqueue_ready:
+        ready = load_ready(args.ready_dir, args.out, load_json(CONFIG, {}))
+        if not ready:
+            sys.exit("Kein vorgemerktes Reel gefunden.")
+        _, post, m = ready
+        with open(os.path.join(args.out, "next_post.json"), "w", encoding="utf-8") as f:
+            json.dump(post, f, ensure_ascii=False, indent=2)
+        log = load_json(LOG, {"posts": [], "skipped": []})
+        now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        log["posts"].append({"id": m["id"], "kind": m["kind"], "date": now_iso, "title": m["title"]})
+        with open(LOG, "w", encoding="utf-8") as f:
+            json.dump(log, f, ensure_ascii=False, indent=1)
+        print(f"Vorgemerktes Reel eingereiht: {m['title']}")
+        return
 
     cfg = load_json(CONFIG, {})
     log = load_json(LOG, {"posts": [], "skipped": []})
