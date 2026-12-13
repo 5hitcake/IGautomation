@@ -151,6 +151,12 @@
    "date": "2026-12-12T15:03:43+00:00",
    "title": "Hypno Spiral",
    "fallback": true
+  },
+  {
+   "id": "yoda",
+   "kind": "superhero",
+   "date": "2026-12-13T02:10:51+00:00",
+   "title": "Yoda"
   }
  ],
  "skipped": [

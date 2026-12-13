@@ -300,8 +300,10 @@ jobs:
           sleep 20
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A assets/string_art/queue string_art_posted_log.json
+          git add -A assets/string_art/queue string_art_posted_log.json assets/string_art/out/next_post.json
           git commit -qm "Fadenbild: Raetsel-Story jetzt ($(date -u +'%Y-%m-%d %H:%M'))" || true
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          # --autostash: sonst bricht 'pull --rebase' bei uebrigen Aenderungen ab (13.12.: Warteschlange
+          # wurde dadurch nicht gespeichert)
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push && break; sleep 5; done
           expected=$(python -c "import json;print(json.load(open('content/string_art/motifs.json'))['account']['instagram_username'])")
           python scripts/publish.py --post-file assets/string_art/out/teaser_story.json --expect-username "$expected"
