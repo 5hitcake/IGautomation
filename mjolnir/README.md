@@ -195,7 +195,7 @@ Polish pass:
   Hildisvíni 350, narwhals, draugar and stags 400, light elves 500. The score sits next to a horned ram skull with crossed bones in the HUD.
 - The horn of mead gives a shield, or 100 points when all three shields are whole. The hidden Bifröst ale is in a random
   block every journey, never beyond 80 % of a stage.
-- Finishing the quest adds 100 points per shield and 1000 per life left.
+- Finishing the quest adds 100 points per shield and 1000 per life left. A game over costs all points but keeps every coin.
 - Fame Hall (Salón de la fama), the online ranking in the main menu (Top 10 only): at the end of a game (game over, victory, Valhalla feast) the score is checked
   against the Top 10, arcade style. If it makes the board, a dialog asks for a name (any name up to 16 characters, no
   email) and then shows the board with the new entry; a lower score is not asked about at all. Anyone can open the board from the main menu. The game
