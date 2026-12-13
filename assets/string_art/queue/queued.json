@@ -1,22 +1,23 @@
 {
   "type": "reel",
-  "file": "reel_yoda_20261212_1612.mp4",
+  "file": "reel_darthmaul_20261213_1554.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Yoda – made from nails and a single thread 🧵\n\n360 nails · 4384 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #yoda #starwars #satisfying",
-  "motif": "yoda",
+  "caption": "Thread by thread … Darth Maul appears 🧵\n\n360 nails · 4173 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #darthmaul #starwars #satisfying",
+  "motif": "darthmaul",
   "kind": "superhero",
-  "title": "Yoda",
+  "title": "Darth Maul",
   "template_source": "pollinations:flux",
   "nails": 360,
-  "threads": 4384,
+  "threads": 4173,
   "quality": {
-    "seen": "a dark face-like silhouette with pointed ears and strong texture lines",
-    "score": 7.2,
-    "problem": "",
+    "seen": "Dark circular string-art silhouette with a central vertical face-like shape and two lighter side regions",
+    "score": 6.0,
+    "match": 5.0,
+    "problem": "Face details are vague; eyes/mask features are not clearly defined, so the Darth Maul likeness is only partially suggested by the horned/triangular silhouette.",
     "ok": true,
     "by": "pollinations"
   },
-  "created_at": "2026-12-12T16:12:00+00:00",
+  "created_at": "2026-12-13T15:56:33+00:00",
   "teased": true
 }
