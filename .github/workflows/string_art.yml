@@ -4,8 +4,9 @@ name: Fadenbild-Reels (String Art)
 #   1. Motiv waehlen (Trends, Superhelden, GTA 6, Tiere, Ikonen, Bauwerke, Illusionen)
 #   2. Vorlage erzeugen (Pollinations), Fadenbild-Video mit Ton rendern
 #   3. Vorschau per Telegram (✅ / 🔄 anderes Motiv / ❌), ohne Antwort zum Termin automatisch freigeben
-#   4. Zum Termin: Reel aus der Warteschlange posten, neues Motiv einreihen
-#   5. Morgens (06:52 UTC): Raetsel-Story (Quiz des Tages) zum Reel, das um 11:07 UTC aufgeloest wird
+#   4. Mittags (11:07 UTC): neues Reel direkt posten (normal)
+#   5. Abends (17:07 UTC): Reel vom Vorabend als Aufloesung posten, neues fuer morgen Abend einreihen
+#   6. Morgens (06:52 UTC): Raetsel-Story (Quiz des Tages) zum Reel, das abends aufgeloest wird
 #      (halb fertiges Fadenbild, "Who is it?"); das neue Reel wartet bis zum naechsten Termin
 # Termine (UTC, Winter: DE = UTC+1):  11:07 und 17:07 UTC  (12:07 + 18:07 DE)
 # Gestartet vom Cloudflare-Zeitgeber (cloudflare/people_scheduler) per workflow_dispatch mit "slot".
@@ -188,6 +189,13 @@ jobs:
         if: steps.make.outputs.publish == 'true'
         run: |
           out=assets/string_art/out
+          # Nur der Abend-Termin (17:07 UTC) laeuft ueber die Warteschlange: er loest das Reel vom
+          # Vorabend auf (Raetsel-Story kam morgens) und reiht ein neues fuer morgen Abend ein.
+          # Mittags und von Hand: das neue Reel wird direkt gepostet.
+          if [ "${{ steps.mode.outputs.target }}" != "17:07" ]; then
+            python scripts/string_queue.py direct "$out"
+            exit 0
+          fi
           if [ -f assets/string_art/queue/queued.json ]; then
             file=$(python -c "import json;print(json.load(open('assets/string_art/queue/queued.json'))['file'])")
             git fetch -q --depth 1 origin string-art-queue && git show "origin/string-art-queue:$file" > "$out/$file" || rm -f "$out/$file"
@@ -222,7 +230,7 @@ jobs:
               && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$b")
           }
           push string-art-media $TEASER $REVEAL
-          push string-art-queue "$QUEUED"
+          [ -n "$QUEUED" ] && push string-art-queue "$QUEUED"  # mittags: Warteschlange bleibt
           sleep 20  # raw.githubusercontent.com braucht einen Moment
 
       - name: Aufloesung als Reel veröffentlichen
@@ -245,7 +253,7 @@ jobs:
           done
 
       # Quiz des Tages (morgens, 06:52 UTC): Raetsel-Story mit dem halb fertigen Bild des Reels, das
-      # um 11:07 UTC als Aufloesung kommt. Bei den Terminen gibt es keine Raetsel-Story mehr.
+      # abends um 17:07 UTC als Aufloesung kommt. Bei den Terminen gibt es keine Raetsel-Story.
       - name: Raetsel-Story vorbereiten (morgens)
         id: teaser
         if: steps.mode.outputs.teaser == 'true'

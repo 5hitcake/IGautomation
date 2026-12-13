@@ -77,3 +77,27 @@ def test_no_riddle_for_patterns_in_the_morning(tmp_path, monkeypatch):
     (out / "w.mp4").write_bytes(b"x")
     q.cmd_teaser(str(out))
     assert not (out / "teaser_story.json").exists()
+
+
+def test_noon_posts_directly_and_keeps_the_evening_queue(tmp_path, monkeypatch):
+    monkeypatch.setattr(q, "QUEUE_DIR", str(tmp_path / "queue"))
+    monkeypatch.setattr(q, "QUEUED", str(tmp_path / "queue" / "queued.json"))
+    (tmp_path / "queue").mkdir()
+    queued = {"file": "evening.mp4", "kind": "superhero", "title": "Yoda", "teased": True}
+    (tmp_path / "queue" / "queued.json").write_text(json.dumps(queued))
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "next_post.json").write_text(json.dumps({"file": "noon.mp4", "caption": "Hook\n\nBody",
+                                                    "title": "Batman", "kind": "superhero"}))
+    q.cmd_direct(str(out))
+    post = json.loads((out / "reveal_post.json").read_text())
+    assert post["file"] == "noon.mp4" and post["caption"] == "Hook\n\nBody"  # normal, kein Quiz
+    assert json.loads((tmp_path / "queue" / "queued.json").read_text()) == queued  # Abend unveraendert
+
+
+def test_workflow_queue_only_in_the_evening():
+    import os
+    wf = open(os.path.join(os.path.dirname(__file__), "..", ".github", "workflows", "string_art.yml"),
+              encoding="utf-8").read()
+    assert '!= "17:07" ]' in wf and "string_queue.py direct" in wf
+    assert '[ -n "$QUEUED" ] && push string-art-queue' in wf

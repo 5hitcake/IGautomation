@@ -1,6 +1,10 @@
-"""Raetsel-Ablauf fuer @stringart.daily: Reels laufen ueber eine Warteschlange (ein Termin Versatz).
-Einmal am Tag, morgens (Zeitgeber 06:52 UTC), kommt eine Raetsel-Story mit dem halb fertigen Bild des
-Reels, das um 11:07 UTC gepostet wird ("Quiz des Tages"). Nur dieses Reel bekommt die Aufloesungs-Caption.
+"""Raetsel-Ablauf fuer @stringart.daily ("Quiz des Tages"):
+  mittags (11:07 UTC)  neues Reel direkt posten (direct, normale Caption)
+  abends  (17:07 UTC)  Reel vom Vorabend aufloesen (reveal), neues fuer morgen Abend einreihen (enqueue)
+  morgens (06:52 UTC)  Raetsel-Story mit dem halb fertigen Bild des eingereihten Reels (teaser)
+Nur ein Reel mit Raetsel-Story bekommt die Aufloesungs-Caption ("Did you guess it?").
+
+  python scripts/string_queue.py direct  assets/string_art/out   (mittags / von Hand)
 
   python scripts/string_queue.py teaser  assets/string_art/out   (morgens)
 
@@ -96,7 +100,7 @@ def build_teaser(frame_path, kind, out_path):
     d.text((W / 2, 230), question, font=font("Bold", 96), fill=(255, 255, 255), anchor="mm")
     d.text((W / 2, 330), "Guess now - reply to this story", font=font("Regular", 42),
            fill=(235, 235, 235), anchor="mm")
-    d.text((W / 2, H - 300), "The answer comes in my next reel", font=font("SemiBold", 46),
+    d.text((W / 2, H - 300), "The answer comes tonight in my reel", font=font("SemiBold", 46),
            fill=(255, 255, 255), anchor="mm")
     d.text((W / 2, H - 230), "@stringart.daily", font=font("Regular", 38), fill=(255, 214, 120), anchor="mm")
     img.save(out_path, "JPEG", quality=90)
@@ -119,6 +123,18 @@ def cmd_reveal(out_dir):
     with open(os.path.join(out_dir, "reveal_post.json"), "w", encoding="utf-8") as f:
         json.dump(reveal, f, ensure_ascii=False, indent=2)
     write_output(reveal="true", reveal_video=post["file"], reveal_motif=post.get("motif", ""))
+
+
+def cmd_direct(out_dir):
+    """Neues Reel sofort posten (ohne Warteschlange, normale Caption)."""
+    with open(os.path.join(out_dir, "next_post.json"), encoding="utf-8") as f:
+        post = json.load(f)
+    post = {k: v for k, v in post.items() if k != "teased"}
+    post.update({"type": "reel", "branch": MEDIA_BRANCH})
+    with open(os.path.join(out_dir, "reveal_post.json"), "w", encoding="utf-8") as f:
+        json.dump(post, f, ensure_ascii=False, indent=2)
+    write_output(reveal="true", reveal_video=post["file"], reveal_motif=post.get("motif", ""),
+                 queued_video="", teaser="")
 
 
 def cmd_enqueue(out_dir):
@@ -162,10 +178,11 @@ def cmd_teaser(out_dir):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["reveal", "enqueue", "teaser"])
+    ap.add_argument("command", choices=["reveal", "enqueue", "teaser", "direct"])
     ap.add_argument("out_dir")
     args = ap.parse_args(argv)
-    {"reveal": cmd_reveal, "enqueue": cmd_enqueue, "teaser": cmd_teaser}[args.command](args.out_dir)
+    {"reveal": cmd_reveal, "enqueue": cmd_enqueue, "teaser": cmd_teaser,
+     "direct": cmd_direct}[args.command](args.out_dir)
 
 
 if __name__ == "__main__":
