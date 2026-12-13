@@ -3838,16 +3838,16 @@ function drawRanking(g) {
   g.fillStyle = 'rgba(6,4,16,.7)'; g.fillRect(0, 0, VW, VH);
   const w = Math.min(640, VW - 16), h = 556, x = (VW - w) / 2, y = 10;
   panel(g, x, y, w, h);
-  txt(g, 'Fame Hall', VW / 2, y + 40, 30, '#f6ecd4', 'center', DISPLAY, 400, '#140a1e', 6);
-  if (imgReady('scoreicon')) { drawFrame(g, 'scoreicon', 0, x + 70, y + 54, 34, false); drawFrame(g, 'scoreicon', 0, x + w - 70, y + 54, 34, false); }
-  txt(g, 'Only the 10 best Vikings make it onto the board.', VW / 2, y + 80, 15, '#b9ab90', 'center', BODY, 600, null);
+  txt(g, 'Fame Hall', VW / 2, y + 58, 30, '#f6ecd4', 'center', DISPLAY, 400, '#140a1e', 6);
+  if (imgReady('scoreicon')) { drawFrame(g, 'scoreicon', 0, x + 70, y + 74, 34, false); drawFrame(g, 'scoreicon', 0, x + w - 70, y + 74, 34, false); }
+  txt(g, 'Only the 10 best Vikings make it onto the board.', VW / 2, y + 98, 15, '#b9ab90', 'center', BODY, 600, null);
   const msg = !rankingOn() ? 'The Fame Hall is not connected yet.' : G.rank.error ? G.rank.error : !G.rank.list ? 'Loading…' : !G.rank.list.length ? 'No scores yet. Be the first!' : null;
   if (!rankingOn() || (!G.rank.list && !G.rank.loading && !G.rank.error)) rankingFetch();
   if (msg) txt(g, msg, VW / 2, y + 230, 18, '#e3d6bc', 'center', BODY, 600, null);
   else {
     let marked = false;
     G.rank.list.slice(0, 10).forEach((r, i) => {
-      const ry = y + 122 + i * 36, top = i < 3, mine = G.rank.mine;
+      const ry = y + 136 + i * 36, top = i < 3, mine = G.rank.mine;
       const me = !marked && mine && r.name === mine.name && r.score === mine.score; if (me) marked = true;
       if (me || i % 2 === 0) { g.fillStyle = me ? 'rgba(255,200,90,.22)' : 'rgba(255,230,170,.05)'; g.fillRect(x + 30, ry - 16, w - 60, 33); }
       txt(g, `${i + 1}.`, x + 70, ry, 20, top ? '#ffd36a' : '#c9a045', 'right', BODY, 800, null);
