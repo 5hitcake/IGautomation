@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261213_1713_0115.mp4",
-  "caption": "This face belongs to no one.\n\nHow old is he? Guess in the comments before the end 👀\n\nPerson No. 0115 · \"Tyler\"\n\nIs this your doppelgänger? Drop a comment 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n30\n\n#thispersondoesnotexist #aiportrait #aigenerated #twinstranger #digitalhuman",
+  "file": "reel_20261213_2343_0116.mp4",
+  "caption": "Nobody has ever met this person. Nobody ever will.\n\nHow old is she? Guess in the comments before the end 👀\n\nPerson No. 0116 · \"Ananya\"\n\nDoes this face remind you of someone? Tell us who 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n20\n\n#thispersondoesnotexist #aiportrait #aigenerated #generativeai #fluxai",
   "model": "@cf/black-forest-labs/flux-2-klein-9b",
-  "prompt": "Close-up headshot photo of a 30-year-old white American man with a classic undercut, a goatee and a faint, long-healed scar on the chin, wearing a flannel shirt, a slight smirk, looking directly into the camera, at a beach at dusk, soft golden hour light, shot on Fujifilm X-T4, 56mm f/1.2, looks exactly 30 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 115,
-  "name": "Tyler",
-  "age": 30,
-  "image": "assets/people_generated/person_20261213_1713_0115.jpg",
+  "prompt": "Candid half-body shot photo of a naturally pretty 20-year-old young South Asian woman with bangs and a ponytail and light freckles, wearing a colorful vintage 70s shirt, looking slightly away from the camera, in a workshop, cool fluorescent light, shot on Kodak Portra 400 film, 35mm, looks exactly 20 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 116,
+  "name": "Ananya",
+  "age": 20,
+  "image": "assets/people_generated/person_20261213_2343_0116.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }
