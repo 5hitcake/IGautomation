@@ -315,12 +315,17 @@ function drawHero(g, x, y, o) {
     const H = 84 * (o.scale || 1) * m.h / m.frames[1][3], s = H / m.h, sx = o.face < 0 ? -1 : 1;
     const sh = pi === 1 ? Math.sin(o.t * 30) * 1.2 : 0, bob = pi === 2 ? Math.sin(o.t * 5) * 1.5 : 0;
     const fp = (m.pts || {})[0] || {};
-    if ((o.toast || o.drinking) && pi === 0 && fp.fist && imgReady('mug')) {
-      // the tankard is held by its handle in the raised fist: upright for a toast, tipped over his mouth to drink
+    if (o.toast && !o.drinking && pi === 0 && fp.fist && imgReady('mug')) {
+      // toast: the tankard held up by its handle in the raised fist
       const fx = x + sh + (fp.fist[0] * f[2] - f[4]) * s * sx, fy = y + bob - f[3] * s + fp.fist[1] * f[3] * s + 6;
-      drawMugByHandle(g, fx, fy, .62 * (o.scale || 1), o.drinking ? -2.05 - Math.sin(o.t * 9) * .08 : -.12, sx);
+      drawMugByHandle(g, fx, fy, .62 * (o.scale || 1), -.12, sx);
     }
     drawSprite(g, 'thorpose', pi, x + sh, y + bob, H, o.face < 0, o.squash || 0);
+    if (o.drinking && pi === 0 && imgReady('mug')) {
+      // drinking: the foamy rim stays at his mouth and the bottom of the tankard tips up over his raised arm
+      const mx = x + sh + (.77 * f[2] - f[4]) * s * sx, my = y + bob - f[3] * s + .31 * f[3] * s;
+      drawMugAtRim(g, mx, my, .62 * (o.scale || 1), -1.4 - .8 * clamp(o.drinkK || 0, 0, 1), sx);
+    }
     if (o.hammer && pi === 0 && fp.fist) drawMjolnir(g, x + (fp.fist[0] * f[2] - f[4]) * s * sx, y - f[3] * s + fp.fist[1] * f[3] * s + 12, .9, 0, 1);
     return;
   }
@@ -1434,6 +1439,13 @@ function drawValkyrieDrawn(g, x, y, t, a, dir = 1) {
   g.restore();
 }
 
+function drawMugAtRim(g, mx, my, s, tilt, face) {
+  // the painted tankard pivoting on the middle of its foamy rim at (mx, my)
+  const im = IMG.mug, h = 50, w = h * im.naturalWidth / im.naturalHeight;
+  g.save(); g.translate(mx, my); g.scale(face, 1); g.rotate(tilt); g.scale(s, s);
+  g.drawImage(im, -w * .43, -h * .14, w, h);
+  g.restore();
+}
 function drawMugByHandle(g, hx, hy, s, tilt, face) {
   // the painted tankard drawn with its handle at (hx, hy); the barrel sits on the side Thor faces
   const im = IMG.mug, h = 50, w = h * im.naturalWidth / im.naturalHeight;
@@ -6371,7 +6383,7 @@ function drawWorld(g) {
     if (!blink) {
       if (L.sea && P.boat && G.state !== 'dying') drawBoat(g, hx, hy + 20, P.face, 'back');
       // in the chariot he stands at the front rail, the goats do the running
-      const ho = { face: P.face, t: G.t, run: ride ? 0 : Math.min(1, Math.abs(P.vx) / 265), phase: P.phase, air: !ride && !P.onGround && G.state !== 'dying', hammer: G.cut && G.cut.lifted, raise: P.raise || (P.drink > 0 && !imgReady('mug')), fist: P.fist, glow: 1, squash: P.squash, carried: P.carried, carry: L.def.bonus && !(G.cut && G.cut.raise) , toast: !!(G.cut && G.cut.feast && G.cut.raise && !G.cut.drink) || (P.drink > .8), drinking: !!(G.cut && G.cut.feast && G.cut.drink) || (P.drink > 0 && P.drink <= .8)};
+      const ho = { face: P.face, t: G.t, run: ride ? 0 : Math.min(1, Math.abs(P.vx) / 265), phase: P.phase, air: !ride && !P.onGround && G.state !== 'dying', hammer: G.cut && G.cut.lifted, raise: P.raise || (P.drink > 0 && !imgReady('mug')), fist: P.fist, glow: 1, squash: P.squash, carried: P.carried, carry: L.def.bonus && !(G.cut && G.cut.raise) , toast: !!(G.cut && G.cut.feast && G.cut.raise && !G.cut.drink) || (P.drink > .8), drinkK: G.cut && G.cut.feast && G.cut.drink ? (G.cut.t - 4.2) / 1.6 : 1 - P.drink / .8, drinking: !!(G.cut && G.cut.feast && G.cut.drink) || (P.drink > 0 && P.drink <= .8)};
       if (rb && !fading && !CANVAS_FILTER) drawRainbowHero(g, hx, hy, ho);
       else {
         if (rb && !fading) { g.save(); g.filter = `hue-rotate(${Math.floor(G.t * 360) % 360}deg) saturate(1.8) brightness(1.15)`; }
