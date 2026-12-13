@@ -2921,6 +2921,87 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Suspicious_Russia-related_deaths_since_2022",
       "generated": "2026-12-12"
+    },
+    {
+      "id": "liebknecht_luxemburg",
+      "hook": {
+        "text": "Ein Hotelzimmer, ein versteckter Aufenthalt, ein Anruf bei der Reichskanzlei.",
+        "image": "a hotel room in 1919 Berlin, a phone on the table, a worried face"
+      },
+      "scenes": [
+        {
+          "text": "Karl Liebknecht und Rosa Luxemburg, Führer der KPD, lebten versteckt.",
+          "image": "a couple in their 40s, 1919 Berlin, hiding in a friend's apartment"
+        },
+        {
+          "text": "Am 15. Januar 1919 wurden sie von der Bürgerwehr festgenommen.",
+          "image": "a group of men in uniform, 1919 Berlin, arresting two people"
+        },
+        {
+          "text": "Liebknecht wurde zum Eden-Hotel gebracht, dem Hauptquartier der Garde-Kavallerie-Schützen-Division.",
+          "image": "the Eden-Hotel in 1919 Berlin, a group of soldiers in front"
+        },
+        {
+          "text": "Hauptmann Pabst übernahm den Gefangenen und telefonierte mit Reichswehrminister Noske.",
+          "image": "a phone call in a hotel room, 1919 Berlin, a worried face"
+        },
+        {
+          "text": "Liebknecht wurde erschossen, seine Leiche als unbekannte Leiche abgegeben.",
+          "image": "a body being carried away, 1919 Berlin, a dark alley"
+        },
+        {
+          "text": "Rosa Luxemburg wurde ebenfalls getötet, ihre Leiche in den Landwehrkanal geworfen.",
+          "image": "a body being thrown into a canal, 1919 Berlin, a dark night"
+        }
+      ],
+      "question": "Mord oder Unfall?",
+      "tags": [
+        "#KarlLiebknecht",
+        "#RosaLuxemburg",
+        "#Spartakusaufstand"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Morde_an_Karl_Liebknecht_und_Rosa_Luxemburg",
+      "generated": "2026-12-13"
+    },
+    {
+      "id": "jozef_jakubowski",
+      "hook": {
+        "text": "Ein polnischer Landarbeiter wird wegen Mordes hingerichtet.",
+        "image": "a male farm worker in his 30s, 1920s Germany, rural landscape"
+      },
+      "scenes": [
+        {
+          "text": "Józef Jakubowski war ein polnischer Arbeiter in Deutschland.",
+          "image": "a male farm worker in his 30s, 1920s Germany, rural landscape"
+        },
+        {
+          "text": "Er wurde verdächtigt, den 3-jährigen Ewald Nogens ermordet zu haben.",
+          "image": "a small village in 1920s Germany, police investigation"
+        },
+        {
+          "text": "Die Beweise waren dürftig, aber die Justiz war *voreingenommen*.",
+          "image": "a courtroom in 1920s Germany, judge and prosecutor"
+        },
+        {
+          "text": "Jakubowski wurde zum Tode verurteilt und hingerichtet.",
+          "image": "a prison in 1920s Germany, execution chamber"
+        },
+        {
+          "text": "Später gestand die Familie Nogens den Mord und die Falschbeschuldigung.",
+          "image": "a family in 1920s Germany, police interrogation"
+        },
+        {
+          "text": "Der Fall Jakubowski bleibt ein dunkles Kapitel in der deutschen Justizgeschichte.",
+          "image": "a courthouse in 1920s Germany, dark and ominous"
+        }
+      ],
+      "question": "Justizirrtum oder Gerechtigkeit?",
+      "tags": [
+        "#Justizirrtum",
+        "#JozefJakubowski"
+      ],
+      "source": "https://de.wikipedia.org/wiki/J%C3%B3zef_Jakubowski",
+      "generated": "2026-12-13"
     }
   ]
 }
