@@ -1,12 +1,12 @@
 """Raetsel-Ablauf fuer @stringart.daily ("Quiz des Tages"):
   mittags (11:07 UTC)  neues Reel direkt posten (direct, normale Caption)
   abends  (17:07 UTC)  Reel vom Vorabend aufloesen (reveal), neues fuer morgen Abend einreihen (enqueue)
-  morgens (06:52 UTC)  Raetsel-Story mit dem halb fertigen Bild des eingereihten Reels (teaser)
+                       und gleich als Raetsel-Story zeigen (teaser) - 24 h vor seiner Aufloesung
 Nur ein Reel mit Raetsel-Story bekommt die Aufloesungs-Caption ("Did you guess it?").
 
   python scripts/string_queue.py direct  assets/string_art/out   (mittags / von Hand)
 
-  python scripts/string_queue.py teaser  assets/string_art/out   (morgens)
+  python scripts/string_queue.py teaser  assets/string_art/out   (abends, nach enqueue)
 
 
 Jeder Lauf (string_art.yml):
@@ -100,7 +100,7 @@ def build_teaser(frame_path, kind, out_path):
     d.text((W / 2, 230), question, font=font("Bold", 96), fill=(255, 255, 255), anchor="mm")
     d.text((W / 2, 330), "Guess now - reply to this story", font=font("Regular", 42),
            fill=(235, 235, 235), anchor="mm")
-    d.text((W / 2, H - 300), "The answer comes tonight in my reel", font=font("SemiBold", 46),
+    d.text((W / 2, H - 300), "The answer comes tomorrow evening", font=font("SemiBold", 46),
            fill=(255, 255, 255), anchor="mm")
     d.text((W / 2, H - 230), "@stringart.daily", font=font("Regular", 38), fill=(255, 214, 120), anchor="mm")
     img.save(out_path, "JPEG", quality=90)
@@ -138,7 +138,7 @@ def cmd_direct(out_dir):
 
 
 def cmd_enqueue(out_dir):
-    """Neues Reel in die Warteschlange (Raetsel-Story kommt morgens per cmd_teaser)."""
+    """Neues Reel in die Warteschlange (Raetsel-Story danach per cmd_teaser)."""
     with open(os.path.join(out_dir, "next_post.json"), encoding="utf-8") as f:
         post = json.load(f)
     post.pop("teased", None)
@@ -148,11 +148,11 @@ def cmd_enqueue(out_dir):
     os.makedirs(QUEUE_DIR, exist_ok=True)
     with open(QUEUED, "w", encoding="utf-8") as f:
         json.dump(post, f, ensure_ascii=False, indent=2)
-    write_output(queued_video=post["file"], teaser="")
+    write_output(queued_video=post["file"])
 
 
 def cmd_teaser(out_dir):
-    """Morgens: Raetsel-Story zum eingereihten Reel bauen (nicht fuer Muster) und es als 'teased'
+    """Abends nach enqueue: Raetsel-Story zum eingereihten Reel bauen (nicht fuer Muster), 'teased'
     markieren, damit die Aufloesung die Raetsel-Caption bekommt."""
     if not os.path.exists(QUEUED):
         write_output(teaser="")
