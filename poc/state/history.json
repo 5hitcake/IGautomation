@@ -39,9 +39,10 @@
   "Matthäus 14,22-33",
   "Henoch 93; 91,12-17",
   "1. Könige 17,1-6",
-  "Markus 2,1-12"
+  "Markus 2,1-12",
+  "4. Mose 22"
  ],
- "story_count": 17,
+ "story_count": 18,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -232,6 +233,11 @@
    "time": "2026-12-13T06:54+01:00",
    "kind": "verse",
    "id": "Sprüche 10,12"
+  },
+  {
+   "time": "2026-12-13T16:24+01:00",
+   "kind": "story",
+   "id": "4. Mose 22"
   }
  ]
 }
