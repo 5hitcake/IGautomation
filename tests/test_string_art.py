@@ -65,7 +65,8 @@ def test_worker_string_slots_match_workflow_and_cron():
     minutes, hours = cron.split()[0].split(","), cron.split()[1].split(",")
     block = js.split("export const STRING_SLOTS = {", 1)[1].split("};", 1)[0]
     slots = dict(re.findall(r'"(\d\d:\d\d)":\s*"([^"]+)"', block))
-    assert len(slots) == 2
+    assert len(slots) == 3  # morgens Raetsel-Story + 2 Reel-Termine
+    assert slots["06:52"] == "52 6 * * *"
     with open(os.path.join(ROOT, ".github", "workflows", "string_art.yml"), encoding="utf-8") as f:
         wf = f.read()
     for hhmm, slot in slots.items():

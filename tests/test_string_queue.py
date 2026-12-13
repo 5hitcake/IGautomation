@@ -8,7 +8,7 @@ from PIL import Image
 
 
 def test_reveal_caption_replaces_hook():
-    post = {"title": "Batman", "kind": "superhero",
+    post = {"title": "Batman", "kind": "superhero", "teased": True,
             "caption": "360 nails. Can you tell who it is? 👀\n\n360 nails · 4812 lines.\n\nWho next? 👇"}
     cap = q.reveal_caption(post)
     assert cap.startswith("Did you guess it? It's Batman! 🎯") and "360 nails · 4812 lines." in cap
@@ -36,12 +36,22 @@ def test_reveal_then_enqueue_flow(tmp_path, monkeypatch):
     q.cmd_reveal(str(out))  # leere Warteschlange: keine Aufloesung
     assert not (out / "reveal_post.json").exists()
     q.cmd_enqueue(str(out))
+    assert not (out / "teaser_story.json").exists()  # zum Termin keine Raetsel-Story mehr
+    q.cmd_teaser(str(out))  # morgens: Quiz des Tages
     story = json.loads((out / "teaser_story.json").read_text())
     assert story["type"] == "story" and Image.open(out / story["file"]).size == (1080, 1920)
-    q.cmd_reveal(str(out))  # naechster Lauf: Aufloesung des eingereihten Reels
+    (out / "teaser_story.json").unlink()
+    q.cmd_teaser(str(out))  # nur einmal pro Reel
+    assert not (out / "teaser_story.json").exists()
+    q.cmd_reveal(str(out))  # Mittags-Termin: Aufloesung des eingereihten Reels
     reveal = json.loads((out / "reveal_post.json").read_text())
     assert reveal["type"] == "reel" and reveal["file"] == "reel_x.mp4"
     assert reveal["caption"].startswith("Did you")
+
+
+def test_reel_without_morning_riddle_keeps_normal_caption():
+    post = {"title": "Batman", "kind": "superhero", "caption": "Hook\n\nBody"}
+    assert q.reveal_caption(post) == "Hook\n\nBody"  # Abend-Reel: kein Quiz -> kein "Did you guess"
 
 
 def test_illusion_gets_no_riddle_story(tmp_path, monkeypatch):
@@ -55,3 +65,15 @@ def test_illusion_gets_no_riddle_story(tmp_path, monkeypatch):
     q.cmd_enqueue(str(out))
     assert not (out / "teaser_story.json").exists()
     assert json.loads((tmp_path / "queue" / "queued.json").read_text())["title"] == "Wormhole"
+
+
+def test_no_riddle_for_patterns_in_the_morning(tmp_path, monkeypatch):
+    monkeypatch.setattr(q, "QUEUE_DIR", str(tmp_path / "queue"))
+    monkeypatch.setattr(q, "QUEUED", str(tmp_path / "queue" / "queued.json"))
+    (tmp_path / "queue").mkdir()
+    (tmp_path / "queue" / "queued.json").write_text(json.dumps({"file": "w.mp4", "kind": "illusion"}))
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "w.mp4").write_bytes(b"x")
+    q.cmd_teaser(str(out))
+    assert not (out / "teaser_story.json").exists()
