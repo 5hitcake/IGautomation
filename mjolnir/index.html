@@ -4491,17 +4491,19 @@ function updateEnts(dt) {
         const o = L.odin, k = e.k;
         let tx, ty;
         if (o && (o.ride || o.here)) {
-          // the Allfather is here: they fly to him and hover at his shoulders, looking back at Thor
+          // the Allfather is here: they stay with Thor, hovering at either side of him at shoulder height (clear of the speech bubbles)
           if (e.mode !== 'odin') { e.mode = 'odin'; if (k === 0) SFX.caw(); }
-          tx = o.x + (k ? 46 : -34); ty = o.y - (k ? 178 : 158) + Math.sin(e.ph * 2.2) * 4;
+          tx = P.x + P.w / 2 + (k ? 58 : -58) + Math.cos(e.ph * 1.6 + k * 3) * 6; ty = P.y + (k ? -4 : 4) + Math.sin(e.ph * 2.2 + k) * 5;
         } else if (e.mode === 'wait') {
           tx = e.x; ty = e.y + Math.sin(e.ph * 2.2) * .6;
           if (P.x > e.x - (k ? 40 : -20) + 40 && G.state === 'play') { e.mode = 'guide'; if (k === 1) SFX.caw(); }
         } else {
-          // a little ahead of Thor, over the next gem on the way (so over the next good board), the second one behind
+          // they stay close to Thor, a little ahead of him and leaning towards the next gem (so towards the next good
+          // board), but never more than a short hop away from him and never off the screen
           let best = null;
-          for (const c of L.ents) if (c.type === 'coin' && c.kind === 'gem' && !c.dead && c.x > P.x + 140 + k * 60 && (!best || c.x < best.x)) best = c;
-          tx = best ? best.x + (k ? 28 : -6) : P.x + 260; ty = (best ? best.y : P.y) - (k ? 82 : 64) + Math.sin(e.ph * 3 + k) * 5;
+          for (const c of L.ents) if (c.type === 'coin' && c.kind === 'gem' && !c.dead && c.x > P.x + 60 && (!best || c.x < best.x)) best = c;
+          const px = P.x + P.w / 2, lead = best ? clamp(best.x - px, 70, 220) : 130;
+          tx = px + lead + (k ? 34 : -6); ty = clamp(best && best.x - px < 260 ? best.y - (k ? 70 : 54) : P.y - (k ? 80 : 64), P.y - 170, P.y - 30) + Math.sin(e.ph * 3 + k) * 5;
         }
         // a damped glide towards the target, never faster than a raven flies (no overshooting from far away)
         const ax = (tx - e.x) * 3.2 - e.vx * 2.6, ay = (ty - e.y) * 3.2 - e.vy * 2.6;
@@ -4509,7 +4511,7 @@ function updateEnts(dt) {
         const sp = Math.hypot(e.vx, e.vy), mx = 560; if (sp > mx) { e.vx *= mx / sp; e.vy *= mx / sp; }
         if (Math.abs(tx - e.x) > VW * 1.5) { e.x = tx - Math.sign(tx - e.x) * VW; }   // left far behind: catch up off screen
         e.x += e.vx * dt; e.y += e.vy * dt;
-        e.face = e.mode === 'odin' && Math.abs(tx - e.x) < 30 ? (P.x < e.x ? -1 : 1) : Math.abs(e.vx) > 12 ? Math.sign(e.vx) : e.face;
+        e.face = e.mode === 'odin' && Math.abs(tx - e.x) < 30 ? (L.odin.x < e.x ? -1 : 1) : Math.abs(e.vx) > 12 ? Math.sign(e.vx) : e.face;
         break;
       }
       case 'giant': {
