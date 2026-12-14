@@ -3164,6 +3164,47 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Tunguska-Ereignis",
       "generated": "2026-12-13"
+    },
+    {
+      "id": "bagdad_batterie_2",
+      "hook": {
+        "text": "Ein uraltes Tongefaess enthaelt einen Kupferzylinder und ein Eisenstaebchen.",
+        "image": "ancient clay pot with copper cylinder and iron rod, desert landscape, 1930s"
+      },
+      "scenes": [
+        {
+          "text": "Die Bagdad-Batterie wurde 1936 in einer parthischen Siedlung gefunden.",
+          "image": "archaeological excavation in the desert, 1930s"
+        },
+        {
+          "text": "Wilhelm König vermutete, es koennte eine *Batterie* sein.",
+          "image": "Wilhelm König, a male archaeologist in his 40s, 1930s, holding the Bagdad-Batterie"
+        },
+        {
+          "text": "Aber wie funktionierte sie, wenn es noch keine Elektrizitaet gab?",
+          "image": "ancient parthian people, unclear what they are doing, desert landscape, 250 v. Chr."
+        },
+        {
+          "text": "Die Wissenschaftler sind sich uneinig, ob es tatsaechlich eine Batterie war.",
+          "image": "scientists discussing in a museum, 1960s, with the Bagdad-Batterie in the background"
+        },
+        {
+          "text": "Aehnliche Funde wurden in der Nahe gefunden, aber ihre Funktion ist unklar.",
+          "image": "similar ancient clay pots with metal parts, desert landscape, 1930s"
+        },
+        {
+          "text": "Die Bagdad-Batterie verschwand 2003 waehrend des Irakkriegs.",
+          "image": "destroyed museum, 2003, with people searching for artifacts"
+        }
+      ],
+      "question": "Batterie oder Kultobjekt?",
+      "tags": [
+        "#bagdadbatterie",
+        "#parther",
+        "#archaeologie"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Bagdad-Batterie",
+      "generated": "2026-12-14"
     }
   ]
 }
