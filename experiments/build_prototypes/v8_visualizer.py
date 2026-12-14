@@ -169,7 +169,7 @@ STARS = P[st_i] + st_d[:, None] * (np.cos(st_a)[:, None] * N[st_i] + np.sin(st_a
 STARS[:, 2] += rng.uniform(-5, 5, NST)
 st_c = rng.random(NST)
 # Leuchtkugeln, die der Kamera entgegenfliegen
-NORB = 70
+NORB = 25   # Feedback 12/2026: weniger Leuchtkugeln (vorher 70)
 orb_s = rng.uniform(5, 5 + VIEW, NORB)
 orb_a = rng.uniform(0, 2 * np.pi, NORB)
 orb_r = rng.uniform(0.15, 0.85, NORB) ** 0.7
