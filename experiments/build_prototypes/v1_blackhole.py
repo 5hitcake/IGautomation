@@ -57,11 +57,11 @@ for f in range(int(DUR * FPS)):
     if lens > 0:
         kk = Re ** 2 / np.sqrt(rho ** 2 + Re ** 2) / rho
         sel = back & (rng.random(N) < 0.35)
-        splat(c, cx - X[sel] * kk[sel] * zoom, cy + Y[sel] * kk[sel] * zoom, col[sel] * b[sel, None] * 0.35 * lens)
+        splat(c, cx - X[sel] * kk[sel] * zoom, cy + Y[sel] * kk[sel] * zoom, col[sel] * b[sel, None] * 0.35 * lens)  # noqa: E501
     dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / zoom
     hole = ease((t - 3.5) / 2.5)
     c[dist < 1.0] *= 1 - hole
-    c += (np.exp(-((dist - 1.04) / 0.02) ** 2) * 0.8 * lens)[..., None] * np.array([1.0, 0.82, 0.55], np.float32)
+    c += (np.exp(-((dist - 1.04) / 0.02) ** 2) * 0.8 * lens)[..., None] * np.array([1.0, 0.82, 0.55], np.float32)  # noqa: E501
     splat(c, cx + X[~back] * zoom, cy - Y[~back] * zoom, col[~back] * b[~back, None])
     img = glow(c, 2, 16, 0.9, 2.4)
     o = img.reshape(-1, 3)

@@ -25,9 +25,9 @@ class Writer:
 
 def glow(img, s1=2, s2=12, k1=1.0, k2=2.0):
     """Leuchten: Unschaerfe auf halber Aufloesung (schneller), aufaddiert."""
-    small = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).resize((W // 2, H // 2), Image.BILINEAR)
-    g1 = np.asarray(small.filter(ImageFilter.GaussianBlur(s1 / 2)).resize((W, H), Image.BILINEAR), np.float32) / 255
-    g2 = np.asarray(small.filter(ImageFilter.GaussianBlur(s2 / 2)).resize((W, H), Image.BILINEAR), np.float32) / 255
+    small = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).resize((W // 2, H // 2), Image.BILINEAR)  # noqa: E501
+    g1 = np.asarray(small.filter(ImageFilter.GaussianBlur(s1 / 2)).resize((W, H), Image.BILINEAR), np.float32) / 255  # noqa: E501
+    g2 = np.asarray(small.filter(ImageFilter.GaussianBlur(s2 / 2)).resize((W, H), Image.BILINEAR), np.float32) / 255  # noqa: E501
     return img + g1 * k1 + g2 * k2
 
 

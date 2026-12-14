@@ -39,6 +39,6 @@ for fi in range(int(DUR * FPS)):
         px, py = int(W / 2 + xh[done - 1] * s), int(H / 2 + yh[done - 1] * s)
         yy, xx = np.ogrid[max(0, py - 30):py + 30, max(0, px - 30):px + 30]
         dd = np.exp(-((xx - px) ** 2 + (yy - py) ** 2) / 60.0)
-        img[max(0, py - 30):py + 30, max(0, px - 30):px + 30] += dd[..., None] * np.array([1, 1, 1], np.float32)
+        img[max(0, py - 30):py + 30, max(0, px - 30):px + 30] += dd[..., None] * np.array([1, 1, 1], np.float32)  # noqa: E501
     out.add(img)
 out.close()

@@ -71,7 +71,7 @@ for fi in range(int(DUR * FPS)):
     h = height(t)
     # Einfallen von oben mit kleinem Nachfedern
     ft = np.clip(t - drop_at, 0, None)
-    fall = np.where(ft < 0.5, 2.6 * (1 - (ft / 0.5) ** 2), 0.06 * np.exp(-6 * (ft - 0.5)) * np.cos(14 * (ft - 0.5)))
+    fall = np.where(ft < 0.5, 2.6 * (1 - (ft / 0.5) ** 2), 0.06 * np.exp(-6 * (ft - 0.5)) * np.cos(14 * (ft - 0.5)))  # noqa: E501
     Y = np.where(t < drop_at, 9.0, h + fall)
     yaw = np.radians(25 + 14 * t)
     pitch = np.radians(20)
