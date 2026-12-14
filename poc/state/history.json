@@ -20,7 +20,8 @@
   "Psalm 127,1",
   "Jesaja 9,5",
   "Philipper 4,19",
-  "Sprüche 10,12"
+  "Sprüche 10,12",
+  "Römer 8,28"
  ],
  "stories": [
   "Daniel 6",
@@ -238,6 +239,11 @@
    "time": "2026-12-13T16:24+01:00",
    "kind": "story",
    "id": "4. Mose 22"
+  },
+  {
+   "time": "2026-12-14T08:28+01:00",
+   "kind": "verse",
+   "id": "Römer 8,28"
   }
  ]
 }
