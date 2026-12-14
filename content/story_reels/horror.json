@@ -3099,6 +3099,46 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Jeanne_des_Anges",
       "generated": "2026-12-14"
+    },
+    {
+      "id": "benxihu_katastrophe",
+      "hook": {
+        "text": "Ein Feuer in einer Mine tötet über 1.500 Menschen.",
+        "image": "coal mine in 1940s China with smoke and flames, dark atmosphere"
+      },
+      "scenes": [
+        {
+          "text": "1942, China: Die Benxihu-Kohlemine, ein Teil von Manchukuo, wird von Japanern verwaltet.",
+          "image": "1940s coal mine in northeastern China, Japanese administrators in uniforms"
+        },
+        {
+          "text": "Ein Feuer bricht aus, die Japaner blockieren die Mine, um es zu ersticken.",
+          "image": "miners trapped in a coal mine, smoke and darkness, 1940s China"
+        },
+        {
+          "text": "Die meisten Arbeiter werden nicht evakuiert und ersticken an Kohlenmonoxidvergiftung.",
+          "image": "rescue workers in 1940s China, removing debris, somber mood"
+        },
+        {
+          "text": "1.518 Chinesen und 31 Japaner sterben bei dem Unglück.",
+          "image": "mass grave in 1940s China, mourners in traditional clothing"
+        },
+        {
+          "text": "Die Ursache des Feuers bleibt unklar, die Japaner werden für ihre Handlungen verantwortlich gemacht.",
+          "image": "investigation scene, 1940s China, officials in suits"
+        },
+        {
+          "text": "Das Unglück bleibt eines der schlimmsten Bergbauunglücke in der Geschichte.",
+          "image": "coal mine in 1940s China, abandoned and still, memorial in the background"
+        }
+      ],
+      "question": "War es ein Unfall oder Mord?",
+      "tags": [
+        "#Bergbaukatastrophe",
+        "#Benxihu"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Mining_accident",
+      "generated": "2026-12-14"
     }
   ]
 }
