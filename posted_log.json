@@ -38,7 +38,8 @@
     38,
     104,
     27,
-    39
+    39,
+    65
   ],
   "posted_reel_ids": [
     5,
@@ -70,7 +71,8 @@
       "reel_04_mountain_walk.mp4",
       "bg_01_mountain_dawn.png",
       "bg_14_snow_peak.png",
-      "bg_02_mountain_climb.png"
+      "bg_02_mountain_climb.png",
+      "reel_01_mountain_drone.mp4"
     ],
     "galaxy": [
       "bg_09_starry_sky.png",
