@@ -6588,9 +6588,10 @@ function titleItems() {
   if (G.progress > 0) items.push(['Realm map', () => { G.titleMode = 'map'; G.mapSel = G.progress; }]);
   if (canOfferInstall()) items.push(['Install as an app', installApp]);
   items.push([LANG === 'es' ? 'Idioma: Español' : 'Language: English', () => setLang(LANG === 'es' ? 'en' : 'es')]);
-  if (G.trophies.has('worthy')) items.push([`Trophy Hall  ${G.trophies.size}/${TROPHIES.length}`, () => { G.titleMode = 'trophies'; }]);
+  if (trophiesOpen()) items.push([`Trophy Hall  ${G.trophies.size}/${TROPHIES.length}`, () => { G.titleMode = 'trophies'; }]);
   items.push([`Bestiary  ${BESTIARY.filter(b => G.seen.has(b.id)).length}/${BESTIARY.length}`, () => { G.titleMode = 'bestiary'; G.beastPage = 0; }]);
-  items.push(['Fame Hall', () => { G.titleMode = 'ranking'; G.rank.list = null; G.rank.error = null; }]);
+  // the Fame Hall opens together with the Trophy Hall, once the whole game has been completed
+  if (trophiesOpen()) items.push(['Fame Hall', () => { G.titleMode = 'ranking'; G.rank.list = null; G.rank.error = null; }]);
   return items;
 }
 function runeWidth(key) { const R = RUNES[key]; return R ? Math.max(...R.map(s => Math.max(s[0], s[2]))) : .6; }
