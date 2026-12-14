@@ -354,3 +354,25 @@ def test_female_protagonist_is_not_drawn_as_man():
     assert prompts[2] == "old soviet investigator in a dim room"  # Ermittler bleibt unverändert
     assert prompts[3] == "young female traveler with a backpack"
     assert any("woman" in p for p in sr.validate_story({"id": "abc", **story}))
+
+
+def test_kicker_fits_story():
+    cfg, _ = sr.load_account("horror")
+    solved = {"hook": {"text": "Ein Gletscher bricht ab."}, "scenes": [{"text": "Die Ursache war Hitze."}]}
+    open_case = {
+        "hook": {"text": "Sie verschwand spurlos."},
+        "scenes": [{"text": "Der Fall ist bis heute ungeklärt."}],
+    }
+    for seed in range(30):
+        rng = random.Random(seed)
+        assert sr.pick_kicker(cfg, solved, rng) in cfg["kickers"]
+        assert sr.pick_kicker(cfg, open_case, rng) in cfg["kickers"] + cfg["kickers_unsolved"]
+    assert any(sr.pick_kicker(cfg, open_case, random.Random(s)) in cfg["kickers_unsolved"] for s in range(30))
+
+
+def test_original_photo_fills_portrait_frame():
+    img = sr.compose_original(Image.new("RGB", (2400, 1600), (10, 120, 200)))
+    assert img.size == (sr.GEN_W, sr.GEN_H)
+    assert img.getpixel((5, 5)) == img.getpixel(
+        (sr.GEN_W - 5, sr.GEN_H - 5)
+    )  # kein Rand/Unschärfe-Hintergrund

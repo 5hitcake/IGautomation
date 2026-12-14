@@ -18,7 +18,7 @@ HTTP = requests.Session()
 HTTP.headers["User-Agent"] = USER_AGENT
 FREE_LICENSE = re.compile(r"public domain|gemeinfrei|\bpd\b|cc0|cc[ -]by", re.I)
 NON_FREE = re.compile(r"fair use|non-free|nicht frei|copyrighted", re.I)
-THUMB_WIDTH = 1600
+THUMB_WIDTH = 2400  # gross genug, damit auch ein Ausschnitt aus Querformat scharf bleibt
 # Fuer Grusel: keine Fotos von Menschen (Opfer, Taeter, Portraets) und keine Leichen/Tatortfotos.
 PEOPLE = re.compile(
     r"portrait|people|\bmen\b|women|victim|corpse|dead bod|body of|mug ?shot|murderer|criminal|"

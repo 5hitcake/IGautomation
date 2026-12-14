@@ -436,6 +436,28 @@ def image_prompts(story):
     return align_people(story)
 
 
+UNSOLVED = re.compile(
+    r"ungeklärt|ungelöst|unerklärlich|unerklärt|rätsel|bis heute|niemand weiß|nie gefunden|"
+    r"nie aufgeklärt|spurlos|ungewiss|offen bleibt|bleibt offen|keiner weiß",
+    re.I,
+)
+
+
+def is_unsolved(story):
+    text = " ".join(strip_marks(p.get("text", "")) for p in [story["hook"]] + list(story["scenes"]))
+    return bool(UNSOLVED.search(f"{text} {story.get('question', '')}"))
+
+
+def pick_kicker(account_cfg, story, rng=random):
+    """Aufhaenger passend zur Geschichte: "Ungeloest"-Varianten nur, wenn der Fall laut Text wirklich
+    offen ist; sonst ein allgemeiner Aufhaenger."""
+    general = account_cfg["kickers"]
+    unsolved = account_cfg.get("kickers_unsolved", [])
+    if unsolved and is_unsolved(story):
+        return rng.choice(unsolved + general[:3])
+    return rng.choice(general)
+
+
 def build_segments(account_cfg, story, rng=random):
     """Hook (Bild 0) -> eine Szene pro Bild -> Folge-Aufruf (zurueck zu Bild 0 = Loop)."""
     part, total = series_info(story)
@@ -444,7 +466,7 @@ def build_segments(account_cfg, story, rng=random):
     elif part:
         kicker = f"Teil {part}"
     else:
-        kicker = rng.choice(account_cfg["kickers"])
+        kicker = pick_kicker(account_cfg, story, rng)
     segs = [{"kind": "hook", "text": story["hook"]["text"], "kicker": kicker, "image": 0}]
     for i, scene in enumerate(story["scenes"]):
         segs.append({"kind": "scene", "text": scene["text"], "image": i + 1})
@@ -644,20 +666,13 @@ def find_original(account_cfg, story):
 
 
 def compose_original(photo):
-    """Echtes Foto (meist quer) ins Hochformat: unscharfer, abgedunkelter Hintergrund aus dem Foto,
-    darauf das ganze Foto - nichts Wichtiges wird abgeschnitten."""
+    """Echtes Foto bildschirmfuellend im Hochformat (wie die KI-Bilder): auf 9:16 zugeschnitten,
+    bei Querformat aus der Bildmitte."""
     photo = photo.convert("RGB")
-    bg = photo.copy()
-    scale = max(GEN_W / bg.width, GEN_H / bg.height)
-    bg = bg.resize((round(bg.width * scale) + 1, round(bg.height * scale) + 1), Image.LANCZOS)
-    left, top = (bg.width - GEN_W) // 2, (bg.height - GEN_H) // 2
-    bg = bg.crop((left, top, left + GEN_W, top + GEN_H)).filter(ImageFilter.GaussianBlur(28))
-    bg = ImageEnhance.Brightness(bg).enhance(0.45)
-    # oberes Drittel: darunter steht der Hook-Text; Rand lassen fuer den langsamen Zoom
-    fit = min(GEN_W * 0.84 / photo.width, GEN_H * 0.44 / photo.height)
-    fg = photo.resize((round(photo.width * fit), round(photo.height * fit)), Image.LANCZOS)
-    bg.paste(fg, ((GEN_W - fg.width) // 2, round(GEN_H * 0.30 - fg.height / 2)))
-    return bg
+    scale = max(GEN_W / photo.width, GEN_H / photo.height)
+    img = photo.resize((round(photo.width * scale) + 1, round(photo.height * scale) + 1), Image.LANCZOS)
+    left, top = (img.width - GEN_W) // 2, (img.height - GEN_H) // 2
+    return img.crop((left, top, left + GEN_W, top + GEN_H))
 
 
 def get_images(account_cfg, story, out_dir, dry_run, seed):
