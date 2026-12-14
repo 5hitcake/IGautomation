@@ -213,6 +213,10 @@ def trending_motifs(avoid):
 
 PATTERNS_PER_WEEK = 3      # Muster (Illusionen) hoechstens so oft in 7 Tagen ...
 PATTERN_GAP_DAYS = 2       # ... und nicht in zwei Terminen kurz hintereinander
+# Muster bringen viel Reichweite (14.12.): nicht dem Zufall ueberlassen - ist das letzte Muster
+# PATTERN_EVERY_DAYS her, kommt beim naechsten Mittags-Termin sicher eines (abends laeuft das Quiz,
+# Muster haben kein Raetsel). So ergeben sich verlaesslich 2-3 Muster pro Woche.
+PATTERN_EVERY_DAYS = 3
 
 
 def pattern_allowed(log, illusion_ids=(), now=None):
@@ -230,7 +234,24 @@ def pattern_allowed(log, illusion_ids=(), now=None):
     return len(week) < PATTERNS_PER_WEEK and not recent
 
 
-def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=()):
+def pattern_due(log, illusion_ids=(), now=None):
+    """Ist ein Muster faellig? (letztes vor >= PATTERN_EVERY_DAYS Tagen und Obergrenzen frei)"""
+    now = now or datetime.now(timezone.utc)
+    if not pattern_allowed(log, illusion_ids, now):
+        return False
+    last = None
+    for e in log.get("posts", []):
+        if e.get("kind") == "illusion" or e.get("id") in illusion_ids:
+            try:
+                d = datetime.fromisoformat(e["date"])
+            except (KeyError, ValueError):
+                continue
+            last = d if last is None or d > last else last
+    return last is None or now - last >= timedelta(days=PATTERN_EVERY_DAYS)
+
+
+def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=(), slot=None):
+    """slot: 'noon' (Muster wenn faellig) / 'evening' (Quiz -> keine Muster) / None (von Hand)."""
     avoid = recent_ids(log) | set(exclude)
     motifs = cfg["motifs"]
     if motif_id:
@@ -241,8 +262,11 @@ def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=()):
         if qid not in posted and qid not in exclude:
             return next(m for m in motifs if m["id"] == qid)
     weights = dict(cfg["weights"])
-    if not pattern_allowed(log, {m["id"] for m in motifs if m["kind"] == "illusion"}):
+    ill_ids = {m["id"] for m in motifs if m["kind"] == "illusion"}
+    if slot == "evening" or not pattern_allowed(log, ill_ids):
         weights.pop("illusion", None)
+    elif slot == "noon" and not kind and pattern_due(log, ill_ids) and "illusion" not in exclude:
+        kind = "illusion"
     for _ in range(6):
         k = kind or rng.choices(list(weights), weights=list(weights.values()))[0]
         if k == "trending":
@@ -614,8 +638,11 @@ def main():
         tg.skip_old_updates()
     tried = []
     for attempt in range(MAX_REROLLS + 1):
+        slot = {"11:07": "noon", "17:07": "evening"}.get(args.target or "")
+        if slot == "noon" and attempt > 0:
+            slot = None  # Muster nur im ersten Versuch erzwingen
         m = pick_motif(cfg, log, rng, kind=args.kind if attempt == 0 else None,
-                       motif_id=args.motif if attempt == 0 else None, exclude=tried)
+                       motif_id=args.motif if attempt == 0 else None, exclude=tried, slot=slot)
         tried.append(m["id"])
         print(f"Motiv: {m['title']} ({m['kind']})")
         notify = (lambda text: tg.call("sendMessage", chat_id=tg.chat_id, text=text)) if tg else None
