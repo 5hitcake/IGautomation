@@ -3002,6 +3002,94 @@
       ],
       "source": "https://de.wikipedia.org/wiki/J%C3%B3zef_Jakubowski",
       "generated": "2026-12-13"
+    },
+    {
+      "id": "spring_heeled_jack",
+      "hook": {
+        "text": "Eine Frau sah einen Mann, der über 9 Fuß hohe Mauern springen konnte.",
+        "image": "a woman in her 20s, 1830s London, looking frightened, dark alley with a high wall"
+      },
+      "scenes": [
+        {
+          "text": "1837: Die ersten Sichtungen von Spring-heeled Jack wurden in London gemeldet.",
+          "image": "a map of London, 1830s, with several locations marked, foggy atmosphere"
+        },
+        {
+          "text": "Die Opfer beschrieben ihn als eine Gestalt mit *klauenartigen Händen* und Augen, die wie *rote Feuerbälle* leuchteten.",
+          "image": "a person in a black cloak, 1830s, with claw-like hands and glowing red eyes, dark background"
+        },
+        {
+          "text": "Einige Berichte besagen, dass er blaue und weiße Flammen aus seinem Mund blasen konnte.",
+          "image": "a man in a white oilskin suit, 1830s, with a helmet, breathing out blue and white flames, dark alley"
+        },
+        {
+          "text": "Die Polizei suchte nach dem Täter, aber er blieb unauffindbar.",
+          "image": "a police officer, 1830s, searching for a suspect, foggy London street"
+        },
+        {
+          "text": "Zwei Teenager, Lucy Scales und Jane Alsop, wurden von Spring-heeled Jack angegriffen.",
+          "image": "two teenage girls, 1830s, looking frightened, dark alley with a figure in the background"
+        },
+        {
+          "text": "Die Angriffe auf die beiden Mädchen machten Spring-heeled Jack zu einer bekannten Figur in der Öffentlichkeit.",
+          "image": "a newspaper headline, 1830s, with a story about Spring-heeled Jack, crowded coffee shop"
+        }
+      ],
+      "question": "War Spring-heeled Jack ein Mensch oder ein Monster?",
+      "tags": [
+        "#SpringHeeledJack",
+        "#LondonLegende"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Jack6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Jack6.jpg",
+        "author": "Robert Prowse Jr. (1858–died circa 1934)",
+        "license": "Public domain",
+        "description": "Spring Heeled Jack as depicted in the English penny dreadful Spring-Heeled Jack #2, Aldine Publishing, 1904.",
+        "page": "https://commons.wikimedia.org/wiki/File:Jack6.jpg"
+      },
+      "source": "https://en.wikipedia.org/wiki/Spring-heeled_Jack",
+      "generated": "2026-12-14"
+    },
+    {
+      "id": "jeanne_des_anges",
+      "hook": {
+        "text": "Eine Nonne in Loudun war von einem Priester besessen.",
+        "image": "17th century french convent at night with candles and shadows"
+      },
+      "scenes": [
+        {
+          "text": "Jeanne des Anges war eine junge Nonne, die 1627 Mutter Oberin wurde.",
+          "image": "young female nun in her 20s, 17th century france, simple habit"
+        },
+        {
+          "text": "Sie war fasziniert von Urbain Grandier, dem Pfarrer von Loudun.",
+          "image": "17th century french church, priest in his 30s, sermon"
+        },
+        {
+          "text": "Grandier lehnte ihre Einladung ab, spiritueller Leiter zu werden.",
+          "image": "priest refusing an invitation, 17th century france, convent"
+        },
+        {
+          "text": "Jeanne behauptete, Grandiers Gespenst habe sie verführt.",
+          "image": "nun in her 20s, 17th century france, ghostly apparition"
+        },
+        {
+          "text": "Andere Nonnen klagten über nächtliche Störungen und Gespenster.",
+          "image": "convent at night, nuns in their 20s, 17th century france, frightened"
+        },
+        {
+          "text": "Grandier wurde wegen Hexerei angeklagt, gefoltert und auf dem Scheiterhaufen verbrannt.",
+          "image": "17th century french town square, burning at the stake, crowd"
+        }
+      ],
+      "question": "War es Hysterie oder Besessenheit?",
+      "tags": [
+        "#jeannedesanges",
+        "#loudun"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Jeanne_des_Anges",
+      "generated": "2026-12-14"
     }
   ]
 }
