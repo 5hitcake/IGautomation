@@ -6,5 +6,6 @@ entsteht, rein mathematisch erzeugt (keine Bildvorlage, keine KI-Bilder).
   python v3_opart.py out.mp4          Linien-Illusion: gerade Linien ergeben einen 3D-Koerper
   python v4_harmonograph.py out.mp4   Pendel zeichnen ein leuchtendes Band
   python v5_fractal.py out.mp4        Fraktal-Baum waechst, dann Zoom hinein
+  python v6_hole.py out.mp4           Bodenloses Loch: Tunnel aus geraden Linien, Schachbrett-Sog, endloser Fall
 
 Aus dem Repo-Wurzelverzeichnis starten (v3 braucht assets/fonts). Ohne Ton, 1080x1920, 30 fps.
