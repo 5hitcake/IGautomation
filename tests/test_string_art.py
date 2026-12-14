@@ -326,3 +326,20 @@ def test_enqueue_ready_writes_next_post(tmp_path, monkeypatch):
     assert json.loads((out / "next_post.json").read_text())["title"] == "Yoda"
     assert (out / "reel_yoda.mp4").exists() and not ready_json.exists()
     assert json.loads(log.read_text())["posts"][-1]["id"] == "yoda"  # nie doppelt
+
+
+def test_pattern_comes_reliably_at_noon_never_in_the_evening(monkeypatch):
+    monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [])
+    cfg = _cfg()
+    now = datetime.now(timezone.utc)
+    posted = [{"id": i, "date": (now - timedelta(days=30)).isoformat()} for i in cfg.get("start_queue", [])]
+    old_pattern = [{"id": "iris", "kind": "illusion", "date": (now - timedelta(days=4)).isoformat()}]
+    log = {"posts": posted + old_pattern, "skipped": []}
+    noon = {sp.pick_motif(cfg, log, random.Random(s), slot="noon")["kind"] for s in range(15)}
+    assert noon == {"illusion"}  # faellig -> sicher ein Muster
+    evening = {sp.pick_motif(cfg, log, random.Random(s), slot="evening")["kind"] for s in range(30)}
+    assert "illusion" not in evening  # abends Quiz, Muster haben kein Raetsel
+    yesterday = {"id": "iris", "kind": "illusion", "date": (now - timedelta(days=1)).isoformat()}
+    fresh = {"posts": posted + [yesterday], "skipped": []}
+    kinds = {sp.pick_motif(cfg, fresh, random.Random(s), slot="noon")["kind"] for s in range(30)}
+    assert "illusion" not in kinds  # gestern erst ein Muster
