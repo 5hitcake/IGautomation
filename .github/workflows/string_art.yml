@@ -4,7 +4,9 @@ name: Fadenbild-Reels (String Art)
 #   1. Motiv waehlen (Trends, Superhelden, GTA 6, Tiere, Ikonen, Bauwerke, Illusionen)
 #   2. Vorlage erzeugen (Pollinations), Fadenbild-Video mit Ton rendern
 #   3. Vorschau per Telegram (✅ / 🔄 anderes Motiv / ❌), ohne Antwort zum Termin automatisch freigeben
-#   4. Zum Termin: Aufloesung des letzten Raetsels als Reel + neues Motiv als Raetsel-Story
+#   4. Mittags (11:07 UTC): neues Reel direkt posten (normal)
+#   5. Abends (17:07 UTC): Reel vom Vorabend als Aufloesung posten, neues fuer morgen Abend einreihen
+#      und als Raetsel-Story zeigen (24 h vor seiner Aufloesung)
 #      (halb fertiges Fadenbild, "Who is it?"); das neue Reel wartet bis zum naechsten Termin
 # Termine (UTC, Winter: DE = UTC+1):  11:07 und 17:07 UTC  (12:07 + 18:07 DE)
 # Gestartet vom Cloudflare-Zeitgeber (cloudflare/people_scheduler) per workflow_dispatch mit "slot".
@@ -27,6 +29,10 @@ on:
       slot:
         description: "Nur für den Zeitgeber - leer lassen"
         default: ""
+      riddle_now:
+        description: "Vorgemerktes Reel (ready.json) sofort als Raetsel-Story zeigen und fuer den Abend einreihen"
+        type: boolean
+        default: false
   push:
     # Testlaeufe auf Feature-Branches: nur Vorschau, postet nie
     branches: ["ccr-**"]
@@ -34,6 +40,7 @@ on:
 
 permissions:
   contents: write
+  actions: read   # vorgemerktes Reel aus den Artifacts eines frueheren Laufs holen
 
 env:
   # Automatisches Posten nach Zeitplan erst einschalten, wenn alles passt ("true").
@@ -56,6 +63,11 @@ jobs:
           SLOT: ${{ github.event.inputs.slot }}
         run: |
           target=""
+          if [ "${{ github.event.inputs.riddle_now }}" = "true" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "riddle=true" >> "$GITHUB_OUTPUT"; echo "Raetsel-Story sofort (vorgemerktes Reel)"
+            exit 0
+          fi
           case "$SLOT" in
             "52 9 * * *")  target=11:07 ;;
             "52 15 * * *") target=17:07 ;;
@@ -79,15 +91,33 @@ jobs:
           echo "run=$run publish=$publish target=${target:-sofort}"
 
       - uses: actions/setup-python@v5
-        if: steps.mode.outputs.run == 'true'
+        if: steps.mode.outputs.run == 'true' || steps.mode.outputs.riddle == 'true'
         with:
           python-version: "3.12"
 
       - name: Install dependencies
-        if: steps.mode.outputs.run == 'true'
+        if: steps.mode.outputs.run == 'true' || steps.mode.outputs.riddle == 'true'
         run: |
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-          pip install -q requests Pillow numpy scipy opencv-python-headless shapely
+          pip install -q requests Pillow numpy scipy "opencv-python-headless<5" shapely
+
+      # Vorgemerktes Reel (assets/string_art/queue/ready.json, z. B. eine gelungene Vorschau)
+      - name: Vorgemerktes Reel suchen
+        id: ready
+        if: (steps.mode.outputs.run == 'true' || steps.mode.outputs.riddle == 'true') && github.event_name != 'push'
+        run: |
+          if [ -f assets/string_art/queue/ready.json ]; then
+            echo "run_id=$(python -c "import json;print(json.load(open('assets/string_art/queue/ready.json'))['run_id'])")" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Vorgemerktes Reel herunterladen
+        if: steps.ready.outputs.run_id != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: fadenbild-reel
+          run-id: ${{ steps.ready.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ready
 
       - name: Reel erstellen (+ Freigabe per Telegram)
         id: make
@@ -100,8 +130,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.STORY_TELEGRAM_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           STRINGART_QUEUE: "1"
+          READY_DIR: ${{ runner.temp }}/ready
         run: |
-          args=""
+          args="--ready-dir $READY_DIR"
           [ -n "${{ github.event.inputs.motif }}" ] && args="$args --motif ${{ github.event.inputs.motif }}"
           [ -n "${{ github.event.inputs.kind }}" ] && args="$args --kind ${{ github.event.inputs.kind }}"
           if [ "${{ github.event_name }}" = "push" ]; then
@@ -151,26 +182,34 @@ jobs:
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
 
       # Raetsel-Ablauf (scripts/string_queue.py): Das Reel aus der Warteschlange wird jetzt als
-      # Aufloesung gepostet, das neue Reel kommt in die Warteschlange und wird als Raetsel-Story
-      # (halb fertiges Fadenbild) angekuendigt. Erster Lauf: nur die Raetsel-Story.
+      # Aufloesung gepostet, das neue Reel kommt in die Warteschlange. Die Raetsel-Story dazu kommt
+      # abends gleich mit (siehe unten).
       - name: Warteschlange - Aufloesung holen, neues Reel einreihen
         id: queue
         if: steps.make.outputs.publish == 'true'
         run: |
           out=assets/string_art/out
+          # Nur der Abend-Termin (17:07 UTC) laeuft ueber die Warteschlange: er loest das Reel vom
+          # Vorabend auf (Raetsel-Story kam 24 h vorher) und reiht ein neues fuer morgen Abend ein.
+          # Mittags und von Hand: das neue Reel wird direkt gepostet.
+          if [ "${{ steps.mode.outputs.target }}" != "17:07" ]; then
+            python scripts/string_queue.py direct "$out"
+            exit 0
+          fi
           if [ -f assets/string_art/queue/queued.json ]; then
             file=$(python -c "import json;print(json.load(open('assets/string_art/queue/queued.json'))['file'])")
             git fetch -q --depth 1 origin string-art-queue && git show "origin/string-art-queue:$file" > "$out/$file" || rm -f "$out/$file"
           fi
           python scripts/string_queue.py reveal "$out"
           python scripts/string_queue.py enqueue "$out"
+          python scripts/string_queue.py teaser "$out"   # Raetsel-Story fuer morgen Abend
 
       - name: Log und Warteschlange committen
         if: steps.make.outputs.publish == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add string_art_posted_log.json assets/string_art/out/next_post.json assets/string_art/queue/queued.json
+          git add -A string_art_posted_log.json assets/string_art/out/next_post.json assets/string_art/queue
           git commit -m "Fadenbild-Reel: ${{ steps.make.outputs.motif }} $(date -u +'%Y-%m-%d %H:%M')" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
 
@@ -192,7 +231,7 @@ jobs:
               && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$b")
           }
           push string-art-media $TEASER $REVEAL
-          push string-art-queue "$QUEUED"
+          [ -n "$QUEUED" ] && push string-art-queue "$QUEUED"  # mittags: Warteschlange bleibt
           sleep 20  # raw.githubusercontent.com braucht einen Moment
 
       - name: Aufloesung als Reel veröffentlichen
@@ -214,11 +253,57 @@ jobs:
             sleep 90
           done
 
+      # Raetsel-Story 24 h vor der Aufloesung: abends zusammen mit dem Auflösungs-Reel, sie zeigt das
+      # halb fertige Reel, das am naechsten Abend aufgeloest wird (Stories sind 24 h sichtbar).
       - name: Raetsel-Story veröffentlichen
-        if: "!cancelled() && steps.make.outputs.publish == 'true' && steps.queue.outcome == 'success'"
+        if: "!cancelled() && steps.make.outputs.publish == 'true' && steps.queue.outcome == 'success' && steps.queue.outputs.teaser != ''"
         env:
           IG_ACCESS_TOKEN: ${{ secrets.STRINGART_IG_ACCESS_TOKEN || secrets.JOTALABS_IG_ACCESS_TOKEN }}
           IG_ACCOUNT_ID: ${{ secrets.STRINGART_IG_ACCOUNT_ID || secrets.JOTALABS_IG_ACCOUNT_ID }}
         run: |
+          expected=$(python -c "import json;print(json.load(open('content/string_art/motifs.json'))['account']['instagram_username'])")
+          python scripts/publish.py --post-file assets/string_art/out/teaser_story.json --expect-username "$expected"
+
+      # Einmalig von Hand (riddle_now): vorgemerktes Reel sofort als Raetsel-Story zeigen und fuer den
+      # naechsten Abend-Termin einreihen (ersetzt, was bisher in der Warteschlange lag).
+      - name: Raetsel jetzt - vorgemerktes Reel einreihen
+        id: riddle
+        if: steps.mode.outputs.riddle == 'true'
+        env:
+          READY_DIR: ${{ runner.temp }}/ready
+        run: |
+          out=assets/string_art/out
+          python scripts/string_post.py --enqueue-ready --ready-dir "$READY_DIR" --out "$out"
+          python scripts/string_queue.py enqueue "$out"
+          python scripts/string_queue.py teaser "$out"
+
+      - name: Raetsel jetzt - Story veröffentlichen
+        if: steps.mode.outputs.riddle == 'true' && steps.riddle.outputs.teaser != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEASER: ${{ steps.riddle.outputs.teaser }}
+          QUEUED: ${{ steps.riddle.outputs.queued_video }}
+          IG_ACCESS_TOKEN: ${{ secrets.STRINGART_IG_ACCESS_TOKEN || secrets.JOTALABS_IG_ACCESS_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.STRINGART_IG_ACCOUNT_ID || secrets.JOTALABS_IG_ACCOUNT_ID }}
+        run: |
+          out="$PWD/assets/string_art/out"
+          push() {
+            b=$1; shift
+            tmp=$(mktemp -d)
+            for f in "$@"; do cp "$out/$f" "$tmp/"; done
+            (cd "$tmp" && git init -q -b "$b" && git add . \
+              && git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -qm "$b" \
+              && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$b")
+          }
+          push string-art-queue "$QUEUED"
+          push string-art-media "$TEASER"
+          sleep 20
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A assets/string_art/queue string_art_posted_log.json assets/string_art/out/next_post.json
+          git commit -qm "Fadenbild: Raetsel-Story jetzt ($(date -u +'%Y-%m-%d %H:%M'))" || true
+          # --autostash: sonst bricht 'pull --rebase' bei uebrigen Aenderungen ab (13.12.: Warteschlange
+          # wurde dadurch nicht gespeichert)
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push && break; sleep 5; done
           expected=$(python -c "import json;print(json.load(open('content/string_art/motifs.json'))['account']['instagram_username'])")
           python scripts/publish.py --post-file assets/string_art/out/teaser_story.json --expect-username "$expected"

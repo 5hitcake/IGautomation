@@ -45,7 +45,8 @@ def test_prompts_ask_for_contrast_and_white_background():
         if m["kind"] == "illusion":
             continue
         p = sp.prompt_for(m)
-        assert "black and white" in p and "white" in p.split("black and white", 1)[1]
+        bg = "solid black" if m.get("bg") == "dark" else "white"  # weisse Masken: dunkler Grund
+        assert "black and white" in p and bg in p.split("black and white", 1)[1]
 
 
 def test_caption_has_hook_counts_and_hashtags():
@@ -64,7 +65,7 @@ def test_worker_string_slots_match_workflow_and_cron():
     minutes, hours = cron.split()[0].split(","), cron.split()[1].split(",")
     block = js.split("export const STRING_SLOTS = {", 1)[1].split("};", 1)[0]
     slots = dict(re.findall(r'"(\d\d:\d\d)":\s*"([^"]+)"', block))
-    assert len(slots) == 2
+    assert len(slots) == 2  # Raetsel-Story kommt abends mit (24 h vor der Aufloesung)
     with open(os.path.join(ROOT, ".github", "workflows", "string_art.yml"), encoding="utf-8") as f:
         wf = f.read()
     for hhmm, slot in slots.items():
@@ -98,7 +99,7 @@ def test_square_nail_jitter_breaks_regular_grid_but_stays_on_sides():
     assert (c1 == c2).all()
 
 
-def test_trends_skip_real_people_and_name_characters(monkeypatch):
+def test_trend_names_reach_the_image_prompt(monkeypatch):
     class R:
         def raise_for_status(self):
             pass
@@ -114,8 +115,214 @@ def test_trends_skip_real_people_and_name_characters(monkeypatch):
         {"title": "Snow leopard", "kind": "animal", "subject_en": "a snow leopard",
          "title_en": "Snow Leopard"}]})
     monkeypatch.setattr(sp, "cf_chat", lambda prompt: answer)
-    out = sp.trending_motifs(set())
-    assert [m["title"] for m in out] == ["Shrek", "Snow Leopard"]  # keine echte Person
-    shrek = out[0]
-    assert shrek["subject"].startswith("Shrek, ") and "Shrek" in sp.prompt_for(shrek)
-    assert "real people" in sp.TREND_PROMPT
+    rock, shrek, leo = sp.trending_motifs(set())
+    assert rock["kind"] == "trending" and "Dwayne Johnson" in sp.prompt_for(rock)  # Name, nicht nur Aussehen
+    assert shrek["kind"] == "superhero" and sp.prompt_for(shrek).count("Shrek") == 1
+    assert leo["subject"] == "a snow leopard"
+
+
+
+def test_quality_bar_between_six_and_seven():
+    import string_quality as sq
+    assert sq.MIN_QUALITY == 6.0 and sq.MIN_MATCH == 5.0 and sp.TEMPLATE_TRIES == 3
+
+
+def test_new_patterns_build_and_stay_sparse():
+    cfg = _cfg()
+    figs = [m for m in cfg["motifs"] if m["kind"] == "illusion"]
+    want = {"mandala", "wave", "donut", "square_wormhole", "twin", "hypno", "iris",
+            "tri_twist", "tri_tunnel", "tri_hexagon"}
+    assert want <= {m["figure"] for m in figs}
+    assert "flower" not in {m["figure"] for m in figs}  # gefiel nicht (11.12.)
+    for m in figs:
+        spec, shape = sp.build_spec(m, None, random.Random(3))
+        n = len(spec["nails"])
+        assert shape == ("square" if m["figure"] == "square_wormhole" else "circle"), m["id"]
+        assert 300 < len(spec["segs"]) < 2500, m["id"]  # nicht zugewebt
+        assert all(0 <= a < n and 0 <= b < n and a != b and 0 <= c < len(spec["colors"])
+                   for a, b, c in spec["segs"])
+
+
+def test_patterns_only_two_to_three_times_a_week():
+    now = datetime(2026, 12, 12, 10, tzinfo=timezone.utc)
+    ids = {"wormhole", "iris"}
+
+    def log(*days_ago):
+        return {"posts": [{"id": "iris", "date": (now - timedelta(days=d)).isoformat()} for d in days_ago]}
+    assert sp.pattern_allowed(log(), ids, now)
+    assert not sp.pattern_allowed(log(1), ids, now)             # Mindestabstand 2 Tage
+    assert sp.pattern_allowed(log(3), ids, now)
+    assert not sp.pattern_allowed(log(3, 4.5, 6), ids, now)     # schon 3 in dieser Woche
+    assert sp.pattern_allowed(log(3, 8, 9), ids, now)
+    cfg = _cfg()
+    w = cfg["weights"]
+    per_week = 14 * w["illusion"] / sum(w.values())
+    assert 2 <= per_week <= 3  # 2 Reels pro Tag -> im Schnitt 2-3 Muster pro Woche
+
+
+def test_no_pattern_picked_when_week_is_full(monkeypatch):
+    monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [])  # kein Netz im Test
+    cfg = _cfg()
+    now = datetime.now(timezone.utc)
+    posted = [{"id": i, "date": now.isoformat()} for i in cfg.get("start_queue", [])]
+    posted.append({"id": "iris", "kind": "illusion", "date": (now - timedelta(hours=5)).isoformat()})
+    picks = {sp.pick_motif(cfg, {"posts": posted, "skipped": []}, random.Random(s), kind=None)["kind"]
+             for s in range(40)}
+    assert "illusion" not in picks
+
+
+def test_clean_template_white_background_and_light_midtones(tmp_path):
+    """Kontrastfilter (12.12.): Hintergrund rein weiss, Abstand Gesicht/Auge waechst."""
+    import numpy as np
+    import pytest
+    from PIL import Image
+
+    pytest.importorskip("cv2")
+    import string_art as sa
+
+    img = np.full((200, 200), 240, np.uint8)       # heller Studio-Hintergrund (leicht grau)
+    img[40:160, 50:150] = 150                       # Gesicht (Mittelton)
+    img[80:90, 70:90] = 20                          # Auge
+    img[80:90, 110:130] = 20
+    src, dst = tmp_path / "v.png", tmp_path / "f.png"
+    Image.fromarray(img).save(src)
+    bg_share = sa.clean_template(str(src), str(dst))
+    out = np.asarray(Image.open(dst))
+    assert 0.5 < bg_share < 0.8
+    assert out[5, 5] == 255                         # Hintergrund weiss
+    assert out[85, 80] < 40                         # Auge bleibt dunkel
+    assert int(out[100, 100]) - int(out[85, 80]) > 150 - 20  # mehr Kontrast als vorher
+
+
+def test_trends_rarely_and_enough_iconic_motifs():
+    """Ohne Ruhm-Merkmal (Maske, Helm, Hut, Zeichnung) erkennt die Bild-KI kaum jemanden (12.12.):
+    Trends seltener, genug freie Motive mit klarer Silhouette."""
+    cfg = _cfg()
+    w = cfg["weights"]
+    assert w["trending"] <= 1 < w["superhero"]
+    for mid in ("stormtrooper", "jack_skellington", "panda", "zebra", "chaplin", "thescream"):
+        assert any(m["id"] == mid for m in cfg["motifs"]), mid
+    assert "ONE instantly recognisable graphic feature" in sp.TREND_PROMPT
+
+
+
+def test_fallback_pattern_when_no_motif_is_recognisable(tmp_path, monkeypatch):
+    """12.12.: alle Motive unter der Qualitaetsgrenze -> kein Post. Jetzt: Muster als Ersatz."""
+    import sys
+
+    log_path = tmp_path / "log.json"
+    log_path.write_text(json.dumps({"posts": [], "skipped": []}))
+    monkeypatch.setattr(sp, "LOG", str(log_path))
+    monkeypatch.setattr(sp, "telegram", lambda: None)
+    monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [])
+    monkeypatch.setattr(sp, "READY", str(tmp_path / "ready.json"))  # echtes ready.json nicht anfassen
+    out = tmp_path / "out.txt"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+
+    def produce(m, rng, workdir, notify=None):
+        if m["kind"] != "illusion":
+            raise sp.QualityError(f"{m['title']}: 4/10")
+        video = os.path.join(workdir, "reel.mp4")
+        return video, {"motif": m["id"], "kind": m["kind"]}
+
+    monkeypatch.setattr(sp, "produce", produce)
+    target = (datetime.now(timezone.utc) + timedelta(hours=1)).strftime("%H:%M")
+    monkeypatch.setattr(sys, "argv", ["string_post.py", "--target", target, "--out", str(tmp_path)])
+    sp.main()
+    res = out.read_text()
+    assert "publish=true" in res
+    log = json.loads(log_path.read_text())
+    assert log["posts"][-1]["kind"] == "illusion" and log["posts"][-1]["fallback"]
+    assert len([e for e in log["skipped"] if e.get("reason") == "quality"]) == sp.MAX_REROLLS + 1
+
+
+
+def test_template_style_matches_the_reference_posts():
+    """Vorbilder 4.-10.12. (Iron Man, Husky, Marilyn, Darth Vader, Tiger): dramatisches Licht,
+    tiefe Schatten, keine Zusaetze ('3D depth', 'bright even light'), kein Kontrastfilter."""
+    import inspect
+    for kind in ("superhero", "game", "icon", "trending"):
+        p = sp.prompt_for({"kind": kind, "subject": "X"})
+        assert "dramatic high-contrast" in p and "deep shadows" in p, kind
+        assert "three-dimensional" not in p and "bright even" not in p, kind
+    assert "dramatic high-contrast" in sp.prompt_for({"kind": "animal", "subject": "X"})
+    assert sp.CROP_SCALE == 0.85
+    assert "clean_template" not in inspect.getsource(sp.build_spec)
+    assert "live-action" in sp.TREND_PROMPT  # Figuren weiterhin in der Realfilm-Version
+
+
+def test_quality_check_insists_on_visible_eyes():
+    import string_quality as sq
+    assert "EYES" in sq.PROMPT and "quality below 6" in sq.PROMPT
+
+
+def test_eyes_emphasized_on_ai_templates(tmp_path):
+    """Selfie-Augenlogik auch fuer KI-Vorlagen: Gesicht gefunden -> Augen betont + gewichtet;
+    kein Gesicht (Maske, Helm) -> Vorlage unveraendert."""
+    import pytest
+    from PIL import Image, ImageOps
+    pytest.importorskip("cv2")
+    src_img = os.path.join(ROOT, "assets", "string_art", "motifs", "real_face_woman.jpg")
+    face = ImageOps.fit(Image.open(src_img), (1024, 1024), centering=(0.5, 0.4))
+    p = tmp_path / "t.png"
+    face.save(p)
+    src, w = sp.emphasize_eyes(str(p))
+    assert src.endswith("_augen.png") and w is not None and w.max() > 2
+    blank = tmp_path / "b.png"
+    Image.new("L", (1024, 1024), 255).save(blank)
+    assert sp.emphasize_eyes(str(blank)) == (str(blank), None)
+
+
+def test_ready_reel_is_used_once(tmp_path, monkeypatch):
+    ready_json = tmp_path / "ready.json"
+    ready_json.write_text(json.dumps({"run_id": 1, "motif": "yoda"}))
+    monkeypatch.setattr(sp, "READY", str(ready_json))
+    dl = tmp_path / "dl" / "assets" / "string_art" / "out"
+    dl.mkdir(parents=True)
+    (dl / "reel_yoda_x.mp4").write_bytes(b"v")
+    (dl / "next_post.json").write_text(json.dumps({"file": "reel_yoda_x.mp4", "motif": "yoda",
+                                                   "kind": "superhero", "title": "Yoda", "caption": "c"}))
+    out = tmp_path / "out"
+    video, post, m = sp.load_ready(str(tmp_path / "dl"), str(out), _cfg())
+    assert os.path.exists(video) and post["title"] == "Yoda" and m["id"] == "yoda"
+    assert not ready_json.exists()  # nur einmal
+    assert sp.load_ready(str(tmp_path / "dl"), str(out), _cfg()) is None
+
+
+def test_live_action_characters_name_the_actor():
+    """Gandalf 12.12. sah nicht nach dem Film aus: bei Figuren ohne Maske Schauspieler/Film nennen."""
+    subj = {m["id"]: m.get("subject", "") for m in _cfg()["motifs"]}
+    assert "Ian McKellen" in subj["gandalf"] and "Jenna Ortega" in subj["wednesday"]
+    assert "Margot Robbie" in subj["harleyquinn"]
+
+
+def test_eyes_lit_but_not_in_helmets_and_dark_background_for_white_masks():
+    motifs = {m["id"]: m for m in _cfg()["motifs"]}
+    assert "catchlight" in sp.prompt_for(motifs["tiger"])
+    assert "catchlight" in sp.prompt_for(motifs["gandalf"])
+    assert "catchlight" not in sp.prompt_for(motifs["darthvader"])  # bestes Vorbild unveraendert
+    jack = sp.prompt_for(motifs["jack_skellington"])
+    assert "solid black" in jack and "pure white" not in jack
+    assert "pure white" in sp.prompt_for(motifs["batman"])
+    assert "deep shadows" in sp.prompt_for(motifs["batman"])  # Stil der Vorbilder bleibt
+
+
+def test_enqueue_ready_writes_next_post(tmp_path, monkeypatch):
+    import sys
+    ready_json = tmp_path / "ready.json"
+    ready_json.write_text(json.dumps({"run_id": 1, "motif": "yoda"}))
+    monkeypatch.setattr(sp, "READY", str(ready_json))
+    log = tmp_path / "log.json"
+    log.write_text(json.dumps({"posts": [], "skipped": []}))
+    monkeypatch.setattr(sp, "LOG", str(log))
+    dl = tmp_path / "dl"
+    dl.mkdir()
+    (dl / "reel_yoda.mp4").write_bytes(b"v")
+    (dl / "next_post.json").write_text(json.dumps({"file": "reel_yoda.mp4", "motif": "yoda",
+                                                   "kind": "superhero", "title": "Yoda", "caption": "c"}))
+    out = tmp_path / "out"
+    monkeypatch.setattr(sys, "argv", ["x", "--enqueue-ready", "--ready-dir", str(dl), "--out", str(out)])
+    sp.main()
+    assert json.loads((out / "next_post.json").read_text())["title"] == "Yoda"
+    assert (out / "reel_yoda.mp4").exists() and not ready_json.exists()
+    assert json.loads(log.read_text())["posts"][-1]["id"] == "yoda"  # nie doppelt

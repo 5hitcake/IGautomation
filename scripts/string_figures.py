@@ -275,7 +275,7 @@ def circle_figure(name, n_nails=360, max_lines=9000, line_dark=0.05):
             "colors": [None], "alpha": min(0.9, line_dark / cover), "width": 0.5, "shape": "circle"}
 
 
-def circle_wormhole(n_nails=240, layers=None):
+def circle_wormhole(n_nails=240, layers=None, stride=1):
     """Wurmloch: Sehnen, die jeweils einen inneren Kreis beruehren. Wandert dieser Kreis von Lage
     zu Lage zur Seite und wird kleiner, entsteht eine gebogene Roehre in die Tiefe."""
     import string_art as sa
@@ -293,17 +293,21 @@ def circle_wormhole(n_nails=240, layers=None):
         (0.33, -0.19, 0.12, (20, 20, 25)),
     ]
     segs, colors = [], []
-    for k, (ox, oy, rr, col) in enumerate(layers):
+    # Lage: (x, y, Radius, Farbe[, Tangentenseite +1/-1]); stride: nur jeder n-te Nagel je Lage
+    # (weniger Faeden -> freie Flaechen, sonst ist alles zugewebt und der 3D-Effekt weg)
+    for k, layer in enumerate(layers):
+        ox, oy, rr, col = layer[:4]
+        side = layer[4] if len(layer) > 4 else 1
         mx, my, r = cx + ox * R, cy + oy * R, rr * R
         colors.append(col)
-        for i in range(n_nails):
+        for i in range(k % stride, n_nails, stride):
             px, py = pts[i]
             dx, dy = mx - px, my - py
             dist = math.hypot(dx, dy)
             if dist <= r:
                 continue
             # Tangente von P an den inneren Kreis (eine Seite), dann zweiter Schnitt mit dem Aussenkreis
-            a = math.atan2(dy, dx) + math.asin(r / dist)
+            a = math.atan2(dy, dx) + side * math.asin(r / dist)
             ux, uy = math.cos(a), math.sin(a)
             # P + t*u auf dem Aussenkreis: |P - C + t u|^2 = R^2
             qx, qy = px - cx, py - cy
@@ -339,5 +343,192 @@ def circle_sphere(n_nails=240, steps=9):
     return circle_wormhole(n_nails, layers)
 
 
+DARK = (20, 20, 25)
+
+
+def _mix(t, a, b):
+    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+
+def circle_mandala(colors=None, n=240):
+    """Mandala: Sternvielecke i -> i+d, je Sprungweite ein Farbring (jede Lage nur jeder 2. Nagel)."""
+    import string_art as sa
+
+    colors = colors or [DARK, (200, 55, 45), (215, 150, 30), (40, 120, 190), (40, 150, 90), (120, 60, 160)]
+    pts, _ = sa.frame_nails("circle", n)
+    segs = [(i, (i + d) % n, k) for k, d in enumerate((110, 96, 80, 64, 48, 32)) for i in range(k % 2, n, 2)]
+    return {"nails": sa.to_screen(pts), "order": list(range(n)), "segs": segs, "colors": colors,
+            "alpha": 0.75, "width": 1.0, "shape": "circle"}
+
+
+def circle_wave(c1=(40, 120, 190), c2=(200, 55, 45), lobes=7, n=240):
+    """Welle: die Sprungweite schwankt mit dem Winkel -> gewellter Innenrand; zwei Lagen gegenlaeufig."""
+    import string_art as sa
+
+    pts, _ = sa.frame_nails("circle", n)
+    segs = []
+    for k, (base, amp, ph) in enumerate(((84, 22, 0.0), (84, 22, math.pi), (60, 14, 0.0))):
+        for i in range(n):
+            d = int(round(base + amp * math.sin(lobes * 2 * math.pi * i / n + ph)))
+            segs.append((i, (i + d) % n, k))
+    return {"nails": sa.to_screen(pts), "order": list(range(n)), "segs": segs, "colors": [c1, c2, DARK],
+            "alpha": 0.75, "width": 1.0, "shape": "circle"}
+
+
+def _square_exit(pts, p, u):
+    """Gerade ab Nagel p in Richtung u -> Index des Nagels, an dem sie die Quadrat-Platte verlaesst."""
+    import string_art as sa
+
+    lo, hi = sa.WORK * 0.01, sa.WORK * 0.99
+    best = None
+    for ax in (0, 1):
+        if abs(u[ax]) < 1e-9:
+            continue
+        for edge in (lo, hi):
+            t = (edge - p[ax]) / u[ax]
+            e = (p[0] + t * u[0], p[1] + t * u[1])
+            if t > 1 and lo - 1 <= e[1 - ax] <= hi + 1 and (best is None or t > best[0]):
+                best = (t, e)
+    if best is None:
+        return None
+    ex, ey = best[1]
+    return min(range(len(pts)), key=lambda j: (pts[j][0] - ex) ** 2 + (pts[j][1] - ey) ** 2)
+
+
+def square_wormhole(c1=(40, 120, 190), c2=(200, 55, 45), flip=(1, 1), n=240):
+    """Wurmloch auf der quadratischen Platte: Faeden tangential an wandernde, kleiner werdende Kreise."""
+    import string_art as sa
+
+    work = sa.WORK
+    pts, _ = sa.frame_nails("square", n)
+    sx, sy = flip
+    layers = [(0, 0, 0.30), (0.06, -0.04, 0.22), (0.12, -0.08, 0.15), (0.17, -0.11, 0.09),
+              (0.21, -0.13, 0.04)]
+    segs, colors = [], []
+    for k, (ox, oy, r) in enumerate(layers):
+        colors.append(DARK if k % 2 == 0 else (c1 if k == 1 else c2))
+        mx, my, rr = work / 2 + sx * ox * work, work / 2 + sy * oy * work, r * work
+        for i, (px, py) in enumerate(pts):
+            dist = math.hypot(mx - px, my - py)
+            if dist <= rr:
+                continue
+            a = math.atan2(my - py, mx - px) + math.asin(rr / dist)
+            j = _square_exit(pts, (px, py), (math.cos(a), math.sin(a)))
+            if j is not None and j != i:
+                segs.append((i, j, k))
+    return {"nails": sa.to_screen(pts), "order": list(range(n)), "segs": segs, "colors": colors,
+            "alpha": 0.75, "width": 1.0, "shape": "square"}
+
+
+def circle_donut(c1=(215, 150, 30), c2=(200, 55, 45)):
+    """Donut: dunkler Rand und Loch, dazwischen ein farbiger Ring, leicht versetzt (Schraegsicht)."""
+    layers = [(0.0, 0.0, 0.66, DARK, 1), (0.0, 0.0, 0.66, DARK, -1)]
+    for k in range(6):
+        t = k / 5
+        layers.append((0.0, 0.05 * t, 0.42 - 0.05 * t, _mix(t, c1, c2), 1 if k % 2 else -1))
+    layers += [(0.0, 0.10, 0.16, DARK, 1), (0.0, 0.10, 0.16, DARK, -1)]
+    return circle_wormhole(240, layers, stride=2)
+
+
+def circle_twin(c1=(200, 60, 45), c2=(40, 110, 180), steps=5):
+    """Doppel-Tunnel: zwei Wurmloecher nebeneinander (wirkt wie ein Augenpaar)."""
+    layers = []
+    for sx, col in ((-1, c1), (1, c2)):
+        for k in range(steps):
+            t = k / (steps - 1)
+            layers.append((sx * (0.30 + 0.12 * t), -0.04 * t, 0.26 * (1 - t) + 0.05,
+                           DARK if k % 2 == 0 else col))
+    return circle_wormhole(240, layers, stride=2)
+
+
+def circle_hypno(c1=(215, 150, 30), c2=(200, 55, 45), steps=8, turn=1):
+    """Hypnose-Spirale: Strudel, abwechselnd beide Tangentenseiten -> gewebte Blasen in die Tiefe."""
+    layers = []
+    for k in range(steps):
+        t = k / (steps - 1)
+        ang = turn * t * 2.6 * math.pi
+        col = DARK if k % 2 == 0 else _mix(t, c1, c2)
+        layers.append((0.30 * t * math.cos(ang), 0.30 * t * math.sin(ang), 0.66 * (1 - t) + 0.06, col,
+                       1 if k % 2 == 0 else -1))
+    return circle_wormhole(240, layers, stride=2)
+
+
+def circle_iris(c1=(40, 140, 110), c2=(30, 80, 140)):
+    """Iris: konzentrische Ringe in beide Richtungen, dunkle Pupille -> hypnotisches Auge."""
+    layers = [(0, 0, 0.55, DARK), (0, 0, 0.32, c1, 1), (0, 0, 0.32, c2, -1), (0, 0, 0.11, DARK, 1),
+              (0, 0, 0.11, DARK, -1)]
+    return circle_wormhole(240, layers)
+
+
+# ---- Dreiecke mit Naegeln IM Brett (nicht nur am Rand): jede Ecke jedes inneren Dreiecks hat
+# ihren eigenen Nagel - so entstehen die klassischen Op-Art-Dreiecke (Tunnel, Spirale, Sechseck).
+
+
+def _nested(V, levels, color_of, pts, segs, f=0.0, direction=1, vanish=None, shrink=0.975):
+    """Verschachtelte Dreiecke. f: jede Ecke wandert um f entlang der Seite (Verdrehung);
+    vanish: ohne Drehung zum Fluchtpunkt hin verkleinern (Tunnel)."""
+    for k in range(levels):
+        base = len(pts)
+        pts += V
+        c = color_of(k)
+        segs += [(base + q, base + (q + 1) % 3, c) for q in range(3)]
+        if vanish:
+            V = [(vanish[0] + (x - vanish[0]) * shrink, vanish[1] + (y - vanish[1]) * shrink) for x, y in V]
+        else:
+            g = f if direction > 0 else 1 - f
+            V = [(V[q][0] + g * (V[(q + 1) % 3][0] - V[q][0]), V[q][1] + g * (V[(q + 1) % 3][1] - V[q][1]))
+                 for q in range(3)]
+    return pts, segs
+
+
+def _triangle(r=0.47, dy=0.06):
+    import string_art as sa
+
+    c = sa.WORK / 2
+    return [(c + r * sa.WORK * math.cos(-math.pi / 2 + 2 * math.pi * q / 3),
+             c + dy * sa.WORK + r * sa.WORK * math.sin(-math.pi / 2 + 2 * math.pi * q / 3)) for q in range(3)]
+
+
+def _free_spec(pts, segs, colors):
+    import string_art as sa
+
+    return {"nails": sa.to_screen(pts), "order": list(range(len(pts))), "segs": segs, "colors": colors,
+            "alpha": 0.95, "width": 1.6, "shape": "circle"}
+
+
+def tri_twist(c1=(200, 55, 45), c2=(215, 150, 30), c3=(40, 120, 190), direction=1):
+    """Verdrehtes Dreieck: 150 Dreiecke, jedes um 2,2 % gedreht -> Spirale in die Tiefe."""
+    colors = [c1, c2, c3, DARK]
+    pts, segs = _nested(_triangle(), 150, lambda k: min(3, k * 4 // 150), [], [], f=0.022,
+                        direction=direction)
+    return _free_spec(pts, segs, colors)
+
+
+def tri_tunnel(c1=(200, 55, 45)):
+    """Dreiecks-Tunnel: Dreiecke schrumpfen zu einem Fluchtpunkt oberhalb der Mitte, Streifen."""
+    V = _triangle()
+    vp = (sum(x for x, _ in V) / 3, sum(y for _, y in V) / 3 - 0.08 * (V[1][0] - V[2][0]))
+    pts, segs = _nested(V, 130, lambda k: (k // 5) % 2, [], [], vanish=vp)
+    return _free_spec(pts, segs, [DARK, c1])
+
+
+def tri_hexagon(c1=(40, 120, 190), c2=(215, 150, 30)):
+    """Sechseck aus 6 verdrehten Dreiecken, abwechselnd links/rechts gedreht."""
+    import string_art as sa
+
+    c, r = sa.WORK / 2, 0.46 * sa.WORK
+    H = [(c + r * math.cos(math.pi / 6 + math.pi / 3 * q), c + r * math.sin(math.pi / 6 + math.pi / 3 * q))
+         for q in range(6)]
+    pts, segs = [], []
+    for q in range(6):
+        pts, segs = _nested([(c, c), H[q], H[(q + 1) % 6]], 70, lambda k, q=q: q % 2, pts, segs, f=0.04,
+                            direction=1 if q % 2 == 0 else -1)
+    return _free_spec(pts, segs, [c1, c2])
+
+
 CIRCLE_FIGURES = {"cube": lambda: circle_figure("cube"), "penrose": lambda: circle_figure("penrose"),
-                  "wormhole": circle_wormhole, "vortex": circle_vortex, "sphere": circle_sphere}
+                  "wormhole": circle_wormhole, "vortex": circle_vortex, "sphere": circle_sphere,
+                  "mandala": circle_mandala, "wave": circle_wave, "donut": circle_donut,
+                  "square_wormhole": square_wormhole,
+                  "twin": circle_twin, "hypno": circle_hypno, "iris": circle_iris,
+                  "tri_twist": tri_twist, "tri_tunnel": tri_tunnel, "tri_hexagon": tri_hexagon}

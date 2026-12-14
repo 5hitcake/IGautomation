@@ -197,7 +197,7 @@ Lehne den Artikel ab ("suitable": false), wenn:
 - es ein Fall nach 2010 mit lebenden Privatpersonen (Opfer, Taeter, Angehoerige) ist,
 - er Terror verherrlichen koennte oder menschenverachtende Verschwoerungsmythen behandelt
   (z.B. antisemitische), oder
-- er nicht zum Thema des Accounts passt.
+- er nicht zum Thema des Accounts passt{reject}.
 Schon behandelte Themen (ebenfalls ablehnen, wenn es dasselbe ist): {covered}
 
 Format (nur JSON, nichts anderes):
@@ -205,6 +205,7 @@ Format (nur JSON, nichts anderes):
  "hook": {{"text": "...", "image": "..."}},
  "scenes": [{{"text": "...", "image": "..."}}, ... genau 6 Szenen ...],
  "question": "...",
+ "kicker": "...",
  "tags": ["#hashtag1", "#hashtag2"]}}
 
 Regeln fuer den Text:
@@ -225,8 +226,13 @@ Regeln fuer den Text:
 - Pro Szene hoechstens 1-2 besonders wichtige Woerter in *Sternchen* (werden farbig hervorgehoben),
   nicht in jeder Szene. Jeder Satz endet mit Punkt, Fragezeichen oder Ausrufezeichen.
 - Respektvoll gegenueber Opfern, keine blutigen Details.
-- "image": Bildbeschreibung AUF ENGLISCH (10-25 Woerter, keine Sternchen): Ort, Stimmung, Licht, Objekte.
-  Keine erkennbaren realen Personen (lieber Silhouetten, Orte, Gegenstaende), kein Text, kein Blut.
+- "image": Bildbeschreibung AUF ENGLISCH (12-30 Woerter, keine Sternchen): Ort, Zeit/Epoche, Stimmung,
+  Licht, Objekte. Keine erkennbaren realen Personen (lieber Silhouetten, Orte, Gegenstaende), kein Text,
+  kein Blut.
+- DETAILS MUESSEN ZUM TEXT PASSEN: Jede Person im Bild mit Geschlecht, ungefaehrem Alter, Epoche und
+  Kleidung beschreiben, genau wie im Artikel (eine Aerztin = "a female doctor in her 30s, 1940s Germany,
+  white coat"; nie nur "a doctor"). Epoche und Ort in JEDER Bildbeschreibung nennen (z.B. "1940s Hamburg"),
+  Gegenstaende so beschreiben, wie sie wirklich aussehen (Material, Form, Farbe).
 - "tags": 2-3 passende deutsche Hashtags zum konkreten Fall.
 - "id": 3-40 Zeichen, nur a-z, 0-9 und Unterstrich."""
 
@@ -282,6 +288,22 @@ def split_series(raw):
     return stories
 
 
+KICKER_PROMPT = """
+
+"kicker": die Ueberschrift ueber dem Hook. Waehle GENAU EINE, die zur Geschichte passt:
+- allgemein: {general}
+- nur wenn der Fall laut Artikel wirklich bis heute ungeklaert/ungeloest ist: {unsolved}"""
+
+
+def kicker_options(account_cfg):
+    return list(account_cfg.get("kickers", [])), list(account_cfg.get("kickers_unsolved", []))
+
+
+def reject_clause(account_cfg):
+    extra = account_cfg.get("writer_reject")
+    return f", z.B. {extra}" if extra else ""
+
+
 def style_example(account_cfg):
     """Eine handgeschriebene Geschichte desselben Accounts als Stilvorbild."""
     example_id = account_cfg.get("writer_example")
@@ -327,7 +349,12 @@ Datei "{file}" - {description}
 def write_story(account_cfg, title, text, covered, creds, models=None, series=False, original=None):
     """Gibt (Liste von Geschichten, Modell) zurueck - bei einem Zweiteiler zwei Eintraege."""
     theme = account_cfg.get("writer_theme", account_cfg["name"])
-    system = SYSTEM.format(theme=theme, covered=covered) + style_example(account_cfg)
+    system = SYSTEM.format(theme=theme, covered=covered, reject=reject_clause(account_cfg)) + style_example(
+        account_cfg
+    )
+    general, unsolved = kicker_options(account_cfg)
+    if general:
+        system += KICKER_PROMPT.format(general=" | ".join(general), unsolved=" | ".join(unsolved) or "-")
     if series:
         system += SERIES_PROMPT
     if original:
@@ -358,6 +385,11 @@ def write_story(account_cfg, title, text, covered, creds, models=None, series=Fa
                         {k: raw[k] for k in ("id", "hook", "scenes", "question", "tags") if k in raw}
                     )
                 ]
+            kicker = str(raw.get("kicker", "")).strip()
+            if kicker in general or (kicker in unsolved and sr.is_unsolved(stories[0])):
+                for story in stories:
+                    if not story.get("series"):
+                        story["kicker"] = kicker
             if original and raw.get("original_ok") is True:
                 for story in stories:
                     story["original"] = original

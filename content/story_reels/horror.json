@@ -19,9 +19,13 @@
     "kickers": [
       "WAHRE GESCHICHTE",
       "Wusstest du…?",
-      "UNGELÖST",
+      "Das ist wirklich passiert",
       "Was niemand weiß…",
-      "Das ist wirklich passiert"
+      "Kaum jemand kennt diesen Fall",
+      "Ein vergessener Fall",
+      "Klingt erfunden – ist es aber nicht",
+      "Wahre Begebenheit",
+      "Dieser Fall schockierte die Welt"
     ],
     "cta": [
       "Folge {handle}",
@@ -163,7 +167,13 @@
       "#fürdich"
     ],
     "key": "horror",
-    "real_photos": "auto_safe"
+    "real_photos": "auto_safe",
+    "kickers_unsolved": [
+      "UNGELÖST",
+      "Bis heute ungelöst",
+      "Bis heute ungeklärt",
+      "Ein Rätsel bis heute"
+    ]
   },
   "stories": [
     {
@@ -265,7 +275,7 @@
       "scenes": [
         {
           "text": "Januar 2013. Die kanadische Studentin Elisa Lam reist allein durch Kalifornien.",
-          "image": "young traveler with a backpack walking alone on a Los Angeles street at dusk, seen from behind"
+          "image": "young female traveler with a backpack walking alone on a Los Angeles street at dusk, seen from behind"
         },
         {
           "text": "Sie checkt im Cecil Hotel in Los Angeles ein. Ein Haus mit *dunkler Geschichte*.",
@@ -469,7 +479,7 @@
         },
         {
           "text": "Spionin? Geschäftsfrau? Opfer? Die Theorien reichen bis zum Kalten Krieg.",
-          "image": "1970s cold war spy silhouette on a foggy European street at night"
+          "image": "1970s cold war female spy silhouette on a foggy European street at night"
         },
         {
           "text": "2017 zeigte eine Analyse ihrer Zähne: Sie wurde wohl um 1930 nahe *Nürnberg* geboren. Ihren Namen kennt bis heute niemand.",
@@ -2700,7 +2710,7 @@
       "id": "liesel_deidesheimer",
       "hook": {
         "text": "Eine Ärztin weigerte sich, Kinder zu töten.",
-        "image": "a doctor in a hospital room with a child, soft light and shadows"
+        "image": "a female doctor in a hospital room with a child, soft light and shadows"
       },
       "scenes": [
         {
@@ -2713,7 +2723,7 @@
         },
         {
           "text": "Liesel Deidesheimer weigerte sich, an den Morden teilzunehmen.",
-          "image": "a doctor standing alone in a hospital corridor, looking determined"
+          "image": "a female doctor standing alone in a hospital corridor, looking determined"
         },
         {
           "text": "Sie wurde bestraft und nach Aussig an der Elbe versetzt.",
@@ -2721,7 +2731,7 @@
         },
         {
           "text": "Nach ihrer Rückkehr nach Hamburg half sie weiterhin behinderten Kindern.",
-          "image": "a doctor visiting a family in a small apartment, with a child in a wheelchair"
+          "image": "a female doctor visiting a family in a small apartment, with a child in a wheelchair"
         },
         {
           "text": "Ihre Selbstlosigkeit und ihr Mut wurden erst nach ihrem Tod anerkannt.",
@@ -2736,6 +2746,399 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Liesel_Deidesheimer",
       "generated": "2026-12-09"
+    },
+    {
+      "id": "englaenderunglueck",
+      "hook": {
+        "text": "27 englische Schüler steigen trotz Schneesturms auf den Schauinsland.",
+        "image": "aerial view of Schauinsland in the Black Forest, Germany, with snow and fog"
+      },
+      "scenes": [
+        {
+          "text": "Die Gruppe startet in Freiburg, trotz Warnungen vor dem Wetter.",
+          "image": "group of students with backpacks in front of a youth hostel, cloudy sky",
+          "ref": false
+        },
+        {
+          "text": "Der Lehrer Kenneth Keast führt die Gruppe, obwohl er unerfahren ist.",
+          "image": "man in his 20s with a map, looking unsure, snowflakes falling",
+          "ref": false
+        },
+        {
+          "text": "Die Schüler tragen Sommerkleidung und leichte Schuhe, kein geeignetes Gepäck.",
+          "image": "students in summer clothes, carrying small bags, walking in snow",
+          "ref": false
+        },
+        {
+          "text": "Im Schneesturm verliert die Gruppe die Orientierung, *Kälte* und *Erschöpfung* setzen ein.",
+          "image": "students in a snowstorm, struggling to walk, dark sky",
+          "ref": false
+        },
+        {
+          "text": "Die Hofsgrunder Bevölkerung startet eine Rettungsaktion, Alarm wird geschlagen.",
+          "image": "men with skis and flashlights, searching in the snow, night",
+          "ref": false
+        },
+        {
+          "text": "Fünf Schüler sterben an *Erschöpfung*, die Überlebenden werden in Sicherheit gebracht.",
+          "image": "students being carried on a stretcher, snow-covered landscape, night",
+          "ref": false
+        }
+      ],
+      "question": "Hättest du den Aufstieg gewagt?",
+      "tags": [
+        "#Englaenderunglueck",
+        "#Schauinsland"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Schauinsland-2007-12-19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Schauinsland-2007-12-19.jpg",
+        "author": "Thomas Berwing",
+        "license": "CC BY 3.0",
+        "description": "Aerial Picture Schauinsland (Black Forest, Germany)",
+        "page": "https://commons.wikimedia.org/wiki/File:Schauinsland-2007-12-19.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Engl%C3%A4nderungl%C3%BCck",
+      "generated": "2026-12-11"
+    },
+    {
+      "id": "marmolata_gletschersturz",
+      "hook": {
+        "text": "Ein Gletscher bricht ab und reisst 11 Bergsteiger in den Tod.",
+        "image": "glacier in Marmolata massif in July 2022 near of Ghiacciaio della Marmolada, 2 summits in background above, ref: true"
+      },
+      "scenes": [
+        {
+          "text": "Am 3. Juli 2022, gegen 13:45 Uhr, bricht ein riesiger Eisblock ab.",
+          "image": "glacier in Marmolata massif in July 2022 near of Ghiacciaio della Marmolada, 2 summits in background above, ref: true"
+        },
+        {
+          "text": "Die Eis- und Gesteinsmassen stürzen mehrere hundert Meter tief auf die Normalroute.",
+          "image": "rocky mountain slope with ice and rocks falling, cloudy sky"
+        },
+        {
+          "text": "Elf Bergsteiger sterben, acht weitere werden zum Teil schwer verletzt.",
+          "image": "rescue team in mountainous terrain, helicopters in the background"
+        },
+        {
+          "text": "Die Bergungsarbeiten werden wegen weiterer drohender Abstürze und Gewitter unterbrochen.",
+          "image": "rescue team in mountainous terrain, cloudy sky with thunderstorm"
+        },
+        {
+          "text": "Die Ursache des Unglücks wird auf die extrem hohen Temperaturen und den Klimawandel zurückgeführt.",
+          "image": "glacier in Marmolata massif in July 2022 near of Ghiacciaio della Marmolada, 2 summits in background above, ref: true"
+        },
+        {
+          "text": "Der italienische Ministerpräsident Mario Draghi besucht die Ortschaft Canazei, um den Einsatzkräften seine Unterstützung zu bekunden.",
+          "image": "italian prime minister mario draghi visiting the town of canazei, mountainous background"
+        }
+      ],
+      "question": "Kann der Klimawandel solche Katastrophen verursachen?",
+      "tags": [
+        "#marmolata",
+        "#gletschersturz",
+        "#klimawandel"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Il_distacco_del_seracco_della_calotta_di_Punta_Rocca_in_Marmolada_%282022%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Il_distacco_del_seracco_della_calotta_di_Punta_Rocca_in_Marmolada_(2022).jpg",
+        "author": "Provincia autonoma di Trento",
+        "license": "CC BY 3.0",
+        "description": "Glacier in Marmolata massif in July 2022 near of Ghiacciaio della Marmolada. 2 summits in background above.",
+        "page": "https://commons.wikimedia.org/wiki/File:Il_distacco_del_seracco_della_calotta_di_Punta_Rocca_in_Marmolada_(2022).jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Gletschersturz_an_der_Marmolata",
+      "generated": "2026-12-11"
+    },
+    {
+      "id": "joan_robinson_hill",
+      "hook": {
+        "text": "Eine reiche Erbin stirbt plötzlich. Ihr Mann wird des Mordes verdächtigt.",
+        "image": "a wealthy socialite's mansion in 1960s Houston, Texas, with a dark and ominous atmosphere"
+      },
+      "scenes": [
+        {
+          "text": "Joan Robinson Hill war eine erfolgreiche Reiterin und heiratete 1957 den Plastischen Chirurgen John Hill.",
+          "image": "a female equestrian in her 20s, 1950s Texas, riding a horse, sunny day",
+          "ref": true
+        },
+        {
+          "text": "Ihre Ehe war tumultuos. Joan starb 1969 nach einer kurzen Krankheit.",
+          "image": "a hospital room in 1960s Houston, Texas, with a female patient in bed, somber mood"
+        },
+        {
+          "text": "Die Autopsie ergab keine klare Todesursache. Joans Vater beschuldigte John des *Giftmordes*.",
+          "image": "a coroner's office in 1960s Houston, Texas, with a male doctor examining a body, serious expression"
+        },
+        {
+          "text": "Johns Mordprozess endete 1971 mit einem *Mistrial*.",
+          "image": "a courtroom in 1960s Houston, Texas, with a male defendant and a judge, tense atmosphere"
+        },
+        {
+          "text": "Bevor der zweite Prozess begann, wurde John von einem Einbrecher *erschossen*.",
+          "image": "a police crime scene at night in a wealthy neighborhood, Houston, Texas, with blue lights and caution tape"
+        },
+        {
+          "text": "Der Fall führte zu weiteren Verhaftungen und Prozessen. Die Wahrheit hinter Joans Tod bleibt jedoch unklar.",
+          "image": "a police station in 1970s Houston, Texas, with a detective at a desk, looking at files, puzzled expression"
+        }
+      ],
+      "question": "Mord oder Unfall?",
+      "tags": [
+        "#JoanRobinsonHill",
+        "#Kriminalfall"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Joan_Robinson_Hill",
+      "generated": "2026-12-12"
+    },
+    {
+      "id": "russische_todesfaelle",
+      "hook": {
+        "text": "Seit 2022 sterben russische Geschäftsleute unter *seltsamen Umständen*.",
+        "image": "dark and rainy Moscow street at night with a silhouette of a man in a suit"
+      },
+      "scenes": [
+        {
+          "text": "Leonid Shulman, 60, Transportchef von Gazprom, wird tot in seinem Badezimmer aufgefunden.",
+          "image": "bathroom in a Russian country house with a body on the floor, 2022"
+        },
+        {
+          "text": "Einige Analysten vermuten *politische Morde* durch den russischen Staat.",
+          "image": "Russian Federal Security Service building in Moscow, daytime, 2022"
+        },
+        {
+          "text": "Andere sehen *Selbstmorde* oder *Clan-Kämpfe* als Ursache.",
+          "image": "Russian businessmen in a meeting room, 2020s"
+        },
+        {
+          "text": "38 russische Geschäftsleute starben zwischen 2014 und 2017 unter *mysteriösen Umständen*.",
+          "image": "map of Russia with red pins and strings on a wall, newsroom"
+        },
+        {
+          "text": "Familien der Toten fordern *unabhängige Ermittlungen*.",
+          "image": "family members of the deceased Russian businessmen, 2022, protesting in front of a government building"
+        },
+        {
+          "text": "Einige Todesfälle könnten mit *Betrug* bei Gazprom in Verbindung stehen.",
+          "image": "Gazprom headquarters in Moscow, daytime, 2022"
+        }
+      ],
+      "question": "Mord oder Selbstmord?",
+      "tags": [
+        "#russischeTodesfaelle",
+        "#Gazprom"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Suspicious_Russia-related_deaths_since_2022",
+      "generated": "2026-12-12"
+    },
+    {
+      "id": "liebknecht_luxemburg",
+      "hook": {
+        "text": "Ein Hotelzimmer, ein versteckter Aufenthalt, ein Anruf bei der Reichskanzlei.",
+        "image": "a hotel room in 1919 Berlin, a phone on the table, a worried face"
+      },
+      "scenes": [
+        {
+          "text": "Karl Liebknecht und Rosa Luxemburg, Führer der KPD, lebten versteckt.",
+          "image": "a couple in their 40s, 1919 Berlin, hiding in a friend's apartment"
+        },
+        {
+          "text": "Am 15. Januar 1919 wurden sie von der Bürgerwehr festgenommen.",
+          "image": "a group of men in uniform, 1919 Berlin, arresting two people"
+        },
+        {
+          "text": "Liebknecht wurde zum Eden-Hotel gebracht, dem Hauptquartier der Garde-Kavallerie-Schützen-Division.",
+          "image": "the Eden-Hotel in 1919 Berlin, a group of soldiers in front"
+        },
+        {
+          "text": "Hauptmann Pabst übernahm den Gefangenen und telefonierte mit Reichswehrminister Noske.",
+          "image": "a phone call in a hotel room, 1919 Berlin, a worried face"
+        },
+        {
+          "text": "Liebknecht wurde erschossen, seine Leiche als unbekannte Leiche abgegeben.",
+          "image": "a body being carried away, 1919 Berlin, a dark alley"
+        },
+        {
+          "text": "Rosa Luxemburg wurde ebenfalls getötet, ihre Leiche in den Landwehrkanal geworfen.",
+          "image": "a body being thrown into a canal, 1919 Berlin, a dark night"
+        }
+      ],
+      "question": "Mord oder Unfall?",
+      "tags": [
+        "#KarlLiebknecht",
+        "#RosaLuxemburg",
+        "#Spartakusaufstand"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Morde_an_Karl_Liebknecht_und_Rosa_Luxemburg",
+      "generated": "2026-12-13"
+    },
+    {
+      "id": "jozef_jakubowski",
+      "hook": {
+        "text": "Ein polnischer Landarbeiter wird wegen Mordes hingerichtet.",
+        "image": "a male farm worker in his 30s, 1920s Germany, rural landscape"
+      },
+      "scenes": [
+        {
+          "text": "Józef Jakubowski war ein polnischer Arbeiter in Deutschland.",
+          "image": "a male farm worker in his 30s, 1920s Germany, rural landscape"
+        },
+        {
+          "text": "Er wurde verdächtigt, den 3-jährigen Ewald Nogens ermordet zu haben.",
+          "image": "a small village in 1920s Germany, police investigation"
+        },
+        {
+          "text": "Die Beweise waren dürftig, aber die Justiz war *voreingenommen*.",
+          "image": "a courtroom in 1920s Germany, judge and prosecutor"
+        },
+        {
+          "text": "Jakubowski wurde zum Tode verurteilt und hingerichtet.",
+          "image": "a prison in 1920s Germany, execution chamber"
+        },
+        {
+          "text": "Später gestand die Familie Nogens den Mord und die Falschbeschuldigung.",
+          "image": "a family in 1920s Germany, police interrogation"
+        },
+        {
+          "text": "Der Fall Jakubowski bleibt ein dunkles Kapitel in der deutschen Justizgeschichte.",
+          "image": "a courthouse in 1920s Germany, dark and ominous"
+        }
+      ],
+      "question": "Justizirrtum oder Gerechtigkeit?",
+      "tags": [
+        "#Justizirrtum",
+        "#JozefJakubowski"
+      ],
+      "source": "https://de.wikipedia.org/wiki/J%C3%B3zef_Jakubowski",
+      "generated": "2026-12-13"
+    },
+    {
+      "id": "spring_heeled_jack",
+      "hook": {
+        "text": "Eine Frau sah einen Mann, der über 9 Fuß hohe Mauern springen konnte.",
+        "image": "a woman in her 20s, 1830s London, looking frightened, dark alley with a high wall"
+      },
+      "scenes": [
+        {
+          "text": "1837: Die ersten Sichtungen von Spring-heeled Jack wurden in London gemeldet.",
+          "image": "a map of London, 1830s, with several locations marked, foggy atmosphere"
+        },
+        {
+          "text": "Die Opfer beschrieben ihn als eine Gestalt mit *klauenartigen Händen* und Augen, die wie *rote Feuerbälle* leuchteten.",
+          "image": "a person in a black cloak, 1830s, with claw-like hands and glowing red eyes, dark background"
+        },
+        {
+          "text": "Einige Berichte besagen, dass er blaue und weiße Flammen aus seinem Mund blasen konnte.",
+          "image": "a man in a white oilskin suit, 1830s, with a helmet, breathing out blue and white flames, dark alley"
+        },
+        {
+          "text": "Die Polizei suchte nach dem Täter, aber er blieb unauffindbar.",
+          "image": "a police officer, 1830s, searching for a suspect, foggy London street"
+        },
+        {
+          "text": "Zwei Teenager, Lucy Scales und Jane Alsop, wurden von Spring-heeled Jack angegriffen.",
+          "image": "two teenage girls, 1830s, looking frightened, dark alley with a figure in the background"
+        },
+        {
+          "text": "Die Angriffe auf die beiden Mädchen machten Spring-heeled Jack zu einer bekannten Figur in der Öffentlichkeit.",
+          "image": "a newspaper headline, 1830s, with a story about Spring-heeled Jack, crowded coffee shop"
+        }
+      ],
+      "question": "War Spring-heeled Jack ein Mensch oder ein Monster?",
+      "tags": [
+        "#SpringHeeledJack",
+        "#LondonLegende"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Jack6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Jack6.jpg",
+        "author": "Robert Prowse Jr. (1858–died circa 1934)",
+        "license": "Public domain",
+        "description": "Spring Heeled Jack as depicted in the English penny dreadful Spring-Heeled Jack #2, Aldine Publishing, 1904.",
+        "page": "https://commons.wikimedia.org/wiki/File:Jack6.jpg"
+      },
+      "source": "https://en.wikipedia.org/wiki/Spring-heeled_Jack",
+      "generated": "2026-12-14"
+    },
+    {
+      "id": "jeanne_des_anges",
+      "hook": {
+        "text": "Eine Nonne in Loudun war von einem Priester besessen.",
+        "image": "17th century french convent at night with candles and shadows"
+      },
+      "scenes": [
+        {
+          "text": "Jeanne des Anges war eine junge Nonne, die 1627 Mutter Oberin wurde.",
+          "image": "young female nun in her 20s, 17th century france, simple habit"
+        },
+        {
+          "text": "Sie war fasziniert von Urbain Grandier, dem Pfarrer von Loudun.",
+          "image": "17th century french church, priest in his 30s, sermon"
+        },
+        {
+          "text": "Grandier lehnte ihre Einladung ab, spiritueller Leiter zu werden.",
+          "image": "priest refusing an invitation, 17th century france, convent"
+        },
+        {
+          "text": "Jeanne behauptete, Grandiers Gespenst habe sie verführt.",
+          "image": "nun in her 20s, 17th century france, ghostly apparition"
+        },
+        {
+          "text": "Andere Nonnen klagten über nächtliche Störungen und Gespenster.",
+          "image": "convent at night, nuns in their 20s, 17th century france, frightened"
+        },
+        {
+          "text": "Grandier wurde wegen Hexerei angeklagt, gefoltert und auf dem Scheiterhaufen verbrannt.",
+          "image": "17th century french town square, burning at the stake, crowd"
+        }
+      ],
+      "question": "War es Hysterie oder Besessenheit?",
+      "tags": [
+        "#jeannedesanges",
+        "#loudun"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Jeanne_des_Anges",
+      "generated": "2026-12-14"
+    },
+    {
+      "id": "benxihu_katastrophe",
+      "hook": {
+        "text": "Ein Feuer in einer Mine tötet über 1.500 Menschen.",
+        "image": "coal mine in 1940s China with smoke and flames, dark atmosphere"
+      },
+      "scenes": [
+        {
+          "text": "1942, China: Die Benxihu-Kohlemine, ein Teil von Manchukuo, wird von Japanern verwaltet.",
+          "image": "1940s coal mine in northeastern China, Japanese administrators in uniforms"
+        },
+        {
+          "text": "Ein Feuer bricht aus, die Japaner blockieren die Mine, um es zu ersticken.",
+          "image": "miners trapped in a coal mine, smoke and darkness, 1940s China"
+        },
+        {
+          "text": "Die meisten Arbeiter werden nicht evakuiert und ersticken an Kohlenmonoxidvergiftung.",
+          "image": "rescue workers in 1940s China, removing debris, somber mood"
+        },
+        {
+          "text": "1.518 Chinesen und 31 Japaner sterben bei dem Unglück.",
+          "image": "mass grave in 1940s China, mourners in traditional clothing"
+        },
+        {
+          "text": "Die Ursache des Feuers bleibt unklar, die Japaner werden für ihre Handlungen verantwortlich gemacht.",
+          "image": "investigation scene, 1940s China, officials in suits"
+        },
+        {
+          "text": "Das Unglück bleibt eines der schlimmsten Bergbauunglücke in der Geschichte.",
+          "image": "coal mine in 1940s China, abandoned and still, memorial in the background"
+        }
+      ],
+      "question": "War es ein Unfall oder Mord?",
+      "tags": [
+        "#Bergbaukatastrophe",
+        "#Benxihu"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Mining_accident",
+      "generated": "2026-12-14"
     }
   ]
 }

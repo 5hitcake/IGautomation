@@ -129,6 +129,58 @@
    "id": "wormhole",
    "date": "2026-12-10T15:52:56+00:00",
    "title": "Wormhole"
+  },
+  {
+   "id": "sphere",
+   "date": "2026-12-11T09:53:18+00:00",
+   "title": "3D Sphere"
+  },
+  {
+   "id": "trend_sonic_the_hedgehog_4_film",
+   "date": "2026-12-11T15:53:18+00:00",
+   "title": "Sonic"
+  },
+  {
+   "id": "wolverine",
+   "date": "2026-12-11T18:02:37+00:00",
+   "title": "Wolverine"
+  },
+  {
+   "id": "hypno",
+   "kind": "illusion",
+   "date": "2026-12-12T15:03:43+00:00",
+   "title": "Hypno Spiral",
+   "fallback": true
+  },
+  {
+   "id": "yoda",
+   "kind": "superhero",
+   "date": "2026-12-13T02:10:51+00:00",
+   "title": "Yoda"
+  },
+  {
+   "id": "harleyquinn",
+   "kind": "superhero",
+   "date": "2026-12-13T09:53:22+00:00",
+   "title": "Harley Quinn"
+  },
+  {
+   "id": "darthmaul",
+   "kind": "superhero",
+   "date": "2026-12-13T15:53:22+00:00",
+   "title": "Darth Maul"
+  },
+  {
+   "id": "dali",
+   "kind": "icon",
+   "date": "2026-12-14T09:53:10+00:00",
+   "title": "Salvador Dalí"
+  },
+  {
+   "id": "gandalf",
+   "kind": "superhero",
+   "date": "2026-12-14T15:53:16+00:00",
+   "title": "Gandalf"
   }
  ],
  "skipped": [
@@ -154,6 +206,31 @@
   {
    "id": "trend_godzilla_x_kong_supernova",
    "date": "2026-12-10T15:52:56+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "wonderwoman",
+   "date": "2026-12-11T15:53:18+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "jack_skellington",
+   "date": "2026-12-12T15:03:43+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "chaplin",
+   "date": "2026-12-12T15:03:43+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_the_simpsons_hit_run",
+   "date": "2026-12-12T15:03:43+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "deadpool",
+   "date": "2026-12-12T15:03:43+00:00",
    "reason": "quality"
   }
  ]

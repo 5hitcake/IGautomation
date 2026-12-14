@@ -249,6 +249,11 @@ def validate_story(story):
         words = sum(len(strip_marks(t).split()) for t in texts)
         if not 60 <= words <= 170:
             problems.append(f"{words} Woerter (Ziel 65-95 fuer ~45 Sekunden)")
+        for i in gender_mismatches(story):
+            problems.append(
+                f"Bild {i + 1}: Im Text geht es um eine Frau - im englischen image ausdruecklich "
+                "'woman'/'female' schreiben (z.B. 'a female doctor')"
+            )
         question = story.get("question")
         if question is not None and (not str(question).endswith("?") or len(str(question).split()) > 12):
             problems.append("question: kurze Frage mit ? am Ende (max. 12 Woerter)")
@@ -352,8 +357,105 @@ def reading_seconds(text):
     return max(3.0, min(8.5, 1.3 + words / WORDS_PER_SECOND))
 
 
+FEMALE_DE = re.compile(
+    r"\b(frau|frauen|mädchen|tochter|mutter|großmutter|schwester|nonne|königin|witwe|ehefrau|braut|hexe|"
+    r"prinzessin|gräfin|herzogin|fürstin|magd|zofe|\w*ärztin|\w+(?:erin|istin|antin|entin|eurin|orin))\b",
+    re.I,
+)
+PERSON_EN = re.compile(
+    r"\b(doctor|physician|pediatrician|surgeon|nurse|scientist|researcher|chemist|teacher|worker|agent|"
+    r"pilot|aviator|officer|detective|investigator|soldier|patient|survivor|explorer|journalist|reporter|"
+    r"spy|astronaut|student|traveler|traveller|passenger|figure|person|silhouette)\b",
+    re.I,
+)
+GENERIC_PERSON_EN = re.compile(
+    r"\b(figure|person|silhouette|traveler|traveller|passenger|student|patient|survivor|spy)\b", re.I
+)
+FEMALE_EN = re.compile(
+    r"\b(woman|women|female|girl|lady|ladies|mother|nun|queen|widow|wife|daughter|her|she)\b", re.I
+)
+MALE_EN = re.compile(r"\b(man|men|male|boy|father|king|husband|monk|priest|his|he)\b", re.I)
+NOT_FEMININE = {"medizin", "berlin", "termin", "benzin", "magazin", "rubin", "kamin", "vitamin", "disziplin"}
+
+
+def _female_in(text):
+    return any(m.group(0).lower() not in NOT_FEMININE for m in FEMALE_DE.finditer(strip_marks(text)))
+
+
+FEMALE_ROLES = {
+    "ärztin": "doctor|physician|pediatrician|surgeon",
+    "krankenschwester": "nurse",
+    "lehrerin": "teacher",
+    "forscherin": "researcher|scientist",
+    "wissenschaftlerin": "scientist|researcher",
+    "chemikerin": "chemist|scientist",
+    "agentin": "agent|spy",
+    "spionin": "spy|agent",
+    "pilotin": "pilot|aviator",
+    "fliegerin": "pilot|aviator",
+    "journalistin": "journalist|reporter",
+    "studentin": "student",
+    "astronautin": "astronaut",
+    "polizistin": "officer|police",
+    "ermittlerin": "investigator|detective",
+}
+
+
+def gender_mismatches(story):
+    """Indizes der Bilder (0 = Hook), die eine Frau aus dem Text als geschlechtslose Person zeigen
+    ("a doctor") - die Bild-KI macht daraus sonst meist einen Mann."""
+    parts = [story["hook"]] + list(story["scenes"])
+    all_text = " ".join(strip_marks(p.get("text", "")) for p in parts).lower()
+    roles = "|".join(en for de, en in FEMALE_ROLES.items() if re.search(rf"\w*{de}\b", all_text))
+    role_re = re.compile(rf"\b({roles})s?\b", re.I) if roles else None
+    bad = []
+    for i, part in enumerate(parts):
+        text, image = strip_marks(part.get("text", "")), part.get("image", "")
+        if FEMALE_EN.search(image) or MALE_EN.search(image) or not PERSON_EN.search(image):
+            continue
+        # Allgemeine Personen ("a traveler") werden zur Frau, wenn der Szenentext von einer Frau spricht;
+        # Berufe ("an investigator") nur, wenn im Text genau diese Berufsbezeichnung weiblich vorkommt.
+        if (_female_in(text) and GENERIC_PERSON_EN.search(image)) or (role_re and role_re.search(image)):
+            bad.append(i)
+    return bad
+
+
+def align_people(story):
+    """Bildbeschreibungen an das Geschlecht im Text anpassen ("a doctor" -> "a female doctor")."""
+    prompts = [story["hook"]["image"]] + [s["image"] for s in story["scenes"]]
+    for i in gender_mismatches(story):
+        prompts[i] = PERSON_EN.sub(
+            lambda m: "woman" if m.group(0).lower() in ("person", "figure") else f"female {m.group(0)}",
+            prompts[i],
+            count=1,
+        )
+    return prompts
+
+
 def image_prompts(story):
-    return [story["hook"]["image"]] + [s["image"] for s in story["scenes"]]
+    return align_people(story)
+
+
+UNSOLVED = re.compile(
+    r"ungeklärt|ungelöst|unerklärlich|unerklärt|rätsel|bis heute|niemand weiß|nie gefunden|"
+    r"nie aufgeklärt|spurlos|ungewiss|offen bleibt|bleibt offen|keiner weiß",
+    re.I,
+)
+
+
+def is_unsolved(story):
+    text = " ".join(strip_marks(p.get("text", "")) for p in [story["hook"]] + list(story["scenes"]))
+    return bool(UNSOLVED.search(f"{text} {story.get('question', '')}"))
+
+
+def pick_kicker(account_cfg, story, rng=random):
+    """Aufhaenger passend zur Geschichte: "Ungeloest"-Varianten nur, wenn der Fall laut Text wirklich
+    offen ist; sonst ein allgemeiner Aufhaenger."""
+    general = account_cfg["kickers"]
+    unsolved = account_cfg.get("kickers_unsolved", [])
+    if unsolved and is_unsolved(story):
+        return rng.choice(unsolved + general[:3])
+    return rng.choice(general)
 
 
 def build_segments(account_cfg, story, rng=random):
@@ -364,7 +466,7 @@ def build_segments(account_cfg, story, rng=random):
     elif part:
         kicker = f"Teil {part}"
     else:
-        kicker = "Echtes Foto" if story.get("_original") else rng.choice(account_cfg["kickers"])
+        kicker = pick_kicker(account_cfg, story, rng)
     segs = [{"kind": "hook", "text": story["hook"]["text"], "kicker": kicker, "image": 0}]
     for i, scene in enumerate(story["scenes"]):
         segs.append({"kind": "scene", "text": scene["text"], "image": i + 1})
@@ -564,20 +666,13 @@ def find_original(account_cfg, story):
 
 
 def compose_original(photo):
-    """Echtes Foto (meist quer) ins Hochformat: unscharfer, abgedunkelter Hintergrund aus dem Foto,
-    darauf das ganze Foto - nichts Wichtiges wird abgeschnitten."""
+    """Echtes Foto bildschirmfuellend im Hochformat (wie die KI-Bilder): auf 9:16 zugeschnitten,
+    bei Querformat aus der Bildmitte."""
     photo = photo.convert("RGB")
-    bg = photo.copy()
-    scale = max(GEN_W / bg.width, GEN_H / bg.height)
-    bg = bg.resize((round(bg.width * scale) + 1, round(bg.height * scale) + 1), Image.LANCZOS)
-    left, top = (bg.width - GEN_W) // 2, (bg.height - GEN_H) // 2
-    bg = bg.crop((left, top, left + GEN_W, top + GEN_H)).filter(ImageFilter.GaussianBlur(28))
-    bg = ImageEnhance.Brightness(bg).enhance(0.45)
-    # oberes Drittel: darunter steht der Hook-Text; Rand lassen fuer den langsamen Zoom
-    fit = min(GEN_W * 0.84 / photo.width, GEN_H * 0.44 / photo.height)
-    fg = photo.resize((round(photo.width * fit), round(photo.height * fit)), Image.LANCZOS)
-    bg.paste(fg, ((GEN_W - fg.width) // 2, round(GEN_H * 0.30 - fg.height / 2)))
-    return bg
+    scale = max(GEN_W / photo.width, GEN_H / photo.height)
+    img = photo.resize((round(photo.width * scale) + 1, round(photo.height * scale) + 1), Image.LANCZOS)
+    left, top = (img.width - GEN_W) // 2, (img.height - GEN_H) // 2
+    return img.crop((left, top, left + GEN_W, top + GEN_H))
 
 
 def get_images(account_cfg, story, out_dir, dry_run, seed):

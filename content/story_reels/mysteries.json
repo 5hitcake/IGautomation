@@ -22,7 +22,11 @@
       "Was niemand weiß…",
       "Das steht in keinem Schulbuch",
       "WAHRER KERN",
-      "UNGELÖSTES RÄTSEL"
+      "Kaum bekannt",
+      "Unglaublich, aber wahr",
+      "Das wurde lange verschwiegen",
+      "Die offizielle Version",
+      "Belegt – nicht erfunden"
     ],
     "cta": [
       "Folge {handle}",
@@ -49,8 +53,34 @@
       "#faktencheck"
     ],
     "cta_voice": "Folge uns für mehr Rätsel.",
-    "writer_theme": "Schwerpunkt (laut Auswertung bringen diese Themen die meisten Aufrufe und neuen Follower): Uralt-Rätsel und rätselhafte Bauwerke (Pyramiden, Megalithen, verschollene Zivilisationen), unerklärte archäologische Funde und unentzifferte Schriften, UFO-Fälle, Aliens und Weltraum-Rätsel. Seltener: belegte Geheimprojekte. Politische Affären und Wissenschaftsgeschichte nur, wenn sie einen starken Rätsel- oder UFO-Bezug haben. Immer klar trennen: Was ist belegt, was ist Theorie.",
+    "writer_theme": "NUR diese Themen: Verschwoerungstheorien mit wahrem Kern und belegte Verschwoerungen (Geheimprojekte, Vertuschungen, freigegebene Geheimdienstakten), Eliten und Geheimbuende (z.B. Bilderberg, Skull & Bones, Bohemian Grove, historischer Illuminatenorden), unerklaerliche Funde (Out-of-place-Artefakte, raetselhafte Bauwerke, unentzifferte Schriften), Weltraum-Raetsel und Raumfahrtgeschichten, UFO-Faelle und Aliens. Es muss ein echtes Raetsel, Geheimnis oder eine Verschwoerung im Mittelpunkt stehen. Immer klar trennen: Was ist belegt, was ist Theorie.",
     "wiki_seeds": [
+      "Bilderberg-Konferenz",
+      "Skull & Bones",
+      "Bohemian Grove",
+      "Illuminatenorden",
+      "MKUltra",
+      "Operation Paperclip",
+      "Operation Mockingbird",
+      "COINTELPRO",
+      "Project Blue Book",
+      "Wow!-Signal",
+      "Tunguska-Ereignis",
+      "Black Knight (Satellit)",
+      "Montauk-Projekt",
+      "Bagdad-Batterie",
+      "Antikythera-Mechanismus",
+      "Voynich-Manuskript",
+      "Dropa-Steine",
+      "Betz-Mystery-Sphere",
+      "Mondlandungslüge",
+      "Attentat auf John F. Kennedy",
+      "Majestic 12",
+      "Roswell-Zwischenfall",
+      "Area 51",
+      "Phoenix Lights",
+      "Oumuamua",
+      "Nazca-Linien",
       "Kaspar Hauser",
       "Bernsteinzimmer",
       "Oak Island (Nova Scotia)",
@@ -66,14 +96,9 @@
       "Rongorongo",
       "Linear A",
       "Kensington-Runenstein",
-      "Roswell-Zwischenfall",
-      "Area 51",
       "Rendlesham-Forest-Zwischenfall",
-      "Phoenix Lights",
       "Foo-Fighter",
       "Philadelphia-Experiment",
-      "Majestic 12",
-      "Project Blue Book",
       "Rudolf Diesel",
       "Bermudadreieck",
       "Flug 19",
@@ -110,20 +135,18 @@
       "Brummton (Phänomen)"
     ],
     "wiki_queries": [
-      "rätselhafter archäologischer Fund",
-      "ungelöstes Rätsel",
+      "Verschwörungstheorie wahrer Kern",
+      "Geheimgesellschaft",
       "UFO-Sichtung",
-      "Geheimprojekt Kalter Krieg",
-      "archäologische Fälschung",
-      "verschollene Zivilisation",
-      "unentzifferte Schrift",
-      "Meteoriteneinschlag",
-      "unerklärliches Lichtphänomen",
-      "Megalithanlage",
-      "verschollener Schatz",
-      "Expedition verschollen",
       "Außerirdische Hypothese",
-      "prähistorisches Bauwerk Rätsel"
+      "Geheimprojekt Kalter Krieg",
+      "Geheimdienst Programm freigegeben",
+      "Out-of-place-Artefakt",
+      "unentzifferte Schrift",
+      "rätselhaftes Bauwerk",
+      "Weltraum Rätsel",
+      "unerklärliches Lichtphänomen",
+      "Vertuschung Regierung"
     ],
     "writer_example": "nazca",
     "wiki_seeds_en": [
@@ -150,15 +173,15 @@
     ],
     "wiki_queries_en": [
       "out-of-place artifact",
-      "unexplained phenomenon",
       "UFO incident",
-      "archaeological mystery",
-      "undeciphered script",
-      "lost civilization",
-      "cold war secret project",
-      "unexplained underwater sound",
+      "declassified CIA program",
+      "conspiracy theory proven true",
+      "secret society",
       "ancient astronaut hypothesis",
-      "unidentified anomalous phenomena"
+      "unidentified anomalous phenomena",
+      "unexplained space signal",
+      "cold war secret project",
+      "government cover-up"
     ],
     "instagram_username": "imysteryhistoryi",
     "tiktok_name": "MYSTERY=HISTORY",
@@ -169,7 +192,14 @@
       "#fürdich"
     ],
     "key": "mysteries",
-    "real_photos": "auto"
+    "real_photos": "auto",
+    "writer_reject": "reine Technik-, Material-, Kunst- oder Waffengeschichte ohne echtes Raetsel (z.B. Damaszener Stahl, Griechisches Feuer, roemische Glaskunst), normale Archaeologie/Ausgrabungen ohne Geheimnis, Biografien ohne Verschwoerung",
+    "kickers_unsolved": [
+      "UNGELÖSTES RÄTSEL",
+      "Bis heute ungelöst",
+      "Bis heute unerklärt",
+      "Niemand kann es erklären"
+    ]
   },
   "stories": [
     {
@@ -2769,6 +2799,471 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Karahan_Tepe",
       "generated": "2026-12-10"
+    },
+    {
+      "id": "catalhoyuk",
+      "hook": {
+        "text": "Vor 9.500 Jahren lebten hier *10.000 Menschen* zusammen.",
+        "image": "ancient cityscape with mudbrick houses and narrow alleys, sunset"
+      },
+      "scenes": [
+        {
+          "text": "Die Siedlung Çatalhöyük liegt in der heutigen Türkei.",
+          "image": "vast anatolian plain with a few hills, sunny day"
+        },
+        {
+          "text": "Sie gilt als eine der ersten Großsiedlungen der Weltgeschichte.",
+          "image": "map of the ancient near east with catalhoyuk marked, ancient style"
+        },
+        {
+          "text": "Die *Jungsteinzeit*-Siedlung wurde zwischen 7500 und 5700 v. Chr. bewohnt.",
+          "image": "neolithic tools and pottery on a table, indoors"
+        },
+        {
+          "text": "Die Archäologen fanden *über 160 Häuser* und viele Wandmalereien.",
+          "image": "excavation site with archaeologists uncovering ancient walls, sunny day"
+        },
+        {
+          "text": "Die Siedlung bestand aus eng aneinandergereihten Lehmziegelhäusern.",
+          "image": "reconstructed neolithic house with flat roof and ladder, sunny day"
+        },
+        {
+          "text": "Die Bewohner lebten in einer *dichten Besiedlung* mit vielen Menschen.",
+          "image": "crowded ancient street with people and animals, sunset"
+        }
+      ],
+      "question": "War es eine Stadt?",
+      "tags": [
+        "#catalhoyuk",
+        "#archaologie",
+        "#jungsteinzeit"
+      ],
+      "source": "https://de.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk",
+      "generated": "2026-12-11"
+    },
+    {
+      "id": "bilderberg_konferenz",
+      "hook": {
+        "text": "Einflussreiche Personen treffen sich heimlich in einem Hotel.",
+        "image": "luxury hotel in Oosterbeek, THE NETHERLANDS, 1950s, sunny day, ref: true"
+      },
+      "scenes": [
+        {
+          "text": "Die Bilderberg-Konferenzen sind informelle Treffen von Politikern, Wirtschaftsführern und Geheimdiensten.",
+          "image": "group of men in suits talking in a conference room, 1950s, THE NETHERLANDS"
+        },
+        {
+          "text": "Die erste Konferenz fand 1954 im Hotel de Bilderberg statt.",
+          "image": "Hotel de Bilderberg in Oosterbeek, THE NETHERLANDS, 1950s, sunny day, ref: true"
+        },
+        {
+          "text": "Prinz Bernhard der Niederlande war der Initiator der Konferenzen.",
+          "image": "Prinz Bernhard der Niederlande, 1950s, formal attire, THE NETHERLANDS"
+        },
+        {
+          "text": "Die Teilnehmer tauschen Gedanken über politische und wirtschaftliche Themen aus.",
+          "image": "men in suits discussing around a table, 1950s, THE NETHERLANDS"
+        },
+        {
+          "text": "Die Konferenzen sind geheim, die Tagesordnungspunkte werden nicht veröffentlicht.",
+          "image": "closed doors with a sign that says confidential, 1950s, THE NETHERLANDS"
+        },
+        {
+          "text": "Verschwörungstheorien ranken sich um die Bilderberg-Konferenzen.",
+          "image": "shadowy figures talking in a dark room, 1950s, THE NETHERLANDS"
+        }
+      ],
+      "question": "Geheime Absprachen oder harmlose Diskussionen?",
+      "tags": [
+        "#Bilderberg",
+        "#Geheimkonferenz",
+        "#Verschwoerungstheorien"
+      ],
+      "original": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Bilderberg_-_Oosterbeek.jpg/1920px-Bilderberg_-_Oosterbeek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "file": "Bilderberg_-_Oosterbeek.jpg",
+        "author": "Michiel1972",
+        "license": "CC BY-SA 4.0",
+        "description": "Bilderberg, Oosterbeek, THE NETHERLANDS",
+        "page": "https://commons.wikimedia.org/wiki/File:Bilderberg_-_Oosterbeek.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Bilderberg-Konferenz",
+      "generated": "2026-12-11"
+    },
+    {
+      "id": "skull_and_bones",
+      "hook": {
+        "text": "Ein Schädel mit *Kreuzknochen* - das Logo einer Geheimgesellschaft.",
+        "image": "the logo of Skull and Bones, a skull and crossbones with the number 322, on a black background, dimly lit"
+      },
+      "scenes": [
+        {
+          "text": "Die Studentenverbindung *Skull & Bones* wurde 1832 gegründet.",
+          "image": "a group of male students in 19th century clothing, standing in front of a building, Yale University, 1830s"
+        },
+        {
+          "text": "Ihre Rituale sind geheim, doch *Skädel und Knochen* spielen eine Rolle.",
+          "image": "a dimly lit room with a skull and crossbones on a table, candles lit, mysterious atmosphere, 19th century"
+        },
+        {
+          "text": "Einige Mitglieder sind *Präsidenten der USA* geworden.",
+          "image": "a portrait of George H.W. Bush, 41st President of the United States, in a formal setting, 1980s"
+        },
+        {
+          "text": "Andere sind *CIA-Direktoren* oder *Finanzminister*.",
+          "image": "a group of men in suits, standing in front of a government building, Washington D.C., 1960s"
+        },
+        {
+          "text": "Die Verbindung wird oft mit dem *Illuminatenorden* in Verbindung gebracht.",
+          "image": "an illustration of the Illuminati symbol, a pyramid with an eye, on a old book page, 18th century"
+        },
+        {
+          "text": "Ist Skull & Bones ein *Netzwerk der Mächtigen* oder nur eine Studentenverbindung?",
+          "image": "a group of people in formal attire, standing in a luxurious room, looking out at the viewer, mysterious atmosphere, modern"
+        }
+      ],
+      "question": "Geheimgesellschaft oder Studentenverbindung?",
+      "tags": [
+        "#SkullAndBones",
+        "#Geheimgesellschaft",
+        "#YaleUniversity"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Bones_logo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Bones_logo.jpg",
+        "author": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "description": "The logo of the Skull and Bones consists of a skull and crossbones, along with the number 322. According to one theory, 322 symbolises the year the society was founded (1832) and indicates that it is the second chapter of a German secret society, supposedly the Bavarian Illuminati. It more likely re",
+        "page": "https://commons.wikimedia.org/wiki/File:Bones_logo.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Skull_%26_Bones",
+      "generated": "2026-12-11"
+    },
+    {
+      "id": "bohemian_grove",
+      "hook": {
+        "text": "Jedes Jahr treffen sich die mächtigsten Männer der USA im *Bohemian Grove*.",
+        "image": "men in suits walking in a forest, 2000s California, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Das Bohemian Grove ist ein 11 Quadratkilometer großes Gelände in Kalifornien.",
+          "image": "large forest area in California, aerial view, summer"
+        },
+        {
+          "text": "Seit 1899 kommen die Mitglieder des *Bohemian Club* hierher.",
+          "image": "men in old-fashioned suits walking in the forest, 1900s California, black and white"
+        },
+        {
+          "text": "Die Mitglieder sind aus der US-Elite: Politik, Wirtschaft, Kunst und Medien.",
+          "image": "men in suits shaking hands, 2000s California, formal event"
+        },
+        {
+          "text": "Die Treffen sind geheim und finden im Juli statt.",
+          "image": "men in suits sitting around a campfire, 2000s California, night"
+        },
+        {
+          "text": "Es gibt *Verschwörungstheorien*: Die Mitglieder lenken die USA oder führen *satanistische Rituale* durch.",
+          "image": "men in robes standing in a circle, mysterious forest, night"
+        },
+        {
+          "text": "2002 drang ein bewaffneter Mann auf das Gelände vor, um die vermutete Gewalt zu beenden.",
+          "image": "police car driving on a forest road, 2000s California, sunny day"
+        }
+      ],
+      "question": "Macht oder Mythos?",
+      "tags": [
+        "#BohemianGrove",
+        "#Verschwoerungstheorien",
+        "#Elite"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Bohemian_Grove",
+      "generated": "2026-12-12"
+    },
+    {
+      "id": "illuminatenorden",
+      "hook": {
+        "text": "Eine geheime Gesellschaft mit dem Ziel, die Herrschaft von Menschen über Menschen zu beenden.",
+        "image": "18th century Bavarian landscape with a subtle image of the owl of Minerva in the background, sunrise"
+      },
+      "scenes": [
+        {
+          "text": "Der Illuminatenorden wurde 1776 von Adam Weishaupt in Ingolstadt gegründet.",
+          "image": "Adam Weishaupt, a man in his 30s, 18th century Germany, portrait",
+          "ref": false
+        },
+        {
+          "text": "Das Symbol des Bundes war die *Eule der Minerva*, die Weisheit verkörpert.",
+          "image": "the original insignia of the Bavarian Illuminati, an owl of Minerva on top of an opened book, 18th century",
+          "ref": true
+        },
+        {
+          "text": "Der Orden hatte etwa 60 Mitglieder und verfolgte das Ziel, durch Aufklärung und sittliche Verbesserung die Gesellschaft zu verändern.",
+          "image": "a group of men in their 30s and 40s, 18th century Germany, discussing in a room",
+          "ref": false
+        },
+        {
+          "text": "Der Orden unterwanderte auch einige Freimaurerlogen und gewann prominente Mitglieder.",
+          "image": "a Freemason lodge, 18th century Germany, with men in their 30s and 40s, discussing",
+          "ref": false
+        },
+        {
+          "text": "Der Orden war jedoch nicht ohne Konflikte und hatte mit internen Streitigkeiten zu kämpfen.",
+          "image": "a group of men in their 30s and 40s, 18th century Germany, arguing in a room",
+          "ref": false
+        },
+        {
+          "text": "1784/85 wurde der Orden schließlich verboten, aber die Legende um den Illuminatenorden lebt weiter.",
+          "image": "a closed door with a sign that says 'Verboten', 18th century Germany, dusk",
+          "ref": false
+        }
+      ],
+      "question": "Aufklärung oder Verschwörung?",
+      "tags": [
+        "#Illuminatenorden",
+        "#Geheimgesellschaft",
+        "#Aufklärung"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Minerval_insignia.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Minerval_insignia.png",
+        "author": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "description": "From Das verbesserte System der Illuminaten. This is the original insignia of the Bavarian Illuminati. It pictures the owl of Minerva - symbolising wisdom - on top of an opened book. This version of the owl comes from an early pamphlet, printed around 1788.",
+        "page": "https://commons.wikimedia.org/wiki/File:Minerval_insignia.png"
+      },
+      "source": "https://de.wikipedia.org/wiki/Illuminatenorden",
+      "generated": "2026-12-12"
+    },
+    {
+      "id": "operation_paperclip",
+      "hook": {
+        "text": "Die USA holten sich nach dem Krieg *deutsche Raketenexperten*.",
+        "image": "V2 rocket in White Sands, New Mexico, 1940s, sunny day, with US soldiers in the background"
+      },
+      "scenes": [
+        {
+          "text": "Die Operation Overcast begann im Sommer 1945, nach dem Ende des Zweiten Weltkriegs.",
+          "image": "US soldiers in a meeting room, 1940s, discussing papers, with a map of Germany on the wall"
+        },
+        {
+          "text": "Ziel war es, *deutsche Wissenschaftler* zu rekrutieren, um die eigene Raketentechnik zu verbessern.",
+          "image": "Wernher von Braun and other German scientists in a US Army office, 1940s, with papers and calculators on the table"
+        },
+        {
+          "text": "Die USA wollten ihre *Raketenforschung* vorantreiben, um nicht gegen die Sowjetunion zurückzustehen.",
+          "image": "V2 rocket parts being unloaded from a ship, 1940s, with US soldiers and German scientists in the background"
+        },
+        {
+          "text": "1136 Personen kamen in die USA, darunter *492 Wissenschaftler* und ihre Familien.",
+          "image": "German scientists and their families arriving in the US, 1940s, with suitcases and looking around"
+        },
+        {
+          "text": "Die Operation Paperclip ersetzte Overcast im Mai 1946 und umfasste auch die Einbürgerung der Wissenschaftler.",
+          "image": "US Army office with papers and files, 1940s, with a sign reading 'Operation Paperclip'"
+        },
+        {
+          "text": "Die Wissenschaftler arbeiteten in *Fort Bliss* und *White Sands*, um die amerikanische Raketentechnik zu entwickeln.",
+          "image": "German scientists working on V2 rockets in White Sands, New Mexico, 1940s, with US soldiers and test equipment in the background"
+        }
+      ],
+      "question": "Kriegsverbrecher oder Wissenschaftler?",
+      "tags": [
+        "#OperationPaperclip",
+        "#V2Rakete",
+        "#WhiteSands"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/V2_in_White_Sands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "V2_in_White_Sands.jpg",
+        "author": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "description": "V2 in White Sands",
+        "page": "https://commons.wikimedia.org/wiki/File:V2_in_White_Sands.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Operation_Overcast",
+      "generated": "2026-12-12"
+    },
+    {
+      "id": "wow_signal_2",
+      "hook": {
+        "text": "Ein Radioteleskop empfing ein *starkes Signal* aus dem All.",
+        "image": "a radio telescope in the Ohio countryside at night, 1970s"
+      },
+      "scenes": [
+        {
+          "text": "Das Big Ear-Radioteleskop der Ohio State University suchte nach *außerirdischen Signalen*.",
+          "image": "the Big Ear radio telescope in Ohio, daytime, 1970s"
+        },
+        {
+          "text": "Am 15. August 1977 entdeckte Jerry R. Ehman ein *schmalbandiges Signal*.",
+          "image": "Jerry R. Ehman, a male astronomer in his 30s, 1970s, looking at a computer printout, ref: true"
+        },
+        {
+          "text": "Das Signal war 30-mal stärker als das *Hintergrundrauschen*.",
+          "image": "a computer printout with the signal code 6EQUJ5, 1970s, ref: true"
+        },
+        {
+          "text": "Die Forscher suchten das Signal *vergeblich* wieder.",
+          "image": "a team of astronomers, men and women, 1970s, looking at a star chart"
+        },
+        {
+          "text": "Das Signal blieb ein *Rätsel* und wurde zum Wow!-Signal.",
+          "image": "the Big Ear radio telescope at night, with a starry sky, 1970s"
+        },
+        {
+          "text": "War es ein *Zufall* oder eine *Botschaft* aus dem All?",
+          "image": "a male astronomer, 1970s, looking up at the stars, thoughtful"
+        }
+      ],
+      "question": "Zufall oder Botschaft?",
+      "tags": [
+        "#WowSignal",
+        "#AußerirdischesLeben",
+        "#Radioteleskop"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Wow_signal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Wow_signal.jpg",
+        "author": "Credit: Big Ear Radio Observatory and North American AstroPhysical Observatory (",
+        "license": "Public domain",
+        "description": "A scan of a color copy of the original computer printout, taken several years after the 1977 arrival of the Wow! signal.",
+        "page": "https://commons.wikimedia.org/wiki/File:Wow_signal.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Wow!-Signal",
+      "generated": "2026-12-13"
+    },
+    {
+      "id": "tunguska_ereignis",
+      "hook": {
+        "text": "Eine riesige Explosion in Sibirien, 1908, ohne erkennbare Ursache.",
+        "image": "aerial view of a vast, devastated forest in 1908 Siberia, early morning"
+      },
+      "scenes": [
+        {
+          "text": "Am 30. Juni 1908, um 7:15 Uhr, explodierte etwas in der Luft.",
+          "image": "a massive explosion in the sky, seen from a distance, 1908 Siberia, morning"
+        },
+        {
+          "text": "Bäume wurden bis 30 Kilometer entfernt entwurzelt, Fenster eingedrückt.",
+          "image": "uprooted trees in a large area, 1908 Siberia, daytime"
+        },
+        {
+          "text": "Ein heller Feuerschein, starke Erschütterung und Donnergeräusch, 500 km entfernt.",
+          "image": "a bright fireball in the sky, seen from a distance, 1908 Siberia, morning"
+        },
+        {
+          "text": "Die Einwohner von Kirensk sahen eine Fontäne aufsteigen, 20 km hoch.",
+          "image": "a massive plume rising into the air, 1908 Siberia, morning"
+        },
+        {
+          "text": "Seismographen registrierten die Erschütterung in Europa und Nordamerika.",
+          "image": "seismograph machines recording the shockwave, 1908 Europe, daytime"
+        },
+        {
+          "text": "Die Ursache bleibt ungeklärt: Asteroid, Komet oder vulkanische Eruption?",
+          "image": "a scientist studying a seismograph, 1908 Europe, daytime"
+        }
+      ],
+      "question": "Asteroid oder Komet?",
+      "tags": [
+        "#TunguskaEreignis",
+        "#Sibirien",
+        "#Explosion"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Tunguska-Ereignis",
+      "generated": "2026-12-13"
+    },
+    {
+      "id": "bagdad_batterie_2",
+      "hook": {
+        "text": "Ein uraltes Tongefaess enthaelt einen Kupferzylinder und ein Eisenstaebchen.",
+        "image": "ancient clay pot with copper cylinder and iron rod, desert landscape, 1930s"
+      },
+      "scenes": [
+        {
+          "text": "Die Bagdad-Batterie wurde 1936 in einer parthischen Siedlung gefunden.",
+          "image": "archaeological excavation in the desert, 1930s"
+        },
+        {
+          "text": "Wilhelm König vermutete, es koennte eine *Batterie* sein.",
+          "image": "Wilhelm König, a male archaeologist in his 40s, 1930s, holding the Bagdad-Batterie"
+        },
+        {
+          "text": "Aber wie funktionierte sie, wenn es noch keine Elektrizitaet gab?",
+          "image": "ancient parthian people, unclear what they are doing, desert landscape, 250 v. Chr."
+        },
+        {
+          "text": "Die Wissenschaftler sind sich uneinig, ob es tatsaechlich eine Batterie war.",
+          "image": "scientists discussing in a museum, 1960s, with the Bagdad-Batterie in the background"
+        },
+        {
+          "text": "Aehnliche Funde wurden in der Nahe gefunden, aber ihre Funktion ist unklar.",
+          "image": "similar ancient clay pots with metal parts, desert landscape, 1930s"
+        },
+        {
+          "text": "Die Bagdad-Batterie verschwand 2003 waehrend des Irakkriegs.",
+          "image": "destroyed museum, 2003, with people searching for artifacts"
+        }
+      ],
+      "question": "Batterie oder Kultobjekt?",
+      "tags": [
+        "#bagdadbatterie",
+        "#parther",
+        "#archaeologie"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Bagdad-Batterie",
+      "generated": "2026-12-14"
+    },
+    {
+      "id": "antikythera_mechanismus",
+      "hook": {
+        "text": "Schwammtaucher fanden 1900 ein *unglaublich komplexes Gerät*.",
+        "image": "fragments of the Antikythera Mechanism, ancient Greek artifacts, 1st century BC, bronze"
+      },
+      "scenes": [
+        {
+          "text": "Das Wrack barg eine *astronomische Uhr aus Bronze*.",
+          "image": "fragments of the Antikythera Mechanism, ancient Greek artifacts, 1st century BC, bronze",
+          "ref": true
+        },
+        {
+          "text": "Kein anderes Gerät der Antike war so *technisch anspruchsvoll*.",
+          "image": "close up of ancient bronze gears, intricate mechanical details, golden light"
+        },
+        {
+          "text": "Es zeigte *Bewegungen von Sonne und Mond* an.",
+          "image": "star chart with sun and moon symbols, ancient astronomical diagram, dark blue background"
+        },
+        {
+          "text": "Die Münzen datieren das Schiff auf 70 bis 60 v. Chr.",
+          "image": "ancient coins lying on a table, golden and bronze, historical artifacts"
+        },
+        {
+          "text": "Es diente als Modell für die Sterne und Zeit.",
+          "image": "reconstruction of the Antikythera Mechanism, ancient Greek technology, detailed dials"
+        },
+        {
+          "text": "Manche nennen es den ersten *analogen Computer* der Welt.",
+          "image": "futuristic clock face mixed with ancient Greek aesthetics, mysterious atmosphere"
+        }
+      ],
+      "question": "War es ein Computer?",
+      "tags": [
+        "#Antikythera",
+        "#Antike",
+        "#Technik"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Fragments_of_the_Antikythera_Mechanism.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Fragments_of_the_Antikythera_Mechanism.jpg",
+        "author": "Therese Clutario",
+        "license": "CC BY 2.0",
+        "description": "Fragments (B, A and C) of the Antikythera Mechanism.",
+        "page": "https://commons.wikimedia.org/wiki/File:Fragments_of_the_Antikythera_Mechanism.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Mechanismus_von_Antikythera",
+      "generated": "2026-12-14"
     }
   ]
 }
