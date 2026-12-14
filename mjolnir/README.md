@@ -137,7 +137,7 @@ stylesheet, and the game falls back to system fonts without it.)
 - Falling into a pit during a Rainbow Rush ends it: the Valkyrie brings Thor back without the rainbow.
 - **Floating planks** hold for a moment after Thor lands on them, then shake, fall, and grow back a few seconds later.
 - **Rune blocks** (ᚠ) give coins or a horn of mead (+1 shield, or +1 life when all shields are full).
-- **Lightning-banner checkpoints** (a black and orange banner that unrolls when you reach it and shows a jagged bolt of polished golden lightning, made by `tools/flag_bolt.py`), 3 shields of health per life, and 3 lives. Your furthest stage is saved.
+- **Lightning-banner checkpoints** (a black and orange banner that unrolls when you reach it and shows a jagged bolt of polished golden lightning, made by `tools/flag_bolt.py`), 3 shields of health per life, and 3 lives. The shields carry over to the next stage as they are; they fill up again only with a horn of mead, a new life, a game over or a new game. Your furthest stage is saved.
 - **The stone altar** at the end of each realm carries the runes ᛋ ᛏ ᛞ (Sowilo, Tiwaz, Dagaz: sun, warrior, victory).
 - **Save & back to menu** in the pause menu keeps the stage, the last checkpoint, score, treasure and lives;
   **Continue** on the title screen carries on from there. The journey is also saved at the start of every stage.
