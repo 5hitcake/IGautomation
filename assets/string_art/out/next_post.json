@@ -1,22 +1,22 @@
 {
   "type": "reel",
-  "file": "reel_darthmaul_20261213_1554.mp4",
+  "file": "reel_dali_20261214_0953.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Thread by thread … Darth Maul appears 🧵\n\n360 nails · 4173 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #darthmaul #starwars #satisfying",
-  "motif": "darthmaul",
-  "kind": "superhero",
-  "title": "Darth Maul",
+  "caption": "Salvador Dalí – made from nails and a single thread 🧵\n\n360 nails · 5293 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #salvadordali #art #satisfying",
+  "motif": "dali",
+  "kind": "icon",
+  "title": "Salvador Dalí",
   "template_source": "pollinations:flux",
   "nails": 360,
-  "threads": 4173,
+  "threads": 5293,
   "quality": {
-    "seen": "Dark circular string-art silhouette with a central vertical face-like shape and two lighter side regions",
-    "score": 6.0,
+    "seen": "Circular black string-art portrait with a head and heavy hair, centered face in shadow tones",
+    "score": 6.2,
     "match": 5.0,
-    "problem": "Face details are vague; eyes/mask features are not clearly defined, so the Darth Maul likeness is only partially suggested by the horned/triangular silhouette.",
+    "problem": "Eyes and facial features are mostly merged into dark masses, making the likeness unclear; Dalí-like distinct traits are not strongly defined",
     "ok": true,
     "by": "pollinations"
   },
-  "created_at": "2026-12-13T15:56:33+00:00"
+  "created_at": "2026-12-14T09:55:00+00:00"
 }
