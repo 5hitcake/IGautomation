@@ -27,9 +27,10 @@
     "waschmittel",
     "nudeln",
     "wasser_leitung",
-    "strom"
+    "strom",
+    "bier"
   ],
-  "inflation_index": 4,
+  "inflation_index": 5,
   "history": [
     {
       "date": "2026-11-12",
@@ -190,6 +191,16 @@
       "date": "2026-12-12",
       "kind": "product",
       "what": "strom"
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "inflation",
+      "what": "rate"
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "product",
+      "what": "bier"
     }
   ]
 }

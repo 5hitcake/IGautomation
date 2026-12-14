@@ -2849,6 +2849,256 @@
       },
       "source": "https://de.wikipedia.org/wiki/Gletschersturz_an_der_Marmolata",
       "generated": "2026-12-11"
+    },
+    {
+      "id": "joan_robinson_hill",
+      "hook": {
+        "text": "Eine reiche Erbin stirbt plötzlich. Ihr Mann wird des Mordes verdächtigt.",
+        "image": "a wealthy socialite's mansion in 1960s Houston, Texas, with a dark and ominous atmosphere"
+      },
+      "scenes": [
+        {
+          "text": "Joan Robinson Hill war eine erfolgreiche Reiterin und heiratete 1957 den Plastischen Chirurgen John Hill.",
+          "image": "a female equestrian in her 20s, 1950s Texas, riding a horse, sunny day",
+          "ref": true
+        },
+        {
+          "text": "Ihre Ehe war tumultuos. Joan starb 1969 nach einer kurzen Krankheit.",
+          "image": "a hospital room in 1960s Houston, Texas, with a female patient in bed, somber mood"
+        },
+        {
+          "text": "Die Autopsie ergab keine klare Todesursache. Joans Vater beschuldigte John des *Giftmordes*.",
+          "image": "a coroner's office in 1960s Houston, Texas, with a male doctor examining a body, serious expression"
+        },
+        {
+          "text": "Johns Mordprozess endete 1971 mit einem *Mistrial*.",
+          "image": "a courtroom in 1960s Houston, Texas, with a male defendant and a judge, tense atmosphere"
+        },
+        {
+          "text": "Bevor der zweite Prozess begann, wurde John von einem Einbrecher *erschossen*.",
+          "image": "a police crime scene at night in a wealthy neighborhood, Houston, Texas, with blue lights and caution tape"
+        },
+        {
+          "text": "Der Fall führte zu weiteren Verhaftungen und Prozessen. Die Wahrheit hinter Joans Tod bleibt jedoch unklar.",
+          "image": "a police station in 1970s Houston, Texas, with a detective at a desk, looking at files, puzzled expression"
+        }
+      ],
+      "question": "Mord oder Unfall?",
+      "tags": [
+        "#JoanRobinsonHill",
+        "#Kriminalfall"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Joan_Robinson_Hill",
+      "generated": "2026-12-12"
+    },
+    {
+      "id": "russische_todesfaelle",
+      "hook": {
+        "text": "Seit 2022 sterben russische Geschäftsleute unter *seltsamen Umständen*.",
+        "image": "dark and rainy Moscow street at night with a silhouette of a man in a suit"
+      },
+      "scenes": [
+        {
+          "text": "Leonid Shulman, 60, Transportchef von Gazprom, wird tot in seinem Badezimmer aufgefunden.",
+          "image": "bathroom in a Russian country house with a body on the floor, 2022"
+        },
+        {
+          "text": "Einige Analysten vermuten *politische Morde* durch den russischen Staat.",
+          "image": "Russian Federal Security Service building in Moscow, daytime, 2022"
+        },
+        {
+          "text": "Andere sehen *Selbstmorde* oder *Clan-Kämpfe* als Ursache.",
+          "image": "Russian businessmen in a meeting room, 2020s"
+        },
+        {
+          "text": "38 russische Geschäftsleute starben zwischen 2014 und 2017 unter *mysteriösen Umständen*.",
+          "image": "map of Russia with red pins and strings on a wall, newsroom"
+        },
+        {
+          "text": "Familien der Toten fordern *unabhängige Ermittlungen*.",
+          "image": "family members of the deceased Russian businessmen, 2022, protesting in front of a government building"
+        },
+        {
+          "text": "Einige Todesfälle könnten mit *Betrug* bei Gazprom in Verbindung stehen.",
+          "image": "Gazprom headquarters in Moscow, daytime, 2022"
+        }
+      ],
+      "question": "Mord oder Selbstmord?",
+      "tags": [
+        "#russischeTodesfaelle",
+        "#Gazprom"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Suspicious_Russia-related_deaths_since_2022",
+      "generated": "2026-12-12"
+    },
+    {
+      "id": "liebknecht_luxemburg",
+      "hook": {
+        "text": "Ein Hotelzimmer, ein versteckter Aufenthalt, ein Anruf bei der Reichskanzlei.",
+        "image": "a hotel room in 1919 Berlin, a phone on the table, a worried face"
+      },
+      "scenes": [
+        {
+          "text": "Karl Liebknecht und Rosa Luxemburg, Führer der KPD, lebten versteckt.",
+          "image": "a couple in their 40s, 1919 Berlin, hiding in a friend's apartment"
+        },
+        {
+          "text": "Am 15. Januar 1919 wurden sie von der Bürgerwehr festgenommen.",
+          "image": "a group of men in uniform, 1919 Berlin, arresting two people"
+        },
+        {
+          "text": "Liebknecht wurde zum Eden-Hotel gebracht, dem Hauptquartier der Garde-Kavallerie-Schützen-Division.",
+          "image": "the Eden-Hotel in 1919 Berlin, a group of soldiers in front"
+        },
+        {
+          "text": "Hauptmann Pabst übernahm den Gefangenen und telefonierte mit Reichswehrminister Noske.",
+          "image": "a phone call in a hotel room, 1919 Berlin, a worried face"
+        },
+        {
+          "text": "Liebknecht wurde erschossen, seine Leiche als unbekannte Leiche abgegeben.",
+          "image": "a body being carried away, 1919 Berlin, a dark alley"
+        },
+        {
+          "text": "Rosa Luxemburg wurde ebenfalls getötet, ihre Leiche in den Landwehrkanal geworfen.",
+          "image": "a body being thrown into a canal, 1919 Berlin, a dark night"
+        }
+      ],
+      "question": "Mord oder Unfall?",
+      "tags": [
+        "#KarlLiebknecht",
+        "#RosaLuxemburg",
+        "#Spartakusaufstand"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Morde_an_Karl_Liebknecht_und_Rosa_Luxemburg",
+      "generated": "2026-12-13"
+    },
+    {
+      "id": "jozef_jakubowski",
+      "hook": {
+        "text": "Ein polnischer Landarbeiter wird wegen Mordes hingerichtet.",
+        "image": "a male farm worker in his 30s, 1920s Germany, rural landscape"
+      },
+      "scenes": [
+        {
+          "text": "Józef Jakubowski war ein polnischer Arbeiter in Deutschland.",
+          "image": "a male farm worker in his 30s, 1920s Germany, rural landscape"
+        },
+        {
+          "text": "Er wurde verdächtigt, den 3-jährigen Ewald Nogens ermordet zu haben.",
+          "image": "a small village in 1920s Germany, police investigation"
+        },
+        {
+          "text": "Die Beweise waren dürftig, aber die Justiz war *voreingenommen*.",
+          "image": "a courtroom in 1920s Germany, judge and prosecutor"
+        },
+        {
+          "text": "Jakubowski wurde zum Tode verurteilt und hingerichtet.",
+          "image": "a prison in 1920s Germany, execution chamber"
+        },
+        {
+          "text": "Später gestand die Familie Nogens den Mord und die Falschbeschuldigung.",
+          "image": "a family in 1920s Germany, police interrogation"
+        },
+        {
+          "text": "Der Fall Jakubowski bleibt ein dunkles Kapitel in der deutschen Justizgeschichte.",
+          "image": "a courthouse in 1920s Germany, dark and ominous"
+        }
+      ],
+      "question": "Justizirrtum oder Gerechtigkeit?",
+      "tags": [
+        "#Justizirrtum",
+        "#JozefJakubowski"
+      ],
+      "source": "https://de.wikipedia.org/wiki/J%C3%B3zef_Jakubowski",
+      "generated": "2026-12-13"
+    },
+    {
+      "id": "spring_heeled_jack",
+      "hook": {
+        "text": "Eine Frau sah einen Mann, der über 9 Fuß hohe Mauern springen konnte.",
+        "image": "a woman in her 20s, 1830s London, looking frightened, dark alley with a high wall"
+      },
+      "scenes": [
+        {
+          "text": "1837: Die ersten Sichtungen von Spring-heeled Jack wurden in London gemeldet.",
+          "image": "a map of London, 1830s, with several locations marked, foggy atmosphere"
+        },
+        {
+          "text": "Die Opfer beschrieben ihn als eine Gestalt mit *klauenartigen Händen* und Augen, die wie *rote Feuerbälle* leuchteten.",
+          "image": "a person in a black cloak, 1830s, with claw-like hands and glowing red eyes, dark background"
+        },
+        {
+          "text": "Einige Berichte besagen, dass er blaue und weiße Flammen aus seinem Mund blasen konnte.",
+          "image": "a man in a white oilskin suit, 1830s, with a helmet, breathing out blue and white flames, dark alley"
+        },
+        {
+          "text": "Die Polizei suchte nach dem Täter, aber er blieb unauffindbar.",
+          "image": "a police officer, 1830s, searching for a suspect, foggy London street"
+        },
+        {
+          "text": "Zwei Teenager, Lucy Scales und Jane Alsop, wurden von Spring-heeled Jack angegriffen.",
+          "image": "two teenage girls, 1830s, looking frightened, dark alley with a figure in the background"
+        },
+        {
+          "text": "Die Angriffe auf die beiden Mädchen machten Spring-heeled Jack zu einer bekannten Figur in der Öffentlichkeit.",
+          "image": "a newspaper headline, 1830s, with a story about Spring-heeled Jack, crowded coffee shop"
+        }
+      ],
+      "question": "War Spring-heeled Jack ein Mensch oder ein Monster?",
+      "tags": [
+        "#SpringHeeledJack",
+        "#LondonLegende"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Jack6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Jack6.jpg",
+        "author": "Robert Prowse Jr. (1858–died circa 1934)",
+        "license": "Public domain",
+        "description": "Spring Heeled Jack as depicted in the English penny dreadful Spring-Heeled Jack #2, Aldine Publishing, 1904.",
+        "page": "https://commons.wikimedia.org/wiki/File:Jack6.jpg"
+      },
+      "source": "https://en.wikipedia.org/wiki/Spring-heeled_Jack",
+      "generated": "2026-12-14"
+    },
+    {
+      "id": "jeanne_des_anges",
+      "hook": {
+        "text": "Eine Nonne in Loudun war von einem Priester besessen.",
+        "image": "17th century french convent at night with candles and shadows"
+      },
+      "scenes": [
+        {
+          "text": "Jeanne des Anges war eine junge Nonne, die 1627 Mutter Oberin wurde.",
+          "image": "young female nun in her 20s, 17th century france, simple habit"
+        },
+        {
+          "text": "Sie war fasziniert von Urbain Grandier, dem Pfarrer von Loudun.",
+          "image": "17th century french church, priest in his 30s, sermon"
+        },
+        {
+          "text": "Grandier lehnte ihre Einladung ab, spiritueller Leiter zu werden.",
+          "image": "priest refusing an invitation, 17th century france, convent"
+        },
+        {
+          "text": "Jeanne behauptete, Grandiers Gespenst habe sie verführt.",
+          "image": "nun in her 20s, 17th century france, ghostly apparition"
+        },
+        {
+          "text": "Andere Nonnen klagten über nächtliche Störungen und Gespenster.",
+          "image": "convent at night, nuns in their 20s, 17th century france, frightened"
+        },
+        {
+          "text": "Grandier wurde wegen Hexerei angeklagt, gefoltert und auf dem Scheiterhaufen verbrannt.",
+          "image": "17th century french town square, burning at the stake, crowd"
+        }
+      ],
+      "question": "War es Hysterie oder Besessenheit?",
+      "tags": [
+        "#jeannedesanges",
+        "#loudun"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Jeanne_des_Anges",
+      "generated": "2026-12-14"
     }
   ]
 }

@@ -1,5 +1,13 @@
-"""Raetsel-Ablauf fuer @stringart.daily: erst Story mit halb fertigem Fadenbild, Aufloesung als Reel
-im naechsten Termin.
+"""Raetsel-Ablauf fuer @stringart.daily ("Quiz des Tages"):
+  mittags (11:07 UTC)  neues Reel direkt posten (direct, normale Caption)
+  abends  (17:07 UTC)  Reel vom Vorabend aufloesen (reveal), neues fuer morgen Abend einreihen (enqueue)
+                       und gleich als Raetsel-Story zeigen (teaser) - 24 h vor seiner Aufloesung
+Nur ein Reel mit Raetsel-Story bekommt die Aufloesungs-Caption ("Did you guess it?").
+
+  python scripts/string_queue.py direct  assets/string_art/out   (mittags / von Hand)
+
+  python scripts/string_queue.py teaser  assets/string_art/out   (abends, nach enqueue)
+
 
 Jeder Lauf (string_art.yml):
   1. reveal   Liegt ein Reel in der Warteschlange (assets/string_art/queue/queued.json, Video auf dem
@@ -47,9 +55,10 @@ def write_output(**kv):
 
 
 def reveal_caption(post):
-    """Erste Zeile der normalen Caption durch die Aufloesung ersetzen (nur Raetsel-Motive)."""
+    """Erste Zeile der normalen Caption durch die Aufloesung ersetzen - nur wenn es zu diesem Reel
+    wirklich eine Raetsel-Story gab (teased)."""
     title = post.get("title") or "it"
-    if post.get("kind") == "illusion":  # Muster haben keine Raetsel-Story -> normale Caption
+    if post.get("kind") == "illusion" or not post.get("teased"):
         return post.get("caption", "")
     hook = f"Did you guess it? It's {title}! 🎯"
     rest = post.get("caption", "").split("\n", 1)
@@ -91,7 +100,7 @@ def build_teaser(frame_path, kind, out_path):
     d.text((W / 2, 230), question, font=font("Bold", 96), fill=(255, 255, 255), anchor="mm")
     d.text((W / 2, 330), "Guess now - reply to this story", font=font("Regular", 42),
            fill=(235, 235, 235), anchor="mm")
-    d.text((W / 2, H - 300), "The answer comes in my next reel", font=font("SemiBold", 46),
+    d.text((W / 2, H - 300), "The answer comes tomorrow evening", font=font("SemiBold", 46),
            fill=(255, 255, 255), anchor="mm")
     d.text((W / 2, H - 230), "@stringart.daily", font=font("Regular", 38), fill=(255, 214, 120), anchor="mm")
     img.save(out_path, "JPEG", quality=90)
@@ -116,39 +125,64 @@ def cmd_reveal(out_dir):
     write_output(reveal="true", reveal_video=post["file"], reveal_motif=post.get("motif", ""))
 
 
-def cmd_enqueue(out_dir):
+def cmd_direct(out_dir):
+    """Neues Reel sofort posten (ohne Warteschlange, normale Caption)."""
     with open(os.path.join(out_dir, "next_post.json"), encoding="utf-8") as f:
         post = json.load(f)
-    video = os.path.join(out_dir, post["file"])
-    stem = re.sub(r"\.mp4$", "", post["file"])
+    post = {k: v for k, v in post.items() if k != "teased"}
+    post.update({"type": "reel", "branch": MEDIA_BRANCH})
+    with open(os.path.join(out_dir, "reveal_post.json"), "w", encoding="utf-8") as f:
+        json.dump(post, f, ensure_ascii=False, indent=2)
+    write_output(reveal="true", reveal_video=post["file"], reveal_motif=post.get("motif", ""),
+                 queued_video="", teaser="")
+
+
+def cmd_enqueue(out_dir):
+    """Neues Reel in die Warteschlange (Raetsel-Story danach per cmd_teaser)."""
+    with open(os.path.join(out_dir, "next_post.json"), encoding="utf-8") as f:
+        post = json.load(f)
+    post.pop("teased", None)
+    story = os.path.join(out_dir, "teaser_story.json")
+    if os.path.exists(story):
+        os.remove(story)
     os.makedirs(QUEUE_DIR, exist_ok=True)
-    if post.get("kind") == "illusion":
-        # Muster (Wurmloch, Kugel ...) sind kein "Wer ist das?" -> keine Raetsel-Story,
-        # das Reel kommt trotzdem in die Warteschlange (gleicher Takt wie alle anderen)
-        story = os.path.join(out_dir, "teaser_story.json")
-        if os.path.exists(story):
-            os.remove(story)
-        with open(QUEUED, "w", encoding="utf-8") as f:
-            json.dump(post, f, ensure_ascii=False, indent=2)
-        write_output(queued_video=post["file"], teaser="")
+    with open(QUEUED, "w", encoding="utf-8") as f:
+        json.dump(post, f, ensure_ascii=False, indent=2)
+    write_output(queued_video=post["file"])
+
+
+def cmd_teaser(out_dir):
+    """Abends nach enqueue: Raetsel-Story zum eingereihten Reel bauen (nicht fuer Muster), 'teased'
+    markieren, damit die Aufloesung die Raetsel-Caption bekommt."""
+    if not os.path.exists(QUEUED):
+        write_output(teaser="")
         return
+    with open(QUEUED, encoding="utf-8") as f:
+        post = json.load(f)
+    video = os.path.join(out_dir, post["file"])
+    if post.get("kind") == "illusion" or post.get("teased") or not os.path.exists(video):
+        print("Keine Raetsel-Story (Muster, schon gezeigt oder Video fehlt).")
+        write_output(teaser="")
+        return
+    stem = re.sub(r"\.mp4$", "", post["file"])
     frame = grab_frame(video, teaser_time(video_seconds(video)), os.path.join(out_dir, f".{stem}_frame.png"))
     teaser = f"teaser_{stem}.jpg"
     build_teaser(frame, post.get("kind"), os.path.join(out_dir, teaser))
     with open(os.path.join(out_dir, "teaser_story.json"), "w", encoding="utf-8") as f:
         json.dump({"type": "story", "file": teaser, "branch": MEDIA_BRANCH}, f, indent=2)
-    os.makedirs(QUEUE_DIR, exist_ok=True)
+    post["teased"] = True
     with open(QUEUED, "w", encoding="utf-8") as f:
         json.dump(post, f, ensure_ascii=False, indent=2)
-    write_output(queued_video=post["file"], teaser=teaser)
+    write_output(teaser=teaser)
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["reveal", "enqueue"])
+    ap.add_argument("command", choices=["reveal", "enqueue", "teaser", "direct"])
     ap.add_argument("out_dir")
     args = ap.parse_args(argv)
-    {"reveal": cmd_reveal, "enqueue": cmd_enqueue}[args.command](args.out_dir)
+    {"reveal": cmd_reveal, "enqueue": cmd_enqueue, "teaser": cmd_teaser,
+     "direct": cmd_direct}[args.command](args.out_dir)
 
 
 if __name__ == "__main__":

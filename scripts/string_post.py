@@ -32,6 +32,7 @@ import sys
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 
+import numpy as np
 import requests
 from PIL import Image
 
@@ -42,6 +43,9 @@ ROOT = sa.ROOT
 CONFIG = os.path.join(ROOT, "content", "string_art", "motifs.json")
 LOG = os.path.join(ROOT, "string_art_posted_log.json")
 OUT = os.path.join(ROOT, "assets", "string_art", "out")
+# Fertiges Reel aus einem frueheren Vorschau-Lauf, das beim naechsten Termin gepostet werden soll
+# (z. B. "Yoda ist super geworden"). Der Workflow holt das Video aus den Artifacts dieses Laufs.
+READY = os.path.join(ROOT, "assets", "string_art", "queue", "ready.json")
 MEDIA_BRANCH = "string-art-media"
 MAX_REROLLS = 3
 NO_REPEAT_DAYS = 30
@@ -49,30 +53,23 @@ UA = {"User-Agent": "IGautomation-stringart/1.0 (GitHub Actions)"}
 
 # Fadenbilder brauchen Tiefe (Licht und Schatten auf einer 3D-Form). Flache 2D-/Comic-Bilder
 # werden zu unerkennbaren Flecken (Sonic 11.12.) -> immer fotorealistisch und plastisch verlangen.
-DEPTH = ("photorealistic with real three-dimensional depth and volume, not a cartoon, not a drawing, "
-         "not anime, not flat 2D")
-# Licht: Seit 11.12. verlangten die Vorlagen "deep shadows" und starke Licht/Schatten-Modellierung.
-# Faeden machen daraus grosse dunkle Flaechen -> "dark face silhouette", Bild-KI 1-6/10 (12.12.).
-# Besser: Gesicht hell und gleichmaessig beleuchtet, nur die Erkennungsmerkmale tiefschwarz.
-CLEAR = ("bright even frontal light, the face itself light grey with no large dark shadows, the defining "
-         "features in solid black: eyes, eyebrows, hair outline, mask or costume edges, bold clean "
-         "graphic shapes")
-
+# Vorlagen-Stil = Stand 4.-10.12. (Iron Man, Husky, Marilyn, Darth Vader, Tiger - vom Nutzer als
+# "perfekt" markiert): dramatisches Seitenlicht, tiefe Schatten, Gesicht fuellt das Bild. Die spaeteren
+# Zusaetze ("3D depth"/"light and shadow modelling" 11.12., "bright even light" + Kontrastfilter 12.12.)
+# machten die Bilder schlechter und sind wieder raus. Nicht ohne Vergleich mit diesen Vorbildern aendern.
 PORTRAIT_PROMPT = (
     "{subject}, photorealistic cinematic close-up portrait, head and shoulders, the face fills most of "
-    "the frame and is centered, high-contrast black and white photograph, " + CLEAR + ", crisp details, "
-    "plain pure white seamless studio background, no text, " + DEPTH
+    "the frame and is centered, dramatic high-contrast black and white photograph, strong soft key light "
+    "from the side, deep shadows, crisp details, plain pure white seamless studio background, no text"
 )
 SUPERHERO_PROMPT = (
     "realistic live-action movie still of {subject}, photorealistic close-up portrait, head and shoulders "
-    "centered and filling most of the frame, high-contrast black and white photograph, " + CLEAR + ", "
-    "crisp details, plain pure white seamless studio background, no text, no logo, " + DEPTH
+    "centered and filling most of the frame, dramatic high-contrast black and white photograph, strong key "
+    "light, deep shadows, crisp details, plain pure white seamless studio background, no text, no logo"
 )
 ANIMAL_PROMPT = (
     "{subject}, photorealistic close-up wildlife portrait, the head fills most of the frame and is centered, "
-    "high-contrast black and white photograph, bright even light, the characteristic dark markings, eyes, "
-    "nose and outline in solid black, lighter fur in between, crisp details, plain pure white background, "
-    + DEPTH
+    "dramatic high-contrast black and white photograph, crisp fur details, plain pure white background"
 )
 BUILDING_PROMPT = (
     "{subject}, dramatic high-contrast black and white photograph, centered, crisp architectural details, "
@@ -268,10 +265,27 @@ def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=()):
 # =========================================================================== Vorlage erzeugen
 
 
+# Analyse 12.12. (82 Bewertungen): 37x Kritik an den Augen, davon oft "in dark shadow / dark mass".
+# Der dramatische Stil der Vorbilder bleibt - nur die Augen bekommen Licht (wie bei klassischem
+# Portraetlicht mit Lichtreflex im Auge).
+EYES = "both eyes clearly lit with a bright catchlight and in sharp focus"
+# Weisse Masken/Gesichter auf weissem Grund haben im Faden keine Kontur (Jack Skellington 4/10, wie
+# der Weisskopfseeadler 30.11.) -> fuer diese Motive ("bg": "dark") schwarzer Hintergrund: der Faden
+# fuellt den Hintergrund und das helle Gesicht bleibt als klare Silhouette frei.
+WHITE_BG = ("plain pure white seamless studio background", "plain pure white background")
+DARK_BG = "plain solid black seamless studio background"
+
+
 def prompt_for(m):
     tmpl = {"superhero": SUPERHERO_PROMPT, "game": PORTRAIT_PROMPT, "animal": ANIMAL_PROMPT,
             "building": BUILDING_PROMPT}.get(m["kind"], PORTRAIT_PROMPT)
-    return tmpl.format(subject=m["subject"])
+    p = tmpl.format(subject=m["subject"])
+    if m["kind"] != "building" and not m.get("mask"):  # Helme/Masken: keine Augen hineinmalen
+        p = p.replace(", crisp", f", {EYES}, crisp", 1)
+    if m.get("bg") == "dark":
+        for w in WHITE_BG:
+            p = p.replace(w, DARK_BG)
+    return p
 
 
 def gen_pollinations(prompt, model, seed):
@@ -321,8 +335,7 @@ def make_template(m, path, rng):
 # =========================================================================== Video + Text
 
 
-CROP_SCALE = 0.8   # Ausschnitt fuer Portraets/Tiere (vorher 0.85): Gesicht etwas groesser
-BG_PENALTY = 0.05  # Faeden durch den weissen Hintergrund lohnen sich nicht -> kein Grauschleier
+CROP_SCALE = 0.85  # Ausschnitt wie bei den Vorbildern (4.-10.12.)
 
 DARK_THREAD = (20, 20, 25)
 ILLUSION_PALETTES = [
@@ -373,12 +386,35 @@ def build_spec(m, template, rng):
     # Tiere nur rund: auf dem Quadrat fuellt ein dunkler Tierkoerper zu viel Flaeche (Adler 30.11.)
     shape = "circle" if m["kind"] == "animal" or rng.random() < 0.75 else "square"
     crop = (0.5, 0.5, 0.95) if m["kind"] == "building" else (0.5, 0.45, CROP_SCALE)
-    # Kontrastfilter: Hintergrund weiss, Flaechen hell, Erkennungsmerkmale dunkel (sa.clean_template)
-    clean = os.path.splitext(template)[0] + "_filter.png"
-    sa.clean_template(template, clean)
-    spec = sa.style_portrait(clean, shape=shape, center=crop[:2], scale=crop[2], preset="ultra",
-                             bg_penalty=BG_PENALTY)
+    # Wie bei den Vorbildern: Vorlage direkt, ohne Kontrastfilter/Hintergrund-Strafe (12.12. getestet:
+    # Gesichter wurden blass, Augen schwach). Nur die Augen werden betont (wie bei den Selfies).
+    src, score_weight = emphasize_eyes(template) if m["kind"] != "building" else (template, None)
+    spec = sa.style_portrait(src, shape=shape, center=crop[:2], scale=crop[2], preset="ultra",
+                             score_weight=score_weight)
     return spec, shape
+
+
+def emphasize_eyes(template):
+    """Augen klar machen (Haupt-Kritik: 'eyes lost in the dark mass'): Gesicht in der Vorlage suchen,
+    Augenweiss/Lider aufhellen, Iris/Wimpern dunkel lassen, Augen beim Faden-Auswaehlen staerker
+    gewichten. Kein Gesicht gefunden (Maske, Helm, Tier) -> Vorlage unveraendert."""
+    import selfie_art as su
+
+    img = Image.open(template).convert("L")
+    if img.width != img.height:
+        return template, None
+    try:
+        face = su.find_face(img.convert("RGB"))
+    except Exception as e:  # noqa: BLE001 - ohne OpenCV einfach ohne Augen-Betonung
+        print(f"Augen-Betonung uebersprungen: {e}")
+        return template, None
+    if face is None:
+        return template, None
+    out = os.path.splitext(template)[0] + "_augen.png"
+    Image.fromarray(su.eye_detail(np.asarray(img), face)).save(out)
+    weight = 1.0 + su.EYE_WEIGHT * su.eye_mask(img.width, face)
+    print("Augen betont")
+    return out, weight
 
 
 def caption_for(m, spec):
@@ -438,9 +474,10 @@ def quality_checked_spec(m, rng, workdir, notify=None):
         if best is None or q["score"] > best[4]["score"]:
             best = (template, source, spec, shape, q)
         if notify:
-            notify(f"🤖 {m['title']}: Fadenbild kaum erkennbar ({q['score']:.0f}/10, „{q['seen']}“) – "
+            notify(f"🤖 {m['title']}: Fadenbild nicht gut genug (Qualität {q['score']:.1f}, passt "
+                   f"{q.get('match', 0):.1f}, „{q['seen']}“) – "
                    f"{'neue Vorlage' if n + 1 < TEMPLATE_TRIES else 'nehme ein anderes Motiv'}.")
-    raise QualityError(f"{m['title']}: {best[4]['score']:.0f}/10 – {best[4]['problem'] or best[4]['seen']}")
+    raise QualityError(f"{m['title']}: {best[4]['score']:.1f}/10 – {best[4]['problem'] or best[4]['seen']}")
 
 
 def produce(m, rng, workdir, notify=None):
@@ -492,6 +529,36 @@ def telegram():
     return TG(token, chat)
 
 
+def load_ready(ready_dir, out, cfg):
+    """Vorgemerktes Vorschau-Reel (READY) -> (video, post, motiv) oder None. ready.json wird dabei
+    entfernt, damit das Reel nur einmal verwendet wird."""
+    if not os.path.exists(READY):
+        return None
+    with open(READY, encoding="utf-8") as f:
+        want = json.load(f)
+    os.remove(READY)
+    if not ready_dir or not os.path.isdir(ready_dir):
+        print("Vorgemerktes Reel nicht heruntergeladen - normales Motiv.")
+        return None
+    for root, _, files in os.walk(ready_dir):
+        if "next_post.json" in files:
+            with open(os.path.join(root, "next_post.json"), encoding="utf-8") as f:
+                post = json.load(f)
+            src = os.path.join(root, post["file"])
+            if post.get("motif") == want.get("motif") and os.path.exists(src):
+                os.makedirs(out, exist_ok=True)
+                video = os.path.join(out, post["file"])
+                if os.path.abspath(src) != os.path.abspath(video):
+                    import shutil
+                    shutil.copy(src, video)
+                m = next((x for x in cfg["motifs"] if x["id"] == post["motif"]),
+                         {"id": post["motif"], "kind": post.get("kind", "superhero"), "title": post["title"]})
+                post["created_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+                return video, post, m
+    print(f"Vorgemerktes Reel {want.get('motif')} nicht gefunden - normales Motiv.")
+    return None
+
+
 def write_output(**kv):
     path = os.environ.get("GITHUB_OUTPUT")
     if path:
@@ -511,7 +578,24 @@ def main():
     ap.add_argument("--motif")
     ap.add_argument("--kind")
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--ready-dir", help="Ordner mit dem heruntergeladenen Vorschau-Reel (siehe READY)")
+    ap.add_argument("--enqueue-ready", action="store_true",
+                    help="nur das vorgemerkte Reel als next_post.json bereitlegen (fuer riddle_now)")
     args = ap.parse_args()
+    if args.enqueue_ready:
+        ready = load_ready(args.ready_dir, args.out, load_json(CONFIG, {}))
+        if not ready:
+            sys.exit("Kein vorgemerktes Reel gefunden.")
+        _, post, m = ready
+        with open(os.path.join(args.out, "next_post.json"), "w", encoding="utf-8") as f:
+            json.dump(post, f, ensure_ascii=False, indent=2)
+        log = load_json(LOG, {"posts": [], "skipped": []})
+        now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        log["posts"].append({"id": m["id"], "kind": m["kind"], "date": now_iso, "title": m["title"]})
+        with open(LOG, "w", encoding="utf-8") as f:
+            json.dump(log, f, ensure_ascii=False, indent=1)
+        print(f"Vorgemerktes Reel eingereiht: {m['title']}")
+        return
 
     cfg = load_json(CONFIG, {})
     log = load_json(LOG, {"posts": [], "skipped": []})
@@ -535,8 +619,14 @@ def main():
         tried.append(m["id"])
         print(f"Motiv: {m['title']} ({m['kind']})")
         notify = (lambda text: tg.call("sendMessage", chat_id=tg.chat_id, text=text)) if tg else None
+        ready = load_ready(args.ready_dir, args.out, cfg) if attempt == 0 and not args.preview else None
+        if ready:
+            video, post, m = ready
+            tried[-1] = m["id"]
+            print(f"Fertiges Reel aus der Vorschau: {m['title']}")
         try:
-            video, post = produce(m, rng, args.out, notify)
+            if not ready:
+                video, post = produce(m, rng, args.out, notify)
         except QualityError as e:
             print(f"Qualitaetscheck: {e} - anderes Motiv")
             log["skipped"].append({"id": m["id"], "date": now.isoformat(timespec="seconds"),

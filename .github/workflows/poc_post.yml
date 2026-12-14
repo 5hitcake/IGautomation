@@ -183,14 +183,23 @@ jobs:
           check=""
           [ -n "$expected" ] && check="--expect-username $expected"
           set -o pipefail
-          for attempt in 1 2; do
+          for attempt in 1 2 3; do
             if python scripts/publish.py --post-file poc/out/$KIND/next_post.json $check 2>&1 | tee publish.log; then
               exit 0
             fi
-            grep -q "Media-Verarbeitung fehlgeschlagen\|nicht rechtzeitig verarbeitet" publish.log || exit 1
-            [ "$attempt" = 2 ] && exit 1
-            echo "::warning::Instagram konnte das Video nicht verarbeiten - neuer Versuch in 90 s."
-            sleep 90
+            [ "$attempt" = 3 ] && exit 1
+            if grep -q "Media-Verarbeitung fehlgeschlagen\|nicht rechtzeitig verarbeitet" publish.log; then
+              echo "::warning::Instagram konnte das Video nicht verarbeiten - neuer Versuch in 90 s."
+              sleep 90
+            elif grep -q "create_media_container" publish.log \
+                 && grep -qE "too many 5[0-9][0-9] error responses|HTTP 5[0-9][0-9]|5[0-9][0-9] Server Error" publish.log; then
+              # Serverfehler bei Instagram beim ANLEGEN des Posts: es wurde noch nichts veröffentlicht,
+              # Wiederholen ist sicher (kein Doppelpost).
+              echo "::warning::Instagram-Serverfehler beim Anlegen des Posts - neuer Versuch in 3 Minuten."
+              sleep 180
+            else
+              exit 1
+            fi
           done
 
       - name: Vers-Bild als Instagram-Story posten

@@ -3034,6 +3034,186 @@
       },
       "source": "https://de.wikipedia.org/wiki/Illuminatenorden",
       "generated": "2026-12-12"
+    },
+    {
+      "id": "operation_paperclip",
+      "hook": {
+        "text": "Die USA holten sich nach dem Krieg *deutsche Raketenexperten*.",
+        "image": "V2 rocket in White Sands, New Mexico, 1940s, sunny day, with US soldiers in the background"
+      },
+      "scenes": [
+        {
+          "text": "Die Operation Overcast begann im Sommer 1945, nach dem Ende des Zweiten Weltkriegs.",
+          "image": "US soldiers in a meeting room, 1940s, discussing papers, with a map of Germany on the wall"
+        },
+        {
+          "text": "Ziel war es, *deutsche Wissenschaftler* zu rekrutieren, um die eigene Raketentechnik zu verbessern.",
+          "image": "Wernher von Braun and other German scientists in a US Army office, 1940s, with papers and calculators on the table"
+        },
+        {
+          "text": "Die USA wollten ihre *Raketenforschung* vorantreiben, um nicht gegen die Sowjetunion zurückzustehen.",
+          "image": "V2 rocket parts being unloaded from a ship, 1940s, with US soldiers and German scientists in the background"
+        },
+        {
+          "text": "1136 Personen kamen in die USA, darunter *492 Wissenschaftler* und ihre Familien.",
+          "image": "German scientists and their families arriving in the US, 1940s, with suitcases and looking around"
+        },
+        {
+          "text": "Die Operation Paperclip ersetzte Overcast im Mai 1946 und umfasste auch die Einbürgerung der Wissenschaftler.",
+          "image": "US Army office with papers and files, 1940s, with a sign reading 'Operation Paperclip'"
+        },
+        {
+          "text": "Die Wissenschaftler arbeiteten in *Fort Bliss* und *White Sands*, um die amerikanische Raketentechnik zu entwickeln.",
+          "image": "German scientists working on V2 rockets in White Sands, New Mexico, 1940s, with US soldiers and test equipment in the background"
+        }
+      ],
+      "question": "Kriegsverbrecher oder Wissenschaftler?",
+      "tags": [
+        "#OperationPaperclip",
+        "#V2Rakete",
+        "#WhiteSands"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/V2_in_White_Sands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "V2_in_White_Sands.jpg",
+        "author": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "description": "V2 in White Sands",
+        "page": "https://commons.wikimedia.org/wiki/File:V2_in_White_Sands.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Operation_Overcast",
+      "generated": "2026-12-12"
+    },
+    {
+      "id": "wow_signal_2",
+      "hook": {
+        "text": "Ein Radioteleskop empfing ein *starkes Signal* aus dem All.",
+        "image": "a radio telescope in the Ohio countryside at night, 1970s"
+      },
+      "scenes": [
+        {
+          "text": "Das Big Ear-Radioteleskop der Ohio State University suchte nach *außerirdischen Signalen*.",
+          "image": "the Big Ear radio telescope in Ohio, daytime, 1970s"
+        },
+        {
+          "text": "Am 15. August 1977 entdeckte Jerry R. Ehman ein *schmalbandiges Signal*.",
+          "image": "Jerry R. Ehman, a male astronomer in his 30s, 1970s, looking at a computer printout, ref: true"
+        },
+        {
+          "text": "Das Signal war 30-mal stärker als das *Hintergrundrauschen*.",
+          "image": "a computer printout with the signal code 6EQUJ5, 1970s, ref: true"
+        },
+        {
+          "text": "Die Forscher suchten das Signal *vergeblich* wieder.",
+          "image": "a team of astronomers, men and women, 1970s, looking at a star chart"
+        },
+        {
+          "text": "Das Signal blieb ein *Rätsel* und wurde zum Wow!-Signal.",
+          "image": "the Big Ear radio telescope at night, with a starry sky, 1970s"
+        },
+        {
+          "text": "War es ein *Zufall* oder eine *Botschaft* aus dem All?",
+          "image": "a male astronomer, 1970s, looking up at the stars, thoughtful"
+        }
+      ],
+      "question": "Zufall oder Botschaft?",
+      "tags": [
+        "#WowSignal",
+        "#AußerirdischesLeben",
+        "#Radioteleskop"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Wow_signal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Wow_signal.jpg",
+        "author": "Credit: Big Ear Radio Observatory and North American AstroPhysical Observatory (",
+        "license": "Public domain",
+        "description": "A scan of a color copy of the original computer printout, taken several years after the 1977 arrival of the Wow! signal.",
+        "page": "https://commons.wikimedia.org/wiki/File:Wow_signal.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Wow!-Signal",
+      "generated": "2026-12-13"
+    },
+    {
+      "id": "tunguska_ereignis",
+      "hook": {
+        "text": "Eine riesige Explosion in Sibirien, 1908, ohne erkennbare Ursache.",
+        "image": "aerial view of a vast, devastated forest in 1908 Siberia, early morning"
+      },
+      "scenes": [
+        {
+          "text": "Am 30. Juni 1908, um 7:15 Uhr, explodierte etwas in der Luft.",
+          "image": "a massive explosion in the sky, seen from a distance, 1908 Siberia, morning"
+        },
+        {
+          "text": "Bäume wurden bis 30 Kilometer entfernt entwurzelt, Fenster eingedrückt.",
+          "image": "uprooted trees in a large area, 1908 Siberia, daytime"
+        },
+        {
+          "text": "Ein heller Feuerschein, starke Erschütterung und Donnergeräusch, 500 km entfernt.",
+          "image": "a bright fireball in the sky, seen from a distance, 1908 Siberia, morning"
+        },
+        {
+          "text": "Die Einwohner von Kirensk sahen eine Fontäne aufsteigen, 20 km hoch.",
+          "image": "a massive plume rising into the air, 1908 Siberia, morning"
+        },
+        {
+          "text": "Seismographen registrierten die Erschütterung in Europa und Nordamerika.",
+          "image": "seismograph machines recording the shockwave, 1908 Europe, daytime"
+        },
+        {
+          "text": "Die Ursache bleibt ungeklärt: Asteroid, Komet oder vulkanische Eruption?",
+          "image": "a scientist studying a seismograph, 1908 Europe, daytime"
+        }
+      ],
+      "question": "Asteroid oder Komet?",
+      "tags": [
+        "#TunguskaEreignis",
+        "#Sibirien",
+        "#Explosion"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Tunguska-Ereignis",
+      "generated": "2026-12-13"
+    },
+    {
+      "id": "bagdad_batterie_2",
+      "hook": {
+        "text": "Ein uraltes Tongefaess enthaelt einen Kupferzylinder und ein Eisenstaebchen.",
+        "image": "ancient clay pot with copper cylinder and iron rod, desert landscape, 1930s"
+      },
+      "scenes": [
+        {
+          "text": "Die Bagdad-Batterie wurde 1936 in einer parthischen Siedlung gefunden.",
+          "image": "archaeological excavation in the desert, 1930s"
+        },
+        {
+          "text": "Wilhelm König vermutete, es koennte eine *Batterie* sein.",
+          "image": "Wilhelm König, a male archaeologist in his 40s, 1930s, holding the Bagdad-Batterie"
+        },
+        {
+          "text": "Aber wie funktionierte sie, wenn es noch keine Elektrizitaet gab?",
+          "image": "ancient parthian people, unclear what they are doing, desert landscape, 250 v. Chr."
+        },
+        {
+          "text": "Die Wissenschaftler sind sich uneinig, ob es tatsaechlich eine Batterie war.",
+          "image": "scientists discussing in a museum, 1960s, with the Bagdad-Batterie in the background"
+        },
+        {
+          "text": "Aehnliche Funde wurden in der Nahe gefunden, aber ihre Funktion ist unklar.",
+          "image": "similar ancient clay pots with metal parts, desert landscape, 1930s"
+        },
+        {
+          "text": "Die Bagdad-Batterie verschwand 2003 waehrend des Irakkriegs.",
+          "image": "destroyed museum, 2003, with people searching for artifacts"
+        }
+      ],
+      "question": "Batterie oder Kultobjekt?",
+      "tags": [
+        "#bagdadbatterie",
+        "#parther",
+        "#archaeologie"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Bagdad-Batterie",
+      "generated": "2026-12-14"
     }
   ]
 }
