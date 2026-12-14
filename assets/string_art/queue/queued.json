@@ -1,23 +1,23 @@
 {
   "type": "reel",
-  "file": "reel_darthmaul_20261213_1554.mp4",
+  "file": "reel_gandalf_20261214_1553.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Thread by thread … Darth Maul appears 🧵\n\n360 nails · 4173 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #darthmaul #starwars #satisfying",
-  "motif": "darthmaul",
+  "caption": "360 nails. 4394 lines of thread. Can you tell who it is? 👀\n\n360 nails · 4394 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #gandalf #lordoftherings #satisfying",
+  "motif": "gandalf",
   "kind": "superhero",
-  "title": "Darth Maul",
+  "title": "Gandalf",
   "template_source": "pollinations:flux",
   "nails": 360,
-  "threads": 4173,
+  "threads": 4394,
   "quality": {
-    "seen": "Dark circular string-art silhouette with a central vertical face-like shape and two lighter side regions",
-    "score": 6.0,
-    "match": 5.0,
-    "problem": "Face details are vague; eyes/mask features are not clearly defined, so the Darth Maul likeness is only partially suggested by the horned/triangular silhouette.",
+    "seen": "A dark wizard-like head and shoulders inside a circular string pattern, with a wide hat and shadowed face.",
+    "score": 6.2,
+    "match": 6.6,
+    "problem": "Eyes are present but not sharply defined; the facial features blend into dark shading, reducing clarity.",
     "ok": true,
     "by": "pollinations"
   },
-  "created_at": "2026-12-13T15:56:33+00:00",
+  "created_at": "2026-12-14T15:56:23+00:00",
   "teased": true
 }
