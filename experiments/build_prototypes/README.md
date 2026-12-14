@@ -7,5 +7,6 @@ entsteht, rein mathematisch erzeugt (keine Bildvorlage, keine KI-Bilder).
   python v4_harmonograph.py out.mp4   Pendel zeichnen ein leuchtendes Band
   python v5_fractal.py out.mp4        Fraktal-Baum waechst, dann Zoom hinein
   python v6_hole.py out.mp4           Bodenloses Loch: Tunnel aus geraden Linien, Schachbrett-Sog, endloser Fall
+  python v7_coaster.py out.mp4        Achterbahn durch den Tunnel (3D-Strecke, Rollen, 60 fps)
 
 Aus dem Repo-Wurzelverzeichnis starten (v3 braucht assets/fonts). Ohne Ton, 1080x1920, 30 fps.
