@@ -191,7 +191,7 @@ Polish pass:
 - Coins: wooden rune coins 1, gold coins 10, hidden gems 100; every 1000 coins earn an extra life (the völva says so in Midgard 1-1).
   Coins give no points; they are kept after a finished run (for a shop that comes later).
 - Points for each foe beaten, by how hard it is and how late it appears (`KILL_PTS`): Fjalarr and forge flies 100, wolves,
-  ravens and cats 200, serpents, fire boars and white wolves 250, eagles and dwarves 300, dark elves, hellhounds and
+  ravens and cats 200, serpents and white wolves 250, fire boars, eagles and dwarves 300, dark elves, hellhounds and
   Hildisvíni 350, narwhals, draugar and stags 400, light elves 500. The score sits next to a horned ram skull with crossed bones in the HUD.
 - The horn of mead gives a shield, or 100 points when all three shields are whole. The hidden Bifröst ale is in a random
   block every journey, never beyond 80 % of a stage.
