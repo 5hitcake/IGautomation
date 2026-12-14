@@ -2915,7 +2915,8 @@ function buildLevel(idx, stage = 0) {
     },
     darkelf(x) {
       // a dark elf (dökkálfr) of Svartalfheim, seiðr fire in his hand: he holds his ground and hurls green flame at Thor
-      L.ents.push({ type: 'darkelf', x: x * TS + 10, y: standY(3) - 46, w: 28, h: 46, vx: 0, vy: 0, dir: -1, ph: x, mode: 'ready', t: 0, cd: .6 + (x % 5) * .15 });
+      // his body box reaches up to his painted chest, so a rainbow rush or a jump into him really hits him
+      L.ents.push({ type: 'darkelf', x: x * TS + 8, y: standY(3) - 68, w: 32, h: 68, vx: 0, vy: 0, dir: -1, ph: x, mode: 'ready', t: 0, cd: .6 + (x % 5) * .15 });
     },
     lightelf(x) {
       // a light elf (ljósálfr) of Alfheim, an archer: stands her ground, turns to Thor, draws and looses arrows of light
@@ -4723,11 +4724,11 @@ function updateEnts(dt) {
           if (sees && e.cd <= 0) { e.mode = 'cast'; e.t = 0; tone('sawtooth', 120, 360, .45, .025); }
         } else if (e.mode === 'cast') {
           // the flame in his hand swells and crackles before he throws it
-          if (Math.random() < .5) parts.push({ x: e.x + e.w / 2 + e.dir * 20 + (Math.random() - .5) * 14, y: e.y + 4 + (Math.random() - .5) * 14, vx: (Math.random() - .5) * 30, vy: -40 - Math.random() * 40, life: .4, max: .4, color: Math.random() < .5 ? '#7dff8a' : '#2ee860', size: 2.4, g: 0, gl: true });
+          if (Math.random() < .5) parts.push({ x: e.x + e.w / 2 + e.dir * 20 + (Math.random() - .5) * 14, y: e.y + e.h - 42 + (Math.random() - .5) * 14, vx: (Math.random() - .5) * 30, vy: -40 - Math.random() * 40, life: .4, max: .4, color: Math.random() < .5 ? '#7dff8a' : '#2ee860', size: 2.4, g: 0, gl: true });
           if (e.t >= DELF_CAST) {
             // hurls the ball of seiðr fire straight at Thor: it flies in a line towards where he stood
             e.mode = 'throw'; e.t = 0; SFX.whoosh(); tone('sawtooth', 420, 140, .25, .03);
-            const sx = e.x + e.w / 2 + e.dir * 18, sy = e.y + 6, tx = P.x + P.w / 2, ty = P.y + P.h * .45;
+            const sx = e.x + e.w / 2 + e.dir * 18, sy = e.y + e.h - 40, tx = P.x + P.w / 2, ty = P.y + P.h * .45;
             const ang = Math.atan2(clamp(ty - sy, -.45 * Math.abs(tx - sx) - 1, .45 * Math.abs(tx - sx) + 1), Math.abs(tx - sx) + 1);
             L.ents.push({ type: 'seidfire', x: sx - 11, y: sy - 11, w: 22, h: 22, vx: e.dir * Math.cos(ang) * DELF_FIRE_V, vy: Math.sin(ang) * DELF_FIRE_V, life: 2.6, ph: Math.random() * 7 });
           }
