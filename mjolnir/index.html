@@ -4084,7 +4084,7 @@ function snakeBite(e) {
   return { x: e.dir > 0 ? e.x + e.w : e.x - r, y: e.y + e.h - 24, w: r, h: 24 };
 }
 // points for each foe, by how hard it is to beat and how late in the journey it appears (100 to 500)
-const KILL_PTS = { rooster: 100, forgefly: 100, wolf: 200, raven: 200, cat: 200, snake: 250, boar: 250, whitewolf: 250,
+const KILL_PTS = { rooster: 100, forgefly: 100, wolf: 200, raven: 200, cat: 200, snake: 250, boar: 300, whitewolf: 250,
   eagle: 300, dwarf: 300, darkelf: 350, hellhound: 350, hildisvini: 350, narwhal: 400, draugr: 400, stag: 400, lightelf: 500 };
 const killPts = e => KILL_PTS[beastId(e)] || 200;
 const FOES = new Set(['wolf', 'raven', 'draugr', 'snake', 'boar', 'narwhal', 'dwarf', 'darkelf', 'lightelf', 'forgefly', 'eagle', 'stag', 'cat', 'rooster']);
