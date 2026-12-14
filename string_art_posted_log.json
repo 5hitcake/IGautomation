@@ -157,6 +157,30 @@
    "kind": "superhero",
    "date": "2026-12-13T02:10:51+00:00",
    "title": "Yoda"
+  },
+  {
+   "id": "harleyquinn",
+   "kind": "superhero",
+   "date": "2026-12-13T09:53:22+00:00",
+   "title": "Harley Quinn"
+  },
+  {
+   "id": "darthmaul",
+   "kind": "superhero",
+   "date": "2026-12-13T15:53:22+00:00",
+   "title": "Darth Maul"
+  },
+  {
+   "id": "dali",
+   "kind": "icon",
+   "date": "2026-12-14T09:53:10+00:00",
+   "title": "Salvador Dalí"
+  },
+  {
+   "id": "gandalf",
+   "kind": "superhero",
+   "date": "2026-12-14T15:53:16+00:00",
+   "title": "Gandalf"
   }
  ],
  "skipped": [

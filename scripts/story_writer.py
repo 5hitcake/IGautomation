@@ -205,6 +205,7 @@ Format (nur JSON, nichts anderes):
  "hook": {{"text": "...", "image": "..."}},
  "scenes": [{{"text": "...", "image": "..."}}, ... genau 6 Szenen ...],
  "question": "...",
+ "kicker": "...",
  "tags": ["#hashtag1", "#hashtag2"]}}
 
 Regeln fuer den Text:
@@ -287,6 +288,17 @@ def split_series(raw):
     return stories
 
 
+KICKER_PROMPT = """
+
+"kicker": die Ueberschrift ueber dem Hook. Waehle GENAU EINE, die zur Geschichte passt:
+- allgemein: {general}
+- nur wenn der Fall laut Artikel wirklich bis heute ungeklaert/ungeloest ist: {unsolved}"""
+
+
+def kicker_options(account_cfg):
+    return list(account_cfg.get("kickers", [])), list(account_cfg.get("kickers_unsolved", []))
+
+
 def reject_clause(account_cfg):
     extra = account_cfg.get("writer_reject")
     return f", z.B. {extra}" if extra else ""
@@ -340,6 +352,9 @@ def write_story(account_cfg, title, text, covered, creds, models=None, series=Fa
     system = SYSTEM.format(theme=theme, covered=covered, reject=reject_clause(account_cfg)) + style_example(
         account_cfg
     )
+    general, unsolved = kicker_options(account_cfg)
+    if general:
+        system += KICKER_PROMPT.format(general=" | ".join(general), unsolved=" | ".join(unsolved) or "-")
     if series:
         system += SERIES_PROMPT
     if original:
@@ -370,6 +385,11 @@ def write_story(account_cfg, title, text, covered, creds, models=None, series=Fa
                         {k: raw[k] for k in ("id", "hook", "scenes", "question", "tags") if k in raw}
                     )
                 ]
+            kicker = str(raw.get("kicker", "")).strip()
+            if kicker in general or (kicker in unsolved and sr.is_unsolved(stories[0])):
+                for story in stories:
+                    if not story.get("series"):
+                        story["kicker"] = kicker
             if original and raw.get("original_ok") is True:
                 for story in stories:
                     story["original"] = original

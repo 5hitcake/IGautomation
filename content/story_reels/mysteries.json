@@ -22,8 +22,11 @@
       "Was niemand weiß…",
       "Das steht in keinem Schulbuch",
       "WAHRER KERN",
-      "UNGELÖSTES RÄTSEL",
-      "Bis heute ungelöst"
+      "Kaum bekannt",
+      "Unglaublich, aber wahr",
+      "Das wurde lange verschwiegen",
+      "Die offizielle Version",
+      "Belegt – nicht erfunden"
     ],
     "cta": [
       "Folge {handle}",
@@ -190,7 +193,13 @@
     ],
     "key": "mysteries",
     "real_photos": "auto",
-    "writer_reject": "reine Technik-, Material-, Kunst- oder Waffengeschichte ohne echtes Raetsel (z.B. Damaszener Stahl, Griechisches Feuer, roemische Glaskunst), normale Archaeologie/Ausgrabungen ohne Geheimnis, Biografien ohne Verschwoerung"
+    "writer_reject": "reine Technik-, Material-, Kunst- oder Waffengeschichte ohne echtes Raetsel (z.B. Damaszener Stahl, Griechisches Feuer, roemische Glaskunst), normale Archaeologie/Ausgrabungen ohne Geheimnis, Biografien ohne Verschwoerung",
+    "kickers_unsolved": [
+      "UNGELÖSTES RÄTSEL",
+      "Bis heute ungelöst",
+      "Bis heute unerklärt",
+      "Niemand kann es erklären"
+    ]
   },
   "stories": [
     {
@@ -3074,6 +3083,187 @@
       },
       "source": "https://de.wikipedia.org/wiki/Operation_Overcast",
       "generated": "2026-12-12"
+    },
+    {
+      "id": "wow_signal_2",
+      "hook": {
+        "text": "Ein Radioteleskop empfing ein *starkes Signal* aus dem All.",
+        "image": "a radio telescope in the Ohio countryside at night, 1970s"
+      },
+      "scenes": [
+        {
+          "text": "Das Big Ear-Radioteleskop der Ohio State University suchte nach *außerirdischen Signalen*.",
+          "image": "the Big Ear radio telescope in Ohio, daytime, 1970s"
+        },
+        {
+          "text": "Am 15. August 1977 entdeckte Jerry R. Ehman ein *schmalbandiges Signal*.",
+          "image": "Jerry R. Ehman, a male astronomer in his 30s, 1970s, looking at a computer printout, ref: true"
+        },
+        {
+          "text": "Das Signal war 30-mal stärker als das *Hintergrundrauschen*.",
+          "image": "a computer printout with the signal code 6EQUJ5, 1970s, ref: true"
+        },
+        {
+          "text": "Die Forscher suchten das Signal *vergeblich* wieder.",
+          "image": "a team of astronomers, men and women, 1970s, looking at a star chart"
+        },
+        {
+          "text": "Das Signal blieb ein *Rätsel* und wurde zum Wow!-Signal.",
+          "image": "the Big Ear radio telescope at night, with a starry sky, 1970s"
+        },
+        {
+          "text": "War es ein *Zufall* oder eine *Botschaft* aus dem All?",
+          "image": "a male astronomer, 1970s, looking up at the stars, thoughtful"
+        }
+      ],
+      "question": "Zufall oder Botschaft?",
+      "tags": [
+        "#WowSignal",
+        "#AußerirdischesLeben",
+        "#Radioteleskop"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Wow_signal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Wow_signal.jpg",
+        "author": "Credit: Big Ear Radio Observatory and North American AstroPhysical Observatory (",
+        "license": "Public domain",
+        "description": "A scan of a color copy of the original computer printout, taken several years after the 1977 arrival of the Wow! signal.",
+        "page": "https://commons.wikimedia.org/wiki/File:Wow_signal.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Wow!-Signal",
+      "generated": "2026-12-13"
+    },
+    {
+      "id": "tunguska_ereignis",
+      "hook": {
+        "text": "Eine riesige Explosion in Sibirien, 1908, ohne erkennbare Ursache.",
+        "image": "aerial view of a vast, devastated forest in 1908 Siberia, early morning"
+      },
+      "scenes": [
+        {
+          "text": "Am 30. Juni 1908, um 7:15 Uhr, explodierte etwas in der Luft.",
+          "image": "a massive explosion in the sky, seen from a distance, 1908 Siberia, morning"
+        },
+        {
+          "text": "Bäume wurden bis 30 Kilometer entfernt entwurzelt, Fenster eingedrückt.",
+          "image": "uprooted trees in a large area, 1908 Siberia, daytime"
+        },
+        {
+          "text": "Ein heller Feuerschein, starke Erschütterung und Donnergeräusch, 500 km entfernt.",
+          "image": "a bright fireball in the sky, seen from a distance, 1908 Siberia, morning"
+        },
+        {
+          "text": "Die Einwohner von Kirensk sahen eine Fontäne aufsteigen, 20 km hoch.",
+          "image": "a massive plume rising into the air, 1908 Siberia, morning"
+        },
+        {
+          "text": "Seismographen registrierten die Erschütterung in Europa und Nordamerika.",
+          "image": "seismograph machines recording the shockwave, 1908 Europe, daytime"
+        },
+        {
+          "text": "Die Ursache bleibt ungeklärt: Asteroid, Komet oder vulkanische Eruption?",
+          "image": "a scientist studying a seismograph, 1908 Europe, daytime"
+        }
+      ],
+      "question": "Asteroid oder Komet?",
+      "tags": [
+        "#TunguskaEreignis",
+        "#Sibirien",
+        "#Explosion"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Tunguska-Ereignis",
+      "generated": "2026-12-13"
+    },
+    {
+      "id": "bagdad_batterie_2",
+      "hook": {
+        "text": "Ein uraltes Tongefaess enthaelt einen Kupferzylinder und ein Eisenstaebchen.",
+        "image": "ancient clay pot with copper cylinder and iron rod, desert landscape, 1930s"
+      },
+      "scenes": [
+        {
+          "text": "Die Bagdad-Batterie wurde 1936 in einer parthischen Siedlung gefunden.",
+          "image": "archaeological excavation in the desert, 1930s"
+        },
+        {
+          "text": "Wilhelm König vermutete, es koennte eine *Batterie* sein.",
+          "image": "Wilhelm König, a male archaeologist in his 40s, 1930s, holding the Bagdad-Batterie"
+        },
+        {
+          "text": "Aber wie funktionierte sie, wenn es noch keine Elektrizitaet gab?",
+          "image": "ancient parthian people, unclear what they are doing, desert landscape, 250 v. Chr."
+        },
+        {
+          "text": "Die Wissenschaftler sind sich uneinig, ob es tatsaechlich eine Batterie war.",
+          "image": "scientists discussing in a museum, 1960s, with the Bagdad-Batterie in the background"
+        },
+        {
+          "text": "Aehnliche Funde wurden in der Nahe gefunden, aber ihre Funktion ist unklar.",
+          "image": "similar ancient clay pots with metal parts, desert landscape, 1930s"
+        },
+        {
+          "text": "Die Bagdad-Batterie verschwand 2003 waehrend des Irakkriegs.",
+          "image": "destroyed museum, 2003, with people searching for artifacts"
+        }
+      ],
+      "question": "Batterie oder Kultobjekt?",
+      "tags": [
+        "#bagdadbatterie",
+        "#parther",
+        "#archaeologie"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Bagdad-Batterie",
+      "generated": "2026-12-14"
+    },
+    {
+      "id": "antikythera_mechanismus",
+      "hook": {
+        "text": "Schwammtaucher fanden 1900 ein *unglaublich komplexes Gerät*.",
+        "image": "fragments of the Antikythera Mechanism, ancient Greek artifacts, 1st century BC, bronze"
+      },
+      "scenes": [
+        {
+          "text": "Das Wrack barg eine *astronomische Uhr aus Bronze*.",
+          "image": "fragments of the Antikythera Mechanism, ancient Greek artifacts, 1st century BC, bronze",
+          "ref": true
+        },
+        {
+          "text": "Kein anderes Gerät der Antike war so *technisch anspruchsvoll*.",
+          "image": "close up of ancient bronze gears, intricate mechanical details, golden light"
+        },
+        {
+          "text": "Es zeigte *Bewegungen von Sonne und Mond* an.",
+          "image": "star chart with sun and moon symbols, ancient astronomical diagram, dark blue background"
+        },
+        {
+          "text": "Die Münzen datieren das Schiff auf 70 bis 60 v. Chr.",
+          "image": "ancient coins lying on a table, golden and bronze, historical artifacts"
+        },
+        {
+          "text": "Es diente als Modell für die Sterne und Zeit.",
+          "image": "reconstruction of the Antikythera Mechanism, ancient Greek technology, detailed dials"
+        },
+        {
+          "text": "Manche nennen es den ersten *analogen Computer* der Welt.",
+          "image": "futuristic clock face mixed with ancient Greek aesthetics, mysterious atmosphere"
+        }
+      ],
+      "question": "War es ein Computer?",
+      "tags": [
+        "#Antikythera",
+        "#Antike",
+        "#Technik"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Fragments_of_the_Antikythera_Mechanism.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Fragments_of_the_Antikythera_Mechanism.jpg",
+        "author": "Therese Clutario",
+        "license": "CC BY 2.0",
+        "description": "Fragments (B, A and C) of the Antikythera Mechanism.",
+        "page": "https://commons.wikimedia.org/wiki/File:Fragments_of_the_Antikythera_Mechanism.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Mechanismus_von_Antikythera",
+      "generated": "2026-12-14"
     }
   ]
 }
