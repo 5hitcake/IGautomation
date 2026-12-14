@@ -41,9 +41,10 @@
   "Henoch 93; 91,12-17",
   "1. Könige 17,1-6",
   "Markus 2,1-12",
-  "4. Mose 22"
+  "4. Mose 22",
+  "Matthäus 5-7"
  ],
- "story_count": 18,
+ "story_count": 19,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -244,6 +245,11 @@
    "time": "2026-12-14T08:28+01:00",
    "kind": "verse",
    "id": "Römer 8,28"
+  },
+  {
+   "time": "2026-12-14T16:48+01:00",
+   "kind": "story",
+   "id": "Matthäus 5-7"
   }
  ]
 }
