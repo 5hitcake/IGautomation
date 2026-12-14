@@ -3214,6 +3214,56 @@
       ],
       "source": "https://de.wikipedia.org/wiki/Bagdad-Batterie",
       "generated": "2026-12-14"
+    },
+    {
+      "id": "antikythera_mechanismus",
+      "hook": {
+        "text": "Schwammtaucher fanden 1900 ein *unglaublich komplexes Gerät*.",
+        "image": "fragments of the Antikythera Mechanism, ancient Greek artifacts, 1st century BC, bronze"
+      },
+      "scenes": [
+        {
+          "text": "Das Wrack barg eine *astronomische Uhr aus Bronze*.",
+          "image": "fragments of the Antikythera Mechanism, ancient Greek artifacts, 1st century BC, bronze",
+          "ref": true
+        },
+        {
+          "text": "Kein anderes Gerät der Antike war so *technisch anspruchsvoll*.",
+          "image": "close up of ancient bronze gears, intricate mechanical details, golden light"
+        },
+        {
+          "text": "Es zeigte *Bewegungen von Sonne und Mond* an.",
+          "image": "star chart with sun and moon symbols, ancient astronomical diagram, dark blue background"
+        },
+        {
+          "text": "Die Münzen datieren das Schiff auf 70 bis 60 v. Chr.",
+          "image": "ancient coins lying on a table, golden and bronze, historical artifacts"
+        },
+        {
+          "text": "Es diente als Modell für die Sterne und Zeit.",
+          "image": "reconstruction of the Antikythera Mechanism, ancient Greek technology, detailed dials"
+        },
+        {
+          "text": "Manche nennen es den ersten *analogen Computer* der Welt.",
+          "image": "futuristic clock face mixed with ancient Greek aesthetics, mysterious atmosphere"
+        }
+      ],
+      "question": "War es ein Computer?",
+      "tags": [
+        "#Antikythera",
+        "#Antike",
+        "#Technik"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Fragments_of_the_Antikythera_Mechanism.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Fragments_of_the_Antikythera_Mechanism.jpg",
+        "author": "Therese Clutario",
+        "license": "CC BY 2.0",
+        "description": "Fragments (B, A and C) of the Antikythera Mechanism.",
+        "page": "https://commons.wikimedia.org/wiki/File:Fragments_of_the_Antikythera_Mechanism.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Mechanismus_von_Antikythera",
+      "generated": "2026-12-14"
     }
   ]
 }
