@@ -1,0 +1,219 @@
+"""Visualizer-Fahrt: Achterbahn durch einen Tunnel mit wechselnden Formen, im iTunes-Visualizer-Stil
+(Video-Feedback-Spuren, weiche Farbflaechen) und Beat-Wellen (hier simuliert, spaeter aus der Musik).
+
+  python v8_visualizer.py out.mp4 [Sekunden]"""
+import subprocess
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+W, H = 1080, 1920
+FPS = 60
+DUR = float(sys.argv[2]) if len(sys.argv) > 2 else 60.0
+BPM = 120.0
+SEG = 36
+DZ = 0.5
+VIEW = 30.0
+R = 2.0
+F = 560
+BUILD = 2.0
+SHAPE_LEN = 70.0   # Streckenlaenge je Form
+SHAPES = ["circle", 3, 4, "star", 6, "circle", 4, "star5", 3, 6]
+PATTERNS = ["checker", "lines", "stripes", "checker", "lines", "stripes"]
+rng = np.random.default_rng(5)
+
+
+def ease(x):
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+# ---------------------------------------------------------------- Strecke + Rahmen
+def path(s):
+    x = 4.5 * np.sin(s / 9.0) + 2.0 * np.sin(s / 4.3 + 1.0) + 1.2 * np.sin(s / 17.0)
+    y = 3.5 * np.sin(s / 7.5 + 0.5) + 1.6 * np.sin(s / 3.7) + 1.0 * np.sin(s / 21.0 + 2)
+    return np.stack([x, y, s], -1)
+
+
+ds = 0.02
+S = np.arange(0, 60 + DUR * 12, ds)
+P = path(S)
+T = np.gradient(P, ds, axis=0)
+T /= np.linalg.norm(T, axis=1)[:, None]
+N = np.zeros_like(T)
+N[0] = np.cross(np.array([0, 1.0, 0]), T[0])
+N[0] /= np.linalg.norm(N[0])
+for i in range(1, len(S)):
+    n = N[i - 1] - np.dot(N[i - 1], T[i]) * T[i]
+    N[i] = n / np.linalg.norm(n)
+
+
+def frame_at(s):
+    f = min(s / ds, len(S) - 1.001)
+    i = int(f)
+    w = f - i
+    p = P[i] * (1 - w) + P[i + 1] * w
+    t_ = T[i] * (1 - w) + T[i + 1] * w
+    t_ /= np.linalg.norm(t_)
+    n_ = N[i] * (1 - w) + N[i + 1] * w
+    n_ -= np.dot(n_, t_) * t_
+    n_ /= np.linalg.norm(n_)
+    return p, t_, n_, np.cross(t_, n_)
+
+
+# ---------------------------------------------------------------- Formen
+ANG = 2 * np.pi * np.arange(SEG) / SEG
+
+
+def radius_of(shape, a):
+    if shape == "circle":
+        return np.ones_like(a)
+    if shape in ("star", "star5"):
+        k = 5 if shape == "star5" else 6
+        return 0.72 + 0.28 * np.cos(k * a) ** 2
+    n = shape
+    seg = 2 * np.pi / n
+    return np.cos(np.pi / n) / np.cos((a % seg) - seg / 2)
+
+
+def ring_radius(sk):
+    idx = sk / SHAPE_LEN
+    i = int(idx)
+    m = ease((idx - i - 0.8) / 0.2)    # die letzten 20 % jedes Abschnitts: weich zur naechsten Form
+    r0 = radius_of(SHAPES[i % len(SHAPES)], ANG)
+    r1 = radius_of(SHAPES[(i + 1) % len(SHAPES)], ANG)
+    return r0 * (1 - m) + r1 * m, PATTERNS[i % len(PATTERNS)]
+
+
+def beat(t):
+    ph = (t * BPM / 60.0) % 1.0
+    return np.exp(-ph * 7.0)
+
+
+def hue_rgb(h, v, sat=0.42):
+    return (int(255 * v * (1 - sat + sat * np.cos(2 * np.pi * h))),
+            int(255 * v * (1 - sat + sat * np.cos(2 * np.pi * (h + 0.33)))),
+            int(255 * v * (1 - sat + sat * np.cos(2 * np.pi * (h + 0.66)))))
+
+
+def roll_at(t):
+    """Rollen in regelmaessigen Abstaenden (Looping-Momente), immer weich."""
+    total = 0.0
+    for start in np.arange(7.0, DUR, 13.0):
+        total += 2 * np.pi * ease((t - start) / 2.6) * (1 if int(start) % 2 else -1)
+    return total
+
+
+# Hintergrund-Farbflaechen (iTunes-Look): sanfte grosse Verlaeufe, einmal vorberechnet
+yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32)
+
+
+def background(t):
+    h = 0.02 * t
+    c1 = np.array(hue_rgb(h, 1.0, 0.5), np.float32) / 255
+    c2 = np.array(hue_rgb(h + 0.35, 1.0, 0.5), np.float32) / 255
+    g = (np.sin(xx / 70 + t * 0.3) + np.cos(yy / 90 - t * 0.2)) * 0.25 + 0.5
+    bg = (c1 * g[..., None] + c2 * (1 - g[..., None])) * 0.16
+    return np.asarray(Image.fromarray((bg * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), np.float32) / 255  # noqa: E501
+
+
+ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",  # noqa: E501
+                       "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-g", "60",  # noqa: E501
+                       "-pix_fmt", "yuv420p", "-movflags", "+faststart", sys.argv[1]], stdin=subprocess.PIPE)
+s_cam, v = 1.0, 0.0
+prev = np.zeros((H, W, 3), np.float32)
+sparks = []  # Lichtpunkte entlang der Wand: (s, Winkel, Farbe)
+for k in range(400):
+    sparks.append((rng.uniform(2, S[-1] - 50), rng.uniform(0, 2 * np.pi), rng.random()))
+sparks = np.array(sparks)
+
+for fi in range(int(DUR * FPS)):
+    t = fi / FPS
+    b = beat(t)
+    C, Tc, Nc, Bc = frame_at(s_cam)
+    target = (0.0 if t < BUILD else 5.5 + 3.5 * (-Tc[1])) * ease((t - BUILD) / 1.5)
+    v += (target - v) * 0.04
+    s_cam += v / FPS
+    rl = roll_at(t)
+    camX = np.cos(rl) * Nc + np.sin(rl) * Bc
+    camY = -np.sin(rl) * Nc + np.cos(rl) * Bc
+    k0 = int(np.ceil((s_cam + 0.25) / DZ))
+    rings = []
+    for k in range(k0, k0 + int(VIEW / DZ)):
+        sk = k * DZ
+        Pk, Tk, Nk, Bk = frame_at(sk)
+        rr, pat = ring_radius(sk)
+        # Beat-Welle: laeuft von der Kamera in den Tunnel hinein
+        wave = 1 + 0.10 * b * np.exp(-((sk - s_cam - 6 * ((t * BPM / 60) % 1) * 3) / 3.0) ** 2) + 0.03 * b
+        twist = 0.15 * sk
+        rad = R * rr * wave
+        pts = Pk + rad[:, None] * (np.cos(ANG + twist)[:, None] * Nk + np.sin(ANG + twist)[:, None] * Bk)
+        rel = pts - C
+        z = rel @ Tc
+        if np.any(z < 0.08):
+            rings.append(None)
+            continue
+        rings.append((k, sk - s_cam, W / 2 + F * (rel @ camX) / z, H / 2 - F * (rel @ camY) / z, pat))
+    img = Image.new("RGB", (W, H), (0, 0, 0))
+    d = ImageDraw.Draw(img)
+    build = ease(t / BUILD)
+    fill = ease((t - BUILD * 0.6) / 1.4)
+    for idx in range(len(rings) - 1, -1, -1):
+        rg = rings[idx]
+        if rg is None or idx / len(rings) > build:
+            continue
+        k, dist, xs, ys, pat = rg
+        fog = np.clip(2.0 / max(dist, 0.3) ** 0.8, 0, 0.8) * np.clip((VIEW - dist) / 8, 0, 1)
+        if fog < 0.02:
+            continue
+        h = k * 0.010 + 0.025 * t
+        nxt = rings[idx + 1] if idx + 1 < len(rings) else None
+        if nxt is not None and fill > 0 and pat != "lines":
+            xs2, ys2 = nxt[2], nxt[3]
+            fcol = hue_rgb(h + 0.2, fog * (0.45 + 0.25 * b) * fill)
+            for i in range(SEG):
+                on = (i + k) % 2 == 0 if pat == "checker" else (i // 3) % 2 == 0
+                if not on:
+                    continue
+                j = (i + 1) % SEG
+                d.polygon([(xs[i], ys[i]), (xs[j], ys[j]), (xs2[j], ys2[j]), (xs2[i], ys2[i])], fill=fcol)
+        gate = k % 10 == 0
+        lw = max(1, int((8 if gate else 4) / max(dist, 0.5)))
+        col = hue_rgb(h + (0.5 if gate else 0), min(1, fog * ((1.2 + 0.8 * b) if gate else 0.9)))
+        d.line(list(zip(xs, ys)) + [(xs[0], ys[0])], fill=col, width=lw)
+        if nxt is not None:
+            xs2, ys2 = nxt[2], nxt[3]
+            lc = hue_rgb(h + 0.5, fog * 0.6)
+            step = 2 if pat != "lines" else 1
+            for i in range(0, SEG, step):
+                d.line((xs[i], ys[i], xs2[i], ys2[i]), fill=lc, width=max(1, int(3 / max(dist, 0.5))))
+    # Lichtpunkte an der Wand
+    near = sparks[(sparks[:, 0] > s_cam + 0.5) & (sparks[:, 0] < s_cam + VIEW * 0.7)]
+    for s_, a_, hc in near:
+        Pk, Tk, Nk, Bk = frame_at(s_)
+        p = Pk + 0.92 * R * (np.cos(a_) * Nk + np.sin(a_) * Bk)
+        rel = p - C
+        z = rel @ Tc
+        if z < 0.2:
+            continue
+        x, y = W / 2 + F * (rel @ camX) / z, H / 2 - F * (rel @ camY) / z
+        r = max(1.5, 14 / z)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=hue_rgb(hc, 1.0, 0.6))
+    cur = np.asarray(img, np.float32) / 255
+    # Video-Feedback (iTunes-Spuren): altes Bild leicht vergroessert + gedreht, verblasst, Farbe wandert
+    pim = Image.fromarray((np.clip(prev, 0, 1) * 255).astype(np.uint8))
+    pim = pim.rotate(0.35 * np.sin(0.2 * t), resample=Image.BILINEAR, center=(W / 2, H / 2))
+    z = 1.018
+    pim = pim.resize((int(W * z), int(H * z)), Image.BILINEAR).crop(
+        ((int(W * z) - W) // 2, (int(H * z) - H) // 2, (int(W * z) - W) // 2 + W, (int(H * z) - H) // 2 + H))
+    fb = np.asarray(pim, np.float32) / 255
+    fb = fb[..., [1, 2, 0]] * 0.05 + fb * 0.72          # leichte Farbwanderung in den Spuren
+    frame = np.maximum(cur, fb) + background(t)
+    small = Image.fromarray((np.clip(frame, 0, 1) * 255).astype(np.uint8)).resize((W // 2, H // 2), Image.BILINEAR)  # noqa: E501
+    g = np.asarray(small.filter(ImageFilter.GaussianBlur(7)).resize((W, H), Image.BILINEAR), np.float32) / 255
+    out = frame + g * (0.6 + 0.4 * b)
+    prev = np.maximum(cur, fb)
+    ff.stdin.write((np.clip(out, 0, 1) * 255).astype(np.uint8).tobytes())
+ff.stdin.close()
+ff.wait()

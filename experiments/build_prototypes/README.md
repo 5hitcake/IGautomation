@@ -8,5 +8,6 @@ entsteht, rein mathematisch erzeugt (keine Bildvorlage, keine KI-Bilder).
   python v5_fractal.py out.mp4        Fraktal-Baum waechst, dann Zoom hinein
   python v6_hole.py out.mp4           Bodenloses Loch: Tunnel aus geraden Linien, Schachbrett-Sog, endloser Fall
   python v7_coaster.py out.mp4        Achterbahn durch den Tunnel (3D-Strecke, Rollen, 60 fps)
+  python v8_visualizer.py out.mp4 60 Visualizer-Fahrt (iTunes-Stil): Formwechsel, Lichtspuren, Beat-Puls; Laenge in Sekunden
 
 Aus dem Repo-Wurzelverzeichnis starten (v3 braucht assets/fonts). Ohne Ton, 1080x1920, 30 fps.
