@@ -68,6 +68,8 @@ stylesheet, and the game falls back to system fonts without it.)
 - **Ægir's Sea** is a water realm: at the start of each stage Thor jumps into a Viking longship and sails the whole
   stage through a storm. The boat jumps with him. Great waves roll in and must be jumped, narwhals leap out of the
   water (stomp them or stay clear), and lightning, ravens and floating rune blocks wait above the waves.
+  Sea stacks, and icebergs as the longship nears Niflheim (`searock`, painted via Pollinations Nano Banana 2), stand in
+  the way: the ship can't sail through them, not even in a rainbow rush, so they must be jumped (or landed on).
 - **Svartalfheim**, the deep halls of the dwarves: plenty of dark elves, often in pairs, rush at you as soon as they see you, and Viking dwarves
   march along and hurl their axes in spinning arcs (walking empty-handed until they fetch another)
   (dodge, then stomp them), and stalactites tremble and fall when you walk below them, (a painted dripstone turning into amethyst, `assets/raw/stalactite_ext.jpg`) their crystal tips glowing as a
