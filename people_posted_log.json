@@ -1,18 +1,6 @@
 {
-  "count": 120,
+  "count": 121,
   "recent": [
-    {
-      "gender": "woman",
-      "age_range": [
-        30,
-        39
-      ],
-      "heritage": [
-        "mixed-race",
-        "mixed"
-      ],
-      "setting": "in front of a brick wall"
-    },
     {
       "gender": "woman",
       "age_range": [
@@ -720,6 +708,18 @@
         "sami"
       ],
       "setting": "at an outdoor market"
+    },
+    {
+      "gender": "woman",
+      "age_range": [
+        30,
+        39
+      ],
+      "heritage": [
+        "Latin American",
+        "latin_american"
+      ],
+      "setting": "on a subway platform"
     }
   ],
   "reserve_used": [
