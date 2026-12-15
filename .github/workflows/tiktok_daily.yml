@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+env:
+  # Instagram-Label "KI-Info" (is_ai_generated) an allen Posts und Stories.
+  IG_AI_LABEL: "true"
+
 jobs:
   post:
     runs-on: ubuntu-latest
