@@ -526,9 +526,31 @@ def tri_hexagon(c1=(40, 120, 190), c2=(215, 150, 30)):
     return _free_spec(pts, segs, [c1, c2])
 
 
+def xmas_tree(c_dark=(15, 75, 35), c_light=(30, 125, 60), c_trunk=(105, 65, 35), c_top=(215, 165, 40)):
+    """Weihnachtsbaum: drei gestapelte Dreiecks-Tunnel (gruen gestreift), Stamm, goldene Spitze."""
+    import string_art as sa
+
+    w = sa.WORK
+    cx = w / 2
+    pts, segs = [], []
+    for ty, by, hw in ((0.16, 0.42, 0.20), (0.30, 0.60, 0.29), (0.46, 0.80, 0.38)):
+        tri = [(cx, ty * w), (cx + hw * w, by * w), (cx - hw * w, by * w)]
+        pts, segs = _nested(tri, 60, lambda i: 0 if (i // 4) % 2 == 0 else 1, pts, segs,
+                            vanish=(cx, ty * w + 0.02 * w), shrink=0.96)
+    base = len(pts)
+    for i in range(18):  # Stamm: waagrechte Faeden zwischen zwei Nagelreihen
+        y = (0.80 + 0.10 * i / 17) * w
+        pts += [(cx - 0.05 * w, y), (cx + 0.05 * w, y)]
+        segs.append((base + 2 * i, base + 2 * i + 1, 2))
+    top = [(cx, 0.08 * w), (cx + 0.045 * w, 0.17 * w), (cx - 0.045 * w, 0.17 * w)]
+    pts, segs = _nested(top, 25, lambda i: 3, pts, segs, f=0.08)  # goldene Spitze
+    return _free_spec(pts, segs, [c_dark, c_light, c_trunk, c_top])
+
+
 CIRCLE_FIGURES = {"cube": lambda: circle_figure("cube"), "penrose": lambda: circle_figure("penrose"),
                   "wormhole": circle_wormhole, "vortex": circle_vortex, "sphere": circle_sphere,
                   "mandala": circle_mandala, "wave": circle_wave, "donut": circle_donut,
                   "square_wormhole": square_wormhole,
                   "twin": circle_twin, "hypno": circle_hypno, "iris": circle_iris,
-                  "tri_twist": tri_twist, "tri_tunnel": tri_tunnel, "tri_hexagon": tri_hexagon}
+                  "tri_twist": tri_twist, "tri_tunnel": tri_tunnel, "tri_hexagon": tri_hexagon,
+                  "xmas_tree": xmas_tree}

@@ -13,6 +13,35 @@
     "building": 0,
     "illusion": 2.5
   },
+  "specials": {
+    "2026-12-20": {
+      "label": "🕯️🕯️🕯️🕯️ 4th Advent special",
+      "noon": "xmas_tree",
+      "evening": "grinch",
+      "tags": [
+        "advent",
+        "christmas"
+      ]
+    },
+    "2026-12-24": {
+      "label": "🎄 Christmas Eve special",
+      "noon": "santa",
+      "evening": "reindeer",
+      "tags": [
+        "christmas",
+        "xmas"
+      ]
+    },
+    "2026-12-25": {
+      "label": "🎁 Merry Christmas!",
+      "noon": "xmas_mandala",
+      "evening": "nutcracker",
+      "tags": [
+        "christmas",
+        "merrychristmas"
+      ]
+    }
+  },
   "motifs": [
     {"id": "spiderman", "mask": true, "kind": "superhero", "title": "Spider-Man", "subject": "Spider-Man mask with the bold black web pattern lines all over and big white eye lenses outlined in thick black", "tags": ["spiderman", "marvel"]},
     {"id": "batman", "kind": "superhero", "title": "Batman", "subject": "Batman wearing his black cowl with pointed ears, intense eyes, gritty", "tags": ["batman", "dc"]},
@@ -68,6 +97,12 @@
     {"id": "colosseum", "kind": "building", "title": "Colosseum", "subject": "the Colosseum in Rome, front view, full building in frame", "tags": ["colosseum", "rome"]},
     {"id": "liberty", "kind": "building", "title": "Statue of Liberty", "subject": "the head and crown of the Statue of Liberty", "tags": ["statueofliberty", "newyork"]},
     {"id": "tajmahal", "kind": "building", "title": "Taj Mahal", "subject": "the Taj Mahal, front view, full building in frame", "tags": ["tajmahal", "india"]},
+    {"id": "xmas_tree", "season": "christmas", "kind": "illusion", "title": "Christmas Tree", "figure": "xmas_tree", "tags": ["christmastree"]},
+    {"id": "xmas_mandala", "season": "christmas", "kind": "illusion", "title": "Christmas Mandala", "figure": "mandala", "colors": [[20, 20, 25], [200, 40, 40], [25, 110, 50], [215, 165, 40], [200, 40, 40], [25, 110, 50]], "tags": ["christmas"]},
+    {"id": "grinch", "season": "christmas", "kind": "superhero", "title": "The Grinch", "subject": "the Grinch as played by Jim Carrey in the live-action film How the Grinch Stole Christmas, furry face with a mischievous grin and a Santa hat", "tags": ["grinch"]},
+    {"id": "santa", "season": "christmas", "bg": "dark", "kind": "icon", "title": "Santa Claus", "subject": "Santa Claus with a full white beard, rosy cheeks, round little glasses and a fur-trimmed Santa hat, warm friendly smile", "tags": ["santa"]},
+    {"id": "reindeer", "season": "christmas", "kind": "animal", "title": "Reindeer", "subject": "a reindeer head with large branching antlers, facing the camera", "tags": ["reindeer"]},
+    {"id": "nutcracker", "season": "christmas", "mask": true, "kind": "icon", "title": "The Nutcracker", "subject": "a classic wooden nutcracker soldier figure, close-up of the face with a tall hat, big painted eyes, white beard and square jaw", "tags": ["nutcracker"]},
     {"id": "wormhole", "kind": "illusion", "title": "Wormhole", "figure": "wormhole", "tags": ["illusion", "opticalillusion", "3d"]},
     {"id": "sphere", "kind": "illusion", "title": "3D Sphere", "figure": "sphere", "tags": ["illusion", "opticalillusion", "3d"]},
     {"id": "mandala", "kind": "illusion", "title": "Thread Mandala", "figure": "mandala", "tags": ["mandala", "illusion", "satisfyingart"]},

@@ -27,7 +27,7 @@ def test_motifs_have_unique_ids_and_known_kinds():
 def test_pick_motif_avoids_recent_posts():
     cfg = _cfg()
     now = datetime.now(timezone.utc).isoformat()
-    supers = [m["id"] for m in cfg["motifs"] if m["kind"] == "superhero"]
+    supers = [m["id"] for m in cfg["motifs"] if m["kind"] == "superhero" and not m.get("season")]
     done = set(supers[:-1]) | set(cfg.get("start_queue", []))
     log = {"posts": [{"id": i, "date": now} for i in done], "skipped": []}
     m = sp.pick_motif(cfg, log, random.Random(1), kind="superhero")
@@ -343,3 +343,28 @@ def test_pattern_comes_reliably_at_noon_never_in_the_evening(monkeypatch):
     fresh = {"posts": posted + [yesterday], "skipped": []}
     kinds = {sp.pick_motif(cfg, fresh, random.Random(s), slot="noon")["kind"] for s in range(30)}
     assert "illusion" not in kinds  # gestern erst ein Muster
+
+
+def test_christmas_specials():
+    cfg = _cfg()
+    log = {"posts": [], "skipped": []}
+    advent = datetime(2026, 12, 20, 10, tzinfo=timezone.utc)
+    noon = sp.special_for(cfg, "noon", log, advent)
+    assert noon["id"] == "xmas_tree" and "4th Advent" in noon["special"]
+    # abends wird das Motiv fuer MORGEN Abend eingereiht (Raetsel-Story 24 h vorher)
+    eve = sp.special_for(cfg, "evening", log, datetime(2026, 12, 19, 16, tzinfo=timezone.utc))
+    assert eve["id"] == "grinch"
+    assert sp.special_for(cfg, "noon", log, datetime(2026, 12, 21, 10, tzinfo=timezone.utc)) is None
+    done = {"posts": [{"id": "xmas_tree", "date": advent.isoformat()}]}
+    assert sp.special_for(cfg, "noon", done, advent) is None  # nie doppelt
+    cap = sp.caption_for(noon, {"nails": [0] * 240, "segs": [0] * 900})
+    assert "4th Advent special" in cap and "#advent" in cap
+    # Saison-Motive nie im normalen Mix
+    normal = {sp.pick_motif(cfg, {"posts": [{"id": i, "date": advent.isoformat()}
+                                            for i in cfg["start_queue"]]}, random.Random(s))["id"]
+              for s in range(60)}
+    assert not normal & {m["id"] for m in cfg["motifs"] if m.get("season")}
+    for mid in ("xmas_tree", "xmas_mandala"):
+        m = next(x for x in cfg["motifs"] if x["id"] == mid)
+        spec, shape = sp.build_spec(m, None, random.Random(1))
+        assert shape == "circle" and len(spec["segs"]) > 300
