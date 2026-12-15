@@ -3306,6 +3306,56 @@
       "kicker": "UNGELÖSTES RÄTSEL",
       "source": "https://de.wikipedia.org/wiki/Voynich-Manuskript",
       "generated": "2026-12-15"
+    },
+    {
+      "id": "mondlandung_verschwoerung",
+      "hook": {
+        "text": "Die NASA hat 1969 den Mond erklommen. Oder nicht?",
+        "image": "Apollo 11 Saturn V space vehicle lifting off on July 16, 1969, from Kennedy Space Center's Launch Complex 39A, ref: true"
+      },
+      "scenes": [
+        {
+          "text": "Die erste bemannte Mondlandung 1969 war ein historischer Moment.",
+          "image": "1960s astronauts in spacesuits walking on the moon, American flag in the background"
+        },
+        {
+          "text": "Doch einige behaupten, die NASA habe die Mondlandung *gefälscht*.",
+          "image": "conspiracy theorist looking at a photo of the moon landing, skeptical expression"
+        },
+        {
+          "text": "Ein Autor namens Bill Kaysing veröffentlichte 1976 ein Buch mit *unbeantworteten Fragen*.",
+          "image": "book cover of We Never Went to the Moon: America’s Thirty Billion Dollar Swindle, 1970s style"
+        },
+        {
+          "text": "Die Verschwörungstheorien sagen, die Technik der 1960er-Jahre sei nicht ausreichend gewesen.",
+          "image": "1960s computer and technological equipment, old-fashioned"
+        },
+        {
+          "text": "Die Sowjetunion hätte eine gefälschte Mondlandung *aufgedeckt*, wenn sie möglich gewesen wäre.",
+          "image": "soviet union radar and satellite equipment, 1960s style"
+        },
+        {
+          "text": "Doch die Beweise für eine echte Mondlandung sind *überwältigend*.",
+          "image": "moon rocks and astronaut equipment on display, museum setting"
+        }
+      ],
+      "question": "Fälschung oder Realität?",
+      "tags": [
+        "#Mondlandung",
+        "#Verschwoerungstheorien",
+        "#NASA"
+      ],
+      "kicker": "WAHRER KERN",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Apollo_11_Saturn_V_lifting_off_on_July_16%2C_1969.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Apollo_11_Saturn_V_lifting_off_on_July_16,_1969.jpg",
+        "author": "NASA",
+        "license": "Public domain",
+        "description": "The Apollo 11 Saturn V space vehicle lifted off with Astronauts Neil A. Armstrong, Michael Collins and Edwin E. Aldrin Jr. at 9:32 a.m. EDT July 16, 1969, from Kennedy Space Center's Launch Complex 39A.",
+        "page": "https://commons.wikimedia.org/wiki/File:Apollo_11_Saturn_V_lifting_off_on_July_16,_1969.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Verschw%C3%B6rungstheorien_zur_Mondlandung",
+      "generated": "2026-12-15"
     }
   ]
 }
