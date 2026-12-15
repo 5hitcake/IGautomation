@@ -38,6 +38,8 @@ permissions:
   contents: write
 
 env:
+  # Instagram-Label "KI-Info" (is_ai_generated) an allen Posts und Stories.
+  IG_AI_LABEL: "true"
   # Accounts, die nach Zeitplan automatisch posten (Leerzeichen-getrennt).
   STORY_ENABLED_ACCOUNTS: "horror mysteries"
   # TikTok: "inbox" = als Entwurf in die TikTok-App (du tippst auf Posten),
