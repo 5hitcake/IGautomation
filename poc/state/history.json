@@ -21,7 +21,8 @@
   "Jesaja 9,5",
   "Philipper 4,19",
   "Sprüche 10,12",
-  "Römer 8,28"
+  "Römer 8,28",
+  "Jesaja 54,10"
  ],
  "stories": [
   "Daniel 6",
@@ -42,9 +43,10 @@
   "1. Könige 17,1-6",
   "Markus 2,1-12",
   "4. Mose 22",
-  "Matthäus 5-7"
+  "Matthäus 5-7",
+  "Henoch 85-90"
  ],
- "story_count": 19,
+ "story_count": 20,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -250,6 +252,16 @@
    "time": "2026-12-14T16:48+01:00",
    "kind": "story",
    "id": "Matthäus 5-7"
+  },
+  {
+   "time": "2026-12-15T06:54+01:00",
+   "kind": "verse",
+   "id": "Jesaja 54,10"
+  },
+  {
+   "time": "2026-12-15T16:24+01:00",
+   "kind": "story",
+   "id": "Henoch 85-90"
   }
  ]
 }

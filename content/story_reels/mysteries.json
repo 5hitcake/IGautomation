@@ -3264,6 +3264,48 @@
       },
       "source": "https://de.wikipedia.org/wiki/Mechanismus_von_Antikythera",
       "generated": "2026-12-14"
+    },
+    {
+      "id": "voynich_manuskript",
+      "hook": {
+        "text": "Ein mittelalterliches Manuskript ist seit Jahrhunderten *unentschlüsselt*.",
+        "image": "a medieval manuscript with strange symbols and illustrations, dimly lit library"
+      },
+      "scenes": [
+        {
+          "text": "Das Voynich-Manuskript ist ein handschriftliches Schriftstück aus dem 15. Jahrhundert.",
+          "image": "a close-up of the manuscript's pages with unknown script, 15th century style"
+        },
+        {
+          "text": "Es enthält *botanische* und *astronomische* Illustrationen.",
+          "image": "a illustration of a plant and a celestial body, medieval style"
+        },
+        {
+          "text": "Der Text ist in einer unbekannten *Schrift* verfasst.",
+          "image": "a page with the unknown script, magnified"
+        },
+        {
+          "text": "Viele Experten haben versucht, den Text zu *entschlüsseln*, aber keiner ist erfolgreich gewesen.",
+          "image": "a scholar studying the manuscript, puzzled expression"
+        },
+        {
+          "text": "Das Manuskript war im Besitz von *Rudolf II.* und anderen bekannten Persönlichkeiten.",
+          "image": "a portrait of Rudolf II, 16th century style"
+        },
+        {
+          "text": "Sein Ursprung und Zweck bleiben bis heute ein *Rätsel*.",
+          "image": "a mysterious, dimly lit room with the manuscript in the center"
+        }
+      ],
+      "question": "Ist es ein Code oder ein Rätsel?",
+      "tags": [
+        "#VoynichManuskript",
+        "#Unentschlüsselt",
+        "#MittelalterlichesRätsel"
+      ],
+      "kicker": "UNGELÖSTES RÄTSEL",
+      "source": "https://de.wikipedia.org/wiki/Voynich-Manuskript",
+      "generated": "2026-12-15"
     }
   ]
 }

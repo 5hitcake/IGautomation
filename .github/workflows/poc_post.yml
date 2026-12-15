@@ -36,6 +36,10 @@ concurrency:
   group: power-of-christ
   cancel-in-progress: false
 
+env:
+  # Instagram-Label "KI-Info" (is_ai_generated) an allen Posts und Stories.
+  IG_AI_LABEL: "true"
+
 jobs:
   reel:
     runs-on: ubuntu-latest

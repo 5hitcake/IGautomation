@@ -40,6 +40,8 @@ permissions:
   contents: write
 
 env:
+  # Instagram-Label "KI-Info" (is_ai_generated) an allen Posts und Stories.
+  IG_AI_LABEL: "true"
   # Sicherheitscheck: nur posten, wenn der Token zu diesem Account gehoert.
   IG_USERNAME: "kaufkraft.check"
 

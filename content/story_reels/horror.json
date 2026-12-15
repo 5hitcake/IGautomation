@@ -3139,6 +3139,47 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Mining_accident",
       "generated": "2026-12-14"
+    },
+    {
+      "id": "kaz_ii",
+      "hook": {
+        "text": "Ein 9,8-Meter-Katamaran treibt verlassen vor Australien.",
+        "image": "abandoned catamaran at sea, sunny day, Australian coast"
+      },
+      "scenes": [
+        {
+          "text": "Kaz II war auf dem Weg von Airlie Beach nach Townsville, als das Unglück geschah.",
+          "image": "map of Australian coast, Whitsunday Islands, sunny day"
+        },
+        {
+          "text": "Die drei Männer an Bord, Derek, Peter und James, waren erfahrene Segler, aber nicht professionell.",
+          "image": "three men on a boat, sailing, Australian coast, sunny day"
+        },
+        {
+          "text": "Am 18. April wurde Kaz II als verlassenes Schiff entdeckt, mit laufendem Motor und gesetztem Tisch.",
+          "image": "abandoned catamaran at sea, Australian coast, sunny day, table set"
+        },
+        {
+          "text": "Die Ermittler fanden keine Spuren von Gewalt oder Fremdeinwirkung, aber ein zerrissenes Segel.",
+          "image": "investigators on a boat, examining a torn sail, Australian coast, sunny day"
+        },
+        {
+          "text": "Die letzte Aufnahme der Crew zeigt die Männer bei guter Laune, aber ohne Rettungswesten.",
+          "image": "video recording of the crew on a boat, sunny day, Australian coast"
+        },
+        {
+          "text": "Die Suche nach den Vermissten blieb erfolglos, und der Fall bleibt ein Rätsel.",
+          "image": "search and rescue team at sea, Australian coast, sunny day"
+        }
+      ],
+      "question": "Unfall oder Verbrechen?",
+      "tags": [
+        "#KazII",
+        "#Segelschiff"
+      ],
+      "kicker": "UNGELÖST",
+      "source": "https://en.wikipedia.org/wiki/Kaz_II",
+      "generated": "2026-12-15"
     }
   ]
 }

@@ -119,6 +119,11 @@ def create_media_container(ig_account_id, access_token, post, dry_run):
         params["image_url"] = asset_url
     if post["type"] != "story":
         params["caption"] = post["caption"]
+    # Instagram-Label "KI-Info" (is_ai_generated). Pflicht fuer realistische KI-Bilder,
+    # sonst wird das Profil Nicht-Followern nicht mehr empfohlen.
+    ai_label = post.get("ai_generated", os.environ.get("IG_AI_LABEL", "").lower() == "true")
+    if ai_label:
+        params["is_ai_generated"] = "true"
 
     if dry_run:
         print("[dry-run] POST /media mit:")
@@ -126,6 +131,11 @@ def create_media_container(ig_account_id, access_token, post, dry_run):
         return "dry-run-creation-id"
 
     resp = SESSION.post(f"{GRAPH_API_BASE}/{ig_account_id}/media", data=params, timeout=60)
+    if not resp.ok and "is_ai_generated" in params and "is_ai_generated" in resp.text:
+        # Falls die API das Feld (noch) ablehnt: lieber ohne Label posten als gar nicht.
+        print(f"::warning::KI-Label abgelehnt ({resp.text[:200]}) - poste ohne Label.")
+        params.pop("is_ai_generated")
+        resp = SESSION.post(f"{GRAPH_API_BASE}/{ig_account_id}/media", data=params, timeout=60)
     raise_with_details(resp)
     creation_id = resp.json()["id"]
     print(f"Media-Container erstellt: {creation_id}")

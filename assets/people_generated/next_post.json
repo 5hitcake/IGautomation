@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261214_1713_0118.mp4",
-  "caption": "Every detail is made up. Every single one.\n\nHow old is he? Guess in the comments before the end 👀\n\nPerson No. 0118 · \"Arash\"\n\nDo they look like someone you know? Tag them below 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n29\n\n#thispersondoesnotexist #aiportrait #aigenerated #portraitphotography #digitalhuman",
+  "file": "reel_20261215_1713_0121.mp4",
+  "caption": "This person does not exist.\n\nHow old is she? Guess in the comments before the end 👀\n\nPerson No. 0121 · \"Lucía\"\n\nFind their real-life twin. Tag them in the comments 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n38\n\n#thispersondoesnotexist #aiportrait #aigenerated #portrait #aiphotography",
   "model": "@cf/black-forest-labs/flux-2-klein-9b",
-  "prompt": "Close-up headshot photo of a handsome 29-year-old young Persian man with long loose hair, a handlebar moustache and light freckles, wearing nurse scrubs, a slight smirk, looking directly into the camera, at a bus stop, soft golden hour light, shot on Kodak Portra 400 film, 35mm, looks exactly 29 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 118,
-  "name": "Arash",
-  "age": 29,
-  "image": "assets/people_generated/person_20261214_1713_0118.jpg",
+  "prompt": "Head and shoulders portrait photo of a beautiful 38-year-old Latin American woman with long hair in a loose braid and a gap between the front teeth, wearing a hoodie, a warm genuine smile, looking directly into the camera, on a subway platform, dim moody ambient light, shot on Leica M6, 35mm, Ilford HP5 black and white film, looks exactly 38 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 121,
+  "name": "Lucía",
+  "age": 38,
+  "image": "assets/people_generated/person_20261215_1713_0121.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }

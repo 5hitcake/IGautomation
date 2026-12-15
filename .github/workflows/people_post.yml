@@ -33,6 +33,8 @@ permissions:
   contents: write
 
 env:
+  # Alle Posts und Stories bekommen Instagrams Label "KI-Info" (is_ai_generated).
+  IG_AI_LABEL: "true"
   # Story zum Post: so viele Minuten NACH dem Feed-Post (0 = gleichzeitig).
   STORY_DELAY_MINUTES: "60"
   # Reels statt Bild-Posts, mit dem eigenen Song (assets/people_music/theme.mp3).
