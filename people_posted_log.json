@@ -1,18 +1,6 @@
 {
-  "count": 119,
+  "count": 120,
   "recent": [
-    {
-      "gender": "man",
-      "age_range": [
-        20,
-        29
-      ],
-      "heritage": [
-        "Mongolian",
-        "mongolian"
-      ],
-      "setting": "on a rooftop"
-    },
     {
       "gender": "woman",
       "age_range": [
@@ -720,6 +708,18 @@
         "british"
       ],
       "setting": "on a mountain trail"
+    },
+    {
+      "gender": "woman",
+      "age_range": [
+        20,
+        29
+      ],
+      "heritage": [
+        "Sámi",
+        "sami"
+      ],
+      "setting": "at an outdoor market"
     }
   ],
   "reserve_used": [
