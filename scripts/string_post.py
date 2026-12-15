@@ -234,6 +234,21 @@ def pattern_allowed(log, illusion_ids=(), now=None):
     return len(week) < PATTERNS_PER_WEEK and not recent
 
 
+def special_for(cfg, slot, log, now=None):
+    """Sonder-Termine (motifs.json -> specials, z. B. Advent/Weihnachten).
+    mittags: Motiv fuer heute; abends: Motiv fuer MORGEN Abend (wird heute eingereiht und als
+    Raetsel-Story gezeigt, Aufloesung morgen Abend). -> Motiv mit 'special'-Infos oder None."""
+    now = now or datetime.now(timezone.utc)
+    day = (now + timedelta(days=1 if slot == "evening" else 0)).strftime("%Y-%m-%d")
+    entry = cfg.get("specials", {}).get(day)
+    if not entry or slot not in ("noon", "evening") or not entry.get(slot):
+        return None
+    m = next((x for x in cfg["motifs"] if x["id"] == entry[slot]), None)
+    if not m or m["id"] in {e["id"] for e in log.get("posts", [])}:
+        return None
+    return dict(m, special=entry.get("label", ""), special_tags=entry.get("tags", []))
+
+
 def pattern_due(log, illusion_ids=(), now=None):
     """Ist ein Muster faellig? (letztes vor >= PATTERN_EVERY_DAYS Tagen und Obergrenzen frei)"""
     now = now or datetime.now(timezone.utc)
@@ -253,9 +268,13 @@ def pattern_due(log, illusion_ids=(), now=None):
 def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=(), slot=None):
     """slot: 'noon' (Muster wenn faellig) / 'evening' (Quiz -> keine Muster) / None (von Hand)."""
     avoid = recent_ids(log) | set(exclude)
-    motifs = cfg["motifs"]
     if motif_id:
-        return next(m for m in motifs if m["id"] == motif_id)
+        return next(m for m in cfg["motifs"] if m["id"] == motif_id)
+    if slot in ("noon", "evening"):
+        special = special_for(cfg, slot, log)
+        if special and special["id"] not in exclude:
+            return special
+    motifs = [m for m in cfg["motifs"] if not m.get("season")]  # Saison-Motive nur als Sonder-Termin
     # Feste Startreihenfolge (bewaehrte Motive), danach der gewichtete Mix
     posted = {e["id"] for e in log.get("posts", [])}
     for qid in cfg.get("start_queue", []):
@@ -375,11 +394,15 @@ def build_spec(m, template, rng):
     if m["kind"] == "illusion":
         pal = rng.choice(ILLUSION_PALETTES)
         fig = m.get("figure")
+        if fig == "xmas_tree":
+            return sf.xmas_tree(), "circle"
         if fig in ("mandala", "wave", "donut", "square_wormhole", "twin", "hypno", "iris",
                    "tri_twist", "tri_tunnel", "tri_hexagon"):
             # Farbpaar aus der Palette, Richtung/Spiegelung zufaellig -> jedes Mal etwas anders
             c1, c2 = pal[1], pal[3]
-            if fig == "mandala":
+            if fig == "mandala" and m.get("colors"):  # feste Farben (z. B. Weihnachten rot/gruen/gold)
+                spec = sf.circle_mandala([tuple(c) for c in m["colors"]])
+            elif fig == "mandala":
                 cols = [DARK_THREAD, (200, 55, 45), (215, 150, 30), (40, 120, 190), (40, 150, 90),
                         (120, 60, 160)]
                 k = rng.randrange(1, 6)
@@ -458,6 +481,9 @@ def caption_for(m, spec):
     from common import support_line
 
     support = support_line("string_art")
+    if m.get("special"):  # eigener Absatz nach dem Hook (die Aufloesung ersetzt nur die erste Zeile)
+        hook = f"{hook}\n\n{m['special']}"
+        tags = [f"#{t}" for t in m.get("special_tags", [])] + tags  # vorne: nur 5 Hashtags
     return (f"{hook}\n\n{n_nails} nails · {n_threads} lines of thread · calculated line by line.\n\n"
             f"Who or what should I make next? Tell me in the comments 👇\n\n"
             + (f"{support}\n\n" if support else "")
@@ -701,7 +727,7 @@ def main():
                        if e.get("date") == now.isoformat(timespec="seconds"))
     if quality_fail and not args.preview and datetime.now(timezone.utc) < deadline:
         # Ersatz statt Ausfall: ein Muster (immer klar erkennbar, braucht keinen Qualitaetscheck)
-        pats = [x for x in cfg["motifs"] if x["kind"] == "illusion"]
+        pats = [x for x in cfg["motifs"] if x["kind"] == "illusion" and not x.get("season")]
         m = rng.choice([x for x in pats if x["id"] not in recent_posts(log, 21)] or pats)
         print(f"Ersatz-Motiv: {m['title']}")
         try:
