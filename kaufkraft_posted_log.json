@@ -28,7 +28,8 @@
     "nudeln",
     "wasser_leitung",
     "strom",
-    "bier"
+    "bier",
+    "orangensaft"
   ],
   "inflation_index": 5,
   "history": [
@@ -201,6 +202,11 @@
       "date": "2026-12-14",
       "kind": "product",
       "what": "bier"
+    },
+    {
+      "date": "2026-12-15",
+      "kind": "product",
+      "what": "orangensaft"
     }
   ]
 }

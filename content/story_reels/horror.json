@@ -3180,6 +3180,47 @@
       "kicker": "UNGELÖST",
       "source": "https://en.wikipedia.org/wiki/Kaz_II",
       "generated": "2026-12-15"
+    },
+    {
+      "id": "wjatscheslaw_von_plehwe",
+      "hook": {
+        "text": "Ein russischer Minister wird in seiner Kutsche getötet.",
+        "image": "a horse-drawn carriage on a street in 1900s St. Petersburg, Russia, with a crowd of people in the background"
+      },
+      "scenes": [
+        {
+          "text": "Wjatscheslaw von Plehwe war Minister des Innern im Russischen Reich.",
+          "image": "a male minister in his 50s, 1900s Russia, in a formal office"
+        },
+        {
+          "text": "Er bekämpfte revolutionäre und liberale Tendenzen mit *schärfsten Mitteln*.",
+          "image": "a police officer in 1900s Russia, with a baton, in a crowded street"
+        },
+        {
+          "text": "Plehwe unterstützte den Russisch-Japanischen Krieg und verfolgte Minderheiten.",
+          "image": "a map of Russia and Japan, with a red border, in a 1900s office"
+        },
+        {
+          "text": "Ein Manifest der Sozialrevolutionäre klagte ihn für *Verbrechen gegen die Menschheit* an.",
+          "image": "a revolutionary manifesto on a table, with a candle, in a 1900s hideout"
+        },
+        {
+          "text": "Plehwe wurde am 28. Juli 1904 in seiner Kutsche mit einer Bombe getötet.",
+          "image": "a destroyed horse-drawn carriage on a street in 1900s St. Petersburg, Russia, with a crowd of people in the background"
+        },
+        {
+          "text": "Ein Attentäter, Jegor Sosonow, wurde zu lebenslangem Zuchthaus verurteilt.",
+          "image": "a male prisoner in his 20s, 1900s Russia, in a prison cell"
+        }
+      ],
+      "question": "Mord oder Justiz?",
+      "tags": [
+        "#wjatscheslawvonplehwe",
+        "#russischerreich"
+      ],
+      "kicker": "Wahre Begebenheit",
+      "source": "https://de.wikipedia.org/wiki/Wjatscheslaw_Konstantinowitsch_von_Plehwe",
+      "generated": "2026-12-15"
     }
   ]
 }
