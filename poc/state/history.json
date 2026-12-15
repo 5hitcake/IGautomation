@@ -21,7 +21,8 @@
   "Jesaja 9,5",
   "Philipper 4,19",
   "Sprüche 10,12",
-  "Römer 8,28"
+  "Römer 8,28",
+  "Jesaja 54,10"
  ],
  "stories": [
   "Daniel 6",
@@ -250,6 +251,11 @@
    "time": "2026-12-14T16:48+01:00",
    "kind": "story",
    "id": "Matthäus 5-7"
+  },
+  {
+   "time": "2026-12-15T06:54+01:00",
+   "kind": "verse",
+   "id": "Jesaja 54,10"
   }
  ]
 }
