@@ -180,6 +180,12 @@
    "kind": "superhero",
    "date": "2026-12-15T09:53:14+00:00",
    "title": "Black Panther"
+  },
+  {
+   "id": "ghostface",
+   "kind": "superhero",
+   "date": "2026-12-15T15:53:51+00:00",
+   "title": "Ghostface"
   }
  ],
  "skipped": [
