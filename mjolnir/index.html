@@ -2979,6 +2979,9 @@ function buildLevel(idx, stage = 0) {
     for (let r = 0; r < ROWS; r++) g2.set(L.grid.subarray(r * w, r * w + used), r * used);
     L.grid = g2; L.bump = new Float32Array(used * ROWS); w = L.w = used;
   }
+  // at sea, coins that would sit inside a rock or an iceberg float just above it instead, where Thor can grab them
+  if (L.sea) for (const r of L.ents) if (r.type === 'searock')
+    for (const c of L.ents) if (c.type === 'coin' && c.x + c.w > r.x - 6 && c.x < r.x + r.w + 6 && c.y + c.h > r.y - 40) c.y = r.y - 40 - c.h;
   // treasure: most coins are wooden, some gold; some rune crates hold gold, and 1-2 stone blocks hide a gem
   {
     const TR = rng(sd * 7919 + stage * 313 + 3);
