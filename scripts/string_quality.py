@@ -103,7 +103,7 @@ def _ask_cloudflare(prompt, jpeg):
 
 HINTS = {"animal": "an animal", "superhero": "a well-known movie/comic character", "game": "a person",
          "icon": "a famous person or painting", "building": "a famous building",
-         "trending": "a famous person or character"}
+         "trending": "a famous person or character", "object": "an object"}
 
 
 def check(title, kind, board_png_path, askers=None):

@@ -138,7 +138,7 @@ def test_new_patterns_build_and_stay_sparse():
         spec, shape = sp.build_spec(m, None, random.Random(3))
         n = len(spec["nails"])
         assert shape == ("square" if m["figure"] == "square_wormhole" else "circle"), m["id"]
-        assert 300 < len(spec["segs"]) < 2500, m["id"]  # nicht zugewebt
+        assert 150 < len(spec["segs"]) < 2500, m["id"]  # nicht zugewebt
         assert all(0 <= a < n and 0 <= b < n and a != b and 0 <= c < len(spec["colors"])
                    for a, b, c in spec["segs"])
 
@@ -368,3 +368,45 @@ def test_christmas_specials():
         m = next(x for x in cfg["motifs"] if x["id"] == mid)
         spec, shape = sp.build_spec(m, None, random.Random(1))
         assert shape == "circle" and len(spec["segs"]) > 300
+
+
+
+def test_occasion_dates_are_computed_every_year():
+    d26, d27 = sp.occasion_dates(2026), sp.occasion_dates(2027)
+    assert str(d26["easter"]) == "2026-04-05" and str(d27["easter"]) == "2027-03-28"
+    assert str(d26["advent4"]) == "2026-12-20" and str(d27["advent1"]) == "2027-11-28"
+    assert str(d27["carnival"]) == "2027-02-08"            # Rosenmontag
+    assert str(d27["mothers_day"]) == "2027-05-09" and str(d27["thanksgiving"]) == "2027-11-25"
+
+
+def test_every_occasion_motif_exists_and_builds():
+    cfg = _cfg()
+    ids = {m["id"]: m for m in cfg["motifs"]}
+    for key, occ in cfg["occasions"].items():
+        for slot in ("noon", "evening"):
+            if occ.get(slot):
+                m = ids[occ[slot]]
+                assert m.get("season"), (key, m["id"])  # nur als Special, nie im normalen Mix
+                if m["kind"] == "illusion":
+                    spec, _ = sp.build_spec(m, None, random.Random(1))
+                    assert 150 < len(spec["segs"]) < 2500, m["id"]
+                else:
+                    assert m["subject"] and m["kind"] in ("superhero", "icon", "animal", "object", "game")
+
+
+def test_specials_from_occasions_and_yearly_repeat():
+    cfg = _cfg()
+    log = {"posts": [], "skipped": []}
+    hallo = datetime(2027, 10, 31, 10, tzinfo=timezone.utc)
+    assert sp.special_for(cfg, "noon", log, hallo)["id"] == "spider_web"
+    # abends am 30.10. wird schon das Halloween-Abend-Motiv eingereiht (Raetsel-Story 24 h vorher)
+    assert sp.special_for(cfg, "evening", log, hallo - timedelta(days=1))["id"] == "frankenstein"
+    # 2026: Nikolaus = 2. Advent -> der Advent gewinnt
+    assert sp.special_for(cfg, "noon", log, datetime(2026, 12, 6, 10, tzinfo=timezone.utc))["id"] == "snowman"
+    # im naechsten Jahr darf der Weihnachtsbaum wiederkommen, im selben Advent nicht
+    tree_2026 = {"posts": [{"id": "xmas_tree", "date": "2026-12-20T11:07:00+00:00"}]}
+    adv4_27 = datetime(2027, 12, 19, 10, tzinfo=timezone.utc)
+    assert sp.special_for(cfg, "noon", tree_2026, adv4_27)["id"] == "xmas_tree"
+    assert sp.special_for(cfg, "noon", tree_2026, datetime(2026, 12, 20, 12, tzinfo=timezone.utc)) is None
+    rose = sp.prompt_for(next(m for m in cfg["motifs"] if m["id"] == "red_rose"))
+    assert "object fills most of the frame" in rose and "catchlight" not in rose

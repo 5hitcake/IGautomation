@@ -547,10 +547,70 @@ def xmas_tree(c_dark=(15, 75, 35), c_light=(30, 125, 60), c_trunk=(105, 65, 35),
     return _free_spec(pts, segs, [c_dark, c_light, c_trunk, c_top])
 
 
+def heart(col=(200, 30, 50), col2=(235, 120, 140), n=120, step=40):
+    """Herz: Naegel auf einer Herzkurve, Faeden i -> i+step (Fadenkurven) + Kontur."""
+    import string_art as sa
+
+    w = sa.WORK
+    pts = []
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        x = 16 * math.sin(t) ** 3
+        y = 13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)
+        pts.append((w / 2 + x / 17 * 0.42 * w, w / 2 - y / 17 * 0.42 * w + 0.03 * w))
+    segs = [(i, (i + step) % n, 0) for i in range(n)] + [(i, (i + step // 2) % n, 1) for i in range(0, n, 2)]
+    segs += [(i, (i + 1) % n, 0) for i in range(n)]
+    return _free_spec(pts, segs, [col, col2])
+
+
+def fireworks(colors=((215, 165, 40), (200, 40, 60), (40, 120, 200), (120, 60, 160), (40, 150, 90))):
+    """Feuerwerk: fuenf Bursts, je ein Nagel in der Mitte und ein Strahlenkranz mit Funkeln."""
+    import string_art as sa
+
+    w = sa.WORK
+    bursts = [(0.33, 0.30, 0.17), (0.66, 0.36, 0.14), (0.45, 0.66, 0.19), (0.74, 0.70, 0.10),
+              (0.24, 0.58, 0.09)]
+    pts, segs = [], []
+    for k, (cx, cy, r) in enumerate(bursts):
+        c = len(pts)
+        pts.append((cx * w, cy * w))
+        rays = 36
+        for j in range(rays):
+            a = 2 * math.pi * j / rays
+            rr = r * (1.0 if j % 2 == 0 else 0.7)
+            pts.append((cx * w + rr * w * math.cos(a), cy * w + rr * w * math.sin(a)))
+            segs.append((c, len(pts) - 1, k))
+        segs += [(c + 1 + j, c + 1 + (j + 3) % rays, k) for j in range(rays)]
+    return _free_spec(pts, segs, [tuple(x) for x in colors])
+
+
+def spider_web(spokes=18, turns=14):
+    """Spinnennetz: Speichen vom Mittelnagel, Spirale ueber Naegel auf den Speichen."""
+    import string_art as sa
+
+    w = sa.WORK
+    cx = cy = w / 2
+    radius = 0.44 * w
+    pts, segs = [(cx, cy)], []
+    ang = [2 * math.pi * j / spokes + 0.15 * math.sin(j * 1.7) for j in range(spokes)]
+    for a in ang:
+        pts.append((cx + radius * math.cos(a), cy + radius * math.sin(a)))
+        segs.append((0, len(pts) - 1, 0))
+    prev = None
+    for k in range(turns * spokes):
+        j = k % spokes
+        r = radius * (0.08 + 0.9 * k / (turns * spokes))
+        pts.append((cx + r * math.cos(ang[j]), cy + r * math.sin(ang[j])))
+        if prev is not None:
+            segs.append((prev, len(pts) - 1, 0))
+        prev = len(pts) - 1
+    return _free_spec(pts, segs, [DARK])
+
+
 CIRCLE_FIGURES = {"cube": lambda: circle_figure("cube"), "penrose": lambda: circle_figure("penrose"),
                   "wormhole": circle_wormhole, "vortex": circle_vortex, "sphere": circle_sphere,
                   "mandala": circle_mandala, "wave": circle_wave, "donut": circle_donut,
                   "square_wormhole": square_wormhole,
                   "twin": circle_twin, "hypno": circle_hypno, "iris": circle_iris,
                   "tri_twist": tri_twist, "tri_tunnel": tri_tunnel, "tri_hexagon": tri_hexagon,
-                  "xmas_tree": xmas_tree}
+                  "xmas_tree": xmas_tree, "heart": heart, "fireworks": fireworks, "spider_web": spider_web}

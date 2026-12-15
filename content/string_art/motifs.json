@@ -11,10 +11,131 @@
     "animal": 2,
     "icon": 2,
     "building": 0,
-    "illusion": 2.5
+    "illusion": 2.5,
+    "object": 0
   },
-  "specials": {
-    "2026-12-20": {
+  "occasions": {
+    "new_years_eve": {
+      "label": "🎆 New Year's Eve special",
+      "noon": "fireworks",
+      "evening": "party_pug",
+      "tags": [
+        "newyearseve",
+        "newyear"
+      ]
+    },
+    "new_year": {
+      "label": "🥂 Happy New Year!",
+      "noon": "newyear_mandala",
+      "tags": [
+        "happynewyear",
+        "newyear"
+      ]
+    },
+    "valentines": {
+      "label": "❤️ Valentine's Day special",
+      "noon": "heart",
+      "evening": "red_rose",
+      "tags": [
+        "valentinesday",
+        "love"
+      ]
+    },
+    "carnival": {
+      "label": "🎭 Carnival special",
+      "noon": "venetian_mask",
+      "evening": "jester",
+      "tags": [
+        "carnival",
+        "mardigras"
+      ]
+    },
+    "st_patricks": {
+      "label": "☘️ St. Patrick's Day special",
+      "noon": "shamrock_mandala",
+      "evening": "leprechaun",
+      "tags": [
+        "stpatricksday"
+      ]
+    },
+    "easter": {
+      "label": "🐣 Happy Easter!",
+      "noon": "easter_bunny",
+      "evening": "lamb",
+      "tags": [
+        "easter",
+        "happyeaster"
+      ]
+    },
+    "star_wars_day": {
+      "label": "✨ May the 4th be with you!",
+      "noon": "chewbacca",
+      "evening": "boba_fett",
+      "tags": [
+        "maythe4thbewithyou",
+        "starwars"
+      ]
+    },
+    "mothers_day": {
+      "label": "💐 Happy Mother's Day!",
+      "noon": "flower_mandala",
+      "evening": "lioness",
+      "tags": [
+        "mothersday"
+      ]
+    },
+    "halloween": {
+      "label": "🎃 Halloween special",
+      "noon": "spider_web",
+      "evening": "frankenstein",
+      "tags": [
+        "halloween",
+        "spooky"
+      ]
+    },
+    "thanksgiving": {
+      "label": "🦃 Happy Thanksgiving!",
+      "noon": "turkey",
+      "tags": [
+        "thanksgiving"
+      ]
+    },
+    "advent1": {
+      "label": "🕯️ 1st Advent special",
+      "noon": "gingerbread_man",
+      "evening": "polar_bear",
+      "tags": [
+        "advent",
+        "christmas"
+      ]
+    },
+    "nikolaus": {
+      "label": "🎅 St. Nicholas Day",
+      "noon": "saint_nicholas",
+      "tags": [
+        "nikolaus",
+        "christmas"
+      ]
+    },
+    "advent2": {
+      "label": "🕯️🕯️ 2nd Advent special",
+      "noon": "snowman",
+      "evening": "buddy_elf",
+      "tags": [
+        "advent",
+        "christmas"
+      ]
+    },
+    "advent3": {
+      "label": "🕯️🕯️🕯️ 3rd Advent special",
+      "noon": "xmas_ornament",
+      "evening": "krampus",
+      "tags": [
+        "advent",
+        "christmas"
+      ]
+    },
+    "advent4": {
       "label": "🕯️🕯️🕯️🕯️ 4th Advent special",
       "noon": "xmas_tree",
       "evening": "grinch",
@@ -23,7 +144,7 @@
         "christmas"
       ]
     },
-    "2026-12-24": {
+    "christmas_eve": {
       "label": "🎄 Christmas Eve special",
       "noon": "santa",
       "evening": "reindeer",
@@ -32,7 +153,7 @@
         "xmas"
       ]
     },
-    "2026-12-25": {
+    "christmas": {
       "label": "🎁 Merry Christmas!",
       "noon": "xmas_mandala",
       "evening": "nutcracker",
@@ -103,6 +224,31 @@
     {"id": "santa", "season": "christmas", "bg": "dark", "kind": "icon", "title": "Santa Claus", "subject": "Santa Claus with a full white beard, rosy cheeks, round little glasses and a fur-trimmed Santa hat, warm friendly smile", "tags": ["santa"]},
     {"id": "reindeer", "season": "christmas", "kind": "animal", "title": "Reindeer", "subject": "a reindeer head with large branching antlers, facing the camera", "tags": ["reindeer"]},
     {"id": "nutcracker", "season": "christmas", "mask": true, "kind": "icon", "title": "The Nutcracker", "subject": "a classic wooden nutcracker soldier figure, close-up of the face with a tall hat, big painted eyes, white beard and square jaw", "tags": ["nutcracker"]},
+    {"id": "fireworks", "season": "newyear", "kind": "illusion", "title": "New Year Fireworks", "figure": "fireworks", "tags": ["fireworks"]},
+    {"id": "party_pug", "season": "newyear", "kind": "animal", "title": "Party Pug", "subject": "a pug dog wearing a glittery party hat, big dark eyes, facing the camera", "tags": ["pug"]},
+    {"id": "newyear_mandala", "season": "newyear", "kind": "illusion", "title": "New Year Mandala", "figure": "mandala", "colors": [[20, 20, 25], [215, 165, 40], [150, 150, 160], [215, 165, 40], [150, 150, 160], [215, 165, 40]], "tags": ["newyear"]},
+    {"id": "heart", "season": "valentine", "kind": "illusion", "title": "Heart", "figure": "heart", "tags": ["heart"]},
+    {"id": "red_rose", "season": "valentine", "kind": "object", "title": "Red Rose", "subject": "a single rose blossom with dark layered petals, close-up from the front", "tags": ["rose"]},
+    {"id": "venetian_mask", "season": "carnival", "mask": true, "kind": "object", "title": "Venetian Mask", "subject": "an ornate Venetian carnival mask with dark eye holes, swirling ornaments and feathers", "tags": ["carnival"]},
+    {"id": "jester", "season": "carnival", "kind": "icon", "title": "The Jester", "subject": "a harlequin jester with a painted face, diamond patterns and a three-pointed jester hat with bells", "tags": ["jester"]},
+    {"id": "shamrock_mandala", "season": "stpatricks", "kind": "illusion", "title": "Shamrock Mandala", "figure": "mandala", "colors": [[20, 20, 25], [25, 120, 55], [215, 165, 40], [25, 120, 55], [60, 160, 80], [215, 165, 40]], "tags": ["stpatricksday"]},
+    {"id": "leprechaun", "season": "stpatricks", "kind": "icon", "title": "Leprechaun", "subject": "a leprechaun with a bushy red beard, a tall buckled hat and a cheeky grin", "tags": ["leprechaun"]},
+    {"id": "easter_bunny", "season": "easter", "kind": "animal", "title": "Easter Bunny", "subject": "a fluffy rabbit with long upright ears and big dark eyes, facing the camera", "tags": ["easterbunny"]},
+    {"id": "lamb", "season": "easter", "bg": "dark", "kind": "animal", "title": "Easter Lamb", "subject": "a young lamb with curly white wool and dark eyes, facing the camera", "tags": ["lamb"]},
+    {"id": "chewbacca", "season": "starwars", "kind": "superhero", "title": "Chewbacca", "subject": "Chewbacca the Wookiee from Star Wars, long shaggy fur, dark eyes and bandolier", "tags": ["starwars"]},
+    {"id": "boba_fett", "season": "starwars", "mask": true, "kind": "superhero", "title": "Boba Fett", "subject": "Boba Fett's helmet from Star Wars with the dark T-shaped visor and battle damage", "tags": ["starwars"]},
+    {"id": "flower_mandala", "season": "mothersday", "kind": "illusion", "title": "Flower Mandala", "figure": "mandala", "colors": [[20, 20, 25], [220, 90, 130], [200, 40, 80], [240, 150, 170], [200, 40, 80], [120, 60, 160]], "tags": ["mothersday"]},
+    {"id": "lioness", "season": "mothersday", "kind": "animal", "title": "Lioness", "subject": "a lioness with intense eyes, facing the camera", "tags": ["lioness"]},
+    {"id": "spider_web", "season": "halloween", "kind": "illusion", "title": "Spider Web", "figure": "spider_web", "tags": ["halloween"]},
+    {"id": "frankenstein", "season": "halloween", "kind": "icon", "title": "Frankenstein's Monster", "subject": "Frankenstein's monster as played by Boris Karloff, flat head, heavy brow, scars and neck bolts", "tags": ["frankenstein"]},
+    {"id": "turkey", "season": "thanksgiving", "kind": "animal", "title": "Thanksgiving Turkey", "subject": "a wild turkey head with its wattle and dark feathers, side view", "tags": ["thanksgiving"]},
+    {"id": "gingerbread_man", "season": "christmas", "kind": "object", "title": "Gingerbread Man", "subject": "a gingerbread man cookie with icing buttons, eyes and smile", "tags": ["gingerbread"]},
+    {"id": "polar_bear", "season": "christmas", "bg": "dark", "kind": "animal", "title": "Polar Bear", "subject": "a polar bear head with dark eyes and nose, facing the camera", "tags": ["polarbear"]},
+    {"id": "saint_nicholas", "season": "christmas", "bg": "dark", "kind": "icon", "title": "Saint Nicholas", "subject": "Saint Nicholas with a long white beard, a bishop's mitre and a kind face", "tags": ["nikolaus"]},
+    {"id": "snowman", "season": "christmas", "bg": "dark", "kind": "object", "title": "Snowman", "subject": "a snowman with a coal eyes and mouth, a carrot nose, a top hat and a scarf", "tags": ["snowman"]},
+    {"id": "buddy_elf", "season": "christmas", "kind": "superhero", "title": "Buddy the Elf", "subject": "Buddy the Elf as played by Will Ferrell in the film Elf, pointed elf hat and a huge smile", "tags": ["elf"]},
+    {"id": "xmas_ornament", "season": "christmas", "kind": "object", "title": "Christmas Ornament", "subject": "a glass Christmas tree bauble with reflections and ornaments, hanging on a fir branch", "tags": ["christmasdecor"]},
+    {"id": "krampus", "season": "christmas", "mask": true, "kind": "icon", "title": "Krampus", "subject": "the Krampus mask from Alpine tradition, carved wooden demon face with large horns and fur", "tags": ["krampus"]},
     {"id": "wormhole", "kind": "illusion", "title": "Wormhole", "figure": "wormhole", "tags": ["illusion", "opticalillusion", "3d"]},
     {"id": "sphere", "kind": "illusion", "title": "3D Sphere", "figure": "sphere", "tags": ["illusion", "opticalillusion", "3d"]},
     {"id": "mandala", "kind": "illusion", "title": "Thread Mandala", "figure": "mandala", "tags": ["mandala", "illusion", "satisfyingart"]},
