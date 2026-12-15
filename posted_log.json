@@ -39,7 +39,8 @@
     104,
     27,
     39,
-    65
+    65,
+    41
   ],
   "posted_reel_ids": [
     5,
@@ -86,6 +87,7 @@
     "nature": [
       "bg_08_forest.png",
       "reel_06_clouds_dawn.mp4",
+      "bg_08_forest.png",
       "bg_08_forest.png"
     ],
     "beach": [
