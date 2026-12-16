@@ -1,0 +1,36 @@
+name: TikTok-Diagnose (temporaer)
+on:
+  push:
+    branches: [claude/instagram-reels-automation-koceqs]
+    paths: [".github/workflows/tiktok_diag.yml"]
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          HORROR_TIKTOK_REFRESH_TOKEN: ${{ secrets.HORROR_TIKTOK_REFRESH_TOKEN }}
+          MYSTERY_TIKTOK_REFRESH_TOKEN: ${{ secrets.MYSTERY_TIKTOK_REFRESH_TOKEN }}
+        run: |
+          cd scripts && python -u - <<'PY'
+          import json, os, requests
+          import tiktok_story_publish as tt
+          for name, var in (("Grusel", "HORROR_TIKTOK_REFRESH_TOKEN"), ("Mystery", "MYSTERY_TIKTOK_REFRESH_TOKEN")):
+              print("=====", name)
+              try:
+                  tok = tt.refresh_access_token(os.environ["TIKTOK_CLIENT_KEY"], os.environ["TIKTOK_CLIENT_SECRET"], os.environ[var])
+              except Exception as e:
+                  print("Token-Fehler:", str(e)[:300]); continue
+              r = requests.get(f"{tt.API_BASE}/user/info/", params={"fields": "display_name,is_verified,follower_count,video_count"},
+                               headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+              print("user/info:", r.status_code, json.dumps(r.json(), ensure_ascii=False)[:400])
+              r = requests.post(f"{tt.API_BASE}/post/publish/creator_info/query/", headers=tt.auth_headers(tok), timeout=30)
+              print("creator_info:", r.status_code, json.dumps(r.json(), ensure_ascii=False)[:600])
+          PY
