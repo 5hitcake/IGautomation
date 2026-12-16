@@ -15,7 +15,7 @@ def get(url, params):
     params = {**params, "access_token": TOKEN}
     r = requests.get(url, params=params, timeout=30)
     body = r.text.replace(TOKEN, "***") if TOKEN else r.text
-    return r.status_code, body[:600]
+    return r.status_code, body[:20000]
 
 
 def main():
@@ -32,7 +32,7 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("Konnte Medienliste nicht lesen:", type(e).__name__)
         return
-    code, body = get(f"{base}/{ACCOUNT}/media", {"fields": "id,timestamp,is_ai_generated", "limit": 12})
+    code, body = get(f"{base}/{ACCOUNT}/media", {"fields": "id,timestamp,is_ai_generated", "limit": 40})
     print("Letzte 12 Posts mit Label-Feld:", code, body)
     for mid in media[:0]:
         print(f"\n=== Medium {mid}")
