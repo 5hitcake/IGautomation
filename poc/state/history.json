@@ -45,9 +45,10 @@
   "Markus 2,1-12",
   "4. Mose 22",
   "Matthäus 5-7",
-  "Henoch 85-90"
+  "Henoch 85-90",
+  "Ester 4-7"
  ],
- "story_count": 20,
+ "story_count": 21,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -268,6 +269,11 @@
    "time": "2026-12-16T06:55+01:00",
    "kind": "verse",
    "id": "1. Timotheus 4,12"
+  },
+  {
+   "time": "2026-12-16T16:37+01:00",
+   "kind": "story",
+   "id": "Ester 4-7"
   }
  ]
 }
