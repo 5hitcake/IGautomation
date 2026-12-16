@@ -32,7 +32,9 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("Konnte Medienliste nicht lesen:", type(e).__name__)
         return
-    for mid in media[:2]:
+    code, body = get(f"{base}/{ACCOUNT}/media", {"fields": "id,timestamp,is_ai_generated", "limit": 12})
+    print("Letzte 12 Posts mit Label-Feld:", code, body)
+    for mid in media[:0]:
         print(f"\n=== Medium {mid}")
         for v in VERSIONS:
             b = f"https://graph.instagram.com/{v}"
