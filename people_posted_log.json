@@ -1,18 +1,6 @@
 {
-  "count": 124,
+  "count": 125,
   "recent": [
-    {
-      "gender": "man",
-      "age_range": [
-        20,
-        29
-      ],
-      "heritage": [
-        "Aboriginal Australian",
-        "aboriginal_australian"
-      ],
-      "setting": "in a bustling night market"
-    },
     {
       "gender": "woman",
       "age_range": [
@@ -720,6 +708,18 @@
         "eastern_european"
       ],
       "setting": "on a rainy sidewalk"
+    },
+    {
+      "gender": "woman",
+      "age_range": [
+        20,
+        29
+      ],
+      "heritage": [
+        "white Australian",
+        "white_australian"
+      ],
+      "setting": "on a busy city street"
     }
   ],
   "reserve_used": [
