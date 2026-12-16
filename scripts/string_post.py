@@ -30,7 +30,7 @@ import re
 import secrets
 import sys
 import urllib.parse
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import numpy as np
 import requests
@@ -88,8 +88,8 @@ def load_json(path, default):
         return default
 
 
-def recent_posts(log, days):
-    cut = datetime.now(timezone.utc) - timedelta(days=days)
+def recent_posts(log, days, now=None):
+    cut = (now or datetime.now(timezone.utc)) - timedelta(days=days)
     out = set()
     for e in log.get("posts", []):
         try:
@@ -234,17 +234,60 @@ def pattern_allowed(log, illusion_ids=(), now=None):
     return len(week) < PATTERNS_PER_WEEK and not recent
 
 
+def _easter(year):
+    """Ostersonntag (gregorianisch, Meeus/Jones/Butcher)."""
+    a, b, c = year % 19, year // 100, year % 100
+    d, e = b // 4, b % 4
+    g = (8 * b + 13) // 25
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l_ = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l_) // 451
+    month = (h + l_ - 7 * m + 114) // 31
+    return date(year, month, (h + l_ - 7 * m + 114) % 31 + 1)
+
+
+def _nth_weekday(year, month, weekday, n):
+    """n-ter Wochentag (0=Mo) im Monat."""
+    d = date(year, month, 1)
+    d += timedelta(days=(weekday - d.weekday()) % 7)
+    return d + timedelta(weeks=n - 1)
+
+
+def occasion_dates(year):
+    """Westliche Feiertage/Anlaesse eines Jahres -> {Schluessel: Datum}. Jedes Jahr neu berechnet."""
+    easter = _easter(year)
+    xmas = date(year, 12, 25)
+    advent4 = xmas - timedelta(days=(xmas.weekday() + 1) % 7 or 7)  # letzter Sonntag vor dem 25.12.
+    return {
+        "new_year": date(year, 1, 1), "valentines": date(year, 2, 14),
+        "carnival": easter - timedelta(days=48), "st_patricks": date(year, 3, 17), "easter": easter,
+        "star_wars_day": date(year, 5, 4), "mothers_day": _nth_weekday(year, 5, 6, 2),
+        "halloween": date(year, 10, 31), "thanksgiving": _nth_weekday(year, 11, 3, 4),
+        "advent1": advent4 - timedelta(weeks=3), "advent2": advent4 - timedelta(weeks=2),
+        "advent3": advent4 - timedelta(weeks=1), "advent4": advent4,
+        "nikolaus": date(year, 12, 6),  # nach den Adventen: faellt er auf einen Advent, gewinnt der Advent
+        "christmas_eve": date(year, 12, 24), "christmas": xmas, "new_years_eve": date(year, 12, 31),
+    }
+
+
+SEASON_REPEAT_DAYS = 300  # Feiertags-Motive duerfen im naechsten Jahr wiederkommen
+
+
 def special_for(cfg, slot, log, now=None):
     """Sonder-Termine (motifs.json -> specials, z. B. Advent/Weihnachten).
     mittags: Motiv fuer heute; abends: Motiv fuer MORGEN Abend (wird heute eingereiht und als
     Raetsel-Story gezeigt, Aufloesung morgen Abend). -> Motiv mit 'special'-Infos oder None."""
     now = now or datetime.now(timezone.utc)
-    day = (now + timedelta(days=1 if slot == "evening" else 0)).strftime("%Y-%m-%d")
-    entry = cfg.get("specials", {}).get(day)
+    target = (now + timedelta(days=1 if slot == "evening" else 0)).date()
+    entry = cfg.get("specials", {}).get(target.isoformat())  # feste Termine haben Vorrang
+    if not entry:
+        key = next((k for k, d in occasion_dates(target.year).items() if d == target), None)
+        entry = cfg.get("occasions", {}).get(key) if key else None
     if not entry or slot not in ("noon", "evening") or not entry.get(slot):
         return None
     m = next((x for x in cfg["motifs"] if x["id"] == entry[slot]), None)
-    if not m or m["id"] in {e["id"] for e in log.get("posts", [])}:
+    if not m or m["id"] in recent_posts(log, SEASON_REPEAT_DAYS, now):
         return None
     return dict(m, special=entry.get("label", ""), special_tags=entry.get("tags", []))
 
@@ -308,6 +351,13 @@ def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=(), slot=None):
 # =========================================================================== Vorlage erzeugen
 
 
+OBJECT_PROMPT = (
+    "{subject}, photorealistic close-up, the object fills most of the frame and is centered, dramatic "
+    "high-contrast black and white photograph, strong soft key light from the side, deep shadows, crisp "
+    "details, plain pure white seamless studio background, no text"
+)
+
+
 # Analyse 12.12. (82 Bewertungen): 37x Kritik an den Augen, davon oft "in dark shadow / dark mass".
 # Der dramatische Stil der Vorbilder bleibt - nur die Augen bekommen Licht (wie bei klassischem
 # Portraetlicht mit Lichtreflex im Auge).
@@ -321,9 +371,9 @@ DARK_BG = "plain solid black seamless studio background"
 
 def prompt_for(m):
     tmpl = {"superhero": SUPERHERO_PROMPT, "game": PORTRAIT_PROMPT, "animal": ANIMAL_PROMPT,
-            "building": BUILDING_PROMPT}.get(m["kind"], PORTRAIT_PROMPT)
+            "building": BUILDING_PROMPT, "object": OBJECT_PROMPT}.get(m["kind"], PORTRAIT_PROMPT)
     p = tmpl.format(subject=m["subject"])
-    if m["kind"] != "building" and not m.get("mask"):  # Helme/Masken: keine Augen hineinmalen
+    if m["kind"] not in ("building", "object") and not m.get("mask"):  # Helme/Masken: keine Augen hineinmalen
         p = p.replace(", crisp", f", {EYES}, crisp", 1)
     if m.get("bg") == "dark":
         for w in WHITE_BG:
@@ -394,8 +444,8 @@ def build_spec(m, template, rng):
     if m["kind"] == "illusion":
         pal = rng.choice(ILLUSION_PALETTES)
         fig = m.get("figure")
-        if fig == "xmas_tree":
-            return sf.xmas_tree(), "circle"
+        if fig in ("xmas_tree", "heart", "fireworks", "spider_web"):  # Feiertags-Muster
+            return sf.CIRCLE_FIGURES[fig](), "circle"
         if fig in ("mandala", "wave", "donut", "square_wormhole", "twin", "hypno", "iris",
                    "tri_twist", "tri_tunnel", "tri_hexagon"):
             # Farbpaar aus der Palette, Richtung/Spiegelung zufaellig -> jedes Mal etwas anders
