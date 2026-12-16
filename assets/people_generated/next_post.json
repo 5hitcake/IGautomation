@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261216_1114_0123.mp4",
-  "caption": "Nobody has ever met this person. Nobody ever will.\n\nHow old is she? Guess in the comments before the end 👀\n\nPerson No. 0123 · \"Defne\"\n\nKnow someone who looks just like them? Tag their real-life doppelgänger 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n36\n\n#thispersondoesnotexist #aiportrait #aigenerated #lookalike #artificialintelligence",
+  "file": "reel_20261216_1713_0124.mp4",
+  "caption": "Look closely. This person isn't real.\n\nHow old is he? Guess in the comments before the end 👀\n\nPerson No. 0124 · \"Luka\"\n\nKnow someone who looks just like them? Tag their real-life doppelgänger 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n44\n\n#thispersondoesnotexist #aiportrait #aigenerated #fakeface #fluxai",
   "model": "@cf/black-forest-labs/flux-2-klein-9b",
-  "prompt": "Close-up headshot photo of a beautiful 36-year-old Turkish woman with a buzz cut dyed copper red and dimples, wearing a puffer jacket, a slight smirk, looking directly into the camera, at a bus stop, overcast diffused daylight, shot on Kodak Portra 400 film, 35mm, looks exactly 36 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 123,
-  "name": "Defne",
-  "age": 36,
-  "image": "assets/people_generated/person_20261216_1114_0123.jpg",
+  "prompt": "Close-up headshot photo of a 44-year-old Eastern European man with tight curls, a goatee, bright red cat-eye glasses, a very slim build and crow's feet around the eyes, wearing a bright patterned shirt, a calm neutral expression, looking directly into the camera, on a rainy sidewalk, light rain and moody sky, shot on Kodak Portra 400 film, 35mm, looks exactly 44 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 124,
+  "name": "Luka",
+  "age": 44,
+  "image": "assets/people_generated/person_20261216_1713_0124.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }
