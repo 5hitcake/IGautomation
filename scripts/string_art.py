@@ -178,6 +178,44 @@ def shape_mask(shape):
     return ((xx > lo) & (xx < hi) & (yy > lo) & (yy < hi)).astype(np.float32)
 
 
+def accent_mask(path, shape, center, scale, accent):
+    """Wo die Vorlage die Akzentfarbe (z. B. Rot) hat: 0..1 je Arbeitspixel. Kraeftiges, dunkles Rot
+    zaehlt mehr als helles Rosa (helle Glanzlichter bleiben frei)."""
+    rgb = np.asarray(_square_crop(Image.open(path).convert("RGB"), center, scale), np.float32) / 255.0
+    acc = np.asarray(accent, np.float32) / 255.0
+    sat = rgb.max(axis=2) - rgb.min(axis=2)
+    hue_match = 1.0 - np.clip(np.linalg.norm(rgb / (rgb.max(axis=2, keepdims=True) + 1e-6)
+                                             - acc / acc.max(), axis=2) / 0.8, 0, 1)
+    m = np.clip(sat * 2.2, 0, 1) * hue_match * (1.0 - 0.6 * rgb.max(axis=2) ** 3)
+    m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2)),
+                   np.float32) / 255.0
+    return np.clip(m, 0, 1) * shape_mask(shape)
+
+
+def style_two_tone(path, accent=(200, 25, 40), shape="circle", center=(0.5, 0.5), scale=0.92,
+                   preset="ultra", accent_share=0.4):
+    """Zwei Fadenfarben: Akzentfarbe (rot) fuer die farbigen Flaechen der Vorlage, Schwarz fuer
+    Schatten und Hintergrund (Kontrastspiel schwarz/rot, z. B. 3D-Herz zum Valentinstag)."""
+    cfg = PORTRAIT_PRESETS[preset]
+    dark = portrait_target(path, shape, center, scale, False, preset)
+    red = accent_mask(path, shape, center, scale, accent)
+    n = cfg["nails"] if shape == "circle" else (cfg["nails"] // 4) * 4
+    pts, side = frame_nails(shape, n, jitter=0.35)
+    red_lines = int(cfg["lines"] * accent_share)
+    # Rot nur, wo die Vorlage rot ist: ausserhalb kostet jeder rote Faden (sonst roter Schleier)
+    red_target = np.clip(red * 1.2, 0, 1) - 0.35 * (1.0 - red) * shape_mask(shape)
+    seq_red = _solve(red_target, pts, side, max_lines=red_lines, line_dark=cfg["dark"])
+    black_target = np.clip(dark * (1.0 - red), 0, 1) - 0.25 * red  # rote Flaechen: Schwarz meiden
+    seq_black = _solve(black_target, pts, side, max_lines=cfg["lines"] - len(seq_red), line_dark=cfg["dark"])
+    width = cfg.get("width", 0.5)
+    cover = max(1, round(width * SS)) / (ART * SS / WORK)
+    alpha = min(0.9, cfg["dark"] / cover) if cfg.get("calibrate") else cfg["alpha"]
+    # Schwarz zuerst, Rot oben drauf (leuchtet staerker)
+    segs = [(a, b, 0) for a, b in seq_black] + [(a, b, 1) for a, b in seq_red]
+    return {"nails": to_screen(pts), "order": list(range(n)), "segs": segs,
+            "colors": [None, tuple(accent)], "alpha": alpha, "width": width}
+
+
 def style_portrait(path, shape="circle", invert=False, center=(0.5, 0.45), scale=0.92, preset="ultra",
                    bg_penalty=0.0, weight=None, score_weight=None):
     """score_weight: wie stark Abweichungen je Pixel beim Faden-Auswaehlen zaehlen (z. B. Augen),

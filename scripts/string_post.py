@@ -351,6 +351,12 @@ def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=(), slot=None):
 # =========================================================================== Vorlage erzeugen
 
 
+# Zwei Fadenfarben (schwarz + Akzent, z. B. rot): farbige 3D-Vorlage auf schwarzem Grund
+TWO_TONE_PROMPT = (
+    "{subject}, photorealistic 3D render, centered and filling most of the frame, dramatic studio "
+    "lighting with glossy highlights and deep shadows, only deep red and black tones, high contrast, "
+    "plain pure black background, no text"
+)
 OBJECT_PROMPT = (
     "{subject}, photorealistic close-up, the object fills most of the frame and is centered, dramatic "
     "high-contrast black and white photograph, strong soft key light from the side, deep shadows, crisp "
@@ -370,6 +376,8 @@ DARK_BG = "plain solid black seamless studio background"
 
 
 def prompt_for(m):
+    if m.get("two_tone"):
+        return TWO_TONE_PROMPT.format(subject=m["subject"])
     tmpl = {"superhero": SUPERHERO_PROMPT, "game": PORTRAIT_PROMPT, "animal": ANIMAL_PROMPT,
             "building": BUILDING_PROMPT, "object": OBJECT_PROMPT}.get(m["kind"], PORTRAIT_PROMPT)
     p = tmpl.format(subject=m["subject"])
@@ -480,6 +488,9 @@ def build_spec(m, template, rng):
                 (0.33, 0.19, 0.12, 0)])]
             spec = sf.circle_wormhole(layers=layers)
         return spec, "circle"
+    if m.get("two_tone"):  # schwarz + rot (3D-Herz, Rose, Weihnachtsmann, Weihnachtsbaum)
+        return sa.style_two_tone(template, accent=tuple(m["two_tone"]), shape="circle", center=(0.5, 0.5),
+                                 scale=0.92), "circle"
     # Tiere nur rund: auf dem Quadrat fuellt ein dunkler Tierkoerper zu viel Flaeche (Adler 30.11.)
     shape = "circle" if m["kind"] == "animal" or rng.random() < 0.75 else "square"
     crop = (0.5, 0.5, 0.95) if m["kind"] == "building" else (0.5, 0.45, CROP_SCALE)

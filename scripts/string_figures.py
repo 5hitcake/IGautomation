@@ -584,27 +584,15 @@ def fireworks(colors=((215, 165, 40), (200, 40, 60), (40, 120, 200), (120, 60, 1
     return _free_spec(pts, segs, [tuple(x) for x in colors])
 
 
-def spider_web(spokes=18, turns=14):
-    """Spinnennetz: Speichen vom Mittelnagel, Spirale ueber Naegel auf den Speichen."""
-    import string_art as sa
+def spider_web(n=240, rings=11, spokes=16):
+    """Spinnennetz (erste Version, gefiel dem Nutzer am besten): Speichen durch die Mitte und Ringe
+    aus Faeden, die konzentrische Kreise beruehren - alles nur mit Naegeln am Rand."""
 
-    w = sa.WORK
-    cx = cy = w / 2
-    radius = 0.44 * w
-    pts, segs = [(cx, cy)], []
-    ang = [2 * math.pi * j / spokes + 0.15 * math.sin(j * 1.7) for j in range(spokes)]
-    for a in ang:
-        pts.append((cx + radius * math.cos(a), cy + radius * math.sin(a)))
-        segs.append((0, len(pts) - 1, 0))
-    prev = None
-    for k in range(turns * spokes):
-        j = k % spokes
-        r = radius * (0.08 + 0.9 * k / (turns * spokes))
-        pts.append((cx + r * math.cos(ang[j]), cy + r * math.sin(ang[j])))
-        if prev is not None:
-            segs.append((prev, len(pts) - 1, 0))
-        prev = len(pts) - 1
-    return _free_spec(pts, segs, [DARK])
+    segs = [(i, (i + n // 2) % n, 0) for i in range(0, n // 2, n // (2 * spokes) or 1)]
+    spec = circle_wormhole(n, [(0, 0, 0.08 + 0.075 * k, DARK, 1) for k in range(rings)], stride=n // spokes)
+    spec["segs"] = segs + [(a, b, 0) for a, b, _ in spec["segs"]]
+    spec["colors"] = [DARK]
+    return spec
 
 
 CIRCLE_FIGURES = {"cube": lambda: circle_figure("cube"), "penrose": lambda: circle_figure("penrose"),

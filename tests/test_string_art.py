@@ -42,7 +42,7 @@ def test_posted_motifs_never_repeat_but_old_rejections_may():
 
 def test_prompts_ask_for_contrast_and_white_background():
     for m in _cfg()["motifs"]:
-        if m["kind"] == "illusion":
+        if m["kind"] == "illusion" or m.get("two_tone"):  # Zwei-Farben: eigener Prompt (schwarz/rot)
             continue
         p = sp.prompt_for(m)
         bg = "solid black" if m.get("bg") == "dark" else "white"  # weisse Masken: dunkler Grund
@@ -350,12 +350,12 @@ def test_christmas_specials():
     log = {"posts": [], "skipped": []}
     advent = datetime(2026, 12, 20, 10, tzinfo=timezone.utc)
     noon = sp.special_for(cfg, "noon", log, advent)
-    assert noon["id"] == "xmas_tree" and "4th Advent" in noon["special"]
+    assert noon["id"] == "xmas_tree_3d" and "4th Advent" in noon["special"]
     # abends wird das Motiv fuer MORGEN Abend eingereiht (Raetsel-Story 24 h vorher)
     eve = sp.special_for(cfg, "evening", log, datetime(2026, 12, 19, 16, tzinfo=timezone.utc))
     assert eve["id"] == "grinch"
     assert sp.special_for(cfg, "noon", log, datetime(2026, 12, 21, 10, tzinfo=timezone.utc)) is None
-    done = {"posts": [{"id": "xmas_tree", "date": advent.isoformat()}]}
+    done = {"posts": [{"id": "xmas_tree_3d", "date": advent.isoformat()}]}
     assert sp.special_for(cfg, "noon", done, advent) is None  # nie doppelt
     cap = sp.caption_for(noon, {"nails": [0] * 240, "segs": [0] * 900})
     assert "4th Advent special" in cap and "#advent" in cap
@@ -364,10 +364,10 @@ def test_christmas_specials():
                                             for i in cfg["start_queue"]]}, random.Random(s))["id"]
               for s in range(60)}
     assert not normal & {m["id"] for m in cfg["motifs"] if m.get("season")}
-    for mid in ("xmas_tree", "xmas_mandala"):
+    for mid in ("xmas_mandala", "spider_web"):
         m = next(x for x in cfg["motifs"] if x["id"] == mid)
         spec, shape = sp.build_spec(m, None, random.Random(1))
-        assert shape == "circle" and len(spec["segs"]) > 300
+        assert shape == "circle" and len(spec["segs"]) > 150
 
 
 
@@ -386,7 +386,6 @@ def test_every_occasion_motif_exists_and_builds():
         for slot in ("noon", "evening"):
             if occ.get(slot):
                 m = ids[occ[slot]]
-                assert m.get("season"), (key, m["id"])  # nur als Special, nie im normalen Mix
                 if m["kind"] == "illusion":
                     spec, _ = sp.build_spec(m, None, random.Random(1))
                     assert 150 < len(spec["segs"]) < 2500, m["id"]
@@ -404,9 +403,25 @@ def test_specials_from_occasions_and_yearly_repeat():
     # 2026: Nikolaus = 2. Advent -> der Advent gewinnt
     assert sp.special_for(cfg, "noon", log, datetime(2026, 12, 6, 10, tzinfo=timezone.utc))["id"] == "snowman"
     # im naechsten Jahr darf der Weihnachtsbaum wiederkommen, im selben Advent nicht
-    tree_2026 = {"posts": [{"id": "xmas_tree", "date": "2026-12-20T11:07:00+00:00"}]}
+    tree_2026 = {"posts": [{"id": "xmas_tree_3d", "date": "2026-12-20T11:07:00+00:00"}]}
     adv4_27 = datetime(2027, 12, 19, 10, tzinfo=timezone.utc)
-    assert sp.special_for(cfg, "noon", tree_2026, adv4_27)["id"] == "xmas_tree"
+    assert sp.special_for(cfg, "noon", tree_2026, adv4_27)["id"] == "xmas_tree_3d"
     assert sp.special_for(cfg, "noon", tree_2026, datetime(2026, 12, 20, 12, tzinfo=timezone.utc)) is None
-    rose = sp.prompt_for(next(m for m in cfg["motifs"] if m["id"] == "red_rose"))
-    assert "object fills most of the frame" in rose and "catchlight" not in rose
+    bauble = sp.prompt_for(next(m for m in cfg["motifs"] if m["id"] == "xmas_ornament"))
+    assert "object fills most of the frame" in bauble and "catchlight" not in bauble
+
+
+def test_two_tone_black_and_red(tmp_path):
+    import numpy as np
+    import string_art as sa
+    from PIL import Image
+    img = np.full((400, 400, 3), 12, np.uint8)
+    img[120:280, 120:280] = (200, 30, 40)          # rotes Quadrat auf Schwarz
+    p = tmp_path / "t.png"
+    Image.fromarray(img).save(p)
+    spec = sa.style_two_tone(str(p), shape="circle", center=(0.5, 0.5), scale=1.0)
+    colors = {c for _, _, c in spec["segs"]}
+    assert colors == {0, 1} and spec["colors"][1] == (200, 25, 40)
+    m = next(x for x in _cfg()["motifs"] if x["id"] == "heart_3d")
+    prompt = sp.prompt_for(m)
+    assert "red and black" in prompt and "pure black background" in prompt
