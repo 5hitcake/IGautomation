@@ -22,7 +22,8 @@
   "Philipper 4,19",
   "Sprüche 10,12",
   "Römer 8,28",
-  "Jesaja 54,10"
+  "Jesaja 54,10",
+  "1. Timotheus 4,12"
  ],
  "stories": [
   "Daniel 6",
@@ -262,6 +263,11 @@
    "time": "2026-12-15T16:24+01:00",
    "kind": "story",
    "id": "Henoch 85-90"
+  },
+  {
+   "time": "2026-12-16T06:55+01:00",
+   "kind": "verse",
+   "id": "1. Timotheus 4,12"
   }
  ]
 }
