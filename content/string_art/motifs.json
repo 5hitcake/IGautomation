@@ -3,7 +3,7 @@
     "instagram_username": "stringart.daily",
     "language": "en"
   },
-  "start_queue": ["batman", "gta6_lucia", "lion", "spiderman", "eagle"],
+  "start_queue": ["batman", "gta6_lucia", "lion", "spiderman", "eagle", "jack_skellington"],
   "weights": {
     "trending": 1,
     "superhero": 5,
