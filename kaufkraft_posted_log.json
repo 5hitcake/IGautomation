@@ -29,7 +29,8 @@
     "wasser_leitung",
     "strom",
     "bier",
-    "orangensaft"
+    "orangensaft",
+    "brot"
   ],
   "inflation_index": 5,
   "history": [
@@ -207,6 +208,11 @@
       "date": "2026-12-15",
       "kind": "product",
       "what": "orangensaft"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "product",
+      "what": "brot"
     }
   ]
 }
