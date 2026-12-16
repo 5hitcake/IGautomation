@@ -17,7 +17,7 @@
   "occasions": {
     "new_years_eve": {
       "label": "🎆 New Year's Eve special",
-      "noon": "fireworks",
+      "noon": "champagne",
       "evening": "party_pug",
       "tags": [
         "newyearseve",
@@ -34,7 +34,7 @@
     },
     "valentines": {
       "label": "❤️ Valentine's Day special",
-      "noon": "heart",
+      "noon": "heart_3d",
       "evening": "red_rose",
       "tags": [
         "valentinesday",
@@ -129,7 +129,7 @@
     "advent3": {
       "label": "🕯️🕯️🕯️ 3rd Advent special",
       "noon": "xmas_ornament",
-      "evening": "krampus",
+      "evening": "jack_skellington",
       "tags": [
         "advent",
         "christmas"
@@ -137,7 +137,7 @@
     },
     "advent4": {
       "label": "🕯️🕯️🕯️🕯️ 4th Advent special",
-      "noon": "xmas_tree",
+      "noon": "xmas_tree_3d",
       "evening": "grinch",
       "tags": [
         "advent",
@@ -218,17 +218,16 @@
     {"id": "colosseum", "kind": "building", "title": "Colosseum", "subject": "the Colosseum in Rome, front view, full building in frame", "tags": ["colosseum", "rome"]},
     {"id": "liberty", "kind": "building", "title": "Statue of Liberty", "subject": "the head and crown of the Statue of Liberty", "tags": ["statueofliberty", "newyork"]},
     {"id": "tajmahal", "kind": "building", "title": "Taj Mahal", "subject": "the Taj Mahal, front view, full building in frame", "tags": ["tajmahal", "india"]},
-    {"id": "xmas_tree", "season": "christmas", "kind": "illusion", "title": "Christmas Tree", "figure": "xmas_tree", "tags": ["christmastree"]},
     {"id": "xmas_mandala", "season": "christmas", "kind": "illusion", "title": "Christmas Mandala", "figure": "mandala", "colors": [[20, 20, 25], [200, 40, 40], [25, 110, 50], [215, 165, 40], [200, 40, 40], [25, 110, 50]], "tags": ["christmas"]},
     {"id": "grinch", "season": "christmas", "kind": "superhero", "title": "The Grinch", "subject": "the Grinch as played by Jim Carrey in the live-action film How the Grinch Stole Christmas, furry face with a mischievous grin and a Santa hat", "tags": ["grinch"]},
-    {"id": "santa", "season": "christmas", "bg": "dark", "kind": "icon", "title": "Santa Claus", "subject": "Santa Claus with a full white beard, rosy cheeks, round little glasses and a fur-trimmed Santa hat, warm friendly smile", "tags": ["santa"]},
+    {"id": "santa", "season": "christmas", "kind": "icon", "title": "Santa Claus", "subject": "Santa Claus with a full white beard, rosy cheeks, round little glasses and a red fur-trimmed Santa hat and coat, warm friendly smile", "tags": ["santa"], "two_tone": [200, 25, 40]},
     {"id": "reindeer", "season": "christmas", "kind": "animal", "title": "Reindeer", "subject": "a reindeer head with large branching antlers, facing the camera", "tags": ["reindeer"]},
     {"id": "nutcracker", "season": "christmas", "mask": true, "kind": "icon", "title": "The Nutcracker", "subject": "a classic wooden nutcracker soldier figure, close-up of the face with a tall hat, big painted eyes, white beard and square jaw", "tags": ["nutcracker"]},
-    {"id": "fireworks", "season": "newyear", "kind": "illusion", "title": "New Year Fireworks", "figure": "fireworks", "tags": ["fireworks"]},
+    {"id": "champagne", "season": "newyear", "kind": "object", "title": "Champagne Toast", "subject": "two champagne glasses clinking together with bubbles and sparkling splashes", "tags": ["champagne"]},
     {"id": "party_pug", "season": "newyear", "kind": "animal", "title": "Party Pug", "subject": "a pug dog wearing a glittery party hat, big dark eyes, facing the camera", "tags": ["pug"]},
     {"id": "newyear_mandala", "season": "newyear", "kind": "illusion", "title": "New Year Mandala", "figure": "mandala", "colors": [[20, 20, 25], [215, 165, 40], [150, 150, 160], [215, 165, 40], [150, 150, 160], [215, 165, 40]], "tags": ["newyear"]},
-    {"id": "heart", "season": "valentine", "kind": "illusion", "title": "Heart", "figure": "heart", "tags": ["heart"]},
-    {"id": "red_rose", "season": "valentine", "kind": "object", "title": "Red Rose", "subject": "a single rose blossom with dark layered petals, close-up from the front", "tags": ["rose"]},
+    {"id": "heart_3d", "season": "valentine", "two_tone": [200, 25, 40], "kind": "object", "title": "3D Heart", "subject": "a glossy three-dimensional red heart", "tags": ["heart"]},
+    {"id": "red_rose", "season": "valentine", "kind": "object", "title": "Red Rose", "subject": "a single red rose blossom with layered velvety petals", "tags": ["rose"], "two_tone": [200, 25, 40]},
     {"id": "venetian_mask", "season": "carnival", "mask": true, "kind": "object", "title": "Venetian Mask", "subject": "an ornate Venetian carnival mask with dark eye holes, swirling ornaments and feathers", "tags": ["carnival"]},
     {"id": "jester", "season": "carnival", "kind": "icon", "title": "The Jester", "subject": "a harlequin jester with a painted face, diamond patterns and a three-pointed jester hat with bells", "tags": ["jester"]},
     {"id": "shamrock_mandala", "season": "stpatricks", "kind": "illusion", "title": "Shamrock Mandala", "figure": "mandala", "colors": [[20, 20, 25], [25, 120, 55], [215, 165, 40], [25, 120, 55], [60, 160, 80], [215, 165, 40]], "tags": ["stpatricksday"]},
@@ -248,7 +247,7 @@
     {"id": "snowman", "season": "christmas", "bg": "dark", "kind": "object", "title": "Snowman", "subject": "a snowman with a coal eyes and mouth, a carrot nose, a top hat and a scarf", "tags": ["snowman"]},
     {"id": "buddy_elf", "season": "christmas", "kind": "superhero", "title": "Buddy the Elf", "subject": "Buddy the Elf as played by Will Ferrell in the film Elf, pointed elf hat and a huge smile", "tags": ["elf"]},
     {"id": "xmas_ornament", "season": "christmas", "kind": "object", "title": "Christmas Ornament", "subject": "a glass Christmas tree bauble with reflections and ornaments, hanging on a fir branch", "tags": ["christmasdecor"]},
-    {"id": "krampus", "season": "christmas", "mask": true, "kind": "icon", "title": "Krampus", "subject": "the Krampus mask from Alpine tradition, carved wooden demon face with large horns and fur", "tags": ["krampus"]},
+    {"id": "xmas_tree_3d", "season": "christmas", "two_tone": [200, 25, 40], "kind": "object", "title": "Christmas Tree", "subject": "a lush dark Christmas tree decorated with glossy red baubles, red ribbons and a star on top", "tags": ["christmastree"]},
     {"id": "wormhole", "kind": "illusion", "title": "Wormhole", "figure": "wormhole", "tags": ["illusion", "opticalillusion", "3d"]},
     {"id": "sphere", "kind": "illusion", "title": "3D Sphere", "figure": "sphere", "tags": ["illusion", "opticalillusion", "3d"]},
     {"id": "mandala", "kind": "illusion", "title": "Thread Mandala", "figure": "mandala", "tags": ["mandala", "illusion", "satisfyingart"]},
