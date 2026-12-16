@@ -3398,6 +3398,55 @@
       "kicker": "Das steht in keinem Schulbuch",
       "source": "https://de.wikipedia.org/wiki/Attentat_auf_John_F._Kennedy",
       "generated": "2026-12-16"
+    },
+    {
+      "id": "nazca_linien",
+      "hook": {
+        "text": "Riesige Figuren in der Wüste, nur aus der Luft sichtbar.",
+        "image": "giant hummingbird geoglyph in the peruvian desert seen from high above, golden hour"
+      },
+      "scenes": [
+        {
+          "text": "Die Nazca-Linien in Peru, ein Rätsel seit Jahrhunderten.",
+          "image": "vast peruvian desert plain under harsh sun"
+        },
+        {
+          "text": "Über 1500 Geoglyphen, nur aus der Luft erkennbar, seit 800 v. Chr.",
+          "image": "small plane flying over desert lines at sunrise, epic"
+        },
+        {
+          "text": "Die Linien zeigen *Tiere* und *Menschen*, aber warum?",
+          "image": "mysterious long straight lines in the desert leading to the horizon, dusk"
+        },
+        {
+          "text": "Forscher vermuten *Fruchtbarkeitsrituale*, aber es gibt viele Theorien.",
+          "image": "newly discovered faint geoglyph of a figure in the desert, aerial"
+        },
+        {
+          "text": "Die Linien könnten auch *astronomische* Bedeutung haben.",
+          "image": "giant spider geoglyph under a starry night sky, mysterious"
+        },
+        {
+          "text": "Trotz vielen Entdeckungen, bleibt das Rätsel der Nazca-Linien ungelöst.",
+          "image": "giant hummingbird geoglyph in the peruvian desert seen from high above, sunset"
+        }
+      ],
+      "question": "Rituale oder Astronomie?",
+      "tags": [
+        "#nazca",
+        "#peru",
+        "#geoglyphen"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Nazca-lineas-perro-c01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Nazca-lineas-perro-c01.jpg",
+        "author": "unbekannt",
+        "license": "CC BY-SA 2.5 es",
+        "description": "",
+        "page": "https://commons.wikimedia.org/wiki/File:Nazca-lineas-perro-c01.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Nazca-Linien",
+      "generated": "2026-12-16"
     }
   ]
 }
