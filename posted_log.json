@@ -40,7 +40,8 @@
     27,
     39,
     65,
-    41
+    41,
+    34
   ],
   "posted_reel_ids": [
     5,
@@ -94,7 +95,8 @@
       "bg_07_beach_run.png"
     ],
     "ocean": [
-      "reel_02_ocean_waves.mp4"
+      "reel_02_ocean_waves.mp4",
+      "bg_04_ocean_waves.png"
     ]
   }
 }
