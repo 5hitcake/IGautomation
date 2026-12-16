@@ -186,6 +186,18 @@
    "kind": "superhero",
    "date": "2026-12-15T15:53:51+00:00",
    "title": "Ghostface"
+  },
+  {
+   "id": "frida",
+   "kind": "icon",
+   "date": "2026-12-16T09:53:18+00:00",
+   "title": "Frida Kahlo"
+  },
+  {
+   "id": "mandalorian",
+   "kind": "superhero",
+   "date": "2026-12-16T15:53:44+00:00",
+   "title": "The Mandalorian"
   }
  ],
  "skipped": [

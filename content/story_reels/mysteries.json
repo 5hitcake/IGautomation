@@ -3356,6 +3356,48 @@
       },
       "source": "https://de.wikipedia.org/wiki/Verschw%C3%B6rungstheorien_zur_Mondlandung",
       "generated": "2026-12-15"
+    },
+    {
+      "id": "jfk_attentat",
+      "hook": {
+        "text": "Ein Präsident fiel durch zwei Gewehrschüsse.",
+        "image": "President John F. Kennedy speaks at Rice University, 1962, in a suit, 1960s Houston, sunny day, with a crowd in the background, ref: true"
+      },
+      "scenes": [
+        {
+          "text": "Am 22. November 1963 war Kennedy in Dallas unterwegs.",
+          "image": "1960s Dallas, sunny day, with a crowd of people waving, Texas flags, and a motorcade in the background"
+        },
+        {
+          "text": "Die Warren-Kommission sah Lee Harvey Oswald als alleinigen Täter an.",
+          "image": "a male suspect, Lee Harvey Oswald, in his 20s, 1960s Dallas, in handcuffs, with police officers, ref: true"
+        },
+        {
+          "text": "Ein späterer Untersuchungsausschuss stellte fest, es habe wahrscheinlich mehrere Täter gegeben.",
+          "image": "a group of people, including investigators and politicians, in a meeting room, 1970s Washington D.C., with papers and files on the table"
+        },
+        {
+          "text": "Die Frage nach dem wahren Täter wird bis heute kontrovers diskutiert.",
+          "image": "a split screen with a picture of Kennedy on one side and a picture of Oswald on the other, with a question mark in the middle, 1960s, black and white"
+        },
+        {
+          "text": "Kennedy fuhr in einem offenen Wagen durch Dallas, als plötzlich Schüsse fielen.",
+          "image": "an open-top car, 1961 Lincoln Continental X-100, driving through a crowded street, 1960s Dallas, with people waving and taking pictures"
+        },
+        {
+          "text": "Drei Gewehrschüsse fielen, zwei trafen Kennedy, der wenig später starb.",
+          "image": "a graphic representation of the shooting, with a red X marking the spot where Kennedy was hit, 1960s Dealey Plaza, Dallas, with the Texas School Book Depository building in the background"
+        }
+      ],
+      "question": "Einzeltäter oder Verschwörung?",
+      "tags": [
+        "#JFK",
+        "#Attentat",
+        "#Verschwoerung"
+      ],
+      "kicker": "Das steht in keinem Schulbuch",
+      "source": "https://de.wikipedia.org/wiki/Attentat_auf_John_F._Kennedy",
+      "generated": "2026-12-16"
     }
   ]
 }

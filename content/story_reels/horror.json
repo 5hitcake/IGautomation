@@ -3221,6 +3221,56 @@
       "kicker": "Wahre Begebenheit",
       "source": "https://de.wikipedia.org/wiki/Wjatscheslaw_Konstantinowitsch_von_Plehwe",
       "generated": "2026-12-15"
+    },
+    {
+      "id": "teddybaer",
+      "hook": {
+        "text": "Ein Präsident inspirierte ein Spielzeug.",
+        "image": "early 20th century american president in a forest with a bear, warm light"
+      },
+      "scenes": [
+        {
+          "text": "Theodore Roosevelt, 26. Präsident der USA, jagte Bären.",
+          "image": "1900s american president in a hunting outfit, forest, rifle"
+        },
+        {
+          "text": "Ein Cartoon von Clifford Berryman zeigte ihn mit einem Bären.",
+          "image": "early 20th century cartoon of a president and a bear, newspaper, black and white"
+        },
+        {
+          "text": "Morris Michtom sah den Cartoon und erfand den *Teddybären*.",
+          "image": "early 20th century candy shop window with a teddy bear, new york city, daytime",
+          "ref": true
+        },
+        {
+          "text": "Richard Steiff in Deutschland entwickelte ein ähnliches Spielzeug.",
+          "image": "early 20th century german toy maker in his workshop, stuffed animals, warm light"
+        },
+        {
+          "text": "Der Teddybär wurde ein beliebtes Spielzeug für Kinder und *Sammler*.",
+          "image": "early 20th century children playing with teddy bears, park, sunny day"
+        },
+        {
+          "text": "Heute gibt es Teddybären in vielen Formen, Größen und *Materialien*.",
+          "image": "modern teddy bears in different shapes and sizes, toy store, colorful"
+        }
+      ],
+      "question": "Hast du einen Teddybären?",
+      "tags": [
+        "#Teddybären",
+        "#Spielzeuggeschichte"
+      ],
+      "kicker": "Wahre Begebenheit",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Teddy_bear_early_1900s_-_Smithsonian_Museum_of_Natural_History.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Teddy_bear_early_1900s_-_Smithsonian_Museum_of_Natural_History.jpg",
+        "author": "Smithsonian Museum of Natural History",
+        "license": "CC BY-SA 2.0",
+        "description": "Teddy bear early 1900s - Smithsonian Museum of Natural History - 2012-05-15 An original \"Teddy Bear\" from 1903, manufactured by Benjamin Michton, son of the founder of the Ideal Toy Co. This bear was owned by Theodore Roosevelt's grandson, Kermit. Michton gave the bear to him in December 1963. The R",
+        "page": "https://commons.wikimedia.org/wiki/File:Teddy_bear_early_1900s_-_Smithsonian_Museum_of_Natural_History.jpg"
+      },
+      "source": "https://en.wikipedia.org/wiki/Teddy_bear",
+      "generated": "2026-12-16"
     }
   ]
 }
