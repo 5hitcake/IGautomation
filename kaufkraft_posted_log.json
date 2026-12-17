@@ -30,7 +30,8 @@
     "strom",
     "bier",
     "orangensaft",
-    "brot"
+    "brot",
+    "aepfel"
   ],
   "inflation_index": 5,
   "history": [
@@ -213,6 +214,11 @@
       "date": "2026-12-16",
       "kind": "product",
       "what": "brot"
+    },
+    {
+      "date": "2026-12-17",
+      "kind": "product",
+      "what": "aepfel"
     }
   ]
 }
