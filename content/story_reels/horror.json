@@ -3271,6 +3271,97 @@
       },
       "source": "https://en.wikipedia.org/wiki/Teddy_bear",
       "generated": "2026-12-16"
+    },
+    {
+      "id": "geisterschiffe",
+      "hook": {
+        "text": "Ein Schiff ohne Besatzung, treibend auf hoher See.",
+        "image": "abandoned ship at sea, 19th century, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Die Mary Celeste, 1872, ohne Besatzung gefunden, keine Spur von den zehn Menschen.",
+          "image": "Mary Celeste as Amazon in 1861, ref: true, 19th century, sea"
+        },
+        {
+          "text": "Theorien: Ethanol-Dämpfe, Flucht in einem Beiboot, aber keine Gewissheit.",
+          "image": "ship in a storm, 19th century, dark clouds"
+        },
+        {
+          "text": "Weitere Geisterschiffe: Resolven, Zebrina, Carroll A. Deering, alle mit unklaren Umständen.",
+          "image": "map of the world with several ship locations, 19th and 20th century"
+        },
+        {
+          "text": "Baychimo, ein Frachtdampfer, 1931 im Packeis eingeschlossen, Jahre später noch gesichtet.",
+          "image": "ship in ice, 20th century, cold light"
+        },
+        {
+          "text": "Viele Fälle bleiben ungeklärt, Theorien überwiegen, Spekulationen nie enden.",
+          "image": "mysterious sea at night, 20th century, stars"
+        },
+        {
+          "text": "Ein Rätsel, das die Menschen seit Jahrhunderten fasziniert und beunruhigt.",
+          "image": "old maritime documents, 19th century, dim light"
+        }
+      ],
+      "question": "Naturkatastrophe oder Sabotage?",
+      "tags": [
+        "#geisterschiffe",
+        "#ungeloeste_faelle"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "source": "https://de.wikipedia.org/wiki/Geisterschiff",
+      "generated": "2026-12-17"
+    },
+    {
+      "id": "mary_celeste_2",
+      "hook": {
+        "text": "Das Schiff war voellig intakt. Nur die Menschen waren weg.",
+        "image": "abandoned ship at sea, 1870s, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Die Mary Celeste, ein Segelschiff, wurde 1861 in Kanada gebaut.",
+          "image": "shipyard in Nova Scotia, Canada, 1860s, workers building a ship",
+          "ref": true
+        },
+        {
+          "text": "1872: Das Schiff fuhr von New York nach Genua mit Industriealkohol.",
+          "image": "ship at sea, 1870s, cargo of barrels on deck"
+        },
+        {
+          "text": "Am 4. Dezember wurde es von der Dei Gratia gesichtet, niemand an Bord.",
+          "image": "ship at sea, 1870s, empty deck, sunny day"
+        },
+        {
+          "text": "Das Rettungsboot fehlte, die Fracht war intakt, aber neun Fässer leer.",
+          "image": "abandoned ship at sea, 1870s, empty lifeboat, sunny day"
+        },
+        {
+          "text": "Theorien: Explosion oder *Seebeben*.",
+          "image": "stormy sea, 1870s, ship in the distance, dark clouds"
+        },
+        {
+          "text": "Die Wahrheit bleibt ein Rätsel, das Schiff wurde 1885 *versenkt*.",
+          "image": "ship sinking at sea, 1880s, sunny day, waves crashing"
+        }
+      ],
+      "question": "Unfall oder Mord?",
+      "tags": [
+        "#maryceleste",
+        "#geisterschiff"
+      ],
+      "kicker": "UNGELÖST",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Mary_Celeste_as_Amazon_in_1861.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Mary_Celeste_as_Amazon_in_1861.jpg",
+        "author": "Unconfirmed, possibly Honore Pellegrin (1800–c.1870). This speculative attributi",
+        "license": "Public domain",
+        "description": "",
+        "page": "https://commons.wikimedia.org/wiki/File:Mary_Celeste_as_Amazon_in_1861.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Mary_Celeste",
+      "generated": "2026-12-17"
     }
   ]
 }
