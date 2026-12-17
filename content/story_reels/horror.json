@@ -3362,6 +3362,46 @@
       },
       "source": "https://de.wikipedia.org/wiki/Mary_Celeste",
       "generated": "2026-12-17"
+    },
+    {
+      "id": "beaumont_kinder",
+      "hook": {
+        "text": "Drei Kinder verschwanden an einem australischen Strand.",
+        "image": "Australian beach on a hot summer day in 1966 with people in the background"
+      },
+      "scenes": [
+        {
+          "text": "Jane, Arnna und Grant Beaumont besuchten am 26. Januar 1966 Glenelg Beach.",
+          "image": "children playing on a beach in 1960s Australia with a few people in the background"
+        },
+        {
+          "text": "Zeugen sahen sie mit einem Mann mit *blonden Haaren* und sonnengebräunter Haut.",
+          "image": "a tall man with light brown hair and a thin face walking on the beach in 1960s Australia"
+        },
+        {
+          "text": "Die Kinder kauften Essen mit einem £1-Schein, den ihre Mutter nicht gegeben hatte.",
+          "image": "a shopkeeper at a bakery counter with a child in 1960s Australia, handing over food"
+        },
+        {
+          "text": "Ein Zeuge sah die Kinder um 14:55 Uhr alleine auf dem Weg nach Hause.",
+          "image": "children walking hand in hand on a main street in 1960s Australia, looking happy"
+        },
+        {
+          "text": "Die Polizei suchte die Kinder und den Mann, aber fand keine Spur.",
+          "image": "police officers searching a beach and surrounding areas in 1960s Australia"
+        },
+        {
+          "text": "Die Ermittlungen blieben erfolglos, trotz einer Belohnung von 1 Million Dollar.",
+          "image": "a police officer looking at a missing persons poster with a photo of the Beaumont children in 1960s Australia"
+        }
+      ],
+      "question": "Wurden sie entführt?",
+      "tags": [
+        "#beaumontkinder",
+        "#ungeloest"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Disappearance_of_the_Beaumont_children",
+      "generated": "2026-12-17"
     }
   ]
 }
