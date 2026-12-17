@@ -204,6 +204,12 @@
    "kind": "superhero",
    "date": "2026-12-17T09:53:31+00:00",
    "title": "Jack Skellington"
+  },
+  {
+   "id": "thescream",
+   "kind": "icon",
+   "date": "2026-12-17T15:53:33+00:00",
+   "title": "The Scream"
   }
  ],
  "skipped": [

@@ -1,22 +1,22 @@
 {
   "type": "reel",
-  "file": "reel_jack_skellington_20261217_0954.mp4",
+  "file": "reel_thescream_20261217_1554.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Thread by thread … Jack Skellington appears 🧵\n\n360 nails · 8149 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #jackskellington #nightmarebeforechristmas #satisfying",
-  "motif": "jack_skellington",
-  "kind": "superhero",
-  "title": "Jack Skellington",
+  "caption": "The Scream – made from nails and a single thread 🧵\n\n360 nails · 4332 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #thescream #munch #satisfying",
+  "motif": "thescream",
+  "kind": "icon",
+  "title": "The Scream",
   "template_source": "pollinations:flux",
   "nails": 360,
-  "threads": 8149,
+  "threads": 4332,
   "quality": {
-    "seen": "skull-like face with large hollow eyes and stitched grin, surrounded by a dark hood",
-    "score": 6.8,
-    "match": 6.2,
-    "problem": "Eyes are visible but a bit blurred and the overall facial features are low-contrast/soft for a crisp portrait; resembles a spooky Jack-like skull but hair/typic",
+    "seen": "Distorted human face in heavy black thread, dark hair and shadowy eyes",
+    "score": 6.2,
+    "match": 7.0,
+    "problem": "Quality is limited by blurred eye/face details and a heavy dark mass that reduces crispness.",
     "ok": true,
     "by": "pollinations"
   },
-  "created_at": "2026-12-17T09:56:47+00:00"
+  "created_at": "2026-12-17T15:56:24+00:00"
 }
