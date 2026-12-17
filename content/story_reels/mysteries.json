@@ -3447,6 +3447,55 @@
       },
       "source": "https://de.wikipedia.org/wiki/Nazca-Linien",
       "generated": "2026-12-16"
+    },
+    {
+      "id": "sacsayhuaman",
+      "hook": {
+        "text": "Eine Mauer schützt heute Cusco und wiegt über 200 Tonnen.",
+        "image": "aerial view of the massive stone walls of Sacsayhuamán fortress in Cusco, Peru, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Die Ruine liegt etwa 3 km oberhalb des Zentrums von Cusco.",
+          "image": "Sacsayhuamán, Cusco, Peru, sunny day, ref: true"
+        },
+        {
+          "text": "20.000 Menschen arbeiteten 70 Jahre lang an der Festung.",
+          "image": "ancient Inca workers building the fortress in the 15th century, Cusco, Peru"
+        },
+        {
+          "text": "Die Steine kommen aus 20 km entfernten Steinbrüchen und passen *fugenlos*.",
+          "image": "close-up of massive stone blocks fitting perfectly together without mortar"
+        },
+        {
+          "text": "Der größte Stein ist 9 Meter hoch und wiegt über 200 Tonnen.",
+          "image": "aerial view of the largest megalithic stone block, Sacsayhuamán, Cusco, Peru"
+        },
+        {
+          "text": "Die Bauformen deuten eher auf Heiligtümer als auf eine Verteidigung.",
+          "image": "interior of the fortress showing niches and terraces, suggesting a temple use"
+        },
+        {
+          "text": "Die Spanier zerstörten Teile der Anlage, sie steht heute unter Denkmalschutz.",
+          "image": "ruins of the fortress covered in mist, Cusco, Peru, historical atmosphere"
+        }
+      ],
+      "question": "Festung oder Heiligtum?",
+      "tags": [
+        "#sacsayhuaman",
+        "#inka",
+        "#peru"
+      ],
+      "original": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Sacsayhuam%C3%A1n%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_25.JPG/3840px-Sacsayhuam%C3%A1n%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_25.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "file": "Sacsayhuamán,_Cusco,_Perú,_2015-07-31,_DD_25.JPG",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "description": "Sacsayhuamán, Cusco, Peru",
+        "page": "https://commons.wikimedia.org/wiki/File:Sacsayhuam%C3%A1n,_Cusco,_Per%C3%BA,_2015-07-31,_DD_25.JPG"
+      },
+      "source": "https://de.wikipedia.org/wiki/Sacsayhuam%C3%A1n",
+      "generated": "2026-12-17"
     }
   ]
 }
