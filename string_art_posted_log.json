@@ -198,6 +198,12 @@
    "kind": "superhero",
    "date": "2026-12-16T15:53:44+00:00",
    "title": "The Mandalorian"
+  },
+  {
+   "id": "jack_skellington",
+   "kind": "superhero",
+   "date": "2026-12-17T09:53:31+00:00",
+   "title": "Jack Skellington"
   }
  ],
  "skipped": [
