@@ -3496,6 +3496,55 @@
       },
       "source": "https://de.wikipedia.org/wiki/Sacsayhuam%C3%A1n",
       "generated": "2026-12-17"
+    },
+    {
+      "id": "tiwanaku",
+      "hook": {
+        "text": "Die Ruinen von Tiwanaku sind ein Rätsel.",
+        "image": "ancient temple of Kalasasaya in the bolivian desert, sunny day, ref: true"
+      },
+      "scenes": [
+        {
+          "text": "Die Stadt war das Zentrum einer präkolumbischen Kultur in Südamerika.",
+          "image": "vast bolivian desert plain under harsh sun, ancient ruins in the distance"
+        },
+        {
+          "text": "Die Architektur ist bekannt für ihre *feine Steinarbeit* und riesigen Steinblöcke.",
+          "image": "close-up of intricately carved stone blocks, sunny day"
+        },
+        {
+          "text": "Die Ruinenstätte ist ein UNESCO-Weltkulturerbe und liegt auf 4000 Metern Höhe.",
+          "image": "UNESCO flag waving in front of the Kalasasaya temple, sunny day, ref: true"
+        },
+        {
+          "text": "Die Stadt wurde um 1500 v. Chr. gegründet und war ein wichtiger Handelsplatz.",
+          "image": "ancient map of the Tiwanaku region, 15th century BC"
+        },
+        {
+          "text": "Der Name Tiwanaku bedeutet *Stein in der Mitte* und ist ein indigenes Symbol.",
+          "image": "aerial view of the Kalasasaya temple, sunny day, ref: true"
+        },
+        {
+          "text": "Die Ruinen sind ein *Rätsel*, das noch nicht vollständig gelöst ist und Forscher verwirrt.",
+          "image": "mysterious stone structures in the bolivian desert, sunset"
+        }
+      ],
+      "question": "Natur oder Kunst?",
+      "tags": [
+        "#tiwanaku",
+        "#bolivien",
+        "#ruinen"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Kalasasaya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Kalasasaya.jpg",
+        "author": "No machine-readable author provided. Anakin~commonswiki assumed (based on copyri",
+        "license": "CC BY-SA 3.0",
+        "description": "Photo du temple \"Kalasasaya\" de l'ancienne civilisation \"Tiwanaku\" en Bolivie Photo prise pas User:Anakin en 2005.",
+        "page": "https://commons.wikimedia.org/wiki/File:Kalasasaya.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Tiwanaku",
+      "generated": "2026-12-17"
     }
   ]
 }
