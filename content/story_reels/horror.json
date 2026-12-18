@@ -3402,6 +3402,56 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Disappearance_of_the_Beaumont_children",
       "generated": "2026-12-17"
+    },
+    {
+      "id": "robert_der_grosse_von_normandie",
+      "hook": {
+        "text": "Ein Herzog regierte nur 8 Jahre, aber sein Sohn veränderte England.",
+        "image": "medieval duke in his 30s, 11th century Normandy, dark background"
+      },
+      "scenes": [
+        {
+          "text": "Robert I. von Normandie, auch Robert der Große, regierte von 1027 bis 1035.",
+          "image": "11th century Normandy, medieval castle, sunny day",
+          "ref": true
+        },
+        {
+          "text": "Er war der Sohn von Richard II. und Judith von der Bretagne.",
+          "image": "medieval family in 11th century Normandy, noble clothing"
+        },
+        {
+          "text": "Robert rebellierte gegen seinen Bruder Richard III., wurde besiegt und musste ihm huldigen.",
+          "image": "medieval battle scene, 11th century Normandy, horses and knights"
+        },
+        {
+          "text": "Als Richard III. starb, wurde Robert Herzog, aber es gab Gerüchte über seinen Tod.",
+          "image": "medieval funeral, 11th century Normandy, dark and gloomy"
+        },
+        {
+          "text": "Robert intervenierte in den Krieg in Flandern und half seinem Cousin Alan III.",
+          "image": "medieval war scene, 11th century Flanders, banners and swords"
+        },
+        {
+          "text": "Er unternahm eine Pilgerfahrt nach Jerusalem, wo er schwer erkrankte und starb.",
+          "image": "medieval pilgrimage scene, 11th century Jerusalem, desert landscape"
+        }
+      ],
+      "question": "Würdest du nach Jerusalem pilgern?",
+      "tags": [
+        "#RobertDerGroße",
+        "#Normandie"
+      ],
+      "kicker": "Wahre Begebenheit",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Robert_the_Magnificent_of_Normandy.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Robert_the_Magnificent_of_Normandy.png",
+        "author": "AnonymousUnknown author",
+        "license": "Public domain",
+        "description": "Robert the Magnificent of Normandy portrayed on the Genealogical Chronicle of the English Kings.",
+        "page": "https://commons.wikimedia.org/wiki/File:Robert_the_Magnificent_of_Normandy.png"
+      },
+      "source": "https://en.wikipedia.org/wiki/Robert_I_of_Normandy",
+      "generated": "2026-12-18"
     }
   ]
 }
