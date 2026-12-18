@@ -216,6 +216,12 @@
    "kind": "illusion",
    "date": "2026-12-18T09:53:26+00:00",
    "title": "Hypno Spiral"
+  },
+  {
+   "id": "venom",
+   "kind": "superhero",
+   "date": "2026-12-18T15:53:25+00:00",
+   "title": "Venom"
   }
  ],
  "skipped": [
@@ -266,6 +272,11 @@
   {
    "id": "deadpool",
    "date": "2026-12-12T15:03:43+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "thor",
+   "date": "2026-12-18T15:53:25+00:00",
    "reason": "quality"
   }
  ]
