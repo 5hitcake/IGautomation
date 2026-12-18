@@ -31,7 +31,8 @@
     "bier",
     "orangensaft",
     "brot",
-    "aepfel"
+    "aepfel",
+    "briefmarke"
   ],
   "inflation_index": 5,
   "history": [
@@ -219,6 +220,11 @@
       "date": "2026-12-17",
       "kind": "product",
       "what": "aepfel"
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "product",
+      "what": "briefmarke"
     }
   ]
 }
