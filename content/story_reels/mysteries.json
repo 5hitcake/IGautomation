@@ -3545,6 +3545,58 @@
       },
       "source": "https://de.wikipedia.org/wiki/Tiwanaku",
       "generated": "2026-12-17"
+    },
+    {
+      "id": "goseck",
+      "hook": {
+        "text": "Ein Luftbildarchäologe entdeckte eine geheimnisvolle Kreisgrabenanlage.",
+        "image": "aerial view of the circular ditch system in the middle of a field, sunny day, 1990s Germany"
+      },
+      "scenes": [
+        {
+          "text": "Die Anlage liegt in Sachsen-Anhalt, Deutschland, und ist etwa 6900 Jahre alt.",
+          "image": "panoramic view of the Saale valley with the plateau where the Kreisgrabenanlage is located, summer, 2000s"
+        },
+        {
+          "text": "Sie wurde der Kultur der *Stichbandkeramik* zugeordnet.",
+          "image": "archaeologist excavating pottery shards of the Stichbandkeramik culture, sunny day, 2000s"
+        },
+        {
+          "text": "Die Anlage hat drei grabengesäumte Zugangswege und konzentrische Palisaden.",
+          "image": "reconstructed wooden palisades and ditches of the Kreisgrabenanlage, sunny day, 2005",
+          "ref": true
+        },
+        {
+          "text": "Die südlichen Tore sind auf den Sonnenauf- und Untergang zur *Wintersonnenwende* ausgerichtet.",
+          "image": "astronomer using a GPS device to measure the alignment of the southern gates, cloudy day, 2000s"
+        },
+        {
+          "text": "Die Ausgrabungen ergaben auch Menschenknochen, die sorgfältig bearbeitet wurden.",
+          "image": "archaeologist carefully brushing away dirt from human bones, indoor, 2000s"
+        },
+        {
+          "text": "Die Anlage ist Teil der touristischen Straße „Himmelswege“ und ein wichtiger Fundort für die Archäologie.",
+          "image": "information boards at the entrance of the Kreisgrabenanlage, sunny day, 2000s",
+          "ref": true
+        }
+      ],
+      "question": "Observatorium oder Kultstätte?",
+      "tags": [
+        "#Goseck",
+        "#Kreisgrabenanlage",
+        "#Archäologie"
+      ],
+      "kicker": "Das steht in keinem Schulbuch",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Tafeln-Goseck.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Tafeln-Goseck.jpg",
+        "author": "Tnemtsoni",
+        "license": "CC BY-SA 3.0",
+        "description": "Informationstafeln am Eingang des Sonnenobservatoriums von Goseck",
+        "page": "https://commons.wikimedia.org/wiki/File:Tafeln-Goseck.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Kreisgrabenanlage_von_Goseck",
+      "generated": "2026-12-18"
     }
   ]
 }
