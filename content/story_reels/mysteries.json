@@ -3597,6 +3597,56 @@
       },
       "source": "https://de.wikipedia.org/wiki/Kreisgrabenanlage_von_Goseck",
       "generated": "2026-12-18"
+    },
+    {
+      "id": "schoeningen_speere",
+      "hook": {
+        "text": "Ein Archäologe entdeckt die ältesten Jagdwaffen der Welt.",
+        "image": "archaeologist in 1990s Germany, excavating a site, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "In Schöningen, Niedersachsen, fand man 1994 Speere aus der Altsteinzeit.",
+          "image": "excavation site in Schöningen, Germany, 1990s, archaeologists at work"
+        },
+        {
+          "text": "Die 10 Speere sind bis zu 2,30 Meter lang und aus Fichten- und Kiefernholz.",
+          "image": "close-up of a spear, Fichtenholz, 2 meters long, ref: true"
+        },
+        {
+          "text": "Sie sind vor 290.000 bis 337.000 Jahren entstanden und sehr sorgfältig bearbeitet.",
+          "image": "archaeologist examining a spear, 1990s, laboratory setting"
+        },
+        {
+          "text": "Die Speere sind so gut erhalten, dass sie modernen Wettkampfspeeren in nichts nachstehen.",
+          "image": "athlete throwing a replica of the Schöningen spear, sports field, sunny day"
+        },
+        {
+          "text": "Forscher haben festgestellt, dass die Speere für die Jagd auf Großwild geeignet waren.",
+          "image": "reconstruction of a hunt, ancient humans throwing spears at horses, prehistoric landscape"
+        },
+        {
+          "text": "Die Entdeckung der Schöninger Speere gibt uns Einblicke in das Leben der frühen Menschen.",
+          "image": "museum exhibit, Schöningen spears on display, visitors in the background"
+        }
+      ],
+      "question": "Jagdwaffen oder Werkzeuge?",
+      "tags": [
+        "#schoeningen",
+        "#jagdwaffen",
+        "#altsteinzeit"
+      ],
+      "kicker": "Die offizielle Version",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Sch%C3%B6ningen_Speer_VI_%C2%A9_P._Pfarr_NLD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Schöningen_Speer_VI_©_P._Pfarr_NLD.jpg",
+        "author": "P. Pfarr NLD",
+        "license": "CC BY-SA 3.0 de",
+        "description": "Ausgräber Dr. H. Thieme erklärt Speer VI in Fundlage",
+        "page": "https://commons.wikimedia.org/wiki/File:Sch%C3%B6ningen_Speer_VI_%C2%A9_P._Pfarr_NLD.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Sch%C3%B6ninger_Speere",
+      "generated": "2026-12-18"
     }
   ]
 }
