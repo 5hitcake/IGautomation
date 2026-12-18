@@ -49,9 +49,10 @@
   "Matthäus 5-7",
   "Henoch 85-90",
   "Ester 4-7",
-  "Lukas 2,1-20"
+  "Lukas 2,1-20",
+  "Hiob 1-2; 42"
  ],
- "story_count": 22,
+ "story_count": 23,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -292,6 +293,11 @@
    "time": "2026-12-18T06:55+01:00",
    "kind": "verse",
    "id": "Johannes 8,12"
+  },
+  {
+   "time": "2026-12-18T16:25+01:00",
+   "kind": "story",
+   "id": "Hiob 1-2; 42"
   }
  ]
 }
