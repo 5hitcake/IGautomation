@@ -42,7 +42,8 @@
     65,
     41,
     34,
-    46
+    46,
+    81
   ],
   "posted_reel_ids": [
     5,
@@ -71,11 +72,11 @@
   ],
   "recent_assets": {
     "mountains": [
-      "reel_04_mountain_walk.mp4",
       "bg_01_mountain_dawn.png",
       "bg_14_snow_peak.png",
       "bg_02_mountain_climb.png",
-      "reel_01_mountain_drone.mp4"
+      "reel_01_mountain_drone.mp4",
+      "bg_13_cliff_sunset.png"
     ],
     "galaxy": [
       "bg_09_starry_sky.png",
