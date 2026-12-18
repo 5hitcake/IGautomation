@@ -3452,6 +3452,47 @@
       },
       "source": "https://en.wikipedia.org/wiki/Robert_I_of_Normandy",
       "generated": "2026-12-18"
+    },
+    {
+      "id": "jodi_huisentruit",
+      "hook": {
+        "text": "Eine Nachrichtensprecherin verschwindet spurlos auf dem Weg zur Arbeit.",
+        "image": "early morning in a small Iowa town with a television news van and a red Mazda Miata in the parking lot"
+      },
+      "scenes": [
+        {
+          "text": "Jodi Huisentruit, 27, arbeitet als Nachrichtensprecherin in Mason City, Iowa.",
+          "image": "young female news anchor in a television studio, 1990s Iowa"
+        },
+        {
+          "text": "Am 27. Juni 1995 meldet sich Jodi verspätet zur Arbeit. Ihre Kollegen warten vergeblich.",
+          "image": "empty news desk with a clock showing 6:00 a.m., 1990s Iowa"
+        },
+        {
+          "text": "Die Polizei findet Spuren eines Kampfes bei Jodis Auto. Ihre persönlichen Gegenstände liegen verstreut.",
+          "image": "police crime scene at a parking lot with a red Mazda Miata and scattered personal items, 1990s Iowa"
+        },
+        {
+          "text": "Die Ermittler befragen Nachbarn, die Schreie gehört haben. Ein weißer Ford Econoline wird gesehen.",
+          "image": "police officers interviewing neighbors in a small Iowa town, 1990s"
+        },
+        {
+          "text": "Trotz umfangreicher Ermittlungen und vielen Hinweisen bleibt Jodis Verschwinden ungelöst.",
+          "image": "police investigation room with maps and photos, 1990s Iowa"
+        },
+        {
+          "text": "Im Jahr 2001 wird Jodi für tot erklärt. Die Suche nach ihr und den Hintergründen ihres Verschwindens geht weiter.",
+          "image": "memorial for Jodi Huisentruit with a photo and flowers, 2000s Iowa"
+        }
+      ],
+      "question": "Entführung oder Mord?",
+      "tags": [
+        "#JodiHuisentruit",
+        "#unloestesVerbrechen"
+      ],
+      "kicker": "UNGELÖST",
+      "source": "https://en.wikipedia.org/wiki/Jodi_Huisentruit",
+      "generated": "2026-12-18"
     }
   ]
 }
