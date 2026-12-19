@@ -32,7 +32,8 @@
     "orangensaft",
     "brot",
     "aepfel",
-    "briefmarke"
+    "briefmarke",
+    "butter"
   ],
   "inflation_index": 5,
   "history": [
@@ -225,6 +226,11 @@
       "date": "2026-12-18",
       "kind": "product",
       "what": "briefmarke"
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "product",
+      "what": "butter"
     }
   ]
 }
