@@ -27,12 +27,14 @@ export const STORY_SLOTS = {
   "19:22": { slot: "22 19 * * *", account: "mysteries" },
 };
 
-// Fadenbild-Reels (string_art.yml): Vorschau 75 Min. vor dem Termin, Termine 11:07 + 17:07 UTC.
-// Fenster 09:52-11:07 und 15:52-17:07 ueberschneiden sich nicht mit den Story-Reel-Freigaben.
+// Fadenbild-Reels (string_art.yml): Vorschau 75 Min. vor dem Termin, Termine 11:07 + 17:07 UTC,
+// dazu 22:07 UTC jeden Tag ein Muster. Fenster 09:52-11:07, 15:52-17:07 und 20:52-22:07
+// ueberschneiden sich nicht mit den Story-Reel-Freigaben (evtl. derselbe Telegram-Bot).
 export const STRING_WORKFLOW = "string_art.yml";
 export const STRING_SLOTS = {
   "09:52": "52 9 * * *",
   "15:52": "52 15 * * *",
+  "20:52": "52 20 * * *", // Muster-Termin (nach der letzten Story-Freigabe 19:22-20:37)
 };
 
 export function stringSlot(scheduledTime) {

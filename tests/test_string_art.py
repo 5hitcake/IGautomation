@@ -65,7 +65,7 @@ def test_worker_string_slots_match_workflow_and_cron():
     minutes, hours = cron.split()[0].split(","), cron.split()[1].split(",")
     block = js.split("export const STRING_SLOTS = {", 1)[1].split("};", 1)[0]
     slots = dict(re.findall(r'"(\d\d:\d\d)":\s*"([^"]+)"', block))
-    assert len(slots) == 2  # Raetsel-Story kommt abends mit (24 h vor der Aufloesung)
+    assert len(slots) == 3  # mittags, abends (Raetsel/Aufloesung), spaetabends Muster
     with open(os.path.join(ROOT, ".github", "workflows", "string_art.yml"), encoding="utf-8") as f:
         wf = f.read()
     for hhmm, slot in slots.items():
@@ -154,10 +154,6 @@ def test_patterns_only_two_to_three_times_a_week():
     assert sp.pattern_allowed(log(3), ids, now)
     assert not sp.pattern_allowed(log(3, 4.5, 6), ids, now)     # schon 3 in dieser Woche
     assert sp.pattern_allowed(log(3, 8, 9), ids, now)
-    cfg = _cfg()
-    w = cfg["weights"]
-    per_week = 14 * w["illusion"] / sum(w.values())
-    assert 2 <= per_week <= 3  # 2 Reels pro Tag -> im Schnitt 2-3 Muster pro Woche
 
 
 def test_no_pattern_picked_when_week_is_full(monkeypatch):
@@ -328,21 +324,28 @@ def test_enqueue_ready_writes_next_post(tmp_path, monkeypatch):
     assert json.loads(log.read_text())["posts"][-1]["id"] == "yoda"  # nie doppelt
 
 
-def test_pattern_comes_reliably_at_noon_never_in_the_evening(monkeypatch):
+def test_pattern_slot_every_day_never_at_noon_or_evening(monkeypatch):
     monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [])
     cfg = _cfg()
     now = datetime.now(timezone.utc)
     posted = [{"id": i, "date": (now - timedelta(days=30)).isoformat()} for i in cfg.get("start_queue", [])]
-    old_pattern = [{"id": "iris", "kind": "illusion", "date": (now - timedelta(days=4)).isoformat()}]
-    log = {"posts": posted + old_pattern, "skipped": []}
-    noon = {sp.pick_motif(cfg, log, random.Random(s), slot="noon")["kind"] for s in range(15)}
-    assert noon == {"illusion"}  # faellig -> sicher ein Muster
-    evening = {sp.pick_motif(cfg, log, random.Random(s), slot="evening")["kind"] for s in range(30)}
-    assert "illusion" not in evening  # abends Quiz, Muster haben kein Raetsel
-    yesterday = {"id": "iris", "kind": "illusion", "date": (now - timedelta(days=1)).isoformat()}
-    fresh = {"posts": posted + [yesterday], "skipped": []}
-    kinds = {sp.pick_motif(cfg, fresh, random.Random(s), slot="noon")["kind"] for s in range(30)}
-    assert "illusion" not in kinds  # gestern erst ein Muster
+    log = {"posts": posted, "skipped": []}
+    for slot in ("noon", "evening"):  # Muster haben ihren eigenen Termin
+        kinds = {sp.pick_motif(cfg, log, random.Random(s), slot=slot)["kind"] for s in range(30)}
+        assert "illusion" not in kinds, slot
+    # Muster-Termin: jeden Tag ein Muster, auch wenn gestern schon eines kam
+    yesterday = [{"id": "iris", "kind": "illusion", "date": (now - timedelta(days=1)).isoformat()}]
+    picks = {sp.pick_motif(cfg, {"posts": posted + yesterday}, random.Random(s), slot="pattern")["id"]
+             for s in range(30)}
+    pats = [m["id"] for m in cfg["motifs"] if m["kind"] == "illusion" and not m.get("season")]
+    assert picks <= set(pats) and "iris" not in picks
+    # am laengsten nicht gezeigte zuerst: alle bis auf zwei kamen zuletzt
+    shown = [{"id": p, "kind": "illusion", "date": (now - timedelta(days=i + 1)).isoformat()}
+             for i, p in enumerate(pats[:-2])]
+    picks = {sp.pick_motif(cfg, {"posts": shown}, random.Random(s), slot="pattern")["id"] for s in range(30)}
+    assert picks <= {pats[-1], pats[-2], pats[-3]}
+    # Reroll schliesst das abgelehnte Muster aus
+    assert sp.pick_motif(cfg, log, random.Random(1), slot="pattern", exclude=pats[:-1])["id"] == pats[-1]
 
 
 def test_christmas_specials():

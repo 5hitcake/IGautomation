@@ -211,12 +211,11 @@ def trending_motifs(avoid):
     return out
 
 
-PATTERNS_PER_WEEK = 3      # Muster (Illusionen) hoechstens so oft in 7 Tagen ...
-PATTERN_GAP_DAYS = 2       # ... und nicht in zwei Terminen kurz hintereinander
-# Muster bringen viel Reichweite (14.12.): nicht dem Zufall ueberlassen - ist das letzte Muster
-# PATTERN_EVERY_DAYS her, kommt beim naechsten Mittags-Termin sicher eines (abends laeuft das Quiz,
-# Muster haben kein Raetsel). So ergeben sich verlaesslich 2-3 Muster pro Woche.
-PATTERN_EVERY_DAYS = 3
+PATTERNS_PER_WEEK = 3      # Von Hand (ohne Termin): Muster hoechstens so oft in 7 Tagen ...
+PATTERN_GAP_DAYS = 2       # ... und nicht kurz hintereinander
+# Seit 19.12.: eigener Muster-Termin jeden Abend (22:07 UTC, slot "pattern"). Mittags und abends
+# (Quiz) kommen deshalb keine Muster mehr; frueher ersetzte alle 3 Tage ein Muster das Mittags-Reel.
+PATTERN_FRESH_DAYS = 21    # Muster duerfen wiederkommen, zuerst die am laengsten nicht gezeigten
 
 
 def pattern_allowed(log, illusion_ids=(), now=None):
@@ -292,32 +291,33 @@ def special_for(cfg, slot, log, now=None):
     return dict(m, special=entry.get("label", ""), special_tags=entry.get("tags", []))
 
 
-def pattern_due(log, illusion_ids=(), now=None):
-    """Ist ein Muster faellig? (letztes vor >= PATTERN_EVERY_DAYS Tagen und Obergrenzen frei)"""
-    now = now or datetime.now(timezone.utc)
-    if not pattern_allowed(log, illusion_ids, now):
-        return False
-    last = None
+def pick_pattern(motifs, log, rng, exclude=()):
+    """Muster fuer den Muster-Termin: eines der am laengsten nicht gezeigten (nie gezeigte zuerst)."""
+    last = {}
     for e in log.get("posts", []):
-        if e.get("kind") == "illusion" or e.get("id") in illusion_ids:
-            try:
-                d = datetime.fromisoformat(e["date"])
-            except (KeyError, ValueError):
-                continue
-            last = d if last is None or d > last else last
-    return last is None or now - last >= timedelta(days=PATTERN_EVERY_DAYS)
+        last[e.get("id")] = e.get("date", "")
+    cands = [m for m in motifs if m["kind"] == "illusion" and m["id"] not in exclude]
+    if not cands:
+        return None
+    cands.sort(key=lambda m: last.get(m["id"], ""))
+    return rng.choice(cands[:3])
 
 
 def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=(), slot=None):
-    """slot: 'noon' (Muster wenn faellig) / 'evening' (Quiz -> keine Muster) / None (von Hand)."""
+    """slot: 'noon' / 'evening' (Quiz): keine Muster, die haben ihren eigenen Termin
+    'pattern' (jeden Abend ein Muster) / None (von Hand: Muster ab und zu im Mix)."""
     avoid = recent_ids(log) | set(exclude)
     if motif_id:
         return next(m for m in cfg["motifs"] if m["id"] == motif_id)
+    motifs = [m for m in cfg["motifs"] if not m.get("season")]  # Saison-Motive nur als Sonder-Termin
+    if slot == "pattern":
+        m = pick_pattern(motifs, log, rng, exclude)
+        if m:
+            return m
     if slot in ("noon", "evening"):
         special = special_for(cfg, slot, log)
         if special and special["id"] not in exclude:
             return special
-    motifs = [m for m in cfg["motifs"] if not m.get("season")]  # Saison-Motive nur als Sonder-Termin
     # Feste Startreihenfolge (bewaehrte Motive), danach der gewichtete Mix
     posted = {e["id"] for e in log.get("posts", [])}
     for qid in cfg.get("start_queue", []):
@@ -325,10 +325,8 @@ def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=(), slot=None):
             return next(m for m in motifs if m["id"] == qid)
     weights = dict(cfg["weights"])
     ill_ids = {m["id"] for m in motifs if m["kind"] == "illusion"}
-    if slot == "evening" or not pattern_allowed(log, ill_ids):
+    if slot in ("noon", "evening") or not pattern_allowed(log, ill_ids):
         weights.pop("illusion", None)
-    elif slot == "noon" and not kind and pattern_due(log, ill_ids) and "illusion" not in exclude:
-        kind = "illusion"
     for _ in range(6):
         k = kind or rng.choices(list(weights), weights=list(weights.values()))[0]
         if k == "trending":
@@ -336,7 +334,7 @@ def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=(), slot=None):
         else:
             cands = [m for m in motifs if m["kind"] == k and (m["id"] not in avoid or k == "illusion")]
             if k == "illusion":  # Muster duerfen wiederkommen, aber erst die laenger nicht gezeigten
-                fresh = [m for m in cands if m["id"] not in recent_posts(log, 21)]
+                fresh = [m for m in cands if m["id"] not in recent_posts(log, PATTERN_FRESH_DAYS)]
                 cands = fresh or cands
         if cands:
             return rng.choice(cands[:2] if k == "trending" else cands)
@@ -725,15 +723,15 @@ def main():
         tg.skip_old_updates()
     tried = []
     for attempt in range(MAX_REROLLS + 1):
-        slot = {"11:07": "noon", "17:07": "evening"}.get(args.target or "")
-        if slot == "noon" and attempt > 0:
-            slot = None  # Muster nur im ersten Versuch erzwingen
+        slot = {"11:07": "noon", "17:07": "evening", "22:07": "pattern"}.get(args.target or "")
         m = pick_motif(cfg, log, rng, kind=args.kind if attempt == 0 else None,
                        motif_id=args.motif if attempt == 0 else None, exclude=tried, slot=slot)
         tried.append(m["id"])
         print(f"Motiv: {m['title']} ({m['kind']})")
         notify = (lambda text: tg.call("sendMessage", chat_id=tg.chat_id, text=text)) if tg else None
-        ready = load_ready(args.ready_dir, args.out, cfg) if attempt == 0 and not args.preview else None
+        # Vorgemerkte Reels nur mittags/abends verbrauchen - der Muster-Termin bleibt ein Muster
+        ready = (load_ready(args.ready_dir, args.out, cfg)
+                 if attempt == 0 and not args.preview and slot != "pattern" else None)
         if ready:
             video, post, m = ready
             tried[-1] = m["id"]
@@ -789,7 +787,7 @@ def main():
     if quality_fail and not args.preview and datetime.now(timezone.utc) < deadline:
         # Ersatz statt Ausfall: ein Muster (immer klar erkennbar, braucht keinen Qualitaetscheck)
         pats = [x for x in cfg["motifs"] if x["kind"] == "illusion" and not x.get("season")]
-        m = rng.choice([x for x in pats if x["id"] not in recent_posts(log, 21)] or pats)
+        m = pick_pattern(pats, log, rng)
         print(f"Ersatz-Motiv: {m['title']}")
         try:
             video, post = produce(m, rng, args.out)
