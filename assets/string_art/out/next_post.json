@@ -1,22 +1,22 @@
 {
   "type": "reel",
-  "file": "reel_wednesday_20261219_0954.mp4",
+  "file": "reel_grinch_20261219_1554.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Thread by thread … Wednesday Addams appears 🧵\n\n360 nails · 5815 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #wednesday #wednesdayaddams #satisfying",
-  "motif": "wednesday",
+  "caption": "Thread by thread … The Grinch appears 🧵\n\n🕯️🕯️🕯️🕯️ 4th Advent special\n\n360 nails · 5444 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#advent #christmas #stringart #threadart #grinch",
+  "motif": "grinch",
   "kind": "superhero",
-  "title": "Wednesday Addams",
+  "title": "The Grinch",
   "template_source": "pollinations:flux",
   "nails": 360,
-  "threads": 5815,
+  "threads": 5444,
   "quality": {
-    "seen": "Portrait of a pale face with long dark hair framing it and large dark eyes, smiling slightly",
-    "score": 6.7,
-    "match": 7.2,
-    "problem": "",
+    "seen": "oval face-like portrait in black string lines with dark, shadowed features",
+    "score": 6.3,
+    "match": 6.1,
+    "problem": "Quality is limited by a heavy dark mass in the eyes/center, making the eyes less distinct. Match is plausible for a Grinch-like grimacing face, but the signatur",
     "ok": true,
     "by": "pollinations"
   },
-  "created_at": "2026-12-19T09:57:12+00:00"
+  "created_at": "2026-12-19T15:57:28+00:00"
 }

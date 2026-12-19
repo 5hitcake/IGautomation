@@ -228,6 +228,12 @@
    "kind": "superhero",
    "date": "2026-12-19T09:53:33+00:00",
    "title": "Wednesday Addams"
+  },
+  {
+   "id": "grinch",
+   "kind": "superhero",
+   "date": "2026-12-19T15:53:27+00:00",
+   "title": "The Grinch"
   }
  ],
  "skipped": [
