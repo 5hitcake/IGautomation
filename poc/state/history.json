@@ -25,7 +25,8 @@
   "Jesaja 54,10",
   "1. Timotheus 4,12",
   "Henoch 92,3",
-  "Johannes 8,12"
+  "Johannes 8,12",
+  "Hebräer 13,5"
  ],
  "stories": [
   "Daniel 6",
@@ -298,6 +299,11 @@
    "time": "2026-12-18T16:25+01:00",
    "kind": "story",
    "id": "Hiob 1-2; 42"
+  },
+  {
+   "time": "2026-12-19T06:54+01:00",
+   "kind": "verse",
+   "id": "Hebräer 13,5"
   }
  ]
 }
