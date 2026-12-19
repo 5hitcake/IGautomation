@@ -1,18 +1,6 @@
 {
-  "count": 131,
+  "count": 132,
   "recent": [
-    {
-      "gender": "woman",
-      "age_range": [
-        30,
-        39
-      ],
-      "heritage": [
-        "German",
-        "german"
-      ],
-      "setting": "in a snowy street"
-    },
     {
       "gender": "woman",
       "age_range": [
@@ -720,6 +708,18 @@
         "sami"
       ],
       "setting": "in a bustling night market"
+    },
+    {
+      "gender": "man",
+      "age_range": [
+        20,
+        29
+      ],
+      "heritage": [
+        "North African",
+        "north_african"
+      ],
+      "setting": "at a harbor with boats"
     }
   ],
   "reserve_used": [
