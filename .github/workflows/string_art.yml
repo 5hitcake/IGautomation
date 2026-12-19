@@ -1,6 +1,6 @@
 name: Fadenbild-Reels (String Art)
 
-# Zwei Reels pro Tag. Jeder Lauf startet 75 Minuten vor dem Termin:
+# Drei Reels pro Tag. Jeder Lauf startet 75 Minuten vor dem Termin:
 #   1. Motiv waehlen (Trends, Superhelden, GTA 6, Tiere, Ikonen, Bauwerke, Illusionen)
 #   2. Vorlage erzeugen (Pollinations), Fadenbild-Video mit Ton rendern
 #   3. Vorschau per Telegram (✅ / 🔄 anderes Motiv / ❌), ohne Antwort zum Termin automatisch freigeben
@@ -8,7 +8,9 @@ name: Fadenbild-Reels (String Art)
 #   5. Abends (17:07 UTC): Reel vom Vorabend als Aufloesung posten, neues fuer morgen Abend einreihen
 #      und als Raetsel-Story zeigen (24 h vor seiner Aufloesung)
 #      (halb fertiges Fadenbild, "Who is it?"); das neue Reel wartet bis zum naechsten Termin
-# Termine (UTC, Winter: DE = UTC+1):  11:07 und 17:07 UTC  (12:07 + 18:07 DE)
+#   6. Spaetabends (22:07 UTC = 17:07 New York): ein Muster (Illusion) direkt posten - jeden Tag
+#      (mittags/abends kommen deshalb keine Muster mehr)
+# Termine (UTC, Winter: DE = UTC+1):  11:07, 17:07 und 22:07 UTC  (12:07, 18:07 + 23:07 DE)
 # Gestartet vom Cloudflare-Zeitgeber (cloudflare/people_scheduler) per workflow_dispatch mit "slot".
 on:
   workflow_dispatch:
@@ -56,6 +58,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30   # Doppelstart-Schutz sucht den letzten Lauf desselben Termins
 
       - name: Modus bestimmen
         id: mode
@@ -71,6 +75,7 @@ jobs:
           case "$SLOT" in
             "52 9 * * *")  target=11:07 ;;
             "52 15 * * *") target=17:07 ;;
+            "52 20 * * *") target=22:07 ;;
           esac
           publish="${{ github.event.inputs.publish }}"
           [ "${{ github.event_name }}" = "push" ] && publish=false
@@ -80,9 +85,9 @@ jobs:
             if [ "$STRINGART_ENABLED" != "true" ]; then
               run=false; echo "Zeitplan ist noch ausgeschaltet (STRINGART_ENABLED)."
             fi
-            last=$(git log -1 --grep="Fadenbild-Reel:" --format=%ct || true)
-            if [ -n "$last" ] && [ $(( $(date +%s) - last )) -lt 14400 ]; then
-              run=false; echo "Letztes Fadenbild-Reel ist weniger als 4 Stunden her."
+            # Doppelstart-Schutz je Termin (Abend- und Muster-Termin liegen nur 5 Stunden auseinander)
+            if [ -n "$(git log -1 --since='8 hours ago' --grep="Fadenbild-Reel:.*\[$target\]" --format=%ct || true)" ]; then
+              run=false; echo "Der Termin $target lief heute schon."
             fi
           fi
           echo "run=$run" >> "$GITHUB_OUTPUT"
@@ -210,7 +215,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A string_art_posted_log.json assets/string_art/out/next_post.json assets/string_art/queue
-          git commit -m "Fadenbild-Reel: ${{ steps.make.outputs.motif }} $(date -u +'%Y-%m-%d %H:%M')" || exit 0
+          tag=""; [ -n "${{ steps.mode.outputs.target }}" ] && tag=" [${{ steps.mode.outputs.target }}]"
+          git commit -m "Fadenbild-Reel: ${{ steps.make.outputs.motif }} $(date -u +'%Y-%m-%d %H:%M')$tag" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
 
       - name: Videos auf die Medien-Branches legen (hält main klein)
