@@ -3647,6 +3647,56 @@
       },
       "source": "https://de.wikipedia.org/wiki/Sch%C3%B6ninger_Speere",
       "generated": "2026-12-18"
+    },
+    {
+      "id": "loewenmensch",
+      "hook": {
+        "text": "Ein 35.000 Jahre altes Rätsel: Der Löwenmensch.",
+        "image": "the lion man from the Stadel Cave in Hohlenstein, Lonetal, prehistoric era, mysterious atmosphere, dim light, mammoth ivory figurine, ref: true"
+      },
+      "scenes": [
+        {
+          "text": "Die Skulptur zeigt einen Menschen mit *Löwenkopf* und -gliedmaßen.",
+          "image": "prehistoric figurine with lion head and human body, 40.000 years ago, cave, flickering torchlight"
+        },
+        {
+          "text": "Sie wurde 1939 in der Stadel-Höhle bei Asselfingen entdeckt.",
+          "image": "archaeological excavation in the Stadel Cave, 1939, Germany, sunny day, workers in hats"
+        },
+        {
+          "text": "Der Löwenmensch ist das älteste bekannte Kunstwerk mit einem *Fabelwesen*.",
+          "image": "lion man figurine on a pedestal, museum, modern era, bright light, visitors in the background"
+        },
+        {
+          "text": "Möglicherweise stellt er einen *Schamanen* dar, der ein Löwenfell trug.",
+          "image": "shaman in a lion costume, prehistoric era, cave, fire, ritual atmosphere"
+        },
+        {
+          "text": "Die Figur ist 31,1 cm groß und aus *Mammut-Elfenbein* gefertigt.",
+          "image": "close-up of the lion man figurine, mammoth ivory, prehistoric era, dim light, ref: true"
+        },
+        {
+          "text": "Sie ist ein Zeugnis für die Kreativität und Spiritualität der *Eiszeitmenschen*.",
+          "image": "lion man figurine in a showcase, museum, modern era, bright light, visitors looking at the exhibit"
+        }
+      ],
+      "question": "Kunst oder Ritual?",
+      "tags": [
+        "#loewenmensch",
+        "#urgeschichte",
+        "#kunst"
+      ],
+      "kicker": "Das steht in keinem Schulbuch",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Loewenmensch1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Loewenmensch1.jpg",
+        "author": "Dagmar Hollmann",
+        "license": "CC BY-SA 4.0",
+        "description": "The lion man from the Stadel Cave in Hohlenstein, Lonetal.",
+        "page": "https://commons.wikimedia.org/wiki/File:Loewenmensch1.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/L%C3%B6wenmensch",
+      "generated": "2026-12-19"
     }
   ]
 }
