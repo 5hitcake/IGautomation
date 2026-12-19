@@ -3697,6 +3697,56 @@
       },
       "source": "https://de.wikipedia.org/wiki/L%C3%B6wenmensch",
       "generated": "2026-12-19"
+    },
+    {
+      "id": "venus_vom_hohlefels",
+      "hook": {
+        "text": "Die älteste *Venusfigurine* ist nur 6 Zentimeter groß.",
+        "image": "small paleolithic figure Venus of Hohlefels made of mammoth ivory, 40,000 years ago, in a dark cave"
+      },
+      "scenes": [
+        {
+          "text": "Sie wurde 2008 in der Hohle Fels-Höhle in Deutschland gefunden.",
+          "image": "archaeologists excavating in the Hohle Fels cave, 2008, Germany"
+        },
+        {
+          "text": "Die Figur ist aus *Mammut-Elfenbein* geschnitzt und 40.000 Jahre alt.",
+          "image": "close-up of the Venus of Hohlefels, mammoth ivory, 40,000 years ago, ref: true"
+        },
+        {
+          "text": "Sie hat überdimensionierte *Brüste* und einen deutlich hervorgehobenen Genitalbereich.",
+          "image": "Venus of Hohlefels, side view, 40,000 years ago, ref: true"
+        },
+        {
+          "text": "Ihre Bedeutung ist unbekannt, aber sie könnte ein *Fruchtbarkeitssymbol* sein.",
+          "image": "archaeologist holding the Venus of Hohlefels, 40,000 years ago, in a laboratory"
+        },
+        {
+          "text": "Die Figur ist nur eines von vielen *Kunstwerken* aus der Eiszeit.",
+          "image": "other paleolithic figurines and artifacts, 40,000 years ago, in a museum"
+        },
+        {
+          "text": "Sie ist ein wichtiger Teil unseres *kulturellen Erbes* und ein Zeugnis für die Kreativität unserer Vorfahren.",
+          "image": "Venus of Hohlefels, front view, 40,000 years ago, in a museum, ref: true"
+        }
+      ],
+      "question": "Kunst oder Kult?",
+      "tags": [
+        "#Venus_vom_Hohlefels",
+        "#Eiszeitkunst",
+        "#UNESCO_Weltkulturerbe"
+      ],
+      "kicker": "Unglaublich, aber wahr",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/VenusHohlefels2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "VenusHohlefels2.jpg",
+        "author": "Ramessos",
+        "license": "CC BY-SA 3.0",
+        "description": "Paleolithic figure Venus of Hohlefels (of mammooth ivory)",
+        "page": "https://commons.wikimedia.org/wiki/File:VenusHohlefels2.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Venus_vom_Hohlefels",
+      "generated": "2026-12-19"
     }
   ]
 }
