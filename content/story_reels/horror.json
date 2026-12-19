@@ -3493,6 +3493,47 @@
       "kicker": "UNGELÖST",
       "source": "https://en.wikipedia.org/wiki/Jodi_Huisentruit",
       "generated": "2026-12-18"
+    },
+    {
+      "id": "witch_house",
+      "hook": {
+        "text": "Ein Musikgenre entstand aus Okkultismus und Horror.",
+        "image": "dark, mystical forest at night, 2000s era, foggy atmosphere"
+      },
+      "scenes": [
+        {
+          "text": "Witch House ist ein Mikrogenre der elektronischen Musik.",
+          "image": "electronic music equipment in a dark room, 2000s era, dim red light"
+        },
+        {
+          "text": "Es zeichnet sich durch hohe Keyboard-Effekte und *dunkle* Melodien aus.",
+          "image": "a musician playing a synthesizer in a dark studio, 2010s era, moody lighting"
+        },
+        {
+          "text": "Die Ästhetik ist von Okkultismus und Gothic inspiriert.",
+          "image": "occult symbols and gothic-inspired artwork on a wall, 2000s era, mysterious atmosphere"
+        },
+        {
+          "text": "Der Begriff Witch House wurde 2009 von Travis Egedy geprägt.",
+          "image": "a person typing on a computer in a dimly lit room, 2000s era, old computer equipment"
+        },
+        {
+          "text": "Das Genre gewann an Popularität durch Online-Plattformen wie Tumblr und SoundCloud.",
+          "image": "a person browsing on a laptop in a dark room, 2010s era, social media websites on screen"
+        },
+        {
+          "text": "Heute hat Witch House einen bleibenden Einfluss auf die Musikszene.",
+          "image": "a music festival at night, 2020s era, crowd of people, dark and colorful lighting"
+        }
+      ],
+      "question": "Ist das ein Musikgenre?",
+      "tags": [
+        "#WitchHouse",
+        "#Musikgenre"
+      ],
+      "kicker": "Wahre Begebenheit",
+      "source": "https://en.wikipedia.org/wiki/Witch_house",
+      "generated": "2026-12-19"
     }
   ]
 }
