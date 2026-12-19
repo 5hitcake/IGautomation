@@ -234,6 +234,12 @@
    "kind": "superhero",
    "date": "2026-12-19T15:53:27+00:00",
    "title": "The Grinch"
+  },
+  {
+   "id": "donut",
+   "kind": "illusion",
+   "date": "2026-12-19T20:53:25+00:00",
+   "title": "Thread Donut"
   }
  ],
  "skipped": [
