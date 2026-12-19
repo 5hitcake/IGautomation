@@ -1,0 +1,33 @@
+{
+  "slot": "17:13",
+  "rejected": false,
+  "persona": {
+    "gender": "woman",
+    "age": 36,
+    "age_range": [
+      30,
+      39
+    ],
+    "heritage": [
+      "Sámi",
+      "sami"
+    ],
+    "name": "Sárá",
+    "hair": "a buzz cut",
+    "facial_hair": null,
+    "detail": "a single small mole on the cheek",
+    "clothing": "a paint-stained artist's shirt",
+    "setting": "in a bustling night market",
+    "lighting": "bright midday sun with hard shadows",
+    "camera": "shot on Canon EOS R5, 85mm f/1.4",
+    "framing": "waist-up portrait",
+    "expression": "a confident gaze into the camera",
+    "attractive": "beautiful",
+    "traits": [],
+    "bold": false
+  },
+  "prompt": "Waist-up portrait photo of a beautiful 36-year-old Sámi woman with a buzz cut and a single small mole on the cheek, wearing a paint-stained artist's shirt, a confident gaze into the camera, in a bustling night market, bright midday sun with hard shadows, shot on Canon EOS R5, 85mm f/1.4, looks exactly 36 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "model": "pollinations:tongyi-mai/z-image-turbo",
+  "reserve": null,
+  "caption": "Every detail is made up. Every single one.\n\nHow old is she? Guess in the comments before the end 👀\n\nPerson No. 0132 · \"Sárá\"\n\nFind their real-life twin. Tag them in the comments 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n36\n\n#thispersondoesnotexist #aiportrait #aigenerated #notreal #faces"
+}
