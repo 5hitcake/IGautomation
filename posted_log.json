@@ -43,7 +43,8 @@
     41,
     34,
     46,
-    81
+    81,
+    29
   ],
   "posted_reel_ids": [
     5,
@@ -99,7 +100,8 @@
     ],
     "ocean": [
       "reel_02_ocean_waves.mp4",
-      "bg_04_ocean_waves.png"
+      "bg_04_ocean_waves.png",
+      "reel_02_ocean_waves.mp4"
     ]
   }
 }
