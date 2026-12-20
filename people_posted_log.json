@@ -1,18 +1,6 @@
 {
-  "count": 132,
+  "count": 133,
   "recent": [
-    {
-      "gender": "woman",
-      "age_range": [
-        40,
-        49
-      ],
-      "heritage": [
-        "white American",
-        "white_american"
-      ],
-      "setting": "in a sunflower field"
-    },
     {
       "gender": "man",
       "age_range": [
@@ -720,6 +708,18 @@
         "north_african"
       ],
       "setting": "at a harbor with boats"
+    },
+    {
+      "gender": "woman",
+      "age_range": [
+        30,
+        39
+      ],
+      "heritage": [
+        "Indigenous Andean",
+        "andean"
+      ],
+      "setting": "in a snowy street"
     }
   ],
   "reserve_used": [
