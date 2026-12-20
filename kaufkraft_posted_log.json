@@ -35,7 +35,7 @@
     "briefmarke",
     "butter"
   ],
-  "inflation_index": 5,
+  "inflation_index": 6,
   "history": [
     {
       "date": "2026-11-12",
@@ -231,6 +231,11 @@
       "date": "2026-12-19",
       "kind": "product",
       "what": "butter"
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "inflation",
+      "what": "purchasing_power"
     }
   ]
 }
