@@ -3575,6 +3575,47 @@
       "kicker": "Ein vergessener Fall",
       "source": "https://de.wikipedia.org/wiki/Ambrose_Bierce",
       "generated": "2026-12-20"
+    },
+    {
+      "id": "cowan_reines_neutrino",
+      "hook": {
+        "text": "1956: Zwei Physiker entdecken ein unsichtbares Teilchen.",
+        "image": "nuclear reactor at night, 1950s, with scientists in lab coats"
+      },
+      "scenes": [
+        {
+          "text": "Die Existenz von *Neutrinos* wurde 1930 von Wolfgang Pauli vermutet.",
+          "image": "old photograph of Wolfgang Pauli, 1930s, with equations on a blackboard"
+        },
+        {
+          "text": "Diese Teilchen haben keine Ladung und sehr geringe Masse.",
+          "image": "illustration of subatomic particles, 1950s, with protons, neutrons, and electrons"
+        },
+        {
+          "text": "Clyde Cowan und Frederick Reines nutzten einen Kernreaktor als Neutrinoquelle.",
+          "image": "nuclear reactor control room, 1950s, with scientists monitoring instruments"
+        },
+        {
+          "text": "Ihre Detektoren bestanden aus großen Wassertanks mit Cadmiumchlorid.",
+          "image": "large water tanks with cadmium chloride, 1950s, in a laboratory setting"
+        },
+        {
+          "text": "Durch die Wechselwirkung von Neutrinos mit Protonen entstanden Neutronen und Positronen.",
+          "image": "diagram of neutrino interaction with protons, 1950s, with gamma rays and neutrons"
+        },
+        {
+          "text": "Die Forscher detektierten etwa drei Neutrino-Wechselwirkungen pro Stunde.",
+          "image": "scientists analyzing data, 1950s, with graphs and charts"
+        }
+      ],
+      "question": "Könnten Neutrinos die Lösung für ungelöste Fragen sein?",
+      "tags": [
+        "#Neutrinos",
+        "#Physik"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "source": "https://en.wikipedia.org/wiki/Cowan%E2%80%93Reines_neutrino_experiment",
+      "generated": "2026-12-20"
     }
   ]
 }
