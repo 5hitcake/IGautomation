@@ -675,12 +675,39 @@ def compose_original(photo):
     return img.crop((left, top, left + GEN_W, top + GEN_H))
 
 
+MAX_REF_SCENES = 2  # mehr Vorlage-Szenen ergeben fast identische Bilder
+DUPLICATE_DISTANCE = 10  # dHash-Abstand (0-64): darunter gelten zwei Bilder als gleich
+
+
+def limit_ref_scenes(indices, limit=MAX_REF_SCENES):
+    """Hoechstens `limit` Vorlage-Szenen, moeglichst weit auseinander (erste und letzte)."""
+    indices = sorted(indices)
+    if len(indices) <= limit:
+        return set(indices)
+    if limit == 1:
+        return {indices[0]}
+    step = (len(indices) - 1) / (limit - 1)
+    return {indices[round(k * step)] for k in range(limit)}
+
+
+def image_hash(img):
+    """Differenz-Hash (64 Bit) - erkennt fast gleiche Bilder unabhaengig von kleinen Farbunterschieden."""
+    small = img.convert("L").resize((9, 8), Image.BILINEAR)
+    px = list(small.getdata())
+    return sum(1 << i for i in range(64) if px[(i // 8) * 9 + i % 8] > px[(i // 8) * 9 + i % 8 + 1])
+
+
+def too_similar(img, others, max_distance=DUPLICATE_DISTANCE):
+    h = image_hash(img)
+    return any(bin(h ^ image_hash(o)).count("1") < max_distance for o in others)
+
+
 def get_images(account_cfg, story, out_dir, dry_run, seed):
     """Ein Bild pro Szene (Cache in out_dir, damit ein abgebrochener Lauf nichts doppelt kostet)."""
     maker = ImageMaker(dry_run)
     images, sources = [], []
     original = None if dry_run else story.get("_original")
-    ref_scenes = set(oi.scenes_with_original(story, original)) if original else set()
+    ref_scenes = limit_ref_scenes(oi.scenes_with_original(story, original)) if original else set()
     for i, prompt in enumerate(image_prompts(story)):
         cache = os.path.join(out_dir, f"img_{story['id']}_{i}.jpg")
         if os.path.exists(cache):
@@ -700,6 +727,15 @@ def get_images(account_cfg, story, out_dir, dry_run, seed):
                 original, ref_scenes = None, set()
         ref = original["url"] if original and (i - 1) in ref_scenes else None
         img, source = maker.make(f"{prompt}, {account_cfg['image_style']}", seed + i, ref_url=ref)
+        if img is not None and too_similar(img, images):
+            # Bild wiederholt sich (oft bei Vorlage) -> einmal neu, ohne Vorlage und mit anderem Seed
+            print(f"  Bild {i + 1} sieht aus wie ein vorheriges - erzeuge neu.")
+            retry, retry_source = maker.make(
+                f"{prompt}, different camera angle and composition, {account_cfg['image_style']}",
+                seed + 1000 + i,
+            )
+            if retry is not None:
+                img, source = retry, f"{retry_source} (neu)"
         if img is None:
             if not dry_run:
                 print(f"::warning::Bild {i + 1} konnte nicht erzeugt werden - nutze Ersatzhintergrund.")
