@@ -3,34 +3,34 @@
   "rejected": false,
   "persona": {
     "gender": "man",
-    "age": 21,
+    "age": 30,
     "age_range": [
-      20,
-      29
+      30,
+      39
     ],
     "heritage": [
-      "white American",
-      "white_american"
+      "Eastern European",
+      "eastern_european"
     ],
-    "name": "Jake",
-    "hair": "a neat side part",
-    "facial_hair": "mutton chops",
-    "detail": "dimples",
-    "clothing": "a chunky knit sweater",
-    "setting": "in a library",
-    "lighting": "cool fluorescent light",
+    "name": "Pavel",
+    "hair": "a shaved head",
+    "facial_hair": "a short boxed beard",
+    "detail": "thick eyebrows",
+    "clothing": "a puffer jacket",
+    "setting": "at a beach at dusk",
+    "lighting": "overcast diffused daylight",
     "camera": "shot on Fujifilm X-T4, 56mm f/1.2",
-    "framing": "head and shoulders portrait",
-    "expression": "a confident gaze into the camera",
-    "attractive": "good-looking",
+    "framing": "waist-up portrait",
+    "expression": "laughing naturally",
+    "attractive": null,
     "traits": [
-      "a small nose stud",
-      "round tinted sunglasses"
+      "several small ear piercings",
+      "very heavy freckles"
     ],
     "bold": false
   },
-  "prompt": "Head and shoulders portrait photo of a good-looking 21-year-old young white American man with a neat side part, mutton chops, a small nose stud, round tinted sunglasses and dimples, wearing a chunky knit sweater, a confident gaze into the camera, in a library, cool fluorescent light, shot on Fujifilm X-T4, 56mm f/1.2, looks exactly 21 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "model": "pollinations:tongyi-mai/z-image-turbo",
+  "prompt": "Waist-up portrait photo of a 30-year-old Eastern European man with a shaved head, a short boxed beard, several small ear piercings, very heavy freckles and thick eyebrows, wearing a puffer jacket, laughing naturally, at a beach at dusk, overcast diffused daylight, shot on Fujifilm X-T4, 56mm f/1.2, looks exactly 30 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "model": "@cf/black-forest-labs/flux-2-klein-9b",
   "reserve": null,
-  "caption": "This person does not exist.\n\nHow old is he? Guess in the comments before the end 👀\n\nPerson No. 0131 · \"Jake\"\n\nIs this your doppelgänger? Drop a comment 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n21\n\n#thispersondoesnotexist #aiportrait #aigenerated #fakeface #fluxai"
+  "caption": "Not a real person. Not a real moment.\n\nHow old is he? Guess in the comments before the end 👀\n\nPerson No. 0133 · \"Pavel\"\n\nIs this your doppelgänger? Drop a comment 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n30\n\n#thispersondoesnotexist #aiportrait #aigenerated #faces #artificialintelligence"
 }
