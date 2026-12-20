@@ -294,8 +294,8 @@ def test_original_photo_is_hook_and_reference_for_matching_scenes(tmp_path, monk
     monkeypatch.setattr(sr.ImageMaker, "make", fake_make)
     images, sources = sr.get_images(cfg, story, str(tmp_path), dry_run=False, seed=1)
     assert sources[0] == "original" and images[0].size == (sr.GEN_W, sr.GEN_H)
-    # Szenen mit "cup" bekommen das Foto als Vorlage, die Glasmacher-Szene mit Ofen nicht zwingend
-    assert refs.count("https://x/cup.jpg") >= 3
+    # Szenen mit "cup" bekommen das Foto als Vorlage - aber höchstens MAX_REF_SCENES
+    assert refs.count("https://x/cup.jpg") == sr.MAX_REF_SCENES  # nie mehr, sonst gleiche Bilder
     assert sr.build_segments(cfg, story)[0]["kicker"] in cfg["kickers"]  # nie "Echtes Foto"
     assert "Wikimedia Commons (CC BY-SA 4.0)" in sr.build_caption(cfg, story)
 
@@ -376,3 +376,31 @@ def test_original_photo_fills_portrait_frame():
     assert img.getpixel((5, 5)) == img.getpixel(
         (sr.GEN_W - 5, sr.GEN_H - 5)
     )  # kein Rand/Unschärfe-Hintergrund
+
+
+def test_reference_scenes_limited_and_spread():
+    assert sr.limit_ref_scenes([0, 1, 2, 3, 4, 5]) == {0, 5}
+    assert sr.limit_ref_scenes([2]) == {2}
+    assert sr.limit_ref_scenes([]) == set()
+
+
+def test_duplicate_image_is_regenerated(tmp_path, monkeypatch):
+    cfg, stories = sr.load_account("mysteries")
+    story = dict(stories[0])
+    from PIL import ImageDraw as _D
+
+    same = Image.new("RGB", (sr.GEN_W, sr.GEN_H), (20, 20, 20))
+    _D.Draw(same).rectangle((100, 100, 500, 900), fill=(200, 160, 40))
+    calls = []
+
+    def fake_make(self, prompt, seed, ref_url=None):
+        calls.append(prompt)
+        if "different camera angle" in prompt:
+            img = Image.new("RGB", (sr.GEN_W, sr.GEN_H), (20, 20, 20))
+            _D.Draw(img).ellipse((50 + len(calls) * 7, 900, 700, 1300), fill=(30, 90, 200))
+            return img, "neu"
+        return same.copy(), "x"
+
+    monkeypatch.setattr(sr.ImageMaker, "make", fake_make)
+    images, sources = sr.get_images(cfg, story, str(tmp_path), dry_run=False, seed=1)
+    assert sources[0] == "x" and all(s.endswith("(neu)") for s in sources[1:])
