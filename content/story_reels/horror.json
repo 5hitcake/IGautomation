@@ -3534,6 +3534,47 @@
       "kicker": "Wahre Begebenheit",
       "source": "https://en.wikipedia.org/wiki/Witch_house",
       "generated": "2026-12-19"
+    },
+    {
+      "id": "ambrose_bierce",
+      "hook": {
+        "text": "Ein Schriftsteller verschwindet spurlos in Mexiko.",
+        "image": "desert landscape in Mexico, 1910s, with a lone figure in the distance"
+      },
+      "scenes": [
+        {
+          "text": "Ambrose Bierce war ein amerikanischer Schriftsteller und Journalist, bekannt für seine *makabren* Kurzgeschichten.",
+          "image": "old photograph of Ambrose Bierce, 19th century, with a serious expression"
+        },
+        {
+          "text": "Seine Kriegserlebnisse prägten sein Werk und sein Leben als *Freiwilliger* bei der Unionsarmee.",
+          "image": "battlefield scene from the American Civil War, 1860s, with soldiers and cannons"
+        },
+        {
+          "text": "Bierce wurde ausgezeichnet und schrieb später für den San Francisco Examiner.",
+          "image": "old newspaper office, 19th century, with journalists typing on typewriters"
+        },
+        {
+          "text": "Seine Kurzgeschichten sind bekannt für ihren *sarkastischen* Humor und ihre unheimliche Atmosphäre.",
+          "image": "old book cover with a spooky illustration, 19th century, with a full moon in the background"
+        },
+        {
+          "text": "Bierce reiste 1913 nach Mexiko, um den Revolutionär Pancho Villa zu unterstützen.",
+          "image": "map of Mexico, 1910s, with a red X marking the location of his disappearance"
+        },
+        {
+          "text": "Sein letzter Brief deutet auf eine *standrechtliche Erschießung* hin, doch sein Schicksal bleibt ein Rätsel.",
+          "image": "old letter with a pen and ink, 1910s, with a somber tone"
+        }
+      ],
+      "question": "Wurde er ermordet?",
+      "tags": [
+        "#AmbroseBierce",
+        "#mysterioesVerschwinden"
+      ],
+      "kicker": "Ein vergessener Fall",
+      "source": "https://de.wikipedia.org/wiki/Ambrose_Bierce",
+      "generated": "2026-12-20"
     }
   ]
 }
