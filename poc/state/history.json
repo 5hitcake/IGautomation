@@ -53,9 +53,10 @@
   "Ester 4-7",
   "Lukas 2,1-20",
   "Hiob 1-2; 42",
-  "Johannes 11"
+  "Johannes 11",
+  "Henoch 24-25"
  ],
- "story_count": 24,
+ "story_count": 25,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -316,6 +317,11 @@
    "time": "2026-12-20T06:54+01:00",
    "kind": "verse",
    "id": "Rut 1,16"
+  },
+  {
+   "time": "2026-12-20T16:26+01:00",
+   "kind": "story",
+   "id": "Henoch 24-25"
   }
  ]
 }
