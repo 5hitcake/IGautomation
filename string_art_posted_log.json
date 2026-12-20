@@ -252,6 +252,12 @@
    "kind": "superhero",
    "date": "2026-12-20T15:53:16+00:00",
    "title": "Stormtrooper"
+  },
+  {
+   "id": "square_wormhole",
+   "kind": "illusion",
+   "date": "2026-12-20T20:53:22+00:00",
+   "title": "Square Wormhole"
   }
  ],
  "skipped": [
