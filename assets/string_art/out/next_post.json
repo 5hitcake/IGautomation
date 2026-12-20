@@ -1,22 +1,22 @@
 {
   "type": "reel",
-  "file": "reel_pennywise_20261220_0956.mp4",
+  "file": "reel_stormtrooper_20261220_1625.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Pennywise – made from nails and a single thread 🧵\n\n360 nails · 6038 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #pennywise #it #satisfying",
-  "motif": "pennywise",
+  "caption": "360 nails. 6046 lines of thread. Can you tell who it is? 👀\n\n360 nails · 6046 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #stormtrooper #starwars #satisfying",
+  "motif": "stormtrooper",
   "kind": "superhero",
-  "title": "Pennywise",
+  "title": "Stormtrooper",
   "template_source": "pollinations:flux",
   "nails": 360,
-  "threads": 6038,
+  "threads": 6046,
   "quality": {
-    "seen": "Frontal clown-like face in a circular string pattern with hair framing and dark eye areas.",
-    "score": 6.5,
-    "match": 6.2,
-    "problem": "Face details are somewhat muddy: eyes and mask features blend into the dark string mass, making the likeness to Pennywise only moderate.",
+    "seen": "Stylized close-up of a stormtrooper-like helmet face.",
+    "score": 6.4,
+    "match": 7.1,
+    "problem": "Eyelike openings/eye details are not clearly separated and the face features are somewhat blurred into the string texture.",
     "ok": true,
     "by": "pollinations"
   },
-  "created_at": "2026-12-20T09:58:46+00:00"
+  "created_at": "2026-12-20T16:27:26+00:00"
 }

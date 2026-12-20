@@ -246,6 +246,12 @@
    "kind": "superhero",
    "date": "2026-12-20T09:53:30+00:00",
    "title": "Pennywise"
+  },
+  {
+   "id": "stormtrooper",
+   "kind": "superhero",
+   "date": "2026-12-20T15:53:16+00:00",
+   "title": "Stormtrooper"
   }
  ],
  "skipped": [
@@ -312,6 +318,10 @@
    "id": "dalmatian",
    "date": "2026-12-20T09:53:30+00:00",
    "reason": "quality"
+  },
+  {
+   "id": "orca",
+   "date": "2026-12-20T15:53:16+00:00"
   }
  ]
 }
