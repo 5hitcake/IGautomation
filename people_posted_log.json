@@ -1,18 +1,6 @@
 {
-  "count": 133,
+  "count": 134,
   "recent": [
-    {
-      "gender": "man",
-      "age_range": [
-        20,
-        29
-      ],
-      "heritage": [
-        "Japanese",
-        "japanese"
-      ],
-      "setting": "in a library"
-    },
     {
       "gender": "woman",
       "age_range": [
@@ -720,6 +708,18 @@
         "andean"
       ],
       "setting": "in a snowy street"
+    },
+    {
+      "gender": "man",
+      "age_range": [
+        20,
+        29
+      ],
+      "heritage": [
+        "Filipino",
+        "filipino"
+      ],
+      "setting": "in a sunflower field"
     }
   ],
   "reserve_used": [
