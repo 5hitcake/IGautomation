@@ -1,0 +1,30 @@
+name: Kaufkraft-Check Account leeren
+
+# Manuell: loescht ALLE Beitraege/Reels des @kaufkraft.check Instagram-Accounts,
+# um ihn fuer Grillbibel neu aufzusetzen. Standardmaessig nur ein Dry-Run (zeigt
+# die gefundenen Medien, loescht aber nichts) - erst mit confirm=DELETE wird
+# wirklich geloescht. Unwiderruflich!
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Zum wirklichen Loeschen exakt "DELETE" eingeben, sonst nur Dry-Run'
+        default: ""
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Medien auflisten / loeschen
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.WOE_ACCOUNT_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.WOE_ACCOUNT_ID }}
+        run: >-
+          python scripts/instagram_delete_all_media.py
+          --expect-username kaufkraft.check
+          --confirm "${{ github.event.inputs.confirm }}"
