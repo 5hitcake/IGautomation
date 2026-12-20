@@ -3747,6 +3747,57 @@
       },
       "source": "https://de.wikipedia.org/wiki/Venus_vom_Hohlefels",
       "generated": "2026-12-19"
+    },
+    {
+      "id": "oetzi",
+      "hook": {
+        "text": "Ein Bergwanderer entdeckt eine 5300 Jahre alte Leiche.",
+        "image": "a mummified body in the ice, 1990s Alps, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Die Leiche, bekannt als Ötzi, wurde 1991 in den Ötztaler Alpen gefunden.",
+          "image": "aerial view of the Ötztaler Alps, 1990s, snow and ice",
+          "ref": true
+        },
+        {
+          "text": "Die Mumie ist etwa 5300 Jahre alt und stammt aus der *Kupfersteinzeit*.",
+          "image": "ancient copper tools and artifacts, 1990s, museum setting"
+        },
+        {
+          "text": "Ötzi starb mit hoher Wahrscheinlichkeit nicht am Fundort, sondern auf einer höheren *Schneefläche*.",
+          "image": "a snowy mountain slope, 1990s, Alps, cloudy day"
+        },
+        {
+          "text": "Die Fundstelle ist eine Felsmulde, die einst von Gletschereis bedeckt war.",
+          "image": "a rocky mountain slope with ice, 1990s, Alps, sunny day"
+        },
+        {
+          "text": "Der Grenzverlauf zwischen Italien und Österreich war umstritten, da die Fundstelle nahe der *Grenze* lag.",
+          "image": "a border sign in the mountains, 1990s, Alps, cloudy day"
+        },
+        {
+          "text": "Heute wird Ötzi im Südtiroler Archäologiemuseum in Bozen aufbewahrt.",
+          "image": "the South Tyrolean Museum of Archaeology in Bolzano, 1990s, city setting"
+        }
+      ],
+      "question": "Tod durch Mord?",
+      "tags": [
+        "#oetzi",
+        "#kupfersteinzeit",
+        "#archaeologie"
+      ],
+      "kicker": "Unglaublich, aber wahr",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Otzi-Quinson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Otzi-Quinson.jpg",
+        "author": "120",
+        "license": "CC BY-SA 3.0",
+        "description": "reconstruction of Ötzi mummy as shown in Prehistory Museum of Quinson, Alpes-de-Haute-Provence, France",
+        "page": "https://commons.wikimedia.org/wiki/File:Otzi-Quinson.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/%C3%96tzi",
+      "generated": "2026-12-20"
     }
   ]
 }
