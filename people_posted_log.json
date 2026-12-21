@@ -1,18 +1,6 @@
 {
-  "count": 134,
+  "count": 135,
   "recent": [
-    {
-      "gender": "woman",
-      "age_range": [
-        20,
-        29
-      ],
-      "heritage": [
-        "Indigenous Andean",
-        "andean"
-      ],
-      "setting": "at an outdoor market"
-    },
     {
       "gender": "man",
       "age_range": [
@@ -720,6 +708,18 @@
         "filipino"
       ],
       "setting": "in a sunflower field"
+    },
+    {
+      "gender": "man",
+      "age_range": [
+        40,
+        49
+      ],
+      "heritage": [
+        "Sámi",
+        "sami"
+      ],
+      "setting": "in a bustling night market"
     }
   ],
   "reserve_used": [
