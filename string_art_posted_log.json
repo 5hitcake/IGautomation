@@ -258,6 +258,12 @@
    "kind": "illusion",
    "date": "2026-12-20T20:53:22+00:00",
    "title": "Square Wormhole"
+  },
+  {
+   "id": "guyfawkes",
+   "kind": "superhero",
+   "date": "2026-12-21T09:53:21+00:00",
+   "title": "V for Vendetta"
   }
  ],
  "skipped": [
