@@ -3616,6 +3616,105 @@
       "kicker": "WAHRE GESCHICHTE",
       "source": "https://en.wikipedia.org/wiki/Cowan%E2%80%93Reines_neutrino_experiment",
       "generated": "2026-12-20"
+    },
+    {
+      "id": "hinterkaifeck_2",
+      "hook": {
+        "text": "Sechs Menschen auf einem bayerischen Bauernhof wurden brutal ermordet.",
+        "image": "aerial view of a small Bavarian farmstead in the 1920s, surrounded by dense woods"
+      },
+      "scenes": [
+        {
+          "text": "Am 31. März 1922 fanden die Morde statt, 70 Kilometer nördlich von München.",
+          "image": "a small Bavarian farmstead in the 1920s, with a barn and a house, surrounded by dense woods",
+          "ref": true
+        },
+        {
+          "text": "Die Opfer waren Andreas Gruber, seine Frau Cäzilia, ihre Tochter Viktoria und deren Kinder.",
+          "image": "a family of six people, including a grandmother, a mother, and two children, in traditional Bavarian clothing, 1920s"
+        },
+        {
+          "text": "Der Mörder benutzte eine *Mattock*, um die Opfer zu töten.",
+          "image": "a mattock, a type of farming tool, with a wooden handle and a metal head, 1920s"
+        },
+        {
+          "text": "Der Täter lebte drei Tage lang mit den Leichen zusammen und aß das Essen im Haus.",
+          "image": "a kitchen in a Bavarian farmstead, 1920s, with a fireplace and a table set with food"
+        },
+        {
+          "text": "Die Polizei fand die Leichen vier Tage nach den Morden, nachdem Nachbarn den Hof besucht hatten.",
+          "image": "a group of people, including a police officer, standing in front of a barn, 1920s"
+        },
+        {
+          "text": "Der Fall bleibt bis heute ungeklärt, trotz zahlreicher Ermittlungen und Verdächtigen.",
+          "image": "a police officer, 1920s, standing in front of a map of the area, looking puzzled"
+        }
+      ],
+      "question": "Mord oder Unfall?",
+      "tags": [
+        "#Hinterkaifeck",
+        "#ungeloest"
+      ],
+      "kicker": "UNGELÖST",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Hinterkaifeck-Hof_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Hinterkaifeck-Hof_(cropped).jpg",
+        "author": "Andreas Biegleder. According to a letter from the City Archive of Munich from Oc",
+        "license": "Public domain",
+        "description": "View of Hinterkaifeck from the south",
+        "page": "https://commons.wikimedia.org/wiki/File:Hinterkaifeck-Hof_(cropped).jpg"
+      },
+      "source": "https://en.wikipedia.org/wiki/Hinterkaifeck_murders",
+      "generated": "2026-12-21"
+    },
+    {
+      "id": "mord_an_daniel_morgan",
+      "hook": {
+        "text": "Ein Privatdetektiv wird mit einer Axt in einem Pub-Parkplatz ermordet.",
+        "image": "a pub car park in Sydenham, London, at night with a car and a dark figure"
+      },
+      "scenes": [
+        {
+          "text": "Daniel Morgan, 37, wird 1987 in Sydenham, London, tot aufgefunden.",
+          "image": "a police crime scene at night in a London pub car park with blue lights and forensic investigators"
+        },
+        {
+          "text": "Morgan war *Privatdetektiv* und hatte eine Firma mit Jonathan Rees.",
+          "image": "a private investigator office in southern London with a desk and files, 1980s"
+        },
+        {
+          "text": "Rees und andere wurden verhaftet, aber ohne Anklage freigelassen.",
+          "image": "a police station in London with a suspect being led away in handcuffs, 1980s"
+        },
+        {
+          "text": "Die Ermittlungen wurden von *Polizeikorruption* und Fehlern behindert.",
+          "image": "a police officer in a London station with a file and a concerned expression, 1980s"
+        },
+        {
+          "text": "Ein unabhängiger Bericht von 2021 fand *institutionelle Korruption* bei der Polizei.",
+          "image": "a report on a desk with a pen and a pair of reading glasses, modern office"
+        },
+        {
+          "text": "Der Fall bleibt ungeklärt, trotz mehrerer Ermittlungen und Prozesse.",
+          "image": "a court room in London with a judge and a empty witness stand, modern"
+        }
+      ],
+      "question": "Mord oder Unfall?",
+      "tags": [
+        "#MordAnDanielMorgan",
+        "#Polizeikorruption"
+      ],
+      "kicker": "UNGELÖST",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/GoldenLion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "GoldenLion.jpg",
+        "author": "Chris Whippet",
+        "license": "CC BY-SA 2.0",
+        "description": "The Golden Lion pub, located in Sydenham, London",
+        "page": "https://commons.wikimedia.org/wiki/File:GoldenLion.jpg"
+      },
+      "source": "https://en.wikipedia.org/wiki/Murder_of_Daniel_Morgan",
+      "generated": "2026-12-21"
     }
   ]
 }
