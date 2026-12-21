@@ -128,6 +128,45 @@ def create_media_container(ig_account_id, access_token, post, dry_run):
     return creation_id
 
 
+def create_carousel_item_container(ig_account_id, access_token, relative_path, branch, dry_run):
+    asset_url = public_asset_url(relative_path, dry_run=dry_run, branch=branch)
+    params = {"access_token": access_token, "image_url": asset_url, "is_carousel_item": "true"}
+    if dry_run:
+        print("[dry-run] POST /media (Carousel-Child) mit:")
+        print(json.dumps({**params, "access_token": "***"}, ensure_ascii=False, indent=2))
+        return f"dry-run-child-{relative_path}"
+    resp = SESSION.post(f"{GRAPH_API_BASE}/{ig_account_id}/media", data=params, timeout=60)
+    raise_with_details(resp)
+    creation_id = resp.json()["id"]
+    print(f"Carousel-Child-Container erstellt: {creation_id} ({relative_path})")
+    return creation_id
+
+
+def create_carousel_container(ig_account_id, access_token, post, dry_run):
+    """Karussell-Post: zuerst pro Bild einen Child-Container (is_carousel_item),
+    dann einen Parent-Container mit media_type=CAROUSEL und children=<ids>."""
+    branch = post.get("branch", "main")
+    child_ids = [create_carousel_item_container(ig_account_id, access_token, f, branch, dry_run)
+                 for f in post["files"]]
+    for cid in child_ids if not dry_run else []:
+        wait_for_media_ready(cid, access_token, dry_run)
+    params = {
+        "access_token": access_token,
+        "media_type": "CAROUSEL",
+        "children": ",".join(child_ids),
+        "caption": post["caption"],
+    }
+    if dry_run:
+        print("[dry-run] POST /media (Carousel-Parent) mit:")
+        print(json.dumps({**params, "access_token": "***"}, ensure_ascii=False, indent=2))
+        return "dry-run-carousel-parent"
+    resp = SESSION.post(f"{GRAPH_API_BASE}/{ig_account_id}/media", data=params, timeout=60)
+    raise_with_details(resp)
+    creation_id = resp.json()["id"]
+    print(f"Carousel-Parent-Container erstellt: {creation_id}")
+    return creation_id
+
+
 PUBLISH_RETRY_WAIT = 20  # Sekunden
 
 
@@ -163,8 +202,9 @@ def publish_media(ig_account_id, access_token, creation_id, dry_run, attempts=3,
 def create_and_publish(ig_account_id, access_token, post, dry_run):
     """Container anlegen, warten, veroeffentlichen. Ist der Container bei Meta 'verschwunden'
     (Media Not Found), wird EINMAL ein neuer angelegt - das Video/Bild selbst ist ja da."""
+    build = create_carousel_container if post["type"] == "carousel" else create_media_container
     for round_ in (1, 2):
-        creation_id = create_media_container(ig_account_id, access_token, post, dry_run)
+        creation_id = build(ig_account_id, access_token, post, dry_run)
         wait_for_media_ready(creation_id, access_token, dry_run)
         try:
             publish_media(ig_account_id, access_token, creation_id, dry_run)
