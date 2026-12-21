@@ -751,6 +751,49 @@ Lokal ansehen: `python scripts/kaufkraft_post.py --preview /tmp/vorschau`
   👇 Welches Produkt als Nächstes?
   ```
 
+## Grillbibel (@grillbibel, ehemals @kaufkraft.check)
+
+Der Kaufkraft-Check-Account lief schlecht und wird auf die [Grillbibel](https://5hitcake.github.io/Grillbibel/)
+(Grill-Rezept-Website, Repo `5hitcake/grillbibel`) umgestellt — **gleicher Instagram-Account,
+gleiche Secrets** (`WOE_ACCOUNT_TOKEN`/`WOE_ACCOUNT_ID`), nur Profil und Inhalt wurden gewechselt.
+Täglich zwei Posts über `grillbibel_post.yml`:
+
+- **Swipe-Karussell**: Rezeptkarte als Bilderserie (Titel mit Foto → Zutaten → Schritte →
+  CTA-Slide). Erzeugt von `scripts/grillbibel_render.py`.
+- **Reel** (1080×1920, 14 s): bei mehrmethodigen Rezepten ein Zeitvergleich Gas/Kohle/Dutch-Oven
+  als wachsende Balkengrafik, danach Schnitt aufs Rezeptfoto mit einem **prozedural erzeugten
+  Cinemagraph-Loop** (aufsteigender Dampf oder flackernde Glut, je nach Rezept — kein Video-Material
+  nötig, komplett in Code erzeugt wie die Musik bei den Story-Reels) und CTA. Einmethodige Rezepte
+  (Saucen, Beilagen) überspringen die Balkengrafik. Erzeugt von `scripts/grillbibel_reel.py`
+  (Effekte in `scripts/grillbibel_cinemagraph.py`).
+
+Beide holen ihre Daten aus `content/grillbibel_recipes.json` (alle Rezepte der Website,
+extrahiert aus deren `index.html` mit `scripts/grillbibel_extract_recipes.py` — bei größeren
+Rezept-Änderungen auf der Website erneut laufen lassen, um die Datei zu aktualisieren).
+
+- **Auswahl ohne Wiederholung**: `scripts/grillbibel_pick.py` wählt je ein Rezept für Karussell
+  und Reel, Zustand in `grillbibel_posted_log.json` (Reel bevorzugt mehrmethodige Rezepte).
+- **Caption + Hashtags**: `scripts/grillbibel_caption.py`, rein regelbasiert (Templates +
+  Zufallsauswahl, kein LLM-Aufruf nötig).
+- **Freigabe per Telegram** (`scripts/grillbibel_review.py`): vor jedem Post kommt Bildvorschau +
+  Caption + Hashtags an den Telegram-Chat (✅ Posten / ❌ Verwerfen), ohne Reaktion bis zur
+  Deadline wird automatisch gepostet. Eigener Bot-Token `GRILLBIBEL_TELEGRAM_BOT_TOKEN` (gleiche
+  `TELEGRAM_CHAT_ID` wie die anderen Bots in diesem Repo); ohne das Secret wird ohne Rückfrage
+  freigegeben.
+- **Karussell-Publish**: `scripts/publish.py` kann jetzt auch Instagram-Karussells (mehrere Bilder
+  in einem Post) über `type: "carousel"` + `files: [...]` in der `next_post.json`.
+
+### Einrichtung
+
+1. Account-Rebranding (Name, Profilbild, Bio, ggf. Handle) macht ihr manuell in der Instagram-App;
+   alte Beiträge lassen sich **nicht per API löschen** (Instagrams Graph API unterstützt das Löschen
+   nur über den Facebook-Login-Pfad mit verknüpfter Seite) — schneller geht es über **Profil → Menü
+   → Deine Aktivität → Fotos und Videos / Reels**, dort mehrere auf einmal auswählen und löschen.
+2. Heißt der Account nicht mehr `grillbibel`, in `grillbibel_post.yml` `IG_USERNAME` anpassen.
+3. Telegram-Bot bei `@BotFather` anlegen, Token als Secret `GRILLBIBEL_TELEGRAM_BOT_TOKEN` speichern
+   (`TELEGRAM_CHAT_ID` ist schon vorhanden).
+4. Test: Actions → **Grillbibel Post** → *Run workflow*.
+
 ## Content erweitern
 
 - **Neue Zitate**: In `content/quotes_de.json` einfach neue Einträge mit fortlaufender
