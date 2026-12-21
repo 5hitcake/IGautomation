@@ -1,22 +1,22 @@
 {
   "type": "reel",
-  "file": "reel_guyfawkes_20261221_0953.mp4",
+  "file": "reel_trend_tony_stark_marvel_cinematic_universe_20261221_1554.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Thread by thread … V for Vendetta appears 🧵\n\n360 nails · 8001 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #vforvendetta #anonymous #satisfying",
-  "motif": "guyfawkes",
+  "caption": "Thread by thread … Iron Man appears 🧵\n\n360 nails · 5375 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #tonystarkmarvelcinematicuniverse #satisfying #oddlysatisfying",
+  "motif": "trend_tony_stark_marvel_cinematic_universe",
   "kind": "superhero",
-  "title": "V for Vendetta",
+  "title": "Iron Man",
   "template_source": "pollinations:flux",
   "nails": 360,
-  "threads": 8001,
+  "threads": 5375,
   "quality": {
-    "seen": "Masked face in profile-like front view, hooded figure, strong dark eye area",
-    "score": 7.6,
-    "match": 8.3,
-    "problem": "",
+    "seen": "A bold wireframe face wearing a dark, angular helmet or mask",
+    "score": 6.3,
+    "match": 7.0,
+    "problem": "quality is limited by the eyes blending into the dark string mass; facial lines are less crisp overall",
     "ok": true,
     "by": "pollinations"
   },
-  "created_at": "2026-12-21T09:56:06+00:00"
+  "created_at": "2026-12-21T15:56:46+00:00"
 }
