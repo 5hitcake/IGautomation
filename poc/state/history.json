@@ -27,7 +27,8 @@
   "Henoch 92,3",
   "Johannes 8,12",
   "Hebräer 13,5",
-  "Rut 1,16"
+  "Rut 1,16",
+  "Sprüche 16,24"
  ],
  "stories": [
   "Daniel 6",
@@ -322,6 +323,11 @@
    "time": "2026-12-20T16:26+01:00",
    "kind": "story",
    "id": "Henoch 24-25"
+  },
+  {
+   "time": "2026-12-21T06:54+01:00",
+   "kind": "verse",
+   "id": "Sprüche 16,24"
   }
  ]
 }
