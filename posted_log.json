@@ -45,7 +45,8 @@
     46,
     81,
     29,
-    73
+    73,
+    55
   ],
   "posted_reel_ids": [
     5,
@@ -81,6 +82,7 @@
       "bg_13_cliff_sunset.png"
     ],
     "galaxy": [
+      "bg_09_starry_sky.png",
       "bg_09_starry_sky.png",
       "bg_09_starry_sky.png",
       "bg_09_starry_sky.png"
