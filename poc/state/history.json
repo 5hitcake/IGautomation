@@ -55,9 +55,10 @@
   "Lukas 2,1-20",
   "Hiob 1-2; 42",
   "Johannes 11",
-  "Henoch 24-25"
+  "Henoch 24-25",
+  "Josua 6"
  ],
- "story_count": 25,
+ "story_count": 26,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -328,6 +329,11 @@
    "time": "2026-12-21T06:54+01:00",
    "kind": "verse",
    "id": "Sprüche 16,24"
+  },
+  {
+   "time": "2026-12-21T16:26+01:00",
+   "kind": "story",
+   "id": "Josua 6"
   }
  ]
 }
