@@ -3798,6 +3798,89 @@
       },
       "source": "https://de.wikipedia.org/wiki/%C3%96tzi",
       "generated": "2026-12-20"
+    },
+    {
+      "id": "extraterrestrisches_leben",
+      "hook": {
+        "text": "Könnte es *außerirdisches Leben* geben?",
+        "image": "a distant planet with a blue atmosphere, sunset on a foreign world"
+      },
+      "scenes": [
+        {
+          "text": "Die Suche nach extraterrestrischem Leben begann vor Jahrhunderten.",
+          "image": "an ancient astronomer looking through a telescope, 17th century"
+        },
+        {
+          "text": "Viele Wissenschaftler glauben, dass die Wahrscheinlichkeit für Leben im Universum hoch ist.",
+          "image": "a scientist in a laboratory, studying a microscope, modern times"
+        },
+        {
+          "text": "Die Substanzen, die Leben ermöglichen, wie Kohlenstoff und Wasser, sind im Universum allgegenwärtig.",
+          "image": "a molecular structure of water and carbon, white background"
+        },
+        {
+          "text": "Auch extreme Lebensformen auf der Erde, wie *Extremophile*, könnten auf anderen Planeten existieren.",
+          "image": "a deep-sea vent with unique organisms, dark blue background"
+        },
+        {
+          "text": "Die NASA und andere Organisationen suchen mit Hilfe von Teleskopen und Raumsonden nach Anzeichen von Leben.",
+          "image": "a NASA spacecraft exploring a distant planet, stars in the background"
+        },
+        {
+          "text": "Bisher gibt es jedoch noch keine Beweise für extraterrestrisches Leben, aber die Suche geht weiter.",
+          "image": "a group of scientists discussing a new discovery, futuristic laboratory"
+        }
+      ],
+      "question": "Gibt es Leben außerhalb der Erde?",
+      "tags": [
+        "#ExtraterrestrischesLeben",
+        "#Astrobiologie",
+        "#Weltraumforschung"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Extraterrestrial_life",
+      "generated": "2026-12-21"
+    },
+    {
+      "id": "crypto_terrestrer_hypothese",
+      "hook": {
+        "text": "Gibt es eine *versteckte Zivilisation* auf der Erde?",
+        "image": "aerial view of a vast, unexplored forest, misty atmosphere"
+      },
+      "scenes": [
+        {
+          "text": "Im späten 19. Jahrhundert entstanden Geschichten über eine *superiore Zivilisation*.",
+          "image": "old, leather-bound book with strange symbols, dimly lit study, 19th century"
+        },
+        {
+          "text": "Jules Verne beschrieb in seinem Roman eine *versteckte Welt* unter der Erdoberfläche.",
+          "image": "illustration of a hidden world beneath the earth's surface, vintage style"
+        },
+        {
+          "text": "Die *Cryptoterrestrial-Hypothese* geht davon aus, dass UFO-Sichtungen *irdische Ursprünge* haben.",
+          "image": "flying saucer hovering above a desert landscape, sunset"
+        },
+        {
+          "text": "Einige Autoren glauben, dass die UFOs von einer *technologisch fortgeschrittenen Zivilisation* stammen.",
+          "image": "a group of people in a secret underground laboratory, futuristic equipment, 1950s"
+        },
+        {
+          "text": "Andere sehen in den UFOs *natürliche Phänomene* oder *menschliche Erfindungen*.",
+          "image": "a person looking up at the sky, puzzled expression, cityscape in the background"
+        },
+        {
+          "text": "Die Wahrheit bleibt *unbekannt* – oder wird vielleicht *versteckt*?",
+          "image": "a person in a dimly lit room, looking at a classified document, secretive atmosphere"
+        }
+      ],
+      "question": "Ist die Wahrheit über UFOs irdisch oder außerirdisch?",
+      "tags": [
+        "#UFO",
+        "#CryptoterrestrialHypothese",
+        "#Verschwoerungstheorien"
+      ],
+      "kicker": "Unglaublich, aber wahr",
+      "source": "https://en.wikipedia.org/wiki/Cryptoterrestrial_UFO_hypothesis",
+      "generated": "2026-12-21"
     }
   ]
 }
