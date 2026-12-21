@@ -1,0 +1,135 @@
+name: Grillbibel Post
+
+# Taeglich: 1x Swipe-Karussell-Rezept + 1x Reel (Methoden-Vergleich + Cinemagraph-Loop)
+# fuer den auf Grillbibel umgestellten Instagram-Account (ehemals @kaufkraft.check,
+# gleicher Account/gleiche Secrets - nur Inhalt + Profil wurden gewechselt).
+#
+# Vor jedem Post wird Caption + Hashtags per Telegram zur Freigabe geschickt
+# (GRILLBIBEL_TELEGRAM_BOT_TOKEN, gleiche TELEGRAM_CHAT_ID wie die anderen
+# Accounts in diesem Repo). Ohne Telegram-Secret wird ohne Rueckfrage gepostet.
+#
+# Benoetigte Secrets (Settings -> Secrets and variables -> Actions):
+#   WOE_ACCOUNT_TOKEN              Long-Lived Access Token des Accounts (wiederverwendet)
+#   WOE_ACCOUNT_ID                 Instagram-Account-ID (wiederverwendet)
+#   GRILLBIBEL_TELEGRAM_BOT_TOKEN  Eigener Telegram-Bot fuer die Freigabe (optional)
+#   TELEGRAM_CHAT_ID               Bereits vorhanden (gleicher Chat wie andere Bots)
+#
+# IG_USERNAME unten an den tatsaechlichen Handle anpassen, sobald das Profil
+# umbenannt ist (Sicherheitscheck: postet nur, wenn der Token zu diesem Handle passt).
+
+on:
+  schedule:
+    - cron: "11 17 * * *"  # 18:11 Winterzeit / 19:11 Sommerzeit
+  workflow_dispatch:
+    inputs:
+      wait_minutes:
+        description: "Minuten Bedenkzeit per Telegram, bevor automatisch gepostet wird"
+        default: "120"
+
+permissions:
+  contents: write
+
+env:
+  IG_USERNAME: "grillbibel"
+
+concurrency:
+  group: grillbibel-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install requests Pillow numpy imageio-ffmpeg==0.6.0
+          if ! ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264; then
+            sudo ln -sf "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          fi
+          if ! ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264; then
+            sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          fi
+          ffmpeg -hide_banner -version | head -1
+
+      - name: Rezepte auswaehlen, Karussell + Reel rendern, Captions erzeugen
+        working-directory: scripts
+        run: python grillbibel_post.py
+
+      - name: Karussell-Bilder + State committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A assets/grillbibel_generated grillbibel_posted_log.json
+          git commit -m "Grillbibel-Post: $(TZ='Europe/Berlin' date +%Y-%m-%d)" || echo "nichts zu committen"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+
+      - name: Reel auf den Medien-Branch legen (haelt main klein)
+        if: hashFiles('assets/grillbibel_generated/*/reel.mp4') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          video=$(ls assets/grillbibel_generated/*/reel.mp4 | head -1)
+          tmp=$(mktemp -d)
+          cp "$video" "$tmp/reel.mp4"
+          cd "$tmp"
+          git init -q -b grillbibel-media
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Aktuelles Reel"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" grillbibel-media
+
+      - name: Wait for raw.githubusercontent.com propagation
+        run: sleep 20
+
+      - name: Karussell-Freigabe per Telegram
+        id: review_carousel
+        env:
+          GRILLBIBEL_TELEGRAM_BOT_TOKEN: ${{ secrets.GRILLBIBEL_TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        working-directory: scripts
+        run: |
+          slide1=$(python -c "import json; print(json.load(open('../assets/grillbibel_generated/next_carousel.json'))['files'][0])")
+          python grillbibel_review.py --image "../$slide1" \
+            --caption-file ../assets/grillbibel_generated/next_carousel_caption.txt \
+            --label "Karussell" --wait-minutes "${{ github.event.inputs.wait_minutes || '120' }}"
+
+      - name: Karussell veroeffentlichen
+        if: steps.review_carousel.outputs.publish == 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.WOE_ACCOUNT_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.WOE_ACCOUNT_ID }}
+        run: >-
+          python scripts/publish.py
+          --post-file assets/grillbibel_generated/next_carousel.json
+          --expect-username "$IG_USERNAME"
+
+      - name: Reel-Freigabe per Telegram
+        id: review_reel
+        if: hashFiles('assets/grillbibel_generated/*/reel_thumb.jpg') != ''
+        env:
+          GRILLBIBEL_TELEGRAM_BOT_TOKEN: ${{ secrets.GRILLBIBEL_TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        working-directory: scripts
+        run: |
+          thumb=$(ls ../assets/grillbibel_generated/*/reel_thumb.jpg | head -1)
+          python grillbibel_review.py --image "$thumb" \
+            --caption-file ../assets/grillbibel_generated/next_reel_caption.txt \
+            --label "Reel" --wait-minutes "${{ github.event.inputs.wait_minutes || '120' }}"
+
+      - name: Reel veroeffentlichen
+        if: steps.review_reel.outputs.publish == 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.WOE_ACCOUNT_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.WOE_ACCOUNT_ID }}
+        run: >-
+          python scripts/publish.py
+          --post-file assets/grillbibel_generated/next_reel.json
+          --expect-username "$IG_USERNAME"
