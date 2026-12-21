@@ -61,8 +61,24 @@ def ease(t):
     return 1 - (1 - t) ** 3
 
 
+def back_out(t):
+    """Ueberschwingen fuer Pop-Effekte (Text/Zahlen springen rein)."""
+    t = clamp(t)
+    c = 1.9
+    return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2
+
+
 def fade(t, start, dur=0.35):
     return ease((t - start) / dur)
+
+
+def pop(t, start, dur=0.4):
+    """0..1, mit kurzem Ueberschwingen - fuer paste_center(..., scale=pop(...))."""
+    return back_out((t - start) / dur) if t >= start else 0.0
+
+
+def lerp(a, b, t):
+    return a + (b - a) * t
 
 
 def parse_duration_minutes(label):
@@ -84,13 +100,36 @@ def text_layer(text, fnt, fill):
     return img
 
 
-def paste_center(base, layer, cx, y, alpha=1.0, dy=0.0):
-    if alpha <= 0.01:
+def paste_center(base, layer, cx, y, alpha=1.0, dy=0.0, scale=1.0):
+    if alpha <= 0.01 or scale <= 0.01:
         return
+    if scale != 1.0:
+        layer = layer.resize((max(1, round(layer.width * scale)), max(1, round(layer.height * scale))),
+                              Image.BILINEAR)
     if alpha < 1.0:
         layer = layer.copy()
         layer.putalpha(layer.getchannel("A").point(lambda v: round(v * alpha)))
     base.alpha_composite(layer, (round(cx - layer.width / 2), round(y + dy)))
+
+
+def ken_burns_frame(photo_hi, out_size, frac, zoom_from, zoom_to, anchor_from, anchor_to):
+    """Langsamer Zoom/Schwenk ueber ein hochaufgeloestes Standbild (frac: 0..1)."""
+    w, h = out_size
+    frac = ease(frac)
+    zoom = lerp(zoom_from, zoom_to, frac)
+    ax = lerp(anchor_from[0], anchor_to[0], frac)
+    ay = lerp(anchor_from[1], anchor_to[1], frac)
+    src = photo_hi
+    cw, ch = src.width / zoom, src.height / zoom
+    ratio = w / h
+    if cw / ch > ratio:
+        cw = ch * ratio
+    else:
+        ch = cw / ratio
+    cx, cy = ax * src.width, ay * src.height
+    left = clamp(cx - cw / 2, 0, max(0, src.width - cw))
+    top = clamp(cy - ch / 2, 0, max(0, src.height - ch))
+    return src.resize((w, h), Image.BILINEAR, box=(left, top, left + cw, top + ch))
 
 
 class Scene:
@@ -118,12 +157,8 @@ class Scene:
                     self.rows.append((label, mins, m.get("meta", {}).get("Gesamtdauer", "")))
             self.max_min = max((r[1] for r in self.rows), default=1)
 
-        photo = gr.cover(gr.load_photo(self.methods[0]["image"]), (W, H))
-        self.photo = photo
-        effect = pick_effect(recipe.get("methods_available"))
-        self.effect = effect
-        self.steam_loop = SteamLoop(photo.size, self.duration - self.photo_start) if effect == "steam" else None
-        self.ember_loop = EmberLoop(self.duration - self.photo_start) if effect == "ember" else None
+        self.effect = pick_effect(recipe.get("methods_available"))
+        self.shots = self._build_shots()
 
         self.cta_lines = [
             text_layer("VOLLSTÄNDIGES REZEPT", gr.font("display", 76), WHITE),
@@ -132,6 +167,48 @@ class Scene:
                        (255, 230, 215)),
             text_layer("Link in der Bio", gr.font("mono-semi", 38), WHITE),
         ]
+
+    # Pan/Zoom-Varianten, damit auch ein einzelnes Foto wie mehrere Einstellungen wirkt.
+    SHOT_STYLES = [
+        ((0.5, 0.42), (0.56, 0.46), 1.0, 1.18),
+        ((0.42, 0.55), (0.5, 0.5), 1.05, 1.2),
+        ((0.58, 0.4), (0.5, 0.46), 1.0, 1.15),
+    ]
+
+    def _build_shots(self):
+        images = []
+        for m in self.methods:
+            path = m.get("image")
+            if path and path not in images:
+                images.append(path)
+        images = images[:3] or [self.methods[0]["image"]]
+        if len(images) == 1:
+            images = images * 3  # keine zweite Methode vorhanden: 3 Einstellungen desselben Fotos
+        elif len(images) == 2:
+            images = images + [images[0]]
+
+        total = self.duration - self.photo_start
+        n = len(images)
+        shot_dur = total / n
+        shots = []
+        for i, path in enumerate(images):
+            photo = gr.cover(gr.load_photo(path), (round(W * 1.3), round(H * 1.3)))
+            anchor_from, anchor_to, zf, zt = self.SHOT_STYLES[i % len(self.SHOT_STYLES)]
+            loop = (SteamLoop(photo.size, shot_dur) if self.effect == "steam"
+                    else EmberLoop(shot_dur))
+            shots.append({"photo": photo, "start": i * shot_dur, "dur": shot_dur,
+                         "anchor_from": anchor_from, "anchor_to": anchor_to,
+                         "zoom_from": zf, "zoom_to": zt, "loop": loop})
+        return shots
+
+    def _shot_frame(self, shot, local_t):
+        frac = clamp(local_t / shot["dur"])
+        if self.effect == "steam":
+            effected = steam_frame(shot["photo"], local_t, shot["dur"], shot["loop"])
+        else:
+            effected = ember_frame(shot["photo"], local_t, shot["dur"], loop=shot["loop"])
+        return ken_burns_frame(effected, (W, H), frac, shot["zoom_from"], shot["zoom_to"],
+                               shot["anchor_from"], shot["anchor_to"])
 
     def hook(self, base, t):
         hook_exit = HOOK_END if self.multi else self.photo_start
@@ -142,12 +219,14 @@ class Scene:
         a0 = fade(t, 0.0, 0.3)
         paste_center(base, self.hook_eyebrow, CX, y, a0 * out, dy=(1 - a0) * 20)
         y += self.hook_eyebrow.height + 18
-        a1 = fade(t, 0.12, 0.35)
-        paste_center(base, self.hook_title, CX, y, a1 * out, dy=(1 - a1) * 24)
+        a1 = min(1.0, fade(t, 0.12, 0.2))
+        p1 = pop(t, 0.12, 0.45)
+        paste_center(base, self.hook_title, CX, y, a1 * out, scale=max(0.01, p1))
         y += self.hook_title.height + 14
         if self.multi:
-            a2 = fade(t, 0.3, 0.35)
-            paste_center(base, self.hook_sub, CX, y, a2 * out, dy=(1 - a2) * 16)
+            a2 = fade(t, 0.38, 0.3)
+            p2 = pop(t, 0.38, 0.4)
+            paste_center(base, self.hook_sub, CX, y, a2 * out, scale=max(0.01, p2))
 
     def bars(self, base, t):
         if not self.multi or t < HOOK_END - 0.3 or t > self.photo_start + 0.3:
@@ -170,9 +249,8 @@ class Scene:
                 continue
             y = top + i * row_h
             lf = gr.fit_font(d, label, "serif-semi", 46, label_w - 20)
-            alpha_fill = tuple(list(INK) + [round(255 * row_a)])
             layer = text_layer(label, lf, INK)
-            paste_center(base, layer, MARGIN + label_w / 2, y + 30, row_a)
+            paste_center(base, layer, MARGIN + label_w / 2, y + 30, row_a, scale=max(0.01, pop(t, start, 0.4)))
             grow = ease((t - start) / 0.9)
             full = max_bar * minutes / self.max_min
             bar_box = (x_bar, y + 10, x_bar + max_bar, y + 112)
@@ -189,15 +267,28 @@ class Scene:
             txt_color = tuple(list(WHITE if inside else INK) + [round(255 * row_a)])
             d.text((tx, y + 40), txt, font=tf, fill=txt_color)
 
+    CUT_CROSSFADE = 0.18
+
     def photo_layer(self, t):
         if t < self.photo_start - 0.4:
             return None
         pt = max(0.0, t - self.photo_start)
-        if self.effect == "steam":
-            img = steam_frame(self.photo, pt, self.duration - self.photo_start, self.steam_loop)
-        else:
-            img = ember_frame(self.photo, pt, self.duration - self.photo_start, loop=self.ember_loop)
-        return img.convert("RGBA")
+        shot = self.shots[-1]
+        for s in self.shots:
+            if pt < s["start"] + s["dur"]:
+                shot = s
+                break
+        frame = self._shot_frame(shot, pt - shot["start"])
+        # Weicher Schnitt: letzte CUT_CROSSFADE Sekunden mit der naechsten Einstellung ueberblenden.
+        idx = self.shots.index(shot)
+        if idx + 1 < len(self.shots):
+            remaining = (shot["start"] + shot["dur"]) - pt
+            if remaining < self.CUT_CROSSFADE:
+                nxt = self.shots[idx + 1]
+                nxt_frame = self._shot_frame(nxt, 0.0)
+                a = 1 - clamp(remaining / self.CUT_CROSSFADE)
+                frame = Image.blend(frame, nxt_frame, a)
+        return frame.convert("RGBA")
 
     def cta(self, base, t):
         c = ease((t - self.cta_start) / 0.5)
@@ -208,8 +299,10 @@ class Scene:
         d.rectangle((0, top, W, H), fill=ACCENT)
         y = top + 420
         for i, layer in enumerate(self.cta_lines):
-            a = fade(t, self.cta_start + 0.3 + i * 0.22)
-            paste_center(base, layer, CX, y, a, dy=(1 - a) * 22)
+            start = self.cta_start + 0.3 + i * 0.2
+            a = fade(t, start, 0.25)
+            p = max(0.01, pop(t, start, 0.45))
+            paste_center(base, layer, CX, y, a, scale=p)
             y += layer.height + (18 if i < 2 else 46)
 
     def frame(self, t):
