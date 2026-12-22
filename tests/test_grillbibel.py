@@ -1,7 +1,6 @@
 """Grillbibel-Automatik: Auswahl, Texte, Karussell-Veroeffentlichung und ein kurzer Bildtest."""
 import json
 import os
-from datetime import date
 
 import grillbibel_auswahl as wahl
 import grillbibel_beitrag as gb
@@ -52,25 +51,21 @@ def test_pausierte_rezepte_kommen_nicht(monkeypatch):
     assert wahl.naechstes_reel([rezept("schichtfleisch", credit="@max"), rezept("b")], log())["url"] == "b"
 
 
-def test_jeden_tag_ein_beitrag():
-    alle = [rezept(c) for c in "abcdefghijklmnopqrst"]
-    stand, tag = log(), date(2026, 12, 22)
-    for n in range(8):
-        heute = date.fromordinal(tag.toordinal() + n)
-        b = wahl.naechster_beitrag(alle, stand, heute)
-        r = wahl.naechstes_reel(alle, stand)
-        assert b and b["url"] != r["url"]  # nie dasselbe Rezept am selben Tag
-        assert b["url"] not in [e["url"] for e in stand["beitraege"]]
-        stand["beitraege"].append({"url": b["url"], "datum": heute.isoformat()})
-        stand["reels"].append({"url": r["url"], "datum": heute.isoformat()})
-
-
-def test_beitrag_nimmt_reel_von_vor_zwei_tagen():
+def test_beitrag_gehoert_zum_reel_des_tages():
     alle = [rezept(c) for c in "abcdefgh"]
-    stand = log(("a", "2026-12-22"), ("b", "2026-12-23"))
-    assert wahl.naechster_beitrag(alle, stand, date(2026, 12, 24))["url"] == "a"
-    stand["beitraege"].append({"url": "a", "datum": "2026-12-24"})
-    assert wahl.naechster_beitrag(alle, stand, date(2026, 12, 24))["url"] not in ("a", "b")
+    stand = log()
+    for tag in range(22, 30):
+        r = wahl.naechstes_reel(alle, stand)
+        stand["reels"].append({"url": r["url"], "datum": f"2026-12-{tag}"})
+        b = wahl.naechster_beitrag(alle, stand)
+        assert b["url"] == r["url"]
+        stand["beitraege"].append({"url": b["url"], "datum": f"2026-12-{tag}"})
+
+
+def test_beitrag_auch_ohne_offenes_reel():
+    alle = [rezept(c) for c in "abcdefgh"]
+    stand = log(("a", "2026-12-22"), beitraege=[("a", "2026-12-22")])
+    assert wahl.naechster_beitrag(alle, stand)["url"] not in ("a", wahl.naechstes_reel(alle, stand)["url"])
 
 
 def test_texte_vollstaendig_und_bilder_vorhanden():

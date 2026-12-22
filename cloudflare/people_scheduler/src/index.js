@@ -43,14 +43,14 @@ export function stringSlot(scheduledTime) {
   return STRING_SLOTS[hhmm] || null;
 }
 
-// Grillbibel (Konto des frueheren Kaufkraft-Checks): taeglich ein Reel und mittags ein Wischbeitrag.
+// Grillbibel (Konto des frueheren Kaufkraft-Checks): taeglich ein Reel und abends der Wischbeitrag dazu.
 // Deutsche Zeit (Europe/Berlin), Sommer-/Winterzeit automatisch.
 export const GRILLBIBEL_WORKFLOW = "grillbibel_post.yml";
 export const GRILLBIBEL_SLOTS = {
-  weekday: "17:52", // Reel Mo-Fr: vor dem Abendessen
-  weekend: "10:52", // Reel Sa+So: vor dem Einkauf
+  weekday: "13:52", // Reel Mo-Fr (Wunsch: ca. 14 Uhr)
+  weekend: "13:52", // Reel Sa+So
 };
-export const GRILLBIBEL_BEITRAG_SLOT = "12:22"; // Wischbeitrag, jeden Tag
+export const GRILLBIBEL_BEITRAG_SLOT = "17:52"; // Wischbeitrag zum Reel des Tages (ca. 18 Uhr)
 
 export function grillbibelBeitragDue(scheduledTime) {
   return berlinTime(scheduledTime).hhmm === GRILLBIBEL_BEITRAG_SLOT;

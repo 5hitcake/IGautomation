@@ -2,7 +2,7 @@ name: Grillbibel Post
 
 # @grillbibel (Instagram-Konto des frueheren @kaufkraft.check, gleiche Secrets):
 #   reel     taeglich ein Reel "Baut sich selbst" zum naechsten Rezept
-#   beitrag  taeglich ein Wischbeitrag (Seite 1 = Video) moeglichst zum Reel von vor zwei Tagen
+#   beitrag  taeglich ein Wischbeitrag (Seite 1 = Video) moeglichst zum Reel des Tages
 # Rezepte kommen live von der Website (rezepte.json), neue Rezepte also von selbst.
 #
 # Gestartet vom Cloudflare-Zeitgeber (cloudflare/people_scheduler). Der Cron unten ist nur Ersatz.
@@ -10,7 +10,7 @@ name: Grillbibel Post
 # Secrets: WOE_ACCOUNT_TOKEN, WOE_ACCOUNT_ID (bereits vorhanden)
 on:
   schedule:
-    - cron: "37 19 * * *"  # Ersatz, falls der Zeitgeber ausfaellt: Reel um 20:37 (Winter) / 21:37 (Sommer)
+    - cron: "37 13 * * *"  # Ersatz, falls der Zeitgeber ausfaellt (Reel nach 14 Uhr deutscher Zeit)
   workflow_dispatch:
     inputs:
       art:
@@ -55,9 +55,9 @@ jobs:
         id: gate
         run: |
           if [ "$GEPLANT" != "true" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          # Der Ersatz-Cron kommt bei GitHub oft Stunden zu spaet: nur 19-23 Uhr deutscher Zeit zulassen.
+          # Der Ersatz-Cron kommt bei GitHub oft Stunden zu spaet: nur 14-23 Uhr deutscher Zeit zulassen.
           stunde="$(TZ=Europe/Berlin date +%-H)"
-          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$stunde" -lt 19 ] || [ "$stunde" -gt 23 ]; }; then
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$stunde" -lt 14 ] || [ "$stunde" -gt 23 ]; }; then
             echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           heute="$(TZ=Europe/Berlin date +%Y-%m-%d)" python3 - >> "$GITHUB_OUTPUT" <<'PY'
@@ -116,6 +116,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd out_grillbibel/medien
+          # Die Website holt web/ erst nachts ab: beim Wischbeitrag die Fassung vom Reel behalten
+          if [ ! -d web ] && git clone -q --depth 1 -b grillbibel-media "https://github.com/${GITHUB_REPOSITORY}.git" /tmp/alt; then
+            cp -r /tmp/alt/web . 2>/dev/null || true
+          fi
           git init -q -b grillbibel-media
           git add .
           git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
