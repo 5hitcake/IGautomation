@@ -60,6 +60,11 @@ def caption(rezept, texte, art, rng=random):
     return "\n".join(teile)
 
 
+def tiktok_caption(rezept, texte):
+    return (f"{' '.join(texte['hook'])} {texte['pointe']} 🔥 {rezept['name']}, das ganze Rezept findest du in der Grillbibel "
+            "(Link im Profil). #grillen #grillrezepte #bbq #grillbibel #fyp")
+
+
 def lade(url, ziel):
     resp = requests.get(url, timeout=120)
     if resp.status_code == 404:
@@ -132,10 +137,12 @@ def bauen(art, url=None):
     roh = os.path.join(MEDIEN, f"reel_{stempel}_{rezept['url']}.mp4")
     handgebaut = baue_reel(rezept, roh)
     text = caption(rezept, gd.texte_fuer(rezept), art, random.Random(stempel + rezept["url"]))
-    post = {"caption": text, "branch": gd.MEDIEN_BRANCH, "rezept": rezept["url"], "art": art}
+    post = {"caption": text, "branch": gd.MEDIEN_BRANCH, "rezept": rezept["url"], "name": rezept["name"],
+            "art": art}
     if art == "reel":
         web_fassung(rezept, roh, handgebaut)
-        post.update(type="reel", file=os.path.basename(roh), thumb_offset=int((laenge(roh) - 1.0) * 1000))
+        post.update(type="reel", file=os.path.basename(roh), thumb_offset=int((laenge(roh) - 1.0) * 1000),
+                    tiktok_caption=tiktok_caption(rezept, gd.texte_fuer(rezept)))
     else:
         praefix = f"seite_{stempel}_"
         beitrag.video_4zu5(roh, os.path.join(MEDIEN, praefix + "1.mp4"))

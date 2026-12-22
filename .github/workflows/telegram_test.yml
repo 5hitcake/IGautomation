@@ -1,6 +1,6 @@
 name: Telegram testen
 
-# Manuell: schickt ueber beide Bots (People + Grusel/Mystery) eine Testnachricht
+# Manuell: schickt ueber die Bots (People, Grusel/Mystery, Grillbibel) eine Testnachricht
 # an TELEGRAM_CHAT_ID, z. B. nach einem Wechsel des Telegram-Kontos.
 on:
   workflow_dispatch:
@@ -13,6 +13,7 @@ jobs:
         env:
           PEOPLE_BOT: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           STORY_BOT: ${{ secrets.STORY_TELEGRAM_BOT_TOKEN }}
+          GRILL_BOT: ${{ secrets.GRILLBIBEL_TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           fail=0
@@ -32,4 +33,5 @@ jobs:
           }
           send "People-Bot" "$PEOPLE_BOT" "✅ Test: People-Bot (@people.that.dont.exist) erreicht dich."
           send "Grusel/Mystery-Bot" "$STORY_BOT" "✅ Test: Grusel/Mystery-Bot erreicht dich."
+          send "Grillbibel-Bot" "$GRILL_BOT" "✅ Test: Grillbibel-Bot erreicht dich."
           exit $fail

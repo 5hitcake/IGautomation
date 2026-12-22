@@ -8,6 +8,7 @@ import sys
 import time
 
 import requests
+from grillbibel_telegram import telegram
 
 FUNKTION = "https://lecciiekoeprcihwnquy.supabase.co/functions/v1/grillbibel-einsendungen"
 SEITE = "https://5hitcake.github.io/Grillbibel/"
@@ -50,15 +51,6 @@ def foto_text(f):
     zeilen.append(f"Rezept: {SEITE}rezepte/{f['recipe_slug']}/")
     zeilen.append(f"Freigeben: grillbibel_cook_photos, Nr. {f['id']}, approved auf true")
     return "\n".join(zeilen)[:1024]
-
-
-def telegram(methode, daten):
-    bot, chat = os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"]
-    try:
-        r = requests.post(f"https://api.telegram.org/bot{bot}/{methode}", json={"chat_id": chat, **daten}, timeout=60)
-        return r.ok
-    except requests.RequestException:
-        return False  # keine Fehlermeldung ausgeben, darin stuende der Bot-Token
 
 
 def melde_foto(f):
