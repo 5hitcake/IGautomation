@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261222_1713_0137.mp4",
-  "caption": "Say hi to someone who was never born.\n\nHow old is he? Guess in the comments before the end 👀\n\nPerson No. 0137 · \"Minh\"\n\nDoes this face remind you of someone? Tell us who 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n38\n\n#thispersondoesnotexist #aiportrait #aigenerated #generativeai #artificialintelligence",
-  "model": "pollinations:tongyi-mai/z-image-turbo",
-  "prompt": "Close-up headshot photo of a handsome 38-year-old Southeast Asian man with long loose hair, a trimmed moustache, a small tattoo on the side of the neck, a small nose stud and small hoop earrings, wearing a plain white t-shirt, a calm neutral expression, looking directly into the camera, in front of a brick wall, soft golden hour light, shot on Fujifilm X-T4, 56mm f/1.2, looks exactly 38 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 137,
-  "name": "Minh",
-  "age": 38,
-  "image": "assets/people_generated/person_20261222_1713_0137.jpg",
+  "file": "reel_20261222_2343_0138.mp4",
+  "caption": "This person does not exist.\n\nHow old is she? Guess in the comments before the end 👀\n\nPerson No. 0138 · \"Kabita\"\n\nIs this your doppelgänger? Drop a comment 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n31\n\n#thispersondoesnotexist #aiportrait #aigenerated #aiphotography #notreal",
+  "model": "@cf/black-forest-labs/flux-2-klein-9b",
+  "prompt": "Close-up headshot photo of a strikingly attractive 31-year-old Nepali woman with a short pixie cut, a muscular build, colorful sleeve tattoos on both arms and light freckles, wearing a football jersey, a slight smirk, looking directly into the camera, on a busy city street, overcast diffused daylight, shot on Fujifilm X-T4, 56mm f/1.2, looks exactly 31 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 138,
+  "name": "Kabita",
+  "age": 31,
+  "image": "assets/people_generated/person_20261222_2343_0138.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }
