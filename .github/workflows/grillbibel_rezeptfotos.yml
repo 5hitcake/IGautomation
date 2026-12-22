@@ -12,8 +12,8 @@ on:
         description: "Optional: nur diese Namen, kommagetrennt"
         default: ""
       modell:
-        description: "Bildmodell bei Pollinations"
-        default: "tongyi-mai/z-image-turbo"
+        description: "Optional: Bildmodell bei Pollinations"
+        default: ""
 
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
       - env:
           POLLI_TOKEN: ${{ secrets.POLLI_TOKEN }}
           NUR: ${{ github.event.inputs.nur }}
-          MODELL: ${{ github.event.inputs.modell || 'tongyi-mai/z-image-turbo' }}
+          MODELL: ${{ github.event.inputs.modell }}
         run: python scripts/grillbibel_rezeptfotos.py --nur "$NUR" --modell "$MODELL"
       - if: always()
         env:
