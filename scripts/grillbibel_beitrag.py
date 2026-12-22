@@ -90,14 +90,19 @@ def seiten(rezept, variante, foto):
     zutaten = v["zutaten"]
     teile = [zutaten] if len(zutaten) <= 10 else [zutaten[:(len(zutaten) + 1) // 2], zutaten[(len(zutaten) + 1) // 2:]]
     menge = re.sub(r"^Zutaten\s*(—\s*)?", "", v["zutaten_titel"])
+    dazu = "".join(f"<h3>{e(d['titel'])}</h3><p>{e(kurz_text(d['text'], 520))}</p>" for d in v.get("dazu", []))
+    klein = bool(dazu) and len(zutaten) <= 5 and len(dazu) < 1100  # passt noch mit auf die Zutatenseite
     for i, teil in enumerate(teile):
         li = "".join(f"<li>{e(kurz_text(z, 260))}</li>" for z in teil)
         unter = " · ".join(x for x in (menge, methode) if x) or "Alles, was du brauchst"
         aus.append(("hell", f'{hell}<div class=t style="top:72px"><h2>Zutaten{" 2" if i else ""}</h2>'
                             f'<p class=k>{e(unter)}</p></div><div class="t fit" data-max=46 data-h=930 '
-                            f'style="top:270px;height:930px"><ul>{li}</ul></div>'))
+                            f'style="top:270px;height:930px"><ul>{li}</ul>{'<div style="height:.7em"></div>' + dazu if klein else ""}</div>'))
+    if dazu and not klein:
+        aus.append(("hell", f'{hell}<div class=t style="top:72px"><h2>Dazu</h2><p class=k>Gewürz, Marinade und Soße</p></div>'
+                            f'<div class="t fit" data-max=44 data-h=930 style="top:270px;height:930px">{dazu}</div>'))
 
-    plaetze = MAX_SEITEN - 1 - len(teile) - 2
+    plaetze = MAX_SEITEN - 1 - len(aus) - 2
     bloecke = gruppen(v["schritte"], min(5, plaetze))
     for n, block in enumerate(bloecke):
         lage = [20, 80, 50, 35, 65][n % 5]
@@ -172,11 +177,11 @@ def video_4zu5(reel, aus):
     return aus
 
 
-def story_bild(rezept, foto_pfad, seite_pfad, ziel):
-    """Hinweis fuer die Story (9:16): Zutatenseite des Wischbeitrags als Karte vor dem Foto."""
+def story_bild(rezept, foto_pfad, ziel):
+    """Hinweis fuer die Story (9:16): Rezeptfoto als Karte vor dem unscharfen Foto."""
     foto = ImageOps.fit(Image.open(foto_pfad).convert("RGB"), (1080, 1920)).filter(ImageFilter.GaussianBlur(14))
     im = ImageEnhance.Brightness(foto).enhance(.38)
-    karte = Image.open(seite_pfad).convert("RGB").resize((800, 1000), Image.LANCZOS)
+    karte = ImageOps.fit(Image.open(foto_pfad).convert("RGB"), (800, 1000), Image.LANCZOS)
     im.paste(karte, (140, 540))
     d = ImageDraw.Draw(im)
 

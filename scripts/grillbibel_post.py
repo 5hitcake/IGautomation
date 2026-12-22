@@ -155,7 +155,7 @@ def bauen(art, url=None):
         bilder = beitrag.baue_bilder(rezept, foto, MEDIEN, praefix, variante)
         post.update(type="carousel", files=[praefix + "1.mp4", *bilder])
         story = f"story_{stempel}.jpg"
-        beitrag.story_bild(rezept, foto, os.path.join(MEDIEN, bilder[0]), os.path.join(MEDIEN, story))
+        beitrag.story_bild(rezept, foto, os.path.join(MEDIEN, story))
     with open(STORY, "w", encoding="utf-8") as f:
         json.dump({"type": "story", "file": story, "branch": gd.MEDIEN_BRANCH}, f)
     with open(NAECHSTER, "w", encoding="utf-8") as f:
