@@ -143,7 +143,8 @@ def test_eigener_bot_geht_vor_und_tiktok_text(monkeypatch):
     gt.telegram("sendMessage", {})
     assert "botALT/" in urls[0] and "botNEU/" in urls[1]
     text = gp.tiktok_caption(rezept("x"), {"hook": ["A.", "B.", "C."], "pointe": "D."})
-    assert text in gt.text_fuer("tiktok", {"name": "X", "tiktok_caption": text})
+    assert "#" not in gt.text_fuer("tiktok", {"name": "X", "tiktok_caption": text})
+    assert gt.kopierfeld("Käse & <Bacon> #bbq")["text"] == "<code>Käse &amp; &lt;Bacon&gt; #bbq</code>"
 
 
 def test_tiktok_name_mit_platzhalter(monkeypatch):
