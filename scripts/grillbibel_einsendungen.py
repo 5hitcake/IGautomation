@@ -5,6 +5,7 @@ einem kurzlebigen Token von GitHub aus. Die Logs sind oeffentlich, deshalb nie I
 """
 import os
 import sys
+import time
 
 import requests
 
@@ -68,7 +69,11 @@ def melde_foto(f):
 
 def main():
     kopf = ausweis()
-    r = requests.get(FUNKTION, headers=kopf, timeout=60)
+    for versuch in range(4):  # Supabase meldet gelegentlich kurz "JWT issued at future" (Uhrenversatz)
+        r = requests.get(FUNKTION, headers=kopf, timeout=60)
+        if r.status_code < 500:
+            break
+        time.sleep(5 * (versuch + 1))
     if not r.ok:
         sys.exit(f"Einsendungen nicht abrufbar: HTTP {r.status_code}")
     neu = r.json()
