@@ -60,13 +60,13 @@ def test_modes_exist_in_workflow():
 
 
 def test_grillbibel_slots_reachable_by_cron_in_summer_and_winter():
-    """Reel Mo-Fr 17:52 / Sa+So 10:52, Wischbeitrag 12:22 deutscher Zeit."""
+    """Reel 13:52, Wischbeitrag 17:52 deutscher Zeit."""
     minutes, hours = _story_cron().split()[:2]
     js = _worker_js()
-    assert 'weekday: "17:52"' in js and 'weekend: "10:52"' in js
-    assert 'GRILLBIBEL_BEITRAG_SLOT = "12:22"' in js
-    assert {"22", "52"} <= set(minutes.split(","))
-    for h in ("8", "9", "10", "11", "15", "16"):
+    assert 'weekday: "13:52"' in js and 'weekend: "13:52"' in js
+    assert 'GRILLBIBEL_BEITRAG_SLOT = "17:52"' in js
+    assert "52" in minutes.split(",")
+    for h in ("11", "12", "15", "16"):
         assert h in hours.split(",")
 
 

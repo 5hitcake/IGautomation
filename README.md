@@ -688,10 +688,9 @@ python scripts/story_reel.py --account horror --story dyatlov --dry-run --previe
 Das Konto von @kaufkraft.check gehört jetzt der [Grillbibel](https://5hitcake.github.io/Grillbibel/)
 (gleiche Secrets `WOE_ACCOUNT_TOKEN` / `WOE_ACCOUNT_ID`). `grillbibel_post.yml` postet täglich:
 
-- **Reel „Baut sich selbst“** (Mo–Fr reihum 16:52, 17:52, 18:52 und 20:22 Uhr, Sa + So 10:52, 14:52 und 18:52 Uhr;
-  nach genug Daten wird die beste Zeit fest gewählt): Hook → Zutaten fallen im Takt aufs Brett → Garen mit
+- **Reel „Baut sich selbst“** (täglich 13:52 Uhr deutscher Zeit): Hook → Zutaten fallen im Takt aufs Brett → Garen mit
   Dauer und Kerntemperatur → fertiges Gericht (`scripts/grillbibel_reel.py`)
-- **Wischbeitrag** (12:22 Uhr), möglichst zum Reel von vor zwei Tagen: Seite 1 ist das Video in 4:5, danach Zutaten,
+- **Wischbeitrag** (17:52 Uhr) zum Reel des Tages: Seite 1 ist das Video in 4:5, danach Zutaten,
   Schritte, Merkkarte und Aufruf zum Einreichen (`scripts/grillbibel_beitrag.py`)
 
 Beides geht zusätzlich in die **Story**: das Reel als Video, der Wischbeitrag als Hinweisbild (Link-Sticker kann die
