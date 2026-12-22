@@ -227,12 +227,13 @@ def publish_and_wait(token, video_path, payload, mode):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--post-file")
-    parser.add_argument("--check", action="store_true", help="nur Zugang und Account pruefen, nichts hochladen")
+    parser.add_argument("--check", action="store_true", help="nur Zugang und Account pruefen")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
     if args.check:
-        creds = [os.environ.get(k, "").strip() for k in ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN")]
+        names = ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN")
+        creds = [os.environ.get(k, "").strip() for k in names]
         if not all(creds):
             sys.exit("TikTok-Zugang unvollstaendig.")
         check_account(refresh_access_token(*creds), os.environ.get("TIKTOK_EXPECT_NAME", "*"))

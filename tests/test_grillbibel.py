@@ -53,7 +53,7 @@ def test_pausierte_rezepte_kommen_nicht(monkeypatch):
 
 
 def test_jeden_tag_ein_beitrag():
-    alle = [rezept(c) for c in "abcdefgh"]
+    alle = [rezept(c) for c in "abcdefghijklmnopqrst"]
     stand, tag = log(), date(2026, 12, 22)
     for n in range(8):
         heute = date.fromordinal(tag.toordinal() + n)
