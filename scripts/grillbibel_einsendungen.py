@@ -11,7 +11,7 @@ import requests
 from grillbibel_telegram import telegram
 
 FUNKTION = "https://lecciiekoeprcihwnquy.supabase.co/functions/v1/grillbibel-einsendungen"
-SEITE = "https://5hitcake.github.io/Grillbibel/"
+SEITE = "https://diegrillbibel.de/"
 SUPABASE = "https://supabase.com/dashboard/project/lecciiekoeprcihwnquy/editor"
 METHODEN = {"gas": "Gasgrill", "kohle": "Holzkohle", "dutch": "Dutch Oven", "ohne": "ohne Grill"}
 

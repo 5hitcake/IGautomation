@@ -86,6 +86,17 @@ def test_neues_rezept_bekommt_abgeleitete_texte():
     assert t["zutaten"][0][1] == "800 g Rindergulasch" and len(t["hook"]) == 3
 
 
+def test_partnerhinweis_nur_im_wischbeitrag_und_vorne_gekennzeichnet():
+    texte = {"hook": ["A.", "B.", "C."], "pointe": "D."}
+    r = {**rezept("x"), "anzeige": {"einleitung": "Fertig statt selbst gemischt", "produkt": "Ankerkraut Smoking Zeus"}}
+    text = gp.caption(r, texte, "beitrag")
+    assert text.startswith("Anzeige | ")
+    assert "Fertig statt selbst gemischt: Ankerkraut Smoking Zeus." in text
+    for ohne in (gp.caption(r, texte, "reel"), gp.caption(rezept("x"), texte, "beitrag"),
+                 gp.caption({**r, "anzeige": None}, texte, "beitrag")):
+        assert "Anzeige" not in ohne and "Ankerkraut" not in ohne
+
+
 def test_caption_hat_hoechstens_fuenf_hashtags_und_credit():
     text = gp.caption(rezept("x", credit="@max"), {"hook": ["A.", "B.", "C."], "pointe": "D."}, "reel")
     assert text.count("#") <= 5 and "@max" in text and "Link in der Bio" in text

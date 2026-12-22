@@ -33,6 +33,7 @@ AUFGABEN = {
     "beitrag": ["Speicher dir den Beitrag fürs nächste Grillen. 📌", "Durchwischen, speichern, nachgrillen. 📌",
                 "Alles drin: Zutaten, Schritte, Zeiten. Speichern lohnt sich. 📌"],
 }
+ANZEIGEN = True  # Partner-Hinweis (Ankerkraut) in Wischbeitraegen, wenn das Rezept einen hat; False = aus
 KATEGORIE_TAGS = {
     "rind": ["#beef", "#steak"], "schwein": ["#bbq", "#schweinefleisch"], "gefluegel": ["#chicken", "#hähnchen"],
     "fisch": ["#fischgrillen", "#seafood"], "beilagen": ["#beilagen", "#grillbeilagen"],
@@ -50,6 +51,10 @@ def caption(rezept, texte, art, rng=random):
     teile = [f"{zeile} 🔥" if art == "reel" else f"{rezept['name']}: das ganze Rezept zum Wischen. 👉", "",
              rezept["beschreibung"], "", rng.choice(AUFGABEN[art]), "",
              "📖 Alle Mengen, Zeiten und Tipps: Link in der Bio."]
+    werbung = rezept.get("anzeige") if ANZEIGEN and art == "beitrag" else None
+    if werbung:  # Kennzeichnung ganz vorne, damit sie ohne "mehr" sichtbar ist
+        teile[0] = "Anzeige | " + teile[0]
+        teile.append(f"🧂 {werbung['einleitung']}: {werbung['produkt']}. Link beim Rezept auf diegrillbibel.de")
     if rezept.get("credit"):
         teile.append(f"🙌 Eingereicht von {rezept['credit']}. Danke!")
     teile += ["Dein Rezept in der Grillbibel? Einreichen über den Link in der Bio.", "", "Bilder mit KI erstellt oder "
