@@ -690,8 +690,11 @@ Das Konto von @kaufkraft.check gehört jetzt der [Grillbibel](https://diegrillbi
 
 - **Reel „Baut sich selbst“** (täglich 13:52 Uhr deutscher Zeit): Hook → Zutaten fallen im Takt aufs Brett → Garen mit
   Dauer und Kerntemperatur → fertiges Gericht (`scripts/grillbibel_reel.py`)
-- **Wischbeitrag** (17:52 Uhr) zum Reel des Tages: Seite 1 ist das Video in 4:5, danach Zutaten,
+- **Wischbeitrag** (17:52 Uhr) zum Reel des Tages: Seite 1 zeigt Name und Zutaten, danach Rubs,
   Schritte, Merkkarte und Aufruf zum Einreichen (`scripts/grillbibel_beitrag.py`)
+
+Jede Seite des Wischbeitrags ist ein kurzes Video mit Musik (die Schnittstelle nimmt Musik nur bei Reels an).
+Eigene Stücke in `assets/grillbibel/musik/` haben Vorrang vor dem erzeugten Riff.
 
 Beides geht zusätzlich in die **Story**: das Reel als Video, der Wischbeitrag als Hinweisbild (Link-Sticker kann die
 Schnittstelle nicht).

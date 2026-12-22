@@ -1,5 +1,6 @@
-"""Baut den Wischbeitrag (4:5, 1080x1350): Seite 1 = Reel als Video, danach Zutaten, Schritte,
-Merkkarte und Community-Aufruf als JPEG. Gerendert mit dem vorinstallierten Chrome.
+"""Baut den Wischbeitrag (4:5, 1080x1350): Seite 1 = Rezeptname mit Zutaten, danach Schritte, Merkkarte
+und Community-Aufruf. Gerendert mit dem vorinstallierten Chrome. mit_musik() macht aus jeder Seite ein
+kurzes Video mit Musik, weil die Instagram-Schnittstelle Musik bei Wischbeitraegen nicht annimmt.
 
   python grillbibel_beitrag.py --rezept pulled-pork --ordner /tmp/test   (nur die Bilder)
 """
@@ -13,10 +14,12 @@ import subprocess
 import tempfile
 
 import grillbibel_daten as gd
+import grillbibel_ton as ton
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 CHROME = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]
 MAX_SEITEN = 10  # Grenze der Instagram-Schnittstelle
+MUSIK_DAUER = 16  # Sekunden je Seite, danach beginnt das Video von vorn (8 Takte bei 120 BPM)
 
 STIL = """
 @font-face{font-family:B;src:url(%(bebas)s)}@font-face{font-family:P;src:url(%(mono)s)}
@@ -28,10 +31,10 @@ body{position:relative;color:#fff0d6;font:44px/1.36 S;background:#1c140d}
 .foot{position:absolute;left:80px;right:80px;bottom:52px;display:flex;justify-content:space-between;
 font:30px P;color:#f1e4d0}
 .hell{color:#2b1d10}.hell .k{color:#a83808}.hell .foot{color:#5f4d39}
-ul{list-style:none;padding:0}li{padding:.38em 0;border-bottom:2px solid #d3bd94}li:last-child{border:0}
+ul{list-style:none;padding:0}li{padding:.38em 0;border-bottom:2px solid #b8925a}li:last-child{border:0}
 h3{font:400 1.5em/1.05 B;margin:.75em 0 .12em}h3:first-child{margin-top:0}h3 b{color:#ff8a5c;font-weight:400;
 margin-right:.3em}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:44px 50px}.row p:first-child{font:30px P;color:#7a6650}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:44px 50px}.row p:first-child{font:30px P;color:#5f4d39}
 .row p:last-child{font:400 84px/1 B}
 """
 PASSEND = """<script>document.fonts.ready.then(()=>{const e=document.querySelector('.fit');if(!e)return;
@@ -78,11 +81,19 @@ def gruppen(schritte, plaetze):
     return [list(enumerate(schritte, 1))]
 
 
+def titel_mass(name):
+    """Schriftgroesse und Zeilen fuer den Rezeptnamen auf Seite 1 (Bebas Neue, 920 px breit)."""
+    einzeilig = 920 / (.42 * len(name))
+    if einzeilig >= 92:
+        return min(150, int(einzeilig)), 1
+    return min(108, int(920 / (.42 * max(len(name) * .62, max(map(len, re.split("[ -]", name))))))), 2
+
+
 def seiten(rezept, variante, foto):
-    """HTML-Koerper der Bildseiten (ab Seite 2)."""
+    """HTML-Koerper aller Seiten."""
     r, v = rezept, variante
-    hell = (f'<img class=bg src="{datei(os.path.join(gd.ASSETS, "hintergrund", "holz_hell.jpg"))}" '
-            'style="filter:brightness(1.35) saturate(.6)"><div class=g style="background:#fff8ece0"></div>')
+    hell = (f'<img class=bg src="{datei(os.path.join(gd.ASSETS, "hintergrund", "holz_natur.jpg"))}">'
+            '<div class=g style="background:#fff8ecb8"></div>')
     mehrere = len(r["varianten"]) > 1
     methode = gd.METHODEN.get(v["methode"], "") if mehrere else ""
     aus = []
@@ -95,14 +106,20 @@ def seiten(rezept, variante, foto):
     for i, teil in enumerate(teile):
         li = "".join(f"<li>{e(kurz_text(z, 260))}</li>" for z in teil)
         unter = " · ".join(x for x in (menge, methode) if x) or "Alles, was du brauchst"
-        aus.append(("hell", f'{hell}<div class=t style="top:72px"><h2>Zutaten{" 2" if i else ""}</h2>'
-                            f'<p class=k>{e(unter)}</p></div><div class="t fit" data-max=46 data-h=930 '
-                            f'style="top:270px;height:930px"><ul>{li}</ul>{'<div style="height:.7em"></div>' + dazu if klein else ""}</div>'))
+        groesse, zeilen = (128, 1) if i else titel_mass(r["name"])
+        kopf = "Zutaten 2" if i else r["name"]
+        if not i:
+            unter = " · ".join(x for x in ("Zutaten", menge, methode) if x)
+        oben = 290 if zeilen == 1 else 130 + int(groesse * 1.9)
+        aus.append(("hell", f'{hell}<div class=t style="top:72px"><h2 style="font-size:{groesse}px;text-wrap:balance">'
+                            f'{e(kopf)}</h2><p class=k style="margin-top:8px">{e(unter)}</p></div>'
+                            f'<div class="t fit" data-max=46 data-h={1200 - oben} '
+                            f'style="top:{oben}px;height:{1200 - oben}px"><ul>{li}</ul>{'<div style="height:.7em"></div>' + dazu if klein else ""}</div>'))
     if dazu and not klein:
         aus.append(("hell", f'{hell}<div class=t style="top:72px"><h2>Dazu</h2><p class=k>Gewürz, Marinade und Soße</p></div>'
                             f'<div class="t fit" data-max=44 data-h=930 style="top:270px;height:930px">{dazu}</div>'))
 
-    plaetze = MAX_SEITEN - 1 - len(aus) - 2
+    plaetze = MAX_SEITEN - len(aus) - 2
     bloecke = gruppen(v["schritte"], min(5, plaetze))
     for n, block in enumerate(bloecke):
         lage = [20, 80, 50, 35, 65][n % 5]
@@ -118,7 +135,8 @@ def seiten(rezept, variante, foto):
             if v["tipp"] else "")
     weitere = ""
     if mehrere:
-        andere = " und ".join(gd.METHODEN[x["methode"]] for x in r["varianten"] if x is not v)
+        namen = [gd.METHODEN[x["methode"]] for x in r["varianten"] if x is not v and x["methode"] in gd.METHODEN]
+        andere = " und ".join(filter(None, [", ".join(namen[:-1]), *namen[-1:]])) or "weitere Zubereitungen"
         weitere = f'<p class=k style="margin-top:40px">Auch für {e(andere)}: Link in der Bio</p>'
     aus.append(("hell", f'{hell}<div class=t style="top:72px"><h2>Speicher dir das</h2><p class=k>{e(r["name"])}'
                         f'{" · " + e(methode) if methode else ""}</p></div><div class="t fit" data-max=44 data-h=900 '
@@ -141,18 +159,18 @@ def chrome():
 
 
 def baue_bilder(rezept, foto_pfad, ordner, praefix, variante=None):
-    """Schreibt <praefix>2.jpg ... und gibt die Dateinamen zurueck."""
+    """Schreibt <praefix>1.jpg ... und gibt die Dateinamen zurueck."""
     v = variante or rezept["varianten"][0]
     schriften = {k: datei(os.path.join(gd.ASSETS, "fonts", f)) for k, f in
                  (("bebas", "BebasNeue.ttf"), ("mono", "PlexMono-SemiBold.ttf"), ("serif", "SourceSerif4.ttf"))}
     with open(foto_pfad, "rb") as f:
         foto = "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
     alle = seiten(rezept, v, foto)
-    gesamt = len(alle) + 1
+    gesamt = len(alle)
     namen = []
     os.makedirs(ordner, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        for i, (klasse, koerper) in enumerate(alle, 2):
+        for i, (klasse, koerper) in enumerate(alle, 1):
             fuss = f'<div class=foot><span>Grillbibel · {e(rezept["name"])}</span><span>{i}/{gesamt}</span></div>'
             seite = os.path.join(tmp, f"{i}.html")
             with open(seite, "w", encoding="utf-8") as f:
@@ -169,12 +187,28 @@ def baue_bilder(rezept, foto_pfad, ordner, praefix, variante=None):
     return namen
 
 
-def video_4zu5(reel, aus):
-    """Reel auf 4:5 zuschneiden (gleiches Format wie die Bilder; Instagram richtet sich nach Seite 1)."""
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", reel, "-vf", "crop=1080:1350:0:215", "-c:v", "libx264",
-                    "-crf", "19", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags",
-                    "+faststart", aus], check=True)
-    return aus
+def mit_musik(ordner, bilder, nummer=0):
+    """Macht aus jeder Seite ein Video mit Musik. Eigene Stuecke (assets/grillbibel/musik) laufen von Seite zu
+    Seite weiter, sonst spielt leise das erzeugte Riff. Gibt die Namen der Videos zurueck."""
+    eigene = ton.eigene_musik(os.path.join(gd.ASSETS, "musik"), nummer)
+    namen = []
+    with tempfile.TemporaryDirectory() as tmp:
+        stueck = eigene or os.path.join(tmp, "riff.wav")
+        if not eigene:
+            ton.erzeuge(stueck, MUSIK_DAUER, [], [], MUSIK_DAUER, MUSIK_DAUER, nummer, zischen=False)
+        filter_ = "loudnorm=I=-18:TP=-2" if eigene else "lowpass=f=5000,volume=0.6"
+        for i, bild in enumerate(bilder):
+            name = os.path.splitext(bild)[0] + ".mp4"
+            quelle = ["-stream_loop", "-1", "-ss", str(i * MUSIK_DAUER)] if eigene else []
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-framerate", "30", "-i",
+                            os.path.join(ordner, bild), *quelle, "-i", stueck, "-map", "0:v", "-map", "1:a", "-t",
+                            str(MUSIK_DAUER), "-af", filter_, "-c:v", "libx264", "-preset", "veryfast", "-crf", "14",
+                            "-tune", "stillimage", "-g", "60", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+                            "-ar", "48000", "-movflags", "+faststart", os.path.join(ordner, name)],
+                           check=True, timeout=180)
+            os.remove(os.path.join(ordner, bild))
+            namen.append(name)
+    return namen
 
 
 def story_bild(rezept, foto_pfad, ziel):

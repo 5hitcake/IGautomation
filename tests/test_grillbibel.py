@@ -170,3 +170,12 @@ def test_tiktok_name_mit_platzhalter(monkeypatch):
         else:
             with pytest.raises(RuntimeError):
                 tt.check_account("t", "*grill*")
+
+
+def test_wischbeitrag_beginnt_mit_name_und_zutaten():
+    import grillbibel_beitrag as gb
+    v = {"methode": "", "bild": "", "werte": {"Menge": "4"}, "zutaten_titel": "Zutaten — für 4 Personen",
+         "zutaten": ["1 kg Nacken"], "dazu": [], "schritte": [{"titel": "A", "text": "B."}], "tipp": ""}
+    seiten = gb.seiten({**rezept("x"), "name": "Schaschlik", "varianten": [v]}, v, "foto.jpg")
+    assert "Schaschlik</h2>" in seiten[0][1] and "Zutaten · für 4 Personen" in seiten[0][1]
+    assert "1 kg Nacken" in seiten[0][1] and len(seiten) <= gb.MAX_SEITEN
