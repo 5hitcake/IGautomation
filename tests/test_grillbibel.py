@@ -179,3 +179,12 @@ def test_wischbeitrag_beginnt_mit_name_und_zutaten():
     seiten = gb.seiten({**rezept("x"), "name": "Schaschlik", "varianten": [v]}, v, "foto.jpg")
     assert "Schaschlik</h2>" in seiten[0][1] and "Zutaten · für 4 Personen" in seiten[0][1]
     assert "1 kg Nacken" in seiten[0][1] and len(seiten) <= gb.MAX_SEITEN
+
+
+def test_statistik_text():
+    import grillbibel_einsendungen as ge
+    s = {"tag": "2026-12-22", "summen": {"besuch": {"tag": 1234, "woche": 2000, "gesamt": 2000}},
+         "listen": {"besuch": [["instagram", 1200], ["direkt", 34]], "seite": [["start", 9], ["pulled-pork", 5]]}}
+    text = ge.statistik_text(s)
+    assert "Besuche: 1.234" in text and "1. Instagram: 1.200" in text and "2. Pulled Pork: 5" in text
+    assert "Klicks auf Partnerlinks: 0" in text and "Shop-Klicks" not in text

@@ -1,4 +1,5 @@
-"""Meldet neue Einsendungen der Grillbibel (Rezepte und Nachgegrillt-Fotos) per Telegram.
+"""Meldet neue Einsendungen der Grillbibel (Rezepte und Nachgegrillt-Fotos) per Telegram,
+dazu einmal am Tag (ab 12 Uhr UTC) die Besucherzahlen von gestern.
 
 Laeuft in GitHub Actions. Der Zugang zur Supabase-Funktion braucht kein Secret: Der Ablauf weist sich mit
 einem kurzlebigen Token von GitHub aus. Die Logs sind oeffentlich, deshalb nie Inhalte ausgeben.
@@ -59,6 +60,34 @@ def melde_foto(f):
     return telegram("sendMessage", {"text": f"{foto_text(f)}\n{f.get('url') or ''}"})
 
 
+HERKUNFT = {"instagram": "Instagram", "tiktok": "TikTok", "suche": "Suchmaschine", "direkt": "direkt", "andere": "andere Seiten"}
+
+
+def tausender(n):
+    return f"{n:,}".replace(",", ".")
+
+
+def statistik_text(s):
+    def summe(art, zeitraum):
+        return s["summen"].get(art, {}).get(zeitraum, 0)
+
+    def liste(titel, art, namen=None):
+        zeilen = [f"{i}. {(namen or {}).get(z) or z.replace('-', ' ').title()}: {tausender(n)}"
+                  for i, (z, n) in enumerate(s["listen"].get(art, []), 1)]
+        return [f"\n{titel}", *zeilen] if zeilen else []
+
+    jahr, monat, tag = s["tag"].split("-")
+    return "\n".join([
+        f"📊 diegrillbibel.de am {tag}.{monat}.{jahr}",
+        f"Besuche: {tausender(summe('besuch', 'tag'))}", f"Seitenaufrufe: {tausender(summe('seite', 'tag'))}",
+        f"Klicks auf Partnerlinks: {tausender(summe('shop', 'tag'))}",
+        *liste("Woher?", "besuch", HERKUNFT), *liste("Meistgesehen", "seite", {"start": "Startseite"}),
+        *liste("Shop-Klicks", "shop"),
+        f"\nLetzte 7 Tage: {tausender(summe('besuch', 'woche'))} Besuche",
+        f"Seit dem Start: {tausender(summe('besuch', 'gesamt'))} Besuche",
+    ])
+
+
 def main():
     kopf = ausweis()
     for versuch in range(4):  # Supabase meldet gelegentlich kurz "JWT issued at future" (Uhrenversatz)
@@ -72,10 +101,15 @@ def main():
     fertig = {"rezept": [x["id"] for x in neu["rezepte"] if telegram(
                   "sendMessage", {"text": rezept_text(x), "disable_web_page_preview": False})],
               "foto": [x["id"] for x in neu["fotos"] if melde_foto(x)]}
-    gemeldet, offen = sum(map(len, fertig.values())), len(neu["rezepte"]) + len(neu["fotos"])
+    zahlen = neu.get("statistik")
+    if zahlen and not zahlen["summen"]:  # vor dem ersten gezaehlten Besuch
+        zahlen = None
+    if zahlen:
+        fertig["statistik"] = [zahlen["id"]] if telegram("sendMessage", {"text": statistik_text(zahlen)}) else []
+    gemeldet, offen = sum(map(len, fertig.values())), len(neu["rezepte"]) + len(neu["fotos"]) + bool(zahlen)
     if gemeldet:
         requests.post(FUNKTION, headers=kopf, json=fertig, timeout=60).raise_for_status()
-    print(f"{gemeldet} von {offen} neuen Einsendungen gemeldet.")
+    print(f"{gemeldet} von {offen} neuen Meldungen gesendet.")
     if gemeldet < offen:
         sys.exit("Telegram hat nicht alle Nachrichten angenommen, naechster Versuch beim naechsten Lauf.")
 
