@@ -282,6 +282,12 @@
    "kind": "superhero",
    "date": "2026-12-22T09:54:03+00:00",
    "title": "Doctor Doom"
+  },
+  {
+   "id": "lemur",
+   "kind": "animal",
+   "date": "2026-12-22T15:53:21+00:00",
+   "title": "Ring-tailed Lemur"
   }
  ],
  "skipped": [
@@ -352,6 +358,11 @@
   {
    "id": "orca",
    "date": "2026-12-20T15:53:16+00:00"
+  },
+  {
+   "id": "panda",
+   "date": "2026-12-22T15:53:21+00:00",
+   "reason": "quality"
   }
  ]
 }
