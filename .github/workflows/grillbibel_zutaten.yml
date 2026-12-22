@@ -1,6 +1,6 @@
 name: Grillbibel Zutatenbilder
 
-# Erzeugt fehlende Zutatenbilder aus content/grillbibel/zutaten.json (Cloudflare Workers AI),
+# Erzeugt fehlende Zutatenbilder aus content/grillbibel/zutaten.json (Pollinations, Ersatz Cloudflare),
 # stellt sie frei und legt sie unter assets/grillbibel/zutaten/ ab.
 # Laeuft kurz vor dem Kontingent-Reset (00:00 UTC) und nimmt nur, was die anderen Accounts uebrig lassen.
 # Sind alle Bilder da, endet der Lauf nach wenigen Sekunden.
@@ -43,6 +43,7 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          POLLI_TOKEN: ${{ secrets.POLLI_TOKEN }}
           REDO: ${{ github.event.inputs.redo }}
         run: |
           pip install requests rembg onnxruntime Pillow numpy

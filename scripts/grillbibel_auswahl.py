@@ -3,7 +3,7 @@ from datetime import date, timedelta
 
 START = ["shotgun-shells", "tornado-kartoffeln"]  # die von Hand gebauten Reels zuerst
 ABSTAND_TAGE = 2
-PAUSE = {"schichtfleisch"}  # Foto auf der Website zeigt Spiesse. Nach dem Fototausch hier entfernen.
+PAUSE = set()  # Rezepte, die (noch) nicht gepostet werden sollen, z.B. {"pulled-pork"}
 
 
 def naechstes_reel(rezepte, log, fertig=lambda rezept: True):

@@ -47,7 +47,8 @@ def test_rezepte_ohne_zutatenbilder_warten():
     assert wahl.naechstes_reel(alle, log(), lambda r: False)["url"] == "a"
 
 
-def test_pausierte_rezepte_kommen_nicht():
+def test_pausierte_rezepte_kommen_nicht(monkeypatch):
+    monkeypatch.setattr(wahl, "PAUSE", {"schichtfleisch"})
     assert wahl.naechstes_reel([rezept("schichtfleisch", credit="@max"), rezept("b")], log())["url"] == "b"
 
 

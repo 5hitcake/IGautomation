@@ -1,0 +1,42 @@
+name: Grillbibel Rezeptfotos
+
+# Erzeugt je zwei Vorschlaege pro Eintrag in content/grillbibel/rezeptfotos.json (Pollinations) und legt sie
+# auf den Branch grillbibel-fotos. Die besseren werden von Hand ins Repo Grillbibel uebernommen.
+on:
+  push:
+    branches: ["claude/grillbibel-bilder"]
+    paths: ["content/grillbibel/rezeptfotos.json"]
+  workflow_dispatch:
+    inputs:
+      nur:
+        description: "Optional: nur diese Namen, kommagetrennt"
+        default: ""
+      modell:
+        description: "Optional: Bildmodell bei Pollinations"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency: grillbibel-rezeptfotos
+
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - env:
+          POLLI_TOKEN: ${{ secrets.POLLI_TOKEN }}
+          NUR: ${{ github.event.inputs.nur }}
+          MODELL: ${{ github.event.inputs.modell }}
+        run: python scripts/grillbibel_rezeptfotos.py --nur "$NUR" --modell "$MODELL"
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out_rezeptfotos && ls | grep -q . || exit 0
+          git init -q -b grillbibel-fotos && git add .
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -qm "Vorschlaege"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" grillbibel-fotos
