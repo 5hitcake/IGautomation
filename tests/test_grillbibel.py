@@ -52,13 +52,25 @@ def test_pausierte_rezepte_kommen_nicht(monkeypatch):
     assert wahl.naechstes_reel([rezept("schichtfleisch", credit="@max"), rezept("b")], log())["url"] == "b"
 
 
-def test_beitrag_erst_nach_zwei_tagen_und_nur_einmal():
-    alle = [rezept("a"), rezept("b")]
+def test_jeden_tag_ein_beitrag():
+    alle = [rezept(c) for c in "abcdefghijklmnopqrst"]
+    stand, tag = log(), date(2026, 12, 22)
+    for n in range(8):
+        heute = date.fromordinal(tag.toordinal() + n)
+        b = wahl.naechster_beitrag(alle, stand, heute)
+        r = wahl.naechstes_reel(alle, stand)
+        assert b and b["url"] != r["url"]  # nie dasselbe Rezept am selben Tag
+        assert b["url"] not in [e["url"] for e in stand["beitraege"]]
+        stand["beitraege"].append({"url": b["url"], "datum": heute.isoformat()})
+        stand["reels"].append({"url": r["url"], "datum": heute.isoformat()})
+
+
+def test_beitrag_nimmt_reel_von_vor_zwei_tagen():
+    alle = [rezept(c) for c in "abcdefgh"]
     stand = log(("a", "2026-12-22"), ("b", "2026-12-23"))
-    assert wahl.naechster_beitrag(alle, stand, date(2026, 12, 23)) is None
     assert wahl.naechster_beitrag(alle, stand, date(2026, 12, 24))["url"] == "a"
     stand["beitraege"].append({"url": "a", "datum": "2026-12-24"})
-    assert wahl.naechster_beitrag(alle, stand, date(2026, 12, 24)) is None
+    assert wahl.naechster_beitrag(alle, stand, date(2026, 12, 24))["url"] not in ("a", "b")
 
 
 def test_texte_vollstaendig_und_bilder_vorhanden():

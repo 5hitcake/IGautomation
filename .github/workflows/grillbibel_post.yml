@@ -2,7 +2,7 @@ name: Grillbibel Post
 
 # @grillbibel (Instagram-Konto des frueheren @kaufkraft.check, gleiche Secrets):
 #   reel     taeglich ein Reel "Baut sich selbst" zum naechsten Rezept
-#   beitrag  taeglich ein Wischbeitrag (Seite 1 = Video) zum Reel von vor zwei Tagen
+#   beitrag  taeglich ein Wischbeitrag (Seite 1 = Video) moeglichst zum Reel von vor zwei Tagen
 # Rezepte kommen live von der Website (rezepte.json), neue Rezepte also von selbst.
 #
 # Gestartet vom Cloudflare-Zeitgeber (cloudflare/people_scheduler). Der Cron unten ist nur Ersatz.
@@ -99,6 +99,16 @@ jobs:
           name: grillbibel-vorschau
           path: out_grillbibel
           retention-days: 7
+
+      - name: TikTok-Zugang pruefen (nur bei Vorschau, laedt nichts hoch)
+        if: steps.bauen.outputs.gebaut == 'true' && env.PUBLISH != 'true'
+        continue-on-error: true
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.KAUFKRAFT_TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_EXPECT_NAME: "*grill*"
+        run: python scripts/tiktok_story_publish.py --check
 
       - name: Medien auf den Branch grillbibel-media legen (haelt main klein)
         if: steps.bauen.outputs.gebaut == 'true' && env.PUBLISH == 'true'
