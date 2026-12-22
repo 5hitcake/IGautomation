@@ -135,7 +135,8 @@ def seiten(rezept, variante, foto):
             if v["tipp"] else "")
     weitere = ""
     if mehrere:
-        andere = " und ".join(gd.METHODEN[x["methode"]] for x in r["varianten"] if x is not v)
+        namen = [gd.METHODEN[x["methode"]] for x in r["varianten"] if x is not v and x["methode"] in gd.METHODEN]
+        andere = " und ".join(filter(None, [", ".join(namen[:-1]), *namen[-1:]])) or "weitere Zubereitungen"
         weitere = f'<p class=k style="margin-top:40px">Auch für {e(andere)}: Link in der Bio</p>'
     aus.append(("hell", f'{hell}<div class=t style="top:72px"><h2>Speicher dir das</h2><p class=k>{e(r["name"])}'
                         f'{" · " + e(methode) if methode else ""}</p></div><div class="t fit" data-max=44 data-h=900 '

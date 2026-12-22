@@ -17,7 +17,9 @@ AUSGABE = os.path.join(ROOT, "out_grillbibel")
 SEITE = os.environ.get("GRILLBIBEL_SEITE", "https://diegrillbibel.de/")
 MEDIEN_BRANCH = "grillbibel-media"
 SPEZIAL_BRANCH = "grillbibel-spezial"  # von Hand gebaute Reels: <url>.mp4
-METHODEN = {"gas": "Gasgrill", "kohle": "Holzkohle", "dutch": "Dutch Oven", "ohne": "Ohne Grill"}
+METHODEN = {"gas": "Gasgrill", "kohle": "Holzkohle", "dutch": "Dutch Oven", "ohne": "Ohne Grill",
+            "spiess": "Drehspieß", "biercan": "Bier Can (Gas)", "biercan-kohle": "Bier Can (Kohle)", "butterfly": "Butterfly (Gas)",
+            "method53": "5-3-Methode", "method4211": "4-2-1-1-Methode"}
 
 # Woerter in einer Zutat -> Bild, fuer neue Rezepte ohne eigenen Eintrag in reels.json
 STICHWORTE = [
