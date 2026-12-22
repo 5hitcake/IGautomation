@@ -685,7 +685,7 @@ python scripts/story_reel.py --account horror --story dyatlov --dry-run --previe
 
 ## Grillbibel
 
-Das Konto von @kaufkraft.check gehört jetzt der [Grillbibel](https://5hitcake.github.io/Grillbibel/)
+Das Konto von @kaufkraft.check gehört jetzt der [Grillbibel](https://diegrillbibel.de/)
 (gleiche Secrets `WOE_ACCOUNT_TOKEN` / `WOE_ACCOUNT_ID`). `grillbibel_post.yml` postet täglich:
 
 - **Reel „Baut sich selbst“** (täglich 13:52 Uhr deutscher Zeit): Hook → Zutaten fallen im Takt aufs Brett → Garen mit
