@@ -6,6 +6,7 @@ Ersatz TELEGRAM_BOT_TOKEN; TELEGRAM_CHAT_ID (gilt fuer alle Bots desselben Teleg
   python scripts/grillbibel_telegram.py gepostet   Bestaetigung nach dem Instagram-Post
   python scripts/grillbibel_telegram.py tiktok     Entwurf liegt bereit, Text zum Kopieren
 """
+import html
 import json
 import os
 import sys
@@ -32,11 +33,19 @@ def text_fuer(art, post):
         was = "Reel" if post["art"] == "reel" else "Wischbeitrag"
         story = " und in der Story" if os.environ.get("STORY", "success") == "success" else ". Story hat nicht geklappt ⚠️"
         return f"✅ {post['name']}: {was} ist auf Instagram{story}"
-    return (f"🎵 TikTok-Entwurf liegt bereit: {post['name']}\nIn der TikTok-App unter Posteingang öffnen, Text einfügen, "
-            f"unter „Mehr Optionen“ „KI-generierte Inhalte“ einschalten und posten.\n\nText zum Kopieren:\n\n{post['tiktok_caption']}")
+    return (f"🎵 TikTok-Entwurf liegt bereit: {post['name']}\nIn der TikTok-App unter Posteingang öffnen, Text aus der "
+            "nächsten Nachricht einfügen, unter „Mehr Optionen“ „KI-generierte Inhalte“ einschalten und posten.")
+
+
+def kopierfeld(text):
+    """Eigene Nachricht, die nur aus dem Text besteht: antippen kopiert genau ihn."""
+    return {"text": f"<code>{html.escape(text, quote=False)}</code>", "parse_mode": "HTML"}
 
 
 if __name__ == "__main__":
     with open(os.path.join(os.path.dirname(__file__), "..", "out_grillbibel", "next_post.json"), encoding="utf-8") as datei:
         inhalt = json.load(datei)
-    print("gesendet" if telegram("sendMessage", {"text": text_fuer(sys.argv[1], inhalt)}) else "nicht gesendet")
+    ok = telegram("sendMessage", {"text": text_fuer(sys.argv[1], inhalt)})
+    if ok and sys.argv[1] == "tiktok":
+        ok = telegram("sendMessage", kopierfeld(inhalt["tiktok_caption"]))
+    print("gesendet" if ok else "nicht gesendet")
