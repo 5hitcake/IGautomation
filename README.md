@@ -705,6 +705,10 @@ im Wechsel der Kategorien. Sind alle durch, beginnt die Runde neu. Stand: `grill
 Zutaten im Reel stehen in `content/grillbibel/reels.json`. Fehlt dort ein Eintrag, werden sie aus dem Rezept
 abgeleitet; ein eigener Eintrag klingt aber meist besser: `"hook": [3 Wörter]`, `"pointe"`, `"zutaten": [[Bild, groß, klein], …]`.
 
+**Neue Einsendungen** (Rezepte und Nachgegrillt-Fotos von der Website) kommen per Telegram: `grillbibel_einsendungen.yml`
+schaut alle 20 Minuten nach (GitHub startet das manchmal später). Zugang gibt die Supabase-Funktion
+`grillbibel-einsendungen` nur diesem Ablauf auf `main`, ein eigenes Secret ist nicht nötig.
+
 **Zutatenbilder**: `assets/grillbibel/zutaten/<name>.webp` (freigestellt, durchsichtiger Hintergrund). Neue brauchen
 nur eine Beschreibung in `content/grillbibel/zutaten.json`: *Grillbibel Zutatenbilder* erzeugt sie nachts kurz vor dem
 Reset des Cloudflare-Kontingents und nimmt dafür nur, was die anderen Accounts übrig lassen (höchstens 25 pro Nacht).

@@ -105,3 +105,15 @@ def test_reel_bilder_haben_inhalt():
     for t in (.1, 2.7, reel.t1 + 1, reel.dauer - .5):
         bild = reel.bild(t)
         assert bild.shape == (1920, 1080, 3) and bild.std() > 5
+
+
+def test_einsendung_wird_vollstaendig_und_kurz_genug_gemeldet():
+    import grillbibel_einsendungen as ge
+
+    text = ge.rezept_text({"id": 2, "title": "Schaschlik", "author_name": "Jan", "contact": "a@b.de",
+                           "link": "https://youtu.be/x", "methods": ["gas"], "ingredients": "x" * 9000,
+                           "steps": None, "dateien": ["https://datei"]})
+    assert all(t in text for t in ("Schaschlik", "Jan · a@b.de", "youtu.be/x", "Gasgrill", "https://datei", "Nr. 2"))
+    assert len(text) < 4096
+    foto = ge.foto_text({"id": 1, "recipe_slug": "steak", "comment": "y" * 900, "author_name": None})
+    assert len(foto) <= 1024 and "rezepte/steak/" in foto
