@@ -14,7 +14,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 
 
 def rezept(url, kat="rind", credit=""):
-    return {"url": url, "nr": "001", "name": url.title(), "kategorie": kat, "credit": credit, "methoden": ["gas"],
+    return {"url": url, "name": url.title(), "kategorie": kat, "credit": credit, "methoden": ["gas"],
             "dauer": "~1 Std", "bild": "x.jpg", "beschreibung": "Lecker.", "varianten": [{
                 "methode": "", "bild": "x.jpg", "zutaten_titel": "Zutaten — für 4 Personen",
                 "werte": {"Gesamtdauer": "~1 Std", "Kerntemperatur": "75 °C"}, "tipp": "",

@@ -3,8 +3,9 @@ name: Grillbibel Einsendungen
 # Meldet neue Rezepte und Nachgegrillt-Fotos von der Grillbibel-Website per Telegram.
 # Der Dateiname ist der Ausweis gegenueber Supabase (Edge Function grillbibel-einsendungen): nicht umbenennen.
 on:
+  # Zeitgeber ist der Cloudflare Worker (zweimal pro Stunde), dieser Cron nur zur Sicherheit
   schedule:
-    - cron: "7,27,47 * * * *"
+    - cron: "37 */3 * * *"
   workflow_dispatch:
 
 permissions:

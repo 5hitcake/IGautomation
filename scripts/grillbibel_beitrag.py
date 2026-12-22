@@ -148,7 +148,7 @@ def baue_bilder(rezept, foto_pfad, ordner, praefix, variante=None):
     os.makedirs(ordner, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         for i, (klasse, koerper) in enumerate(alle, 2):
-            fuss = f'<div class=foot><span>Grillbibel · Rezept {e(rezept["nr"])}</span><span>{i}/{gesamt}</span></div>'
+            fuss = f'<div class=foot><span>Grillbibel · {e(rezept["name"])}</span><span>{i}/{gesamt}</span></div>'
             seite = os.path.join(tmp, f"{i}.html")
             with open(seite, "w", encoding="utf-8") as f:
                 f.write(f'<!doctype html><meta charset=utf-8><style>{STIL % schriften}</style>'

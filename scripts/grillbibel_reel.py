@@ -3,7 +3,7 @@
   0-2 s   Hook: drei Woerter im Takt ueber dem Rezeptfoto, dann die Pointe
   danach  2-4 Zutaten fallen im Takt aufs Brett und werden eingesammelt
   3 s     Garen: Teller auf dem Grill, der Ring laeuft voll, dazu Dauer und Kerntemperatur
-  3,5 s   Auflösung: Foto, Rezeptname, Nummer, Hinweis auf die Bio
+  3,5 s   Auflösung: Foto, Rezeptname, Hinweis auf die Bio
 
   python grillbibel_reel.py --rezept pulled-pork --aus /tmp/test.mp4
   python grillbibel_reel.py --rezept pulled-pork --bilder /tmp/test.jpg   (nur Kontaktbogen)
@@ -15,6 +15,7 @@ import os
 import re
 import subprocess
 import tempfile
+import zlib
 
 import cv2
 import grillbibel_daten as gd
@@ -111,7 +112,7 @@ class Reel:
     def __init__(self, rezept, foto, texte, ohne_bio=False, nummer=None):
         self.r = rezept
         self.v = rezept["varianten"][0]
-        self.nummer = int(rezept["nr"] or 0) if nummer is None else nummer
+        self.nummer = zlib.crc32(rezept["url"].encode()) % 1000 if nummer is None else nummer
         self.rng = np.random.default_rng(self.nummer + 11)
         self.brett = abdunkeln(cv2.imread(os.path.join(gd.ASSETS, "hintergrund", "brett.jpg")), .35, .36)
         self.grill = abdunkeln(cv2.imread(os.path.join(gd.ASSETS, "hintergrund", "grill.jpg")), .30, .40)
@@ -207,7 +208,7 @@ class Reel:
             zeilen = [name[:i].strip(), name[i:].strip()]
         titel = [(z.upper(), BEBAS, 150, CREME, 20) for z in zeilen] or [(name.upper(), BEBAS, 210, CREME, 30)]
         titel[-1] = titel[-1][:4] + (32,)
-        titel.append((f"Grillbibel · Rezept {r['nr']}", MONO, 48, CREME, 28))
+        titel.append(("Grillbibel", MONO, 48, CREME, 28))
         if r.get("credit"):
             titel.append((f"Rezept von {r['credit']}", MONO, 46, ORANGE, 28))
         if not ohne_bio:

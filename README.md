@@ -706,7 +706,7 @@ Zutaten im Reel stehen in `content/grillbibel/reels.json`. Fehlt dort ein Eintra
 abgeleitet; ein eigener Eintrag klingt aber meist besser: `"hook": [3 Wörter]`, `"pointe"`, `"zutaten": [[Bild, groß, klein], …]`.
 
 **Neue Einsendungen** (Rezepte und Nachgegrillt-Fotos von der Website) kommen per Telegram: `grillbibel_einsendungen.yml`
-schaut alle 20 Minuten nach (GitHub startet das manchmal später). Zugang gibt die Supabase-Funktion
+schaut etwa alle 30 Minuten nach (gestartet vom Cloudflare Worker). Zugang gibt die Supabase-Funktion
 `grillbibel-einsendungen` nur diesem Ablauf auf `main`, ein eigenes Secret ist nicht nötig.
 
 **Zutatenbilder**: `assets/grillbibel/zutaten/<name>.webp` (freigestellt, durchsichtiger Hintergrund). Neue brauchen

@@ -48,7 +48,7 @@ def caption(rezept, texte, art, rng=random):
     zeile = " ".join(texte["hook"]) + " " + texte["pointe"]
     teile = [f"{zeile} 🔥" if art == "reel" else f"{rezept['name']}: das ganze Rezept zum Wischen. 👉", "",
              rezept["beschreibung"], "", rng.choice(AUFGABEN[art]), "",
-             f"📖 Rezept {rezept['nr']} mit allen Mengen, Zeiten und Tipps: Link in der Bio."]
+             "📖 Alle Mengen, Zeiten und Tipps: Link in der Bio."]
     if rezept.get("credit"):
         teile.append(f"🙌 Eingereicht von {rezept['credit']}. Danke!")
     teile += ["Dein Rezept in der Grillbibel? Einreichen über den Link in der Bio.", "", "Bilder mit KI erstellt oder "
@@ -125,7 +125,7 @@ def bauen(art, url=None):
     if rezept is None:
         print("Noch kein Reel, das alt genug fuer einen Wischbeitrag ist.")
         return ausgabe(gebaut="false")
-    print(f"{art}: {rezept['nr']} {rezept['name']}")
+    print(f"{art}: {rezept['name']}")
     shutil.rmtree(gd.AUSGABE, ignore_errors=True)
     os.makedirs(MEDIEN)
     stempel = datetime.now().strftime("%Y%m%d%H%M")
