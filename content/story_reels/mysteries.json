@@ -3881,6 +3881,90 @@
       "kicker": "Unglaublich, aber wahr",
       "source": "https://en.wikipedia.org/wiki/Cryptoterrestrial_UFO_hypothesis",
       "generated": "2026-12-21"
+    },
+    {
+      "id": "project_iceworm",
+      "hook": {
+        "text": "Unter dem Eis von Grönland plante die US-Armee ein *geheimes Atomwaffenlager*.",
+        "image": "aerial view of the Greenland ice sheet, 1960s, snowy landscape"
+      },
+      "scenes": [
+        {
+          "text": "Das Projekt Iceworm sollte ein Netz von mobilen Atomraketen-Startplätzen unter dem Eis bauen.",
+          "image": "US military personnel in Arctic gear, 1960s, working on ice sheet"
+        },
+        {
+          "text": "Die Raketen konnten Ziele in der Sowjetunion treffen, aber wurden nie eingesetzt.",
+          "image": "map of the Soviet Union, 1960s, with potential targets marked"
+        },
+        {
+          "text": "Ein öffentliches Projekt, Camp Century, sollte die Machbarkeit von Bauarbeiten unter dem Eis testen.",
+          "image": "Camp Century, 1960s, with prefabricated buildings and arched roofs, snowy landscape"
+        },
+        {
+          "text": "Das Projekt wurde 1966 abgebrochen, da das Eis sich schneller bewegte als erwartet.",
+          "image": "ice core samples, 1960s, with geologists analyzing them"
+        },
+        {
+          "text": "Die Anlage wurde evakuiert und die Kernreaktoren entfernt, aber Giftmüll und Radioaktivität blieben zurück.",
+          "image": "abandoned Camp Century, 1960s, with diesel barrels and radioactive waste, snowy landscape"
+        },
+        {
+          "text": "Wenn das Eis schmilzt, könnte der Giftmüll in die Umwelt gelangen und Ökosysteme schädigen.",
+          "image": "melting ice sheet, 2010s, with potential environmental damage, Arctic landscape"
+        }
+      ],
+      "question": "Umweltkatastrophe oder militärisches Geheimnis?",
+      "tags": [
+        "#ProjectIceworm",
+        "#Grönland",
+        "#Atomwaffen"
+      ],
+      "kicker": "Das wurde lange verschwiegen",
+      "source": "https://en.wikipedia.org/wiki/Project_Iceworm",
+      "generated": "2026-12-22"
+    },
+    {
+      "id": "kalter_krieg_spionage",
+      "hook": {
+        "text": "Während des Kalten Krieges gab es *über 300 bekannte Spione*.",
+        "image": "aerial view of the Berlin Wall at sunset, 1960s"
+      },
+      "scenes": [
+        {
+          "text": "Der Kalte Krieg war ein Zustand politischer und militärischer Spannung zwischen den Westlichen Alliierten und dem Ostblock.",
+          "image": "map of the world with the Iron Curtain, 1950s"
+        },
+        {
+          "text": "Beide Seiten setzten auf eine Vielzahl von militärischen und zivilen Agenturen, um Informationen zu sammeln.",
+          "image": "CIA and KGB agents in a crowded street, 1960s"
+        },
+        {
+          "text": "Die Cambridge Five, ein berüchtigter Spionagering, bestand aus fünf Mitgliedern, die an der University of Cambridge rekrutiert wurden.",
+          "image": "old photograph of the Cambridge Five, 1930s"
+        },
+        {
+          "text": "Einige der bekanntesten Spione waren Klaus Fuchs, Morris Cohen und Julius und Ethel Rosenberg, die an der Entwicklung der sowjetischen Atombombe beteiligt waren.",
+          "image": "Los Alamos laboratory, 1940s"
+        },
+        {
+          "text": "Die Spionageaktivitäten umfassten das Decodieren von verschlüsselten Informationen und das Sammeln von Informationen über die Feindstaaten.",
+          "image": "spy decoding encrypted messages, 1950s"
+        },
+        {
+          "text": "Viele Spione wurden nie entdeckt, und ihre Identitäten bleiben bis heute geheim.",
+          "image": "silhouette of a spy in a dark alley, 1960s"
+        }
+      ],
+      "question": "Wer war der gefährlichste Spion?",
+      "tags": [
+        "#KalterKrieg",
+        "#Spionage",
+        "#Geheimdienste"
+      ],
+      "kicker": "Wusstest du…?",
+      "source": "https://en.wikipedia.org/wiki/Cold_War_espionage",
+      "generated": "2026-12-22"
     }
   ]
 }
