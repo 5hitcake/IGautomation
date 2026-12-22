@@ -126,10 +126,8 @@ def bauen(art, url=None):
         if rezept is None:
             raise SystemExit(f"Rezept '{url}' gibt es nicht. Moeglich: " + ", ".join(r["url"] for r in rezepte))
     else:
-        rezept = wahl.naechstes_reel(rezepte, log, gd.bilder_fertig) if art == "reel" else wahl.naechster_beitrag(rezepte, log)
-    if rezept is None:
-        print("Noch kein Reel, das alt genug fuer einen Wischbeitrag ist.")
-        return ausgabe(gebaut="false")
+        rezept = wahl.naechstes_reel(rezepte, log, gd.bilder_fertig) if art == "reel" else wahl.naechster_beitrag(
+            rezepte, log, fertig=gd.bilder_fertig)
     print(f"{art}: {rezept['name']}")
     shutil.rmtree(gd.AUSGABE, ignore_errors=True)
     os.makedirs(MEDIEN)
