@@ -138,27 +138,25 @@ def bauen(art, url=None):
     shutil.rmtree(gd.AUSGABE, ignore_errors=True)
     os.makedirs(MEDIEN)
     stempel = datetime.now().strftime("%Y%m%d%H%M")
-    roh = os.path.join(MEDIEN, f"reel_{stempel}_{rezept['url']}.mp4")
-    handgebaut = baue_reel(rezept, roh)
     text = caption(rezept, gd.texte_fuer(rezept), art, random.Random(stempel + rezept["url"]))
     post = {"caption": text, "branch": gd.MEDIEN_BRANCH, "rezept": rezept["url"], "name": rezept["name"],
             "art": art}
     if art == "reel":
+        roh = os.path.join(MEDIEN, f"reel_{stempel}_{rezept['url']}.mp4")
+        handgebaut = baue_reel(rezept, roh)
         web_fassung(rezept, roh, handgebaut)
         post.update(type="reel", file=os.path.basename(roh), thumb_offset=int((laenge(roh) - 1.0) * 1000),
                     tiktok_caption=tiktok_caption(rezept, gd.texte_fuer(rezept)))
         story = os.path.basename(roh)  # dasselbe Video, passt schon in 9:16
     else:
         praefix = f"seite_{stempel}_"
-        beitrag.video_4zu5(roh, os.path.join(MEDIEN, praefix + "1.mp4"))
-        os.remove(roh)
         foto = lade(gd.SEITE + rezept["bild"], os.path.join(gd.AUSGABE, "foto.jpg"))
         varianten = rezept["varianten"]
         variante = varianten[len(log["beitraege"]) % len(varianten)]
         if variante["bild"] and variante["bild"] != rezept["bild"]:
             foto = lade(gd.SEITE + variante["bild"], os.path.join(gd.AUSGABE, "foto.jpg")) or foto
         bilder = beitrag.baue_bilder(rezept, foto, MEDIEN, praefix, variante)
-        post.update(type="carousel", files=[praefix + "1.mp4", *bilder])
+        post.update(type="carousel", files=beitrag.mit_musik(MEDIEN, bilder, len(log["beitraege"])))
         story = f"story_{stempel}.jpg"
         beitrag.story_bild(rezept, foto, os.path.join(MEDIEN, story))
     with open(STORY, "w", encoding="utf-8") as f:
