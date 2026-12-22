@@ -21,9 +21,10 @@ METHODEN = {"gas": "Gasgrill", "kohle": "Holzkohle", "dutch": "Dutch Oven", "ohn
 
 # Woerter in einer Zutat -> Bild, fuer neue Rezepte ohne eigenen Eintrag in reels.json
 STICHWORTE = [
+    ("brühe|fond\\b", "saft"),
     ("schweinenacken|schulter|gulasch vom schwein", "schweinenacken"), ("brisket", "brisket"),
     ("spare ?ribs|rippchen", "ribs"), ("nackensteak", "nackensteak"), ("steak|ribeye", "ribeye"),
-    ("hack", "hack"), ("gulasch|rind|wild|reh|hirsch", "rindfleisch"), ("bacon|speck", "bacon"),
+    ("(?<!ge)hack", "hack"), ("gulasch|rind|wild|reh|hirsch", "rindfleisch"), ("bacon|speck", "bacon"),
     ("wings", "wings"), ("keule|schenkel", "haehnchenkeulen"), ("hähnchen|huhn", "haehnchen"),
     ("pute", "putenbrust"), ("lachs", "lachs"), ("garnele", "garnelen"), ("lammkeule", "lammkeule"),
     ("lamm", "lammkarree"), ("wurst|würst", "bratwurst"), ("süßkartoffel|kartoffel", "kartoffeln"),
@@ -34,10 +35,10 @@ STICHWORTE = [
     ("frischkäse", "frischkaese"), ("käse|parmesan", "kaese"), ("baguette", "baguette"), ("brot", "brot"),
     ("butter", "butter"), ("nudel|pasta|makkaroni", "nudeln"), ("zucchini", "zucchini"), ("aubergine", "aubergine"),
     ("gewürzgurke|essiggurke", "gewuerzgurken"), ("gurke", "gurke"), ("kidney|bohne", "kidneybohnen"),
-    ("avocado", "avocado"), ("chili|jalape", "chili"), ("bier", "bier"), ("whisk|bourbon|cognac|rum", "bourbon"),
-    ("apfelsaft|brühe|cola", "saft"), ("honig", "honig"), ("ahornsirup", "ahornsirup"), ("senf", "senf"),
+    ("avocado", "avocado"), ("chili|jalape", "chili"), ("bier", "bier"), ("whisk|bourbon|cognac|\\brum\\b", "bourbon"),
+    ("apfelsaft|cola", "saft"), ("honig", "honig"), ("ahornsirup", "ahornsirup"), ("senf", "senf"),
     ("mayo", "mayo"), ("ketchup", "ketchup"), ("bbq-?sauce|bbq-?soße", "bbqsauce"),
-    ("joghurt|quark|schmand|sahne", "joghurt"), ("ei(er)?\\b", "ei"), ("limette", "limette"), ("zitrone", "zitrone"),
+    ("joghurt|quark|schmand|sahne", "joghurt"), ("\\bei\\b|eier\\b|eigelb", "ei"), ("limette", "limette"), ("zitrone", "zitrone"),
     ("orange", "orange"), ("ananas", "ananas"), ("mango", "mango"), ("rosmarin|thymian", "rosmarin"),
     ("petersilie|schnittlauch|kräuter|dill", "kraeuter"), ("öl", "oel"), ("salz|pfeffer", "salz_pfeffer"),
 ]
@@ -84,7 +85,7 @@ def speichere_log(log, pfad=LOG):
 
 
 def bild_fuer(zutat):
-    text = zutat.lower()
+    text = re.split(r",|\s—\s|\(", zutat.lower())[0]  # Hinweise wie "fein gehackt" nicht mitlesen
     for muster, name in STICHWORTE:
         if re.search(muster, text):
             return name
@@ -102,7 +103,25 @@ def kurz(zutat, laenge=20):
     return kopf, rest.strip()[:26].rsplit(",", 1)[0]
 
 
-def texte_fuer(rezept, alle=None):
+def bild_da(name):
+    return os.path.exists(os.path.join(ASSETS, "zutaten", f"{name}.webp"))
+
+
+def bilder_fertig(rezept):
+    """Gibt es zu mindestens drei (oder allen) Zutaten des Reels schon ein freigestelltes Bild?"""
+    namen = [z[0] for z in texte_fuer(rezept, nur_fertige=False)["zutaten"]]
+    return sum(map(bild_da, namen)) >= min(3, len(namen))
+
+
+def texte_fuer(rezept, alle=None, nur_fertige=True):
+    """Texte fuers Reel; Zutaten ohne Bild fallen weg, solange noch eine mit Bild uebrig bleibt."""
+    t = _texte(rezept, alle)
+    if nur_fertige:
+        t = {**t, "zutaten": [z for z in t["zutaten"] if bild_da(z[0])] or t["zutaten"]}
+    return t
+
+
+def _texte(rezept, alle=None):
     """Hook, Pointe und Zutaten fuers Reel. Ohne eigenen Eintrag werden sie aus dem Rezept abgeleitet."""
     if alle is None:
         with open(TEXTE, encoding="utf-8") as f:

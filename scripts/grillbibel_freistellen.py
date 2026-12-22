@@ -1,5 +1,5 @@
 """Stellt neue Zutatenbilder frei: assets/grillbibel/zutaten_roh/*.jpg -> assets/grillbibel/zutaten/*.webp.
-Laeuft lokal, nicht in GitHub Actions. Einmalig: pip install rembg onnxruntime"""
+Laeuft im Workflow "Grillbibel Zutatenbilder". Lokal vorher: pip install rembg onnxruntime"""
 import glob
 import os
 

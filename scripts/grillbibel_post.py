@@ -81,18 +81,21 @@ def laenge(video):
 
 
 def baue_reel(rezept, ziel):
-    """Handgebautes Reel, falls vorhanden, sonst aus der Vorlage."""
+    """Handgebautes Reel, falls vorhanden (dann True), sonst aus der Vorlage."""
     if spezial_reel(rezept["url"], ziel):
         print("Handgebautes Reel verwendet.")
-        return ziel
-    return reel.baue(rezept).rendern(ziel)
+        return True
+    reel.baue(rezept).rendern(ziel)
+    return False
 
 
-def web_fassung(rezept, quelle):
+def web_fassung(rezept, quelle, handgebaut):
     """Kleine Fassung fuers 'Rezept des Tages' auf der Website (holt sich deren eigener Workflow)."""
     ordner = os.path.join(MEDIEN, "web")
     os.makedirs(ordner, exist_ok=True)
     basis = os.path.join(ordner, rezept["url"])
+    if not handgebaut:  # auf der Website ergibt "Link in der Bio" keinen Sinn
+        quelle = reel.baue(rezept, ohne_bio=True).rendern(os.path.join(gd.AUSGABE, "web_roh.mp4"))
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", quelle, "-vf", "scale=720:-2", "-c:v", "libx264", "-crf",
                     "26", "-preset", "medium", "-maxrate", "2400k", "-bufsize", "4800k", "-pix_fmt", "yuv420p", "-c:a",
                     "aac", "-b:a", "112k", "-movflags", "+faststart", basis + ".mp4"], check=True)
@@ -118,7 +121,7 @@ def bauen(art, url=None):
         if rezept is None:
             raise SystemExit(f"Rezept '{url}' gibt es nicht. Moeglich: " + ", ".join(r["url"] for r in rezepte))
     else:
-        rezept = wahl.naechstes_reel(rezepte, log) if art == "reel" else wahl.naechster_beitrag(rezepte, log)
+        rezept = wahl.naechstes_reel(rezepte, log, gd.bilder_fertig) if art == "reel" else wahl.naechster_beitrag(rezepte, log)
     if rezept is None:
         print("Noch kein Reel, das alt genug fuer einen Wischbeitrag ist.")
         return ausgabe(gebaut="false")
@@ -127,11 +130,11 @@ def bauen(art, url=None):
     os.makedirs(MEDIEN)
     stempel = datetime.now().strftime("%Y%m%d%H%M")
     roh = os.path.join(MEDIEN, f"reel_{stempel}_{rezept['url']}.mp4")
-    baue_reel(rezept, roh)
+    handgebaut = baue_reel(rezept, roh)
     text = caption(rezept, gd.texte_fuer(rezept), art, random.Random(stempel + rezept["url"]))
     post = {"caption": text, "branch": gd.MEDIEN_BRANCH, "rezept": rezept["url"], "art": art}
     if art == "reel":
-        web_fassung(rezept, roh)
+        web_fassung(rezept, roh, handgebaut)
         post.update(type="reel", file=os.path.basename(roh), thumb_offset=int((laenge(roh) - 1.0) * 1000))
     else:
         praefix = f"seite_{stempel}_"

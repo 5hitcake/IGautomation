@@ -117,7 +117,7 @@ GRILL_FRAGE = ["Das ganze Rezept mit allen Mengen, Zeiten und Tipps findest du �
                "Alle Details zum Rezept gibt’s über den Link in der Bio 🙌"]
 GRILL_DANKE = ["Danke dir! 🔥 Was kommt bei dir als Nächstes auf den Rost?",
                "Freut uns! 🙌 Wenn du es nachgrillst, zeig uns dein Ergebnis über den Link in der Bio.",
-               "Danke! 😄 Hast du auch ein Lieblingsrezept? Du kannst es über den Link in der Bio einreichen.",
+               "Danke! 😄 Hast du auch ein Lieblingsrezept? Reich es gern über den Link in der Bio ein.",
                "Danke für deinen Kommentar! 🔥 Gas oder Kohle, was ist dein Team?"]
 
 

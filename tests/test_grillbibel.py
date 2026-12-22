@@ -41,6 +41,16 @@ def test_runde_beginnt_mit_dem_aeltesten_neu():
     assert wahl.naechstes_reel(alle, log(("b", "2026-12-22"), ("a", "2026-12-23")))["url"] == "b"
 
 
+def test_rezepte_ohne_zutatenbilder_warten():
+    alle = [rezept("a", credit="@max"), rezept("b")]
+    assert wahl.naechstes_reel(alle, log(), lambda r: r["url"] == "b")["url"] == "b"
+    assert wahl.naechstes_reel(alle, log(), lambda r: False)["url"] == "a"
+
+
+def test_pausierte_rezepte_kommen_nicht():
+    assert wahl.naechstes_reel([rezept("schichtfleisch", credit="@max"), rezept("b")], log())["url"] == "b"
+
+
 def test_beitrag_erst_nach_zwei_tagen_und_nur_einmal():
     alle = [rezept("a"), rezept("b")]
     stand = log(("a", "2026-12-22"), ("b", "2026-12-23"))
@@ -53,15 +63,17 @@ def test_beitrag_erst_nach_zwei_tagen_und_nur_einmal():
 def test_texte_vollstaendig_und_bilder_vorhanden():
     with open(gd.TEXTE, encoding="utf-8") as f:
         texte = json.load(f)
+    with open(os.path.join(ROOT, "content", "grillbibel", "zutaten.json"), encoding="utf-8") as f:
+        prompts = json.load(f)
     for url, t in texte.items():
         assert len(t["hook"]) == 3 and t["pointe"] and 2 <= len(t["zutaten"]) <= 4, url
         for bild, gross, _ in t["zutaten"]:
-            assert os.path.exists(os.path.join(gd.ASSETS, "zutaten", f"{bild}.webp")), (url, bild)
+            assert gd.bild_da(bild) or bild in prompts, (url, bild)
             assert gross
 
 
 def test_neues_rezept_bekommt_abgeleitete_texte():
-    t = gd.texte_fuer(rezept("omas-gulasch"), {})
+    t = gd.texte_fuer(rezept("omas-gulasch"), {}, nur_fertige=False)
     assert [z[0] for z in t["zutaten"]] == ["rindfleisch", "zwiebel_rot", "bier"]
     assert t["zutaten"][0][1] == "800 g Rindergulasch" and len(t["hook"]) == 3
 

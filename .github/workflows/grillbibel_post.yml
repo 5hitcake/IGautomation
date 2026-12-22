@@ -48,6 +48,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # immer der neueste Stand des Logs, sonst droht ein Doppelpost
 
       - name: Heute schon gepostet?
         id: gate

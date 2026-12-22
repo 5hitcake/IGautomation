@@ -3,11 +3,14 @@ from datetime import date, timedelta
 
 START = ["shotgun-shells", "tornado-kartoffeln"]  # die von Hand gebauten Reels zuerst
 ABSTAND_TAGE = 2
+PAUSE = {"schichtfleisch"}  # Foto auf der Website zeigt Spiesse. Nach dem Fototausch hier entfernen.
 
 
-def naechstes_reel(rezepte, log):
+def naechstes_reel(rezepte, log, fertig=lambda rezept: True):
     """Noch nie gepostete zuerst: Startliste, dann Community-Rezepte, dann im Wechsel der Kategorien.
+    Rezepte, zu denen noch Zutatenbilder fehlen (fertig() ist False), muessen warten.
     Sind alle durch, kommt das am laengsten zurueckliegende wieder."""
+    rezepte = [r for r in rezepte if r["url"] not in PAUSE] or rezepte
     letzte = {}
     for i, e in enumerate(log["reels"]):
         letzte[e["url"]] = i
@@ -30,7 +33,7 @@ def naechstes_reel(rezepte, log):
 
     def rang(r):
         kat = r["kategorie"]
-        return (not r.get("credit"), bool(vorher) and kat == vorher[-1], zuletzt.get(kat, -1),
+        return (not fertig(r), not r.get("credit"), bool(vorher) and kat == vorher[-1], zuletzt.get(kat, -1),
                 -anteil[kat], rezepte.index(r))
     return min(offen, key=rang)
 

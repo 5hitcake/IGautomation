@@ -38,6 +38,7 @@ def erzeuge(beschreibung, account, token, http=requests):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--redo", default="")
+    parser.add_argument("--max", type=int, default=25, help="hoechstens so viele Bilder je Lauf")
     args = parser.parse_args()
     account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
     token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
@@ -47,17 +48,21 @@ def main():
         liste = json.load(f)
     neu = {n for n in args.redo.split(",") if n}
     os.makedirs(ROH, exist_ok=True)
-    fehler = 0
+    fehler = fertig = 0
     for name, text in liste.items():
         roh = os.path.join(ROH, f"{name}.jpg")
         da = os.path.exists(roh) or os.path.exists(os.path.join(FERTIG, f"{name}.webp"))
         if (neu and name not in neu) or (not neu and da):
             continue
+        if fertig >= args.max:
+            print("Obergrenze erreicht, der Rest folgt beim naechsten Lauf.")
+            break
         for versuch in (1, 2):
             try:
                 with open(roh, "wb") as f:
                     f.write(erzeuge(text, account, token))
                 print("ok", name)
+                fertig += 1
                 break
             except (RuntimeError, KeyError, requests.RequestException) as exc:
                 print(f"{name} (Versuch {versuch}): {exc}")
@@ -66,7 +71,7 @@ def main():
                 time.sleep(3)
         else:
             fehler += 1
-            if fehler >= 4:
+            if fehler >= 2:
                 print("Abbruch nach mehreren Fehlern (Tageskontingent?).")
                 break
 

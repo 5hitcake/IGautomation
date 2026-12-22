@@ -705,9 +705,10 @@ im Wechsel der Kategorien. Sind alle durch, beginnt die Runde neu. Stand: `grill
 Zutaten im Reel stehen in `content/grillbibel/reels.json`. Fehlt dort ein Eintrag, werden sie aus dem Rezept
 abgeleitet; ein eigener Eintrag klingt aber meist besser: `"hook": [3 Wörter]`, `"pointe"`, `"zutaten": [[Bild, groß, klein], …]`.
 
-**Zutatenbilder**: `assets/grillbibel/zutaten/<name>.webp` (freigestellt, durchsichtiger Hintergrund). Neue erzeugen:
-Beschreibung in `content/grillbibel/zutaten.json` ergänzen, Workflow *Grillbibel Zutatenbilder* starten, dann lokal
-`python scripts/grillbibel_freistellen.py` (braucht `pip install rembg onnxruntime`).
+**Zutatenbilder**: `assets/grillbibel/zutaten/<name>.webp` (freigestellt, durchsichtiger Hintergrund). Neue brauchen
+nur eine Beschreibung in `content/grillbibel/zutaten.json`: *Grillbibel Zutatenbilder* erzeugt sie nachts kurz vor dem
+Reset des Cloudflare-Kontingents und nimmt dafür nur, was die anderen Accounts übrig lassen (höchstens 25 pro Nacht).
+Rezepte mit fehlenden Bildern warten so lange. Misslungenes Bild: Workflow von Hand mit `redo` starten.
 
 **Eigene Musik**: Dateien in `assets/grillbibel/musik/` ablegen, sonst wird ein Riff erzeugt.
 **Handgebautes Reel**: als `<url>.mp4` auf den Branch `grillbibel-spezial` legen, dann wird es statt der Vorlage benutzt.
