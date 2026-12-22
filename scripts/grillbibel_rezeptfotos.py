@@ -35,7 +35,7 @@ def main():
             continue
         for n in range(1, args.anzahl + 1):
             try:
-                bild = pollinations(STIL.format(text), 1344, 1024, args.modell)
+                bild = pollinations(text if name.startswith("holz") else STIL.format(text), 1344, 1024, args.modell)
             except (RuntimeError, requests.RequestException) as exc:
                 print(f"{name}: {str(exc)[:200]}")
                 fehler += 1
