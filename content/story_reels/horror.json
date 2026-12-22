@@ -3715,6 +3715,108 @@
       },
       "source": "https://en.wikipedia.org/wiki/Murder_of_Daniel_Morgan",
       "generated": "2026-12-21"
+    },
+    {
+      "id": "medfield_state_hospital",
+      "hook": {
+        "text": "Es diente als Drehort für berühmte Horrorfilme wie Shutter Island.",
+        "image": "abandoned hospital building at dusk, Massachusetts, 1920s, empty corridors",
+        "ref": true
+      },
+      "scenes": [
+        {
+          "text": "1892 wurde hier das erste Krankenhaus für chronisch Kranke eröffnet.",
+          "image": "old asylum building, 1890s Massachusetts, horse-drawn carriages"
+        },
+        {
+          "text": "Im Gegensatz zu vielen anderen nutzte man den Cottage-Plan für die Patienten.",
+          "image": "hospital campus with small cottages, 1920s Massachusetts, patients working"
+        },
+        {
+          "text": "Das Gelände umfasste 58 Gebäude und eine Kapazität von 2200 Menschen.",
+          "image": "large hospital complex, 1910s Massachusetts, multiple buildings on green land"
+        },
+        {
+          "text": "Heute gelten die dunklen Gänge als Drehort für Filme wie Shutter Island.",
+          "image": "abandoned hospital corridor at night, 2010s Massachusetts, film set equipment"
+        },
+        {
+          "text": "Berichte über Geister und die berüchtigte „Weeping Woman“ tauchten regelmäßig auf.",
+          "image": "dark hospital room, 1970s Massachusetts, mysterious shadows and fog"
+        },
+        {
+          "text": "Heute wird das Gelände langsam für ein Kulturzentrum renoviert.",
+          "image": "renovated hospital building, 2020s Massachusetts, modern construction equipment"
+        }
+      ],
+      "question": "Glaubst du an Gespenster?",
+      "tags": [
+        "#MedfieldStateHospital",
+        "#Horrorfilm",
+        "#ParanormaleAktivitaeten"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Medfield_State_Hospital.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Medfield_State_Hospital.jpg",
+        "author": "Ghostfacesouthshore",
+        "license": "CC BY-SA 3.0",
+        "description": "One of the old abandoned building at MSH. AIT.",
+        "page": "https://commons.wikimedia.org/wiki/File:Medfield_State_Hospital.jpg"
+      },
+      "source": "https://en.wikipedia.org/wiki/Medfield_State_Hospital",
+      "generated": "2026-12-22"
+    },
+    {
+      "id": "trans_allegheny_lunatic_asylum",
+      "hook": {
+        "text": "Ein Krankenhaus mit 250 Plätzen wurde zu einem Ort des Grauens für 2.600 Patienten.",
+        "image": "aerial view of the Trans-Allegheny Lunatic Asylum in Weston, West Virginia, 19th century"
+      },
+      "scenes": [
+        {
+          "text": "1858 begann der Bau des Trans-Allegheny Lunatic Asylum in Weston, West Virginia.",
+          "image": "construction site of the Trans-Allegheny Lunatic Asylum, 1858, with workers and horses",
+          "ref": true
+        },
+        {
+          "text": "Der Architekt Richard Snowden Andrews entwarf das Gebäude nach dem Kirkbride-Plan.",
+          "image": "architect Richard Snowden Andrews in his office, 19th century, with blueprints"
+        },
+        {
+          "text": "Während des Baus wurden die Arbeiten durch den Amerikanischen Bürgerkrieg unterbrochen.",
+          "image": "Civil War soldiers in front of the Trans-Allegheny Lunatic Asylum, 1861, with cannons and horses"
+        },
+        {
+          "text": "Die ersten Patienten wurden 1864 aufgenommen, aber der Bau dauerte bis 1881 an.",
+          "image": "patients and nurses in the Trans-Allegheny Lunatic Asylum, 1864, with old medical equipment"
+        },
+        {
+          "text": "Das Krankenhaus wurde zu einem Ort der *Isolation* und *Misshandlung* für viele Patienten.",
+          "image": "a patient in a straitjacket, 19th century, with a dark and gloomy background"
+        },
+        {
+          "text": "Heute ist das Trans-Allegheny Lunatic Asylum ein Museum und bietet Führungen an.",
+          "image": "tourists visiting the Trans-Allegheny Lunatic Asylum, 2008, with a guide in a 19th century nurse outfit",
+          "ref": true
+        }
+      ],
+      "question": "Würdest du eine Nacht im Trans-Allegheny Lunatic Asylum verbringen?",
+      "tags": [
+        "#TransAlleghenyLunaticAsylum",
+        "#Krankenhaus"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Weston_State_Hospital.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Weston_State_Hospital.jpg",
+        "author": "Tim Kiser (w:User:Malepheasant)",
+        "license": "CC BY-SA 2.5",
+        "description": "w:Weston State Hospital in w:Weston, West Virginia",
+        "page": "https://commons.wikimedia.org/wiki/File:Weston_State_Hospital.jpg"
+      },
+      "source": "https://en.wikipedia.org/wiki/Trans-Allegheny_Lunatic_Asylum",
+      "generated": "2026-12-22"
     }
   ]
 }
