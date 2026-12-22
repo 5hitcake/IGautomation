@@ -2,7 +2,7 @@ name: Instagram Kommentar-Antworten
 
 # Antwortet automatisch auf neue Kommentare (scripts/ig_comment_replies.py):
 #   @power_of.christ  Segenswunsch bzw. Gebets-Zuspruch; Krisen-Kommentare nur per Telegram
-#   @kaufkraft.check  Quiz-Tipps aufloesen ("Richtig!" / "richtig war B")
+#   Grillbibel        Dank, Rezeptfragen -> Link in der Bio (alte Kaufkraft-Quiz-Posts wie bisher)
 #   @people.that.dont.exist  Alters-Tipps aufloesen ("So close! Haja is 55")
 # Alle 2 Stunden, gestartet vom Cloudflare-Zeitgeber (cloudflare/people_scheduler); der GitHub-Cron
 # lief nur etwa 2x am Tag.

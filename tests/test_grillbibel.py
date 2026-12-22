@@ -1,0 +1,95 @@
+"""Grillbibel-Automatik: Auswahl, Texte, Karussell-Veroeffentlichung und ein kurzer Bildtest."""
+import json
+import os
+from datetime import date
+
+import grillbibel_auswahl as wahl
+import grillbibel_beitrag as gb
+import grillbibel_daten as gd
+import grillbibel_post as gp
+import numpy as np
+import publish
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
+
+
+def rezept(url, kat="rind", credit=""):
+    return {"url": url, "nr": "001", "name": url.title(), "kategorie": kat, "credit": credit, "methoden": ["gas"],
+            "dauer": "~1 Std", "bild": "x.jpg", "beschreibung": "Lecker.", "varianten": [{
+                "methode": "", "bild": "x.jpg", "zutaten_titel": "Zutaten — für 4 Personen",
+                "werte": {"Gesamtdauer": "~1 Std", "Kerntemperatur": "75 °C"}, "tipp": "",
+                "zutaten": ["800 g Rindergulasch, in Würfeln", "2 rote Zwiebeln, gehackt", "300 ml dunkles Bier"],
+                "schritte": [{"titel": "Anbraten", "text": "Fleisch scharf anbraten."}]}]}
+
+
+def log(*reels, beitraege=()):
+    return {"reels": [{"url": u, "datum": d} for u, d in reels],
+            "beitraege": [{"url": u, "datum": d} for u, d in beitraege]}
+
+
+def test_startliste_dann_community_dann_wechsel():
+    alle = [rezept("a"), rezept("b"), rezept("c", "fisch"), rezept("shotgun-shells"), rezept("neu", credit="@max")]
+    assert wahl.naechstes_reel(alle, log())["url"] == "shotgun-shells"
+    stand = log(("shotgun-shells", "2026-12-22"))
+    assert wahl.naechstes_reel(alle, stand)["url"] == "neu"
+    stand = log(("shotgun-shells", "2026-12-22"), ("neu", "2026-12-23"))
+    assert wahl.naechstes_reel(alle, stand)["url"] == "c"  # andere Kategorie als zuletzt
+
+
+def test_runde_beginnt_mit_dem_aeltesten_neu():
+    alle = [rezept("a"), rezept("b")]
+    assert wahl.naechstes_reel(alle, log(("b", "2026-12-22"), ("a", "2026-12-23")))["url"] == "b"
+
+
+def test_beitrag_erst_nach_zwei_tagen_und_nur_einmal():
+    alle = [rezept("a"), rezept("b")]
+    stand = log(("a", "2026-12-22"), ("b", "2026-12-23"))
+    assert wahl.naechster_beitrag(alle, stand, date(2026, 12, 23)) is None
+    assert wahl.naechster_beitrag(alle, stand, date(2026, 12, 24))["url"] == "a"
+    stand["beitraege"].append({"url": "a", "datum": "2026-12-24"})
+    assert wahl.naechster_beitrag(alle, stand, date(2026, 12, 24)) is None
+
+
+def test_texte_vollstaendig_und_bilder_vorhanden():
+    with open(gd.TEXTE, encoding="utf-8") as f:
+        texte = json.load(f)
+    for url, t in texte.items():
+        assert len(t["hook"]) == 3 and t["pointe"] and 2 <= len(t["zutaten"]) <= 4, url
+        for bild, gross, _ in t["zutaten"]:
+            assert os.path.exists(os.path.join(gd.ASSETS, "zutaten", f"{bild}.webp")), (url, bild)
+            assert gross
+
+
+def test_neues_rezept_bekommt_abgeleitete_texte():
+    t = gd.texte_fuer(rezept("omas-gulasch"), {})
+    assert [z[0] for z in t["zutaten"]] == ["rindfleisch", "zwiebel_rot", "bier"]
+    assert t["zutaten"][0][1] == "800 g Rindergulasch" and len(t["hook"]) == 3
+
+
+def test_caption_hat_hoechstens_fuenf_hashtags_und_credit():
+    text = gp.caption(rezept("x", credit="@max"), {"hook": ["A.", "B.", "C."], "pointe": "D."}, "reel")
+    assert text.count("#") <= 5 and "@max" in text and "Link in der Bio" in text
+
+
+def test_kuerzen_nur_am_satzende():
+    lang = "Nacken nehmen, also z. B. Duroc. Dann würzen. Dann warten."
+    assert gb.kurz_text(lang, 45) == "Nacken nehmen, also z. B. Duroc. Dann würzen."
+
+
+def test_karussell_container(monkeypatch, capsys):
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    post = {"type": "carousel", "files": ["a_1.mp4", "a_2.jpg"], "caption": "c", "branch": "grillbibel-media"}
+    publish.create_media_container("1", "t", post, True)
+    out = capsys.readouterr().out
+    assert '"media_type": "VIDEO"' in out and "grillbibel-media/a_2.jpg" in out
+    assert '"children": "dry-run-1,dry-run-2"' in out and "CAROUSEL" in out
+
+
+def test_reel_bilder_haben_inhalt():
+    import grillbibel_reel as gr
+
+    r = rezept("omas-gulasch")
+    reel = gr.Reel(r, np.full((900, 1200, 3), 120, np.uint8), gd.texte_fuer(r, {}))
+    for t in (.1, 2.7, reel.t1 + 1, reel.dauer - .5):
+        bild = reel.bild(t)
+        assert bild.shape == (1920, 1080, 3) and bild.std() > 5

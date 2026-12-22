@@ -5,6 +5,7 @@ parsing the live HTML themselves."""
 import json
 import re
 import sys
+
 from bs4 import BeautifulSoup
 
 SRC = "/home/user/grillbibel/index.html"

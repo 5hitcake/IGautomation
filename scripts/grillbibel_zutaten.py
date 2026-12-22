@@ -21,8 +21,9 @@ LISTE = os.path.join(ROOT, "content", "grillbibel", "zutaten.json")
 ROH = os.path.join(ROOT, "assets", "grillbibel", "zutaten_roh")
 FERTIG = os.path.join(ROOT, "assets", "grillbibel", "zutaten")
 MODEL = "@cf/black-forest-labs/flux-1-schnell"
-STIL = ("Professional product photo of {}, centered, fully visible with margin on all sides, isolated on a pure "
-        "plain white background, no shadow, soft studio light, sharp focus, photorealistic, no text, no hands")
+STIL = ("Professional product photo of {}, centered, fully visible with margin on all sides, isolated on a "
+        "pure plain white background, no shadow, soft studio light, sharp focus, photorealistic, "
+        "no text, no hands")
 
 
 def erzeuge(beschreibung, account, token, http=requests):

@@ -30,7 +30,7 @@ INSTAGRAM_SECRETS = {
     "PTNE_API_TOKEN": "These people do not exist",
     "HORROR_IG_ACCESS_TOKEN": "Gruselgeschichten",
     "MYSTERY_IG_ACCESS_TOKEN": "Rätsel & Verschwörungen",
-    "WOE_ACCOUNT_TOKEN": "@kaufkraft.check",
+    "WOE_ACCOUNT_TOKEN": "Grillbibel (früher @kaufkraft.check)",
     "POWEROFCHRIST_ACCESS_TOKEN": "Power of Christ",
 }
 TIKTOK_SECRETS = {

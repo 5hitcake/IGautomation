@@ -99,9 +99,37 @@ def wait_for_media_ready(creation_id, access_token, dry_run):
     raise TimeoutError("Media wurde nicht rechtzeitig verarbeitet (status_code != FINISHED)")
 
 
+def create_carousel_children(ig_account_id, access_token, post, dry_run):
+    """Ein Container je Seite (Bild oder Video). Videos muessen fertig verarbeitet sein,
+    bevor der Karussell-Container sie verwenden darf."""
+    children = []
+    for rel in post["files"]:
+        url = public_asset_url(rel, dry_run=dry_run, branch=post.get("branch", "main"))
+        params = {"access_token": access_token, "is_carousel_item": "true"}
+        if rel.lower().endswith((".mp4", ".mov")):
+            params.update(media_type="VIDEO", video_url=url)
+        else:
+            params["image_url"] = url
+        if dry_run:
+            print("[dry-run] POST /media (Seite) mit:", json.dumps({**params, "access_token": "***"}))
+            children.append(f"dry-run-{len(children) + 1}")
+            continue
+        resp = SESSION.post(f"{GRAPH_API_BASE}/{ig_account_id}/media", data=params, timeout=60)
+        raise_with_details(resp)
+        children.append(resp.json()["id"])
+    for child in children:
+        wait_for_media_ready(child, access_token, dry_run)
+    return children
+
+
 def create_media_container(ig_account_id, access_token, post, dry_run):
-    asset_url = public_asset_url(post["file"], dry_run=dry_run, branch=post.get("branch", "main"))
     params = {"access_token": access_token}
+    if post["type"] == "carousel":
+        params["media_type"] = "CAROUSEL"
+        params["children"] = ",".join(create_carousel_children(ig_account_id, access_token, post, dry_run))
+        asset_url = None
+    else:
+        asset_url = public_asset_url(post["file"], dry_run=dry_run, branch=post.get("branch", "main"))
     if post["type"] == "reel":
         params["media_type"] = "REELS"
         params["video_url"] = asset_url
@@ -115,7 +143,7 @@ def create_media_container(ig_account_id, access_token, post, dry_run):
             params["video_url"] = asset_url
         else:
             params["image_url"] = asset_url
-    else:
+    elif post["type"] != "carousel":
         params["image_url"] = asset_url
     if post["type"] != "story":
         params["caption"] = post["caption"]
@@ -192,13 +220,17 @@ def create_and_publish(ig_account_id, access_token, post, dry_run):
             time.sleep(PUBLISH_RETRY_WAIT)
 
 
-def check_account(access_token, expected):
-    """Bricht ab, wenn der Token zu einem anderen Instagram-Account gehoert als erwartet."""
+def current_username(access_token):
     resp = SESSION.get(
         f"{GRAPH_API_BASE}/me", params={"fields": "username", "access_token": access_token}, timeout=30
     )
     raise_with_details(resp)
-    actual = resp.json().get("username", "")
+    return resp.json().get("username", "")
+
+
+def check_account(access_token, expected):
+    """Bricht ab, wenn der Token zu einem anderen Instagram-Account gehoert als erwartet."""
+    actual = current_username(access_token)
     if actual.lower() != expected.lstrip("@").lower():
         raise SystemExit(
             f"Falscher Instagram-Account: Token gehoert zu @{actual}, erwartet @{expected.lstrip('@')}. "

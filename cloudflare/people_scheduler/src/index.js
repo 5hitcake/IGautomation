@@ -1,5 +1,5 @@
 // Startet zu jedem Cron-Termin den passenden Modus von people_post.yml, story_reels.yml,
-// kaufkraft_post.yml, poc_post.yml, daily_post.yml (Mindset) bzw. token_refresh.yml.
+// grillbibel_post.yml, poc_post.yml, daily_post.yml (Mindset) bzw. token_refresh.yml.
 // Secrets (per wrangler aus den GitHub-Secrets gesetzt):
 //   GH_DISPATCH_TOKEN   fein granularer GitHub-Token, nur dieses Repo, "Actions: Read and write"
 //   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID   Warnung, falls der Start scheitert
@@ -10,10 +10,10 @@ export const SCHEDULE = {
   "43 20 * * *": "Abend-Freigabe (Reel fuer 20:43)",
 };
 
-// Story-Reels (story_reels.yml) + Kaufkraft-Check (kaufkraft_post.yml): EIN gemeinsamer
+// Story-Reels (story_reels.yml) + Grillbibel (grillbibel_post.yml): EIN gemeinsamer
 // Cron-Trigger (Gratis-Tarif: max. 5 pro Konto). Der Worker schaut auf die Uhrzeit und startet
-// nur zu den Zeiten in STORY_SLOTS (UTC) bzw. KAUFKRAFT_SLOTS (deutsche Zeit).
-// Stunden 8,9,16,17 decken die Kaufkraft-Termine in Sommer- und Winterzeit ab,
+// nur zu den Zeiten in STORY_SLOTS (UTC) bzw. GRILLBIBEL_SLOTS (deutsche Zeit).
+// Stunden 8-19 decken die Grillbibel-Termine in Sommer- und Winterzeit ab,
 // Stunden 0,1,4,5,14,15 die Power-of-Christ-Termine (POC_SLOTS).
 export const STORY_CRON = "22,52 0,1,2,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,22 * * *";
 export const STORY_WORKFLOW = "story_reels.yml";
@@ -43,12 +43,18 @@ export function stringSlot(scheduledTime) {
   return STRING_SLOTS[hhmm] || null;
 }
 
-// Kaufkraft-Check: deutsche Top-Zeiten (Europe/Berlin, Sommer-/Winterzeit automatisch).
-export const KAUFKRAFT_WORKFLOW = "kaufkraft_post.yml";
-export const KAUFKRAFT_SLOTS = {
-  weekday: "18:52", // Mo-Fr: Feierabend-Peak
-  weekend: "10:52", // Sa+So: Wochenend-Vormittag
+// Grillbibel (Konto des frueheren Kaufkraft-Checks): taeglich ein Reel und mittags ein Wischbeitrag.
+// Deutsche Zeit (Europe/Berlin), Sommer-/Winterzeit automatisch.
+export const GRILLBIBEL_WORKFLOW = "grillbibel_post.yml";
+export const GRILLBIBEL_SLOTS = {
+  weekday: "17:52", // Reel Mo-Fr: vor dem Abendessen
+  weekend: "10:52", // Reel Sa+So: vor dem Einkauf
 };
+export const GRILLBIBEL_BEITRAG_SLOT = "12:22"; // Wischbeitrag, jeden Tag
+
+export function grillbibelBeitragDue(scheduledTime) {
+  return berlinTime(scheduledTime).hhmm === GRILLBIBEL_BEITRAG_SLOT;
+}
 
 // Power of Christ (poc_post.yml): deutsche Zeit, Sommer-/Winterzeit automatisch.
 // 06:52 = 05:52 UTC (Winter) / 04:52 UTC (Sommer); 16:22 = 15:22 / 14:22 UTC.
@@ -111,7 +117,7 @@ export function berlinTime(scheduledTime) {
 
 // Posting-Zeit-Test (content/post_times.json, gepflegt von scripts/ig_insights.py):
 // Steht dort fuer eine Gruppe "best", gilt diese Uhrzeit; sonst wird taeglich reihum eine der
-// "candidates" genommen. Ohne Datei (oder bei Fehler) gelten die festen KAUFKRAFT_SLOTS.
+// "candidates" genommen. Ohne Datei (oder bei Fehler) gelten die festen GRILLBIBEL_SLOTS.
 export const POST_TIMES_URL = (repo) => `https://raw.githubusercontent.com/${repo}/main/content/post_times.json`;
 
 export function berlinDayIndex(scheduledTime) {
@@ -128,13 +134,13 @@ export function plannedSlot(group, fallback, scheduledTime) {
   return c.length ? c[berlinDayIndex(scheduledTime) % c.length] : fallback;
 }
 
-export function kaufkraftDue(scheduledTime, times) {
+export function grillbibelReelDue(scheduledTime, times) {
   const { weekday, hhmm } = berlinTime(scheduledTime);
   const isWeekend = weekday === "Sat" || weekday === "Sun";
-  const cfg = (times && times.kaufkraft) || {};
+  const cfg = (times && times.grillbibel) || {};
   const slot = isWeekend
-    ? plannedSlot(cfg.weekend, KAUFKRAFT_SLOTS.weekend, scheduledTime)
-    : plannedSlot(cfg.weekday, KAUFKRAFT_SLOTS.weekday, scheduledTime);
+    ? plannedSlot(cfg.weekend, GRILLBIBEL_SLOTS.weekend, scheduledTime)
+    : plannedSlot(cfg.weekday, GRILLBIBEL_SLOTS.weekday, scheduledTime);
   return hhmm === slot;
 }
 
@@ -213,11 +219,14 @@ export function jobsFor(cron, scheduledTime, times = null) {
         workflow: STRING_WORKFLOW,
       });
     }
-    if (kaufkraftDue(scheduledTime, times)) {
+    const grill = [];
+    if (grillbibelReelDue(scheduledTime, times)) grill.push("reel");
+    if (grillbibelBeitragDue(scheduledTime)) grill.push("beitrag");
+    for (const art of grill) {
       jobs.push({
-        label: "Kaufkraft-Check Post",
-        inputs: { kind: "auto", product: "", planned: "true" },
-        workflow: KAUFKRAFT_WORKFLOW,
+        label: `Grillbibel ${art}`,
+        inputs: { art, rezept: "", publish: "true", planned: "true" },
+        workflow: GRILLBIBEL_WORKFLOW,
       });
     }
     const poc = pocSlot(scheduledTime);

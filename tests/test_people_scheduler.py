@@ -59,21 +59,22 @@ def test_modes_exist_in_workflow():
         assert any(mode.startswith(c.rstrip("*").strip('"')) for c in cases)
 
 
-def test_kaufkraft_slots_reachable_by_cron_in_summer_and_winter():
-    """Mo-Fr 18:52 / Sa+So 10:52 deutscher Zeit = 16:52/17:52 bzw. 08:52/09:52 UTC."""
+def test_grillbibel_slots_reachable_by_cron_in_summer_and_winter():
+    """Reel Mo-Fr 17:52 / Sa+So 10:52, Wischbeitrag 12:22 deutscher Zeit."""
     minutes, hours = _story_cron().split()[:2]
     js = _worker_js()
-    assert 'weekday: "18:52"' in js and 'weekend: "10:52"' in js
-    assert "52" in minutes.split(",")
-    for h in ("8", "9", "16", "17"):
+    assert 'weekday: "17:52"' in js and 'weekend: "10:52"' in js
+    assert 'GRILLBIBEL_BEITRAG_SLOT = "12:22"' in js
+    assert {"22", "52"} <= set(minutes.split(","))
+    for h in ("8", "9", "10", "11", "15", "16"):
         assert h in hours.split(",")
 
 
-def test_kaufkraft_workflow_accepts_worker_inputs():
-    with open(os.path.join(ROOT, ".github", "workflows", "kaufkraft_post.yml"), encoding="utf-8") as f:
+def test_grillbibel_workflow_accepts_worker_inputs():
+    with open(os.path.join(ROOT, ".github", "workflows", "grillbibel_post.yml"), encoding="utf-8") as f:
         wf = f.read()
-    assert 'KAUFKRAFT_WORKFLOW = "kaufkraft_post.yml"' in _worker_js()
-    for name in ("kind:", "product:", "planned:"):
+    assert 'GRILLBIBEL_WORKFLOW = "grillbibel_post.yml"' in _worker_js()
+    for name in ("art:", "rezept:", "publish:", "planned:"):
         assert name in wf.split("workflow_dispatch:", 1)[1].split("permissions:", 1)[0]
 
 

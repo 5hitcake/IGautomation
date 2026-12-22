@@ -15,13 +15,9 @@ name: Kaufkraft-Check Post
 # Solange die fehlen, laeuft der Plan nicht; "Run workflow" erzeugt dann nur
 # eine Vorschau (wird committet, aber nicht gepostet).
 
-# Posting-Zeiten (deutsche Top-Zeiten): Mo-Fr 18:52, Sa+So 10:52 Uhr.
-# Gestartet vom Cloudflare-Zeitgeber cloudflare/people_scheduler (puenktlich, mit
-# planned=true); GitHub-Crons kommen oft Stunden zu spaet. Der Cron unten ist nur
-# Ersatz am Abend, falls der Zeitgeber ausfaellt (Doppelpost-Schutz im Gate).
+# STILLGELEGT seit 22.12.2026: Das Konto gehoert jetzt der Grillbibel (grillbibel_post.yml).
+# Kein Zeitplan mehr, nur noch von Hand startbar.
 on:
-  schedule:
-    - cron: "37 19 * * *"  # Ersatz: 20:37 Winterzeit / 21:37 Sommerzeit, nur wenn heute noch nichts kam
   workflow_dispatch:
     inputs:
       kind:
