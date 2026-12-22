@@ -30,7 +30,8 @@ def telegram(methode, daten):
 def text_fuer(art, post):
     if art == "gepostet":
         was = "Reel" if post["art"] == "reel" else "Wischbeitrag"
-        return f"✅ {was} ist auf Instagram: {post['name']}"
+        story = " und in der Story" if os.environ.get("STORY", "success") == "success" else ". Story hat nicht geklappt ⚠️"
+        return f"✅ {post['name']}: {was} ist auf Instagram{story}"
     return (f"🎵 TikTok-Entwurf liegt bereit: {post['name']}\nIn der TikTok-App unter Posteingang öffnen, Text einfügen, "
             f"unter „Mehr Optionen“ „KI-generierte Inhalte“ einschalten und posten.\n\nText zum Kopieren:\n\n{post['tiktok_caption']}")
 

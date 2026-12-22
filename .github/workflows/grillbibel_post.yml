@@ -144,6 +144,17 @@ jobs:
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 6; done
           exit 1
 
+      - name: Auch in die Story
+        id: story
+        if: steps.publish.outcome == 'success'
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.WOE_ACCOUNT_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.WOE_ACCOUNT_ID }}
+        run: >-
+          python scripts/publish.py --post-file out_grillbibel/next_story.json
+          --expect-username "${{ steps.profil.outputs.nutzername }}"
+
       - name: Bestaetigung per Telegram
         if: steps.publish.outcome == 'success'
         continue-on-error: true
@@ -151,6 +162,7 @@ jobs:
           GRILLBIBEL_TELEGRAM_BOT_TOKEN: ${{ secrets.GRILLBIBEL_TELEGRAM_BOT_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STORY: ${{ steps.story.outcome }}
         run: python scripts/grillbibel_telegram.py gepostet
 
       # TikTok (Konto des frueheren Kaufkraft-Checks): dasselbe Reel als Entwurf in der TikTok-App.

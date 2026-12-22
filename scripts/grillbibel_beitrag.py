@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 
 import grillbibel_daten as gd
-from PIL import Image
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 CHROME = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]
 MAX_SEITEN = 10  # Grenze der Instagram-Schnittstelle
@@ -170,6 +170,29 @@ def video_4zu5(reel, aus):
                     "-crf", "19", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags",
                     "+faststart", aus], check=True)
     return aus
+
+
+def story_bild(rezept, foto_pfad, seite_pfad, ziel):
+    """Hinweis fuer die Story (9:16): Zutatenseite des Wischbeitrags als Karte vor dem Foto."""
+    foto = ImageOps.fit(Image.open(foto_pfad).convert("RGB"), (1080, 1920)).filter(ImageFilter.GaussianBlur(14))
+    im = ImageEnhance.Brightness(foto).enhance(.38)
+    karte = Image.open(seite_pfad).convert("RGB").resize((800, 1000), Image.LANCZOS)
+    im.paste(karte, (140, 540))
+    d = ImageDraw.Draw(im)
+
+    def zeile(t, schrift, groesse, y, farbe):
+        while True:
+            f = ImageFont.truetype(os.path.join(gd.ASSETS, "fonts", schrift), groesse)
+            if d.textlength(t, font=f) <= 920 or groesse <= 30:
+                break
+            groesse -= 4
+        d.text((540, y), t, font=f, fill=farbe, anchor="mm")
+
+    zeile("NEU IM PROFIL", "PlexMono-SemiBold.ttf", 44, 300, (255, 138, 92))
+    zeile(rezept["name"].upper(), "BebasNeue.ttf", 170, 420, (255, 240, 214))
+    zeile("Ganzes Rezept zum Durchwischen", "PlexMono-SemiBold.ttf", 42, 1610, (255, 240, 214))
+    im.save(ziel, quality=92)
+    return ziel
 
 
 def main():
