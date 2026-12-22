@@ -1,0 +1,135 @@
+name: Grillbibel Post
+
+# @grillbibel (Instagram-Konto des frueheren @kaufkraft.check, gleiche Secrets):
+#   reel     taeglich ein Reel "Baut sich selbst" zum naechsten Rezept
+#   beitrag  taeglich ein Wischbeitrag (Seite 1 = Video) zum Reel von vor zwei Tagen
+# Rezepte kommen live von der Website (rezepte.json), neue Rezepte also von selbst.
+#
+# Gestartet vom Cloudflare-Zeitgeber (cloudflare/people_scheduler). Der Cron unten ist nur Ersatz.
+# Solange der Nutzername des Kontos kein "grill" enthaelt, wird nichts gepostet.
+# Secrets: WOE_ACCOUNT_TOKEN, WOE_ACCOUNT_ID (bereits vorhanden)
+on:
+  schedule:
+    - cron: "37 19 * * *"  # Ersatz, falls der Zeitgeber ausfaellt: Reel um 20:37 (Winter) / 21:37 (Sommer)
+  workflow_dispatch:
+    inputs:
+      art:
+        description: "Reel oder Wischbeitrag?"
+        type: choice
+        default: reel
+        options: [reel, beitrag]
+      rezept:
+        description: "Optional: bestimmtes Rezept, z.B. pulled-pork"
+        default: ""
+      publish:
+        description: "true = posten, false = nur Vorschau (Download unten in der Laufansicht)"
+        default: "false"
+      planned:
+        description: "Nur fuer den Zeitgeber (hoechstens 1 Post je Art und Tag)"
+        default: "false"
+
+permissions:
+  contents: write
+
+env:
+  IG_AI_LABEL: "true"
+  ART: ${{ github.event.inputs.art || 'reel' }}
+  REZEPT: ${{ github.event.inputs.rezept }}
+  PUBLISH: ${{ github.event_name == 'schedule' || github.event.inputs.publish == 'true' }}
+  GEPLANT: ${{ github.event_name == 'schedule' || github.event.inputs.planned == 'true' }}
+
+concurrency:
+  group: grillbibel-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # immer der neueste Stand des Logs, sonst droht ein Doppelpost
+
+      - name: Heute schon gepostet?
+        id: gate
+        run: |
+          if [ "$GEPLANT" != "true" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Der Ersatz-Cron kommt bei GitHub oft Stunden zu spaet: nur 19-23 Uhr deutscher Zeit zulassen.
+          stunde="$(TZ=Europe/Berlin date +%-H)"
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$stunde" -lt 19 ] || [ "$stunde" -gt 23 ]; }; then
+            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          heute="$(TZ=Europe/Berlin date +%Y-%m-%d)" python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          log = json.load(open("grillbibel_posted_log.json"))
+          liste = log["reels" if os.environ["ART"] == "reel" else "beitraege"]
+          print("run=" + ("false" if any(e["datum"] == os.environ["heute"] for e in liste) else "true"))
+          PY
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Installieren
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          pip install requests Pillow numpy scipy opencv-python-headless imageio-ffmpeg==0.6.0
+          if ! ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264; then
+            sudo ln -sf "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          fi
+
+      - name: Ist das Profil schon umgestellt?
+        id: profil
+        if: steps.gate.outputs.run == 'true' && env.PUBLISH == 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.WOE_ACCOUNT_TOKEN }}
+        run: python scripts/grillbibel_post.py pruefen
+
+      - name: Post bauen
+        id: bauen
+        if: steps.gate.outputs.run == 'true' && (env.PUBLISH != 'true' || steps.profil.outputs.bereit == 'true')
+        run: python scripts/grillbibel_post.py bauen --art "$ART" --rezept "$REZEPT"
+
+      - name: Vorschau zum Herunterladen
+        if: steps.bauen.outputs.gebaut == 'true' && env.PUBLISH != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: grillbibel-vorschau
+          path: out_grillbibel
+          retention-days: 7
+
+      - name: Medien auf den Branch grillbibel-media legen (haelt main klein)
+        if: steps.bauen.outputs.gebaut == 'true' && env.PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out_grillbibel/medien
+          git init -q -b grillbibel-media
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Grillbibel $ART"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" grillbibel-media
+          sleep 25  # raw.githubusercontent.com braucht einen Moment
+
+      - name: Auf Instagram veroeffentlichen
+        id: publish
+        if: steps.bauen.outputs.gebaut == 'true' && env.PUBLISH == 'true' && github.ref == 'refs/heads/main'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.WOE_ACCOUNT_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.WOE_ACCOUNT_ID }}
+        run: >-
+          python scripts/publish.py --post-file out_grillbibel/next_post.json
+          --expect-username "${{ steps.profil.outputs.nutzername }}"
+
+      - name: Im Log merken
+        if: steps.publish.outcome == 'success'
+        run: |
+          python scripts/grillbibel_post.py merken
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add grillbibel_posted_log.json
+          git commit -m "Grillbibel-Post ($ART): $(TZ=Europe/Berlin date +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 6; done
+          exit 1

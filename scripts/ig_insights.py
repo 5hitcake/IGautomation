@@ -40,7 +40,7 @@ REEL_METRICS = BASE_METRICS + ["ig_reels_avg_watch_time"]
 
 # (Kurzname, Anzeigename, Token-Secret)
 ACCOUNTS = [
-    ("kaufkraft", "@kaufkraft.check", "WOE_ACCOUNT_TOKEN"),
+    ("grillbibel", "Grillbibel", "WOE_ACCOUNT_TOKEN"),
     ("mindset", "@mindset_und.motivation", "IG_ACCESS_TOKEN"),
     ("people", "@people.that.dont.exist", "PTNE_API_TOKEN"),
     ("horror", "@wahre_gruselgeschichten", "HORROR_IG_ACCESS_TOKEN"),
@@ -48,6 +48,9 @@ ACCOUNTS = [
     ("jotalabs", "@stringart.daily (Fadenbilder)", "JOTALABS_IG_ACCESS_TOKEN"),
     ("poc", "@power_of.christ", "POWEROFCHRIST_ACCESS_TOKEN"),
 ]
+
+# Konten, die umgestellt wurden: aeltere Posts (hier Kaufkraft-Check) nicht mitzaehlen
+AB_DATUM = {"grillbibel": datetime(2026, 12, 22, tzinfo=timezone.utc)}
 
 
 def graph_get(path, token, http=requests, **params):
@@ -237,7 +240,7 @@ def main():
             print(f"{label}: kein Token ({secret}) - uebersprungen")
             continue
         try:
-            posts, followers = collect(token, since)
+            posts, followers = collect(token, max(since, AB_DATUM.get(slug, since)))
         except RuntimeError as exc:
             out.append(f"\n⚠️ {label}: keine Daten ({str(exc)[:100]})")
             continue

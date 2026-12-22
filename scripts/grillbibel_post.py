@@ -1,0 +1,199 @@
+"""Steuert die Grillbibel-Posts (@grillbibel, frueher @kaufkraft.check).
+
+  python grillbibel_post.py pruefen                      Ist das Profil umbenannt? (GITHUB_OUTPUT bereit=true/false)
+  python grillbibel_post.py bauen --art reel             naechstes Reel bauen
+  python grillbibel_post.py bauen --art beitrag          Wischbeitrag zum Reel von vor zwei Tagen bauen
+  python grillbibel_post.py bauen --art reel --rezept steak
+  python grillbibel_post.py merken                       nach dem Veroeffentlichen ins Log schreiben
+
+'bauen' legt alles unter out_grillbibel/ ab: medien/ (kommt auf den Branch grillbibel-media) und next_post.json.
+"""
+import argparse
+import json
+import os
+import random
+import shutil
+import subprocess
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import cv2
+import grillbibel_auswahl as wahl
+import grillbibel_beitrag as beitrag
+import grillbibel_daten as gd
+import grillbibel_reel as reel
+import requests
+
+NAECHSTER = os.path.join(gd.AUSGABE, "next_post.json")
+MEDIEN = os.path.join(gd.AUSGABE, "medien")
+AUFGABEN = {
+    "reel": ["Schick das dem, der am Wochenende am Grill steht.", "Wen lädst du dazu ein? Markier ihn. 👇",
+             "Schon mal so gemacht? Schreib’s in die Kommentare. 👇", "Würdest du das essen? Ja oder nein? 👇"],
+    "beitrag": ["Speicher dir den Beitrag fürs nächste Grillen. 📌", "Durchwischen, speichern, nachgrillen. 📌",
+                "Alles drin: Zutaten, Schritte, Zeiten. Speichern lohnt sich. 📌"],
+}
+KATEGORIE_TAGS = {
+    "rind": ["#beef", "#steak"], "schwein": ["#bbq", "#schweinefleisch"], "gefluegel": ["#chicken", "#hähnchen"],
+    "fisch": ["#fischgrillen", "#seafood"], "beilagen": ["#beilagen", "#grillbeilagen"],
+    "sossen": ["#bbqsauce", "#grillsauce"], "suppen": ["#eintopf", "#dutchoven"], "wild": ["#wildfleisch", "#wild"],
+    "sonstiges": ["#bbq", "#fingerfood"],
+}
+
+
+def heute():
+    return datetime.now(ZoneInfo("Europe/Berlin")).date().isoformat()
+
+
+def caption(rezept, texte, art, rng=random):
+    zeile = " ".join(texte["hook"]) + " " + texte["pointe"]
+    teile = [f"{zeile} 🔥" if art == "reel" else f"{rezept['name']}: das ganze Rezept zum Wischen. 👉", "",
+             rezept["beschreibung"], "", rng.choice(AUFGABEN[art]), "",
+             f"📖 Rezept {rezept['nr']} mit allen Mengen, Zeiten und Tipps: Link in der Bio."]
+    if rezept.get("credit"):
+        teile.append(f"🙌 Eingereicht von {rezept['credit']}. Danke!")
+    teile += ["Dein Rezept in der Grillbibel? Einreichen über den Link in der Bio.", "", "Bilder mit KI erstellt oder "
+              "bearbeitet.", ""]
+    tags = ["#grillbibel", "#grillen", "#grillrezepte", *KATEGORIE_TAGS.get(rezept["kategorie"], ["#bbq"])]
+    if rezept["methoden"] == ["dutch"]:
+        tags[-1] = "#dutchoven"
+    teile.append(" ".join(list(dict.fromkeys(tags))[:5]))  # Instagram: hoechstens 5
+    return "\n".join(teile)
+
+
+def lade(url, ziel):
+    resp = requests.get(url, timeout=120)
+    if resp.status_code == 404:
+        return None
+    resp.raise_for_status()
+    with open(ziel, "wb") as f:
+        f.write(resp.content)
+    return ziel
+
+
+def spezial_reel(url, ziel):
+    repo = os.environ.get("GITHUB_REPOSITORY", "5hitcake/IGautomation")
+    return lade(f"https://raw.githubusercontent.com/{repo}/{gd.SPEZIAL_BRANCH}/{url}.mp4", ziel)
+
+
+def laenge(video):
+    cap = cv2.VideoCapture(video)
+    return cap.get(cv2.CAP_PROP_FRAME_COUNT) / (cap.get(cv2.CAP_PROP_FPS) or 30)
+
+
+def baue_reel(rezept, ziel):
+    """Handgebautes Reel, falls vorhanden (dann True), sonst aus der Vorlage."""
+    if spezial_reel(rezept["url"], ziel):
+        print("Handgebautes Reel verwendet.")
+        return True
+    reel.baue(rezept).rendern(ziel)
+    return False
+
+
+def web_fassung(rezept, quelle, handgebaut):
+    """Kleine Fassung fuers 'Rezept des Tages' auf der Website (holt sich deren eigener Workflow)."""
+    ordner = os.path.join(MEDIEN, "web")
+    os.makedirs(ordner, exist_ok=True)
+    basis = os.path.join(ordner, rezept["url"])
+    if not handgebaut:  # auf der Website ergibt "Link in der Bio" keinen Sinn
+        quelle = reel.baue(rezept, ohne_bio=True).rendern(os.path.join(gd.AUSGABE, "web_roh.mp4"))
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", quelle, "-vf", "scale=720:-2", "-c:v", "libx264", "-crf",
+                    "26", "-preset", "medium", "-maxrate", "2400k", "-bufsize", "4800k", "-pix_fmt", "yuv420p", "-c:a",
+                    "aac", "-b:a", "112k", "-movflags", "+faststart", basis + ".mp4"], check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{laenge(quelle) - 1.2:.2f}", "-i", basis + ".mp4",
+                    "-frames:v", "1", "-q:v", "4", basis + ".jpg"], check=True)
+    with open(os.path.join(ordner, "aktuell.txt"), "w", encoding="utf-8") as f:
+        f.write(rezept["url"] + "\n")
+
+
+def ausgabe(**werte):
+    pfad = os.environ.get("GITHUB_OUTPUT")
+    for k, v in werte.items():
+        print(f"{k}={v}")
+        if pfad:
+            with open(pfad, "a", encoding="utf-8") as f:
+                f.write(f"{k}={v}\n")
+
+
+def bauen(art, url=None):
+    rezepte, log = gd.lade_rezepte(), gd.lade_log()
+    if url:
+        rezept = next((r for r in rezepte if r["url"] == url), None)
+        if rezept is None:
+            raise SystemExit(f"Rezept '{url}' gibt es nicht. Moeglich: " + ", ".join(r["url"] for r in rezepte))
+    else:
+        rezept = wahl.naechstes_reel(rezepte, log, gd.bilder_fertig) if art == "reel" else wahl.naechster_beitrag(rezepte, log)
+    if rezept is None:
+        print("Noch kein Reel, das alt genug fuer einen Wischbeitrag ist.")
+        return ausgabe(gebaut="false")
+    print(f"{art}: {rezept['nr']} {rezept['name']}")
+    shutil.rmtree(gd.AUSGABE, ignore_errors=True)
+    os.makedirs(MEDIEN)
+    stempel = datetime.now().strftime("%Y%m%d%H%M")
+    roh = os.path.join(MEDIEN, f"reel_{stempel}_{rezept['url']}.mp4")
+    handgebaut = baue_reel(rezept, roh)
+    text = caption(rezept, gd.texte_fuer(rezept), art, random.Random(stempel + rezept["url"]))
+    post = {"caption": text, "branch": gd.MEDIEN_BRANCH, "rezept": rezept["url"], "art": art}
+    if art == "reel":
+        web_fassung(rezept, roh, handgebaut)
+        post.update(type="reel", file=os.path.basename(roh), thumb_offset=int((laenge(roh) - 1.0) * 1000))
+    else:
+        praefix = f"seite_{stempel}_"
+        beitrag.video_4zu5(roh, os.path.join(MEDIEN, praefix + "1.mp4"))
+        os.remove(roh)
+        foto = lade(gd.SEITE + rezept["bild"], os.path.join(gd.AUSGABE, "foto.jpg"))
+        varianten = rezept["varianten"]
+        variante = varianten[len(log["beitraege"]) % len(varianten)]
+        if variante["bild"] and variante["bild"] != rezept["bild"]:
+            foto = lade(gd.SEITE + variante["bild"], os.path.join(gd.AUSGABE, "foto.jpg")) or foto
+        bilder = beitrag.baue_bilder(rezept, foto, MEDIEN, praefix, variante)
+        post.update(type="carousel", files=[praefix + "1.mp4", *bilder])
+    with open(NAECHSTER, "w", encoding="utf-8") as f:
+        json.dump(post, f, ensure_ascii=False, indent=1)
+    print(text)
+    return ausgabe(gebaut="true", rezept=rezept["url"])
+
+
+def merken():
+    with open(NAECHSTER, encoding="utf-8") as f:
+        post = json.load(f)
+    log = gd.lade_log()
+    log["reels" if post["art"] == "reel" else "beitraege"].append({"url": post["rezept"], "datum": heute()})
+    gd.speichere_log(log)
+
+
+def pruefen():
+    """Erst posten, wenn das Profil auf die Grillbibel umgestellt ist. So landet nichts auf dem alten Profil."""
+    from publish import current_username
+
+    token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+    if not token:
+        print("::warning::WOE_ACCOUNT_TOKEN fehlt")
+        return ausgabe(bereit="false")
+    name = current_username(token)
+    bereit = "grill" in name.lower()
+    if not bereit:
+        hinweis = (f"Grillbibel wartet: Das Instagram-Profil heisst noch @{name}. Sobald der Nutzername "
+                   "'grill' enthaelt (z. B. grillbibel), startet das automatische Posten von selbst.")
+        print(f"::notice::{hinweis}")
+    return ausgabe(bereit="true" if bereit else "false", nutzername=name)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="befehl", required=True)
+    b = sub.add_parser("bauen")
+    b.add_argument("--art", choices=["reel", "beitrag"], required=True)
+    b.add_argument("--rezept", default="")
+    sub.add_parser("merken")
+    sub.add_parser("pruefen")
+    args = parser.parse_args()
+    if args.befehl == "bauen":
+        bauen(args.art, args.rezept.strip() or None)
+    elif args.befehl == "merken":
+        merken()
+    else:
+        pruefen()
+
+
+if __name__ == "__main__":
+    main()

@@ -23,9 +23,8 @@ ein fotorealistisches KI-Portrait einer Person, die es nicht gibt, kostenlos üb
 Cloudflare Workers AI (`people_post.yml`, Details unter
 [These people do not exist](#these-people-do-not-exist)).
 
-**Kaufkraft-Check (eigener Instagram-Account, deutsch)** – täglich ein Preisvergleich
-2001 / 2010 / heute mit Produktfoto, sonntags „Inflation der Woche“, Daten von Eurostat
-(`kaufkraft_post.yml`, Details unter [Kaufkraft-Check](#kaufkraft-check-kaufkraftcheck)).
+**Grillbibel (Instagram-Konto des früheren Kaufkraft-Checks, deutsch)** – täglich ein Rezept-Reel und ein
+Wischbeitrag, Rezepte live von der Website (`grillbibel_post.yml`, Details unter [Grillbibel](#grillbibel)).
 
 **Story-Reels (2 Themen-Accounts)** – täglich je ein ~1-Minuten-Reel mit Sprecher, Szenenbildern und eigenem Song:
 wahre Gruselgeschichten und Rätsel/Verschwörungen mit wahrem Kern (`story_reels.yml`,
@@ -684,7 +683,43 @@ python scripts/story_reel.py --account horror --story dyatlov --dry-run --previe
 
 ---
 
-## Kaufkraft-Check (@kaufkraft.check)
+## Grillbibel
+
+Das Konto von @kaufkraft.check gehört jetzt der [Grillbibel](https://5hitcake.github.io/Grillbibel/)
+(gleiche Secrets `WOE_ACCOUNT_TOKEN` / `WOE_ACCOUNT_ID`). `grillbibel_post.yml` postet täglich:
+
+- **Reel „Baut sich selbst“** (Mo–Fr reihum 16:52, 17:52, 18:52 und 20:22 Uhr, Sa + So 10:52, 14:52 und 18:52 Uhr;
+  nach genug Daten wird die beste Zeit fest gewählt): Hook → Zutaten fallen im Takt aufs Brett → Garen mit
+  Dauer und Kerntemperatur → fertiges Gericht (`scripts/grillbibel_reel.py`)
+- **Wischbeitrag** (12:22 Uhr) zum Reel von vor zwei Tagen: Seite 1 ist das Video in 4:5, danach Zutaten,
+  Schritte, Merkkarte und Aufruf zum Einreichen (`scripts/grillbibel_beitrag.py`)
+
+**Los geht es erst nach der Umbenennung:** Solange der Nutzername des Kontos kein „grill“ enthält, wird nichts
+gepostet. Danach startet alles von selbst. Alte Beiträge lassen sich über die Schnittstelle nicht löschen, nur in
+der App: Profil → Menü → Deine Aktivität.
+
+**Reihenfolge**: zuerst die beiden handgebauten Reels, dann eingereichte Rezepte (Feld `credit` auf der Website), sonst
+im Wechsel der Kategorien. Sind alle durch, beginnt die Runde neu. Stand: `grillbibel_posted_log.json`.
+
+**Neue Rezepte** kommen von selbst dazu: Die Website stellt alle Rezepte als `rezepte.json` bereit. Hook und
+Zutaten im Reel stehen in `content/grillbibel/reels.json`. Fehlt dort ein Eintrag, werden sie aus dem Rezept
+abgeleitet; ein eigener Eintrag klingt aber meist besser: `"hook": [3 Wörter]`, `"pointe"`, `"zutaten": [[Bild, groß, klein], …]`.
+
+**Zutatenbilder**: `assets/grillbibel/zutaten/<name>.webp` (freigestellt, durchsichtiger Hintergrund). Neue brauchen
+nur eine Beschreibung in `content/grillbibel/zutaten.json`: *Grillbibel Zutatenbilder* erzeugt sie nachts kurz vor dem
+Reset des Cloudflare-Kontingents und nimmt dafür nur, was die anderen Accounts übrig lassen (höchstens 25 pro Nacht).
+Rezepte mit fehlenden Bildern warten so lange. Misslungenes Bild: Workflow von Hand mit `redo` starten.
+
+**Eigene Musik**: Dateien in `assets/grillbibel/musik/` ablegen, sonst wird ein Riff erzeugt.
+**Handgebautes Reel**: als `<url>.mp4` auf den Branch `grillbibel-spezial` legen, dann wird es statt der Vorlage benutzt.
+
+**Vorschau ohne Posten**: Actions → *Grillbibel Post* → *Run workflow*, `publish` auf `false` lassen. Das Ergebnis
+liegt unten in der Laufansicht zum Herunterladen.
+
+## Kaufkraft-Check (stillgelegt)
+
+> Seit dem 22.12.2026 ohne Zeitplan, das Konto gehört jetzt der [Grillbibel](#grillbibel). Der folgende Text
+> beschreibt den alten Stand.
 
 Eigener Instagram-Account (deutsch) über Preise und Inflation. Täglich ein Post,
 voll automatisch über `kaufkraft_post.yml` zu deutschen Top-Zeiten: **Mo–Fr 18:52 Uhr**,

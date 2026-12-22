@@ -3,7 +3,8 @@
   @power_of.christ  Segenswunsch (viele Varianten); bei Gebetsanliegen ein Gebets-Zuspruch.
                     Klingt ein Kommentar nach einer Krise, wird NICHT automatisch geantwortet:
                     Telegram-Nachricht mit Antwortvorschlag und Telefonseelsorge.
-  @kaufkraft.check  Quiz-Tipps (A/B/C) werden aufgeloest ("Richtig!" / "Knapp daneben, richtig war B"),
+  Grillbibel        Dank bzw. bei Fragen Verweis aufs ganze Rezept; unter alten Kaufkraft-Posts werden
+                    Quiz-Tipps (A/B/C) weiter aufgeloest ("Richtig!" / "Knapp daneben, richtig war B"),
                     sonst eine freundliche Antwort mit Gegenfrage.
   @people.that...   Alters-Tipps werden aufgeloest ("So close! Haja is 55"), Markierungen von
                     Doppelgaengern bekommen eine Antwort, sonst ein Dank (englisch).
@@ -111,6 +112,22 @@ def reply_kaufkraft(comment, media):
     return "reply", pick(KAUFKRAFT_OTHER, comment["id"])
 
 
+GRILL_FRAGE = ["Das ganze Rezept mit allen Mengen, Zeiten und Tipps findest du über den Link in der Bio 🔥",
+               "Schau mal über den Link in der Bio, da steht das Rezept Schritt für Schritt 📖",
+               "Alle Details zum Rezept gibt’s über den Link in der Bio 🙌"]
+GRILL_DANKE = ["Danke dir! 🔥 Was kommt bei dir als Nächstes auf den Rost?",
+               "Freut uns! 🙌 Wenn du es nachgrillst, zeig uns dein Ergebnis über den Link in der Bio.",
+               "Danke! 😄 Hast du auch ein Lieblingsrezept? Reich es gern über den Link in der Bio ein.",
+               "Danke für deinen Kommentar! 🔥 Gas oder Kohle, was ist dein Team?"]
+
+
+def reply_grillbibel(comment, media):
+    if quiz_solution(media.get("caption", "")):
+        return reply_kaufkraft(comment, media)  # alter Beitrag aus Kaufkraft-Zeiten
+    pool = GRILL_FRAGE if "?" in comment.get("text", "") else GRILL_DANKE
+    return "reply", pick(pool, comment["id"])
+
+
 PEOPLE_EXACT = ["Spot on! 🎯 {name} is {age}.", "Wow, exactly right! {name} is {age} 👏",
                 "Nailed it! 🎯 {age} it is."]
 PEOPLE_CLOSE = ["So close! 👀 {name} is {age}.", "Almost! {name} is {age} 😄", "Very close – {age}! 👌"]
@@ -159,7 +176,7 @@ def reply_people(comment, media):
 
 ACCOUNTS = [
     ("poc", "@power_of.christ", "POWEROFCHRIST_ACCESS_TOKEN", reply_poc),
-    ("kaufkraft", "@kaufkraft.check", "WOE_ACCOUNT_TOKEN", reply_kaufkraft),
+    ("grillbibel", "Grillbibel", "WOE_ACCOUNT_TOKEN", reply_grillbibel),
     ("people", "@people.that.dont.exist", "PTNE_API_TOKEN", reply_people),
 ]
 
