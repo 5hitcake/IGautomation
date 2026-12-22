@@ -62,8 +62,8 @@ def caption(rezept, texte, art, rng=random):
 
 
 def tiktok_caption(rezept, texte):
-    return (f"{' '.join(texte['hook'])} {texte['pointe']} 🔥 {rezept['name']}, das ganze Rezept findest du in der Grillbibel "
-            "(Link im Profil). #grillen #grillrezepte #bbq #grillbibel #fyp")
+    return (f"{' '.join(texte['hook'])} {texte['pointe']} 🔥 {rezept['name']}, das ganze Rezept steht in der Grillbibel. "
+            "#grillen #grillrezepte #bbq #grillbibel #fyp")
 
 
 def lade(url, ziel):
