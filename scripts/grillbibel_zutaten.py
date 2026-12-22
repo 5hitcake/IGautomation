@@ -1,4 +1,4 @@
-"""Zutatenbilder fuer die Grillbibel-Reels (Cloudflare Workers AI, guenstiges FLUX.1 schnell).
+"""Zutatenbilder fuer die Grillbibel-Reels (Pollinations, Ersatz Cloudflare Workers AI).
 
 Liest content/grillbibel/zutaten.json (Name -> englische Beschreibung) und legt fehlende
 Bilder unter assets/grillbibel/zutaten_roh/<name>.jpg ab. Sie werden danach freigestellt
@@ -11,6 +11,7 @@ import argparse
 import base64
 import json
 import os
+import random
 import sys
 import time
 
@@ -26,7 +27,28 @@ STIL = ("Professional product photo of {}, centered, fully visible with margin o
         "no text, no hands")
 
 
-def erzeuge(beschreibung, account, token, http=requests):
+def pollinations(prompt, breite, hoehe, modell="tongyi-mai/z-image-turbo", http=requests):
+    token = os.environ.get("POLLI_TOKEN", "").strip()
+    if not token:
+        raise RuntimeError("POLLI_TOKEN fehlt")
+    resp = http.get(f"https://gen.pollinations.ai/image/{requests.utils.quote(prompt, safe='')}",
+                    params={"model": modell, "width": breite, "height": hoehe, "nologo": "true",
+                            "seed": random.randint(1, 2**31 - 1)},
+                    headers={"Authorization": f"Bearer {token}"}, timeout=240)
+    if resp.ok and resp.headers.get("Content-Type", "").startswith("image/"):
+        return resp.content
+    raise RuntimeError(f"Pollinations HTTP {resp.status_code}: {resp.text[:200]}")
+
+
+def erzeuge(beschreibung, account, token):
+    try:
+        return pollinations(STIL.format(beschreibung), 1024, 1024)
+    except (RuntimeError, requests.RequestException) as exc:
+        print(f"{str(exc)[:200]} - Cloudflare als Ersatz")
+    return cloudflare(beschreibung, account, token)
+
+
+def cloudflare(beschreibung, account, token, http=requests):
     resp = http.post(f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{MODEL}",
                      headers={"Authorization": f"Bearer {token}"},
                      json={"prompt": STIL.format(beschreibung), "steps": 6}, timeout=120)
@@ -38,7 +60,7 @@ def erzeuge(beschreibung, account, token, http=requests):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--redo", default="")
-    parser.add_argument("--max", type=int, default=25, help="hoechstens so viele Bilder je Lauf")
+    parser.add_argument("--max", type=int, default=60, help="hoechstens so viele Bilder je Lauf")
     args = parser.parse_args()
     account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
     token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()

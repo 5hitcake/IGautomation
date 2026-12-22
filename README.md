@@ -711,7 +711,7 @@ schaut alle 20 Minuten nach (GitHub startet das manchmal später). Zugang gibt d
 
 **Zutatenbilder**: `assets/grillbibel/zutaten/<name>.webp` (freigestellt, durchsichtiger Hintergrund). Neue brauchen
 nur eine Beschreibung in `content/grillbibel/zutaten.json`: *Grillbibel Zutatenbilder* erzeugt sie nachts kurz vor dem
-Reset des Cloudflare-Kontingents und nimmt dafür nur, was die anderen Accounts übrig lassen (höchstens 25 pro Nacht).
+Reset des Cloudflare-Kontingents und nimmt dafür nur, was die anderen Accounts übrig lassen (höchstens 60 pro Nacht).
 Rezepte mit fehlenden Bildern warten so lange. Misslungenes Bild: Workflow von Hand mit `redo` starten.
 
 **Eigene Musik**: Dateien in `assets/grillbibel/musik/` ablegen, sonst wird ein Riff erzeugt.

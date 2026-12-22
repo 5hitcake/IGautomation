@@ -29,3 +29,4 @@ assets/story_reels/*/next_story.json
 # Grillbibel: gebaute Medien liegen auf dem Branch grillbibel-media
 out_grillbibel/
 assets/grillbibel/zutaten_roh/
+out_rezeptfotos/
