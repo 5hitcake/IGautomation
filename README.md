@@ -706,8 +706,15 @@ Zutaten im Reel stehen in `content/grillbibel/reels.json`. Fehlt dort ein Eintra
 abgeleitet; ein eigener Eintrag klingt aber meist besser: `"hook": [3 Wörter]`, `"pointe"`, `"zutaten": [[Bild, groß, klein], …]`.
 
 **Neue Einsendungen** (Rezepte und Nachgegrillt-Fotos von der Website) kommen per Telegram: `grillbibel_einsendungen.yml`
-schaut alle 20 Minuten nach (GitHub startet das manchmal später). Zugang gibt die Supabase-Funktion
+schaut etwa alle 30 Minuten nach (gestartet vom Cloudflare Worker). Zugang gibt die Supabase-Funktion
 `grillbibel-einsendungen` nur diesem Ablauf auf `main`, ein eigenes Secret ist nicht nötig.
+
+**Eigener Telegram-Bot**: bei [@BotFather](https://t.me/BotFather) `/newbot`, im neuen Bot auf *Start* tippen, Token als
+Secret `GRILLBIBEL_TELEGRAM_BOT_TOKEN` anlegen. Darüber kommen Einsendungen, Post-Bestätigungen und TikTok-Hinweise.
+Ohne das Secret kommt alles über den People-Bot. Prüfen: Workflow *Telegram testen*.
+
+**TikTok** (Konto des früheren Kaufkraft-Checks, Secret `KAUFKRAFT_TIKTOK_REFRESH_TOKEN`): Jedes Reel landet zusätzlich
+als Entwurf in der TikTok-App, sobald der Anzeigename „grill“ enthält. Den passenden Text schickt der Bot.
 
 **Zutatenbilder**: `assets/grillbibel/zutaten/<name>.webp` (freigestellt, durchsichtiger Hintergrund). Neue brauchen
 nur eine Beschreibung in `content/grillbibel/zutaten.json`: *Grillbibel Zutatenbilder* erzeugt sie nachts kurz vor dem

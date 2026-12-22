@@ -1718,5 +1718,30 @@
     "zum Servieren"
    ]
   ]
+ },
+ "schaschlik": {
+  "hook": [
+   "Fleisch.",
+   "Zwiebeln.",
+   "Glut."
+  ],
+  "pointe": "Mehr braucht’s nicht.",
+  "zutaten": [
+   [
+    "schweinenacken",
+    "1 kg Nacken",
+    "in dicken Würfeln"
+   ],
+   [
+    "zwiebel",
+    "500 g Zwiebeln",
+    "fürs Marinieren"
+   ],
+   [
+    "tomaten",
+    "3 Tomaten",
+    "richtig reif"
+   ]
+  ]
  }
 }

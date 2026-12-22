@@ -22,8 +22,9 @@
  "grillgemuese": "Colorful grilled vegetables in a round black grill basket with many small round holes in the metal, standing on the grate of an outdoor barbecue: zucchini slices, eggplant slices, pieces of red and yellow bell pepper, red onion wedges, roasted brown edges, high angle",
  "mexikanischerhackfleischsalat": "Mexican ground beef salad in a stoneware bowl: strips of romaine lettuce, crumbled browned ground beef, red kidney beans, sweet corn, diced tomatoes, red bell pepper strips, diced red onion, green creamy avocado dressing with parsley, crushed tortilla chips on top, dark wooden table, high angle",
  "_lauf": {
-  "nur": "schichtfleisch,nackensteaks-gas,nackensteaks-kohle,lammkarree,lammkeule-kohle,lammlachs,flammlachs,gurkensalat,grillgemuese,brisket-kohle,brisket-dutch,cheeseburgerkartoffelsalat,pulled-pork,ribs",
+  "nur": "schaschlik",
   "modell": "microsoft/mai-image-2.6",
-  "anzahl": 1
- }
+  "anzahl": 2
+ },
+ "schaschlik": "Russian style pork shashlik fresh from the charcoal grill: three metal skewers with compact chunks of pork, fully cooked well done meat, evenly deep golden brown crust all around with a few dark charred edges, no pink and no raw meat, one chunk cut open showing juicy light beige cooked inside, on a rustic wooden board, bowl of onion ring salad with chopped flat parsley, small bowl of clear vinegar dip, glowing charcoal grill with light smoke blurred in a garden"
 }

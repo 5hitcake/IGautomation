@@ -5,8 +5,10 @@ einem kurzlebigen Token von GitHub aus. Die Logs sind oeffentlich, deshalb nie I
 """
 import os
 import sys
+import time
 
 import requests
+from grillbibel_telegram import telegram
 
 FUNKTION = "https://lecciiekoeprcihwnquy.supabase.co/functions/v1/grillbibel-einsendungen"
 SEITE = "https://5hitcake.github.io/Grillbibel/"
@@ -51,15 +53,6 @@ def foto_text(f):
     return "\n".join(zeilen)[:1024]
 
 
-def telegram(methode, daten):
-    bot, chat = os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"]
-    try:
-        r = requests.post(f"https://api.telegram.org/bot{bot}/{methode}", json={"chat_id": chat, **daten}, timeout=60)
-        return r.ok
-    except requests.RequestException:
-        return False  # keine Fehlermeldung ausgeben, darin stuende der Bot-Token
-
-
 def melde_foto(f):
     if f.get("url") and telegram("sendPhoto", {"photo": f["url"], "caption": foto_text(f)}):
         return True
@@ -68,7 +61,11 @@ def melde_foto(f):
 
 def main():
     kopf = ausweis()
-    r = requests.get(FUNKTION, headers=kopf, timeout=60)
+    for versuch in range(4):  # Supabase meldet gelegentlich kurz "JWT issued at future" (Uhrenversatz)
+        r = requests.get(FUNKTION, headers=kopf, timeout=60)
+        if r.status_code < 500:
+            break
+        time.sleep(5 * (versuch + 1))
     if not r.ok:
         sys.exit(f"Einsendungen nicht abrufbar: HTTP {r.status_code}")
     neu = r.json()

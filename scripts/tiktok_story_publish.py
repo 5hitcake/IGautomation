@@ -21,6 +21,7 @@ Nutzung:
 """
 
 import argparse
+import fnmatch
 import json
 import os
 import sys
@@ -104,7 +105,8 @@ def check_account(token, expected):
         timeout=30,
     )
     actual = (_check(resp, "Account-Abfrage").get("data", {}).get("user", {}) or {}).get("display_name", "")
-    if actual.strip().lower() != expected.strip().lower():
+    ist, soll = actual.strip().lower(), expected.strip().lower()  # soll darf Platzhalter haben, z. B. *grill*
+    if ist != soll and not ("*" in soll and fnmatch.fnmatchcase(ist, soll)):
         raise RuntimeError(
             f"Falscher TikTok-Account: Token gehoert zu '{actual}', erwartet '{expected}'. "
             "Es wurde NICHT hochgeladen - Refresh-Token pruefen "
@@ -231,6 +233,8 @@ def main():
     with open(args.post_file, "r", encoding="utf-8") as f:
         post = json.load(f)
     video_path = os.path.join(os.path.dirname(args.post_file), post["file"])
+    if not os.path.exists(video_path):
+        video_path = os.path.join(os.path.dirname(args.post_file), "medien", post["file"])  # Grillbibel
     if not os.path.exists(video_path):
         video_path = os.path.join(ROOT, post["file"])
     mode = os.environ.get("TIKTOK_MODE", "inbox").strip().lower()

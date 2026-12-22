@@ -92,6 +92,10 @@ export const INSIGHTS_SLOT = { weekday: "Mon", hhmm: "11:22" };
 // Der GitHub-Cron dafuer lief nur etwa 2x am Tag.
 export const COMMENTS_WORKFLOW = "ig_comment_replies.yml";
 
+// Neue Einsendungen der Grillbibel-Website per Telegram melden: bei jedem STORY_CRON (zweimal pro Stunde).
+// Der GitHub-Cron dafuer lief in 10 Stunden nur einmal.
+export const EINSENDUNGEN_WORKFLOW = "grillbibel_einsendungen.yml";
+
 export function commentsDue(scheduledTime) {
   const d = new Date(scheduledTime);
   return d.getUTCMinutes() === 22 && d.getUTCHours() % 2 === 0;
@@ -247,6 +251,7 @@ export function jobsFor(cron, scheduledTime, times = null) {
     if (insightsDue(scheduledTime)) {
       jobs.push({ label: "Instagram-Wochenbericht", inputs: { send: "true" }, workflow: INSIGHTS_WORKFLOW });
     }
+    jobs.push({ label: "Grillbibel Einsendungen", inputs: {}, workflow: EINSENDUNGEN_WORKFLOW });
     if (commentsDue(scheduledTime)) {
       jobs.push({ label: "Kommentar-Antworten", inputs: { check: "false" }, workflow: COMMENTS_WORKFLOW });
     }

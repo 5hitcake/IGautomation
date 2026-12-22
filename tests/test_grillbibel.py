@@ -14,7 +14,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 
 
 def rezept(url, kat="rind", credit=""):
-    return {"url": url, "nr": "001", "name": url.title(), "kategorie": kat, "credit": credit, "methoden": ["gas"],
+    return {"url": url, "name": url.title(), "kategorie": kat, "credit": credit, "methoden": ["gas"],
             "dauer": "~1 Std", "bild": "x.jpg", "beschreibung": "Lecker.", "varianten": [{
                 "methode": "", "bild": "x.jpg", "zutaten_titel": "Zutaten — für 4 Personen",
                 "werte": {"Gesamtdauer": "~1 Std", "Kerntemperatur": "75 °C"}, "tipp": "",
@@ -118,3 +118,36 @@ def test_einsendung_wird_vollstaendig_und_kurz_genug_gemeldet():
     assert len(text) < 4096
     foto = ge.foto_text({"id": 1, "recipe_slug": "steak", "comment": "y" * 900, "author_name": None})
     assert len(foto) <= 1024 and "rezepte/steak/" in foto
+
+
+def test_eigener_bot_geht_vor_und_tiktok_text(monkeypatch):
+    import grillbibel_telegram as gt
+
+    class Antwort:
+        ok, status_code = True, 200
+
+    urls = []
+    monkeypatch.setattr(gt.requests, "post", lambda url, **k: urls.append(url) or Antwort())
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "ALT")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "1")
+    monkeypatch.delenv("GRILLBIBEL_TELEGRAM_BOT_TOKEN", raising=False)
+    gt.telegram("sendMessage", {})
+    monkeypatch.setenv("GRILLBIBEL_TELEGRAM_BOT_TOKEN", "NEU")
+    gt.telegram("sendMessage", {})
+    assert "botALT/" in urls[0] and "botNEU/" in urls[1]
+    text = gp.tiktok_caption(rezept("x"), {"hook": ["A.", "B.", "C."], "pointe": "D."})
+    assert text in gt.text_fuer("tiktok", {"name": "X", "tiktok_caption": text})
+
+
+def test_tiktok_name_mit_platzhalter(monkeypatch):
+    import pytest
+    import tiktok_story_publish as tt
+
+    monkeypatch.setattr(tt.SESSION, "get", lambda *a, **k: None)
+    for name, erlaubt in (("Grillbibel", True), ("Kaufkraft.check", False)):
+        monkeypatch.setattr(tt, "_check", lambda *a, n=name: {"data": {"user": {"display_name": n}}})
+        if erlaubt:
+            tt.check_account("t", "*grill*")
+        else:
+            with pytest.raises(RuntimeError):
+                tt.check_account("t", "*grill*")

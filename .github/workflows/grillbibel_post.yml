@@ -45,7 +45,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:
@@ -133,3 +133,31 @@ jobs:
           git commit -m "Grillbibel-Post ($ART): $(TZ=Europe/Berlin date +%Y-%m-%d)"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 6; done
           exit 1
+
+      - name: Bestaetigung per Telegram
+        if: steps.publish.outcome == 'success'
+        continue-on-error: true
+        env:
+          GRILLBIBEL_TELEGRAM_BOT_TOKEN: ${{ secrets.GRILLBIBEL_TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/grillbibel_telegram.py gepostet
+
+      # TikTok (Konto des frueheren Kaufkraft-Checks): dasselbe Reel als Entwurf in der TikTok-App.
+      # Erst wenn der TikTok-Anzeigename "grill" enthaelt.
+      - name: Zusaetzlich auf TikTok hochladen
+        if: steps.publish.outcome == 'success' && env.ART == 'reel'
+        continue-on-error: true
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.KAUFKRAFT_TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_MODE: inbox
+          TIKTOK_EXPECT_NAME: "*grill*"
+          GRILLBIBEL_TELEGRAM_BOT_TOKEN: ${{ secrets.GRILLBIBEL_TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TIKTOK_CLIENT_KEY" ] || [ -z "$TIKTOK_REFRESH_TOKEN" ]; then echo "Kein TikTok-Zugang hinterlegt."; exit 0; fi
+          python scripts/tiktok_story_publish.py --post-file out_grillbibel/next_post.json
+          python scripts/grillbibel_telegram.py tiktok

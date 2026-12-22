@@ -48,7 +48,7 @@ def caption(rezept, texte, art, rng=random):
     zeile = " ".join(texte["hook"]) + " " + texte["pointe"]
     teile = [f"{zeile} 🔥" if art == "reel" else f"{rezept['name']}: das ganze Rezept zum Wischen. 👉", "",
              rezept["beschreibung"], "", rng.choice(AUFGABEN[art]), "",
-             f"📖 Rezept {rezept['nr']} mit allen Mengen, Zeiten und Tipps: Link in der Bio."]
+             "📖 Alle Mengen, Zeiten und Tipps: Link in der Bio."]
     if rezept.get("credit"):
         teile.append(f"🙌 Eingereicht von {rezept['credit']}. Danke!")
     teile += ["Dein Rezept in der Grillbibel? Einreichen über den Link in der Bio.", "", "Bilder mit KI erstellt oder "
@@ -58,6 +58,11 @@ def caption(rezept, texte, art, rng=random):
         tags[-1] = "#dutchoven"
     teile.append(" ".join(list(dict.fromkeys(tags))[:5]))  # Instagram: hoechstens 5
     return "\n".join(teile)
+
+
+def tiktok_caption(rezept, texte):
+    return (f"{' '.join(texte['hook'])} {texte['pointe']} 🔥 {rezept['name']}, das ganze Rezept findest du in der Grillbibel "
+            "(Link im Profil). #grillen #grillrezepte #bbq #grillbibel #fyp")
 
 
 def lade(url, ziel):
@@ -125,17 +130,19 @@ def bauen(art, url=None):
     if rezept is None:
         print("Noch kein Reel, das alt genug fuer einen Wischbeitrag ist.")
         return ausgabe(gebaut="false")
-    print(f"{art}: {rezept['nr']} {rezept['name']}")
+    print(f"{art}: {rezept['name']}")
     shutil.rmtree(gd.AUSGABE, ignore_errors=True)
     os.makedirs(MEDIEN)
     stempel = datetime.now().strftime("%Y%m%d%H%M")
     roh = os.path.join(MEDIEN, f"reel_{stempel}_{rezept['url']}.mp4")
     handgebaut = baue_reel(rezept, roh)
     text = caption(rezept, gd.texte_fuer(rezept), art, random.Random(stempel + rezept["url"]))
-    post = {"caption": text, "branch": gd.MEDIEN_BRANCH, "rezept": rezept["url"], "art": art}
+    post = {"caption": text, "branch": gd.MEDIEN_BRANCH, "rezept": rezept["url"], "name": rezept["name"],
+            "art": art}
     if art == "reel":
         web_fassung(rezept, roh, handgebaut)
-        post.update(type="reel", file=os.path.basename(roh), thumb_offset=int((laenge(roh) - 1.0) * 1000))
+        post.update(type="reel", file=os.path.basename(roh), thumb_offset=int((laenge(roh) - 1.0) * 1000),
+                    tiktok_caption=tiktok_caption(rezept, gd.texte_fuer(rezept)))
     else:
         praefix = f"seite_{stempel}_"
         beitrag.video_4zu5(roh, os.path.join(MEDIEN, praefix + "1.mp4"))
