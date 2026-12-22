@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 
 import grillbibel_daten as gd
-from PIL import Image
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 CHROME = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]
 MAX_SEITEN = 10  # Grenze der Instagram-Schnittstelle
@@ -90,14 +90,19 @@ def seiten(rezept, variante, foto):
     zutaten = v["zutaten"]
     teile = [zutaten] if len(zutaten) <= 10 else [zutaten[:(len(zutaten) + 1) // 2], zutaten[(len(zutaten) + 1) // 2:]]
     menge = re.sub(r"^Zutaten\s*(—\s*)?", "", v["zutaten_titel"])
+    dazu = "".join(f"<h3>{e(d['titel'])}</h3><p>{e(kurz_text(d['text'], 520))}</p>" for d in v.get("dazu", []))
+    klein = bool(dazu) and len(zutaten) <= 5 and len(dazu) < 1100  # passt noch mit auf die Zutatenseite
     for i, teil in enumerate(teile):
         li = "".join(f"<li>{e(kurz_text(z, 260))}</li>" for z in teil)
         unter = " · ".join(x for x in (menge, methode) if x) or "Alles, was du brauchst"
         aus.append(("hell", f'{hell}<div class=t style="top:72px"><h2>Zutaten{" 2" if i else ""}</h2>'
                             f'<p class=k>{e(unter)}</p></div><div class="t fit" data-max=46 data-h=930 '
-                            f'style="top:270px;height:930px"><ul>{li}</ul></div>'))
+                            f'style="top:270px;height:930px"><ul>{li}</ul>{'<div style="height:.7em"></div>' + dazu if klein else ""}</div>'))
+    if dazu and not klein:
+        aus.append(("hell", f'{hell}<div class=t style="top:72px"><h2>Dazu</h2><p class=k>Gewürz, Marinade und Soße</p></div>'
+                            f'<div class="t fit" data-max=44 data-h=930 style="top:270px;height:930px">{dazu}</div>'))
 
-    plaetze = MAX_SEITEN - 1 - len(teile) - 2
+    plaetze = MAX_SEITEN - 1 - len(aus) - 2
     bloecke = gruppen(v["schritte"], min(5, plaetze))
     for n, block in enumerate(bloecke):
         lage = [20, 80, 50, 35, 65][n % 5]
@@ -170,6 +175,29 @@ def video_4zu5(reel, aus):
                     "-crf", "19", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags",
                     "+faststart", aus], check=True)
     return aus
+
+
+def story_bild(rezept, foto_pfad, ziel):
+    """Hinweis fuer die Story (9:16): Rezeptfoto als Karte vor dem unscharfen Foto."""
+    foto = ImageOps.fit(Image.open(foto_pfad).convert("RGB"), (1080, 1920)).filter(ImageFilter.GaussianBlur(14))
+    im = ImageEnhance.Brightness(foto).enhance(.38)
+    karte = ImageOps.fit(Image.open(foto_pfad).convert("RGB"), (800, 1000), Image.LANCZOS)
+    im.paste(karte, (140, 540))
+    d = ImageDraw.Draw(im)
+
+    def zeile(t, schrift, groesse, y, farbe):
+        while True:
+            f = ImageFont.truetype(os.path.join(gd.ASSETS, "fonts", schrift), groesse)
+            if d.textlength(t, font=f) <= 920 or groesse <= 30:
+                break
+            groesse -= 4
+        d.text((540, y), t, font=f, fill=farbe, anchor="mm")
+
+    zeile("NEU IM PROFIL", "PlexMono-SemiBold.ttf", 44, 300, (255, 138, 92))
+    zeile(rezept["name"].upper(), "BebasNeue.ttf", 170, 420, (255, 240, 214))
+    zeile("Ganzes Rezept zum Durchwischen", "PlexMono-SemiBold.ttf", 42, 1610, (255, 240, 214))
+    im.save(ziel, quality=92)
+    return ziel
 
 
 def main():

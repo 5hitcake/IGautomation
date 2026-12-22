@@ -25,6 +25,7 @@ import grillbibel_reel as reel
 import requests
 
 NAECHSTER = os.path.join(gd.AUSGABE, "next_post.json")
+STORY = os.path.join(gd.AUSGABE, "next_story.json")
 MEDIEN = os.path.join(gd.AUSGABE, "medien")
 AUFGABEN = {
     "reel": ["Schick das dem, der am Wochenende am Grill steht.", "Wen lädst du dazu ein? Markier ihn. 👇",
@@ -141,6 +142,7 @@ def bauen(art, url=None):
         web_fassung(rezept, roh, handgebaut)
         post.update(type="reel", file=os.path.basename(roh), thumb_offset=int((laenge(roh) - 1.0) * 1000),
                     tiktok_caption=tiktok_caption(rezept, gd.texte_fuer(rezept)))
+        story = os.path.basename(roh)  # dasselbe Video, passt schon in 9:16
     else:
         praefix = f"seite_{stempel}_"
         beitrag.video_4zu5(roh, os.path.join(MEDIEN, praefix + "1.mp4"))
@@ -152,6 +154,10 @@ def bauen(art, url=None):
             foto = lade(gd.SEITE + variante["bild"], os.path.join(gd.AUSGABE, "foto.jpg")) or foto
         bilder = beitrag.baue_bilder(rezept, foto, MEDIEN, praefix, variante)
         post.update(type="carousel", files=[praefix + "1.mp4", *bilder])
+        story = f"story_{stempel}.jpg"
+        beitrag.story_bild(rezept, foto, os.path.join(MEDIEN, story))
+    with open(STORY, "w", encoding="utf-8") as f:
+        json.dump({"type": "story", "file": story, "branch": gd.MEDIEN_BRANCH}, f)
     with open(NAECHSTER, "w", encoding="utf-8") as f:
         json.dump(post, f, ensure_ascii=False, indent=1)
     print(text)

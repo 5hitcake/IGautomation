@@ -58,6 +58,8 @@ def _aufbereiten(rezepte):
             v["zutaten"] = [glatt(z) for z in v["zutaten"]]
             v["schritte"] = [{k: glatt(x) for k, x in s.items()} for s in v["schritte"]]
             v["tipp"] = glatt(v["tipp"])
+            v["dazu"] = [{"titel": re.sub(r'^Standard-(?=[A-ZÄÖÜ])', "", glatt(d["titel"])), "text": re.sub(r"^\(Standard[^)]*\):?\s*", "", glatt(d["text"]))}
+                         for d in v.get("dazu", [])]  # Rubs, Marinaden, Sossen
     return rezepte
 
 

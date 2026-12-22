@@ -694,6 +694,9 @@ Das Konto von @kaufkraft.check gehört jetzt der [Grillbibel](https://5hitcake.g
 - **Wischbeitrag** (12:22 Uhr), möglichst zum Reel von vor zwei Tagen: Seite 1 ist das Video in 4:5, danach Zutaten,
   Schritte, Merkkarte und Aufruf zum Einreichen (`scripts/grillbibel_beitrag.py`)
 
+Beides geht zusätzlich in die **Story**: das Reel als Video, der Wischbeitrag als Hinweisbild (Link-Sticker kann die
+Schnittstelle nicht).
+
 **Los geht es erst nach der Umbenennung:** Solange der Nutzername des Kontos kein „grill“ enthält, wird nichts
 gepostet. Danach startet alles von selbst. Alte Beiträge lassen sich über die Schnittstelle nicht löschen, nur in
 der App: Profil → Menü → Deine Aktivität.
