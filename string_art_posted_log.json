@@ -294,6 +294,12 @@
    "kind": "illusion",
    "date": "2026-12-22T20:53:18+00:00",
    "title": "Twin Tunnels"
+  },
+  {
+   "id": "gorilla",
+   "kind": "animal",
+   "date": "2026-12-23T09:53:34+00:00",
+   "title": "Gorilla"
   }
  ],
  "skipped": [
