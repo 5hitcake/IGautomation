@@ -668,6 +668,30 @@ def load_ready(ready_dir, out, cfg):
     return None
 
 
+def load_promo(cfg, slot, log, out, now=None):
+    """Fertiges Werbe-Reel (motifs.json -> promos) statt des normalen Reels in diesem Termin.
+    -> (video, post, motiv) oder None. Jedes Werbe-Reel nur einmal."""
+    now = now or datetime.now(timezone.utc)
+    posted = {e["id"] for e in log.get("posts", [])}
+    for p in cfg.get("promos", []):
+        if p.get("date") != now.date().isoformat() or p.get("slot") != slot or p["id"] in posted:
+            continue
+        src = os.path.join(ROOT, p["video"])
+        if not os.path.exists(src):
+            print(f"Werbe-Reel fehlt: {src}")
+            continue
+        import shutil
+        os.makedirs(out, exist_ok=True)
+        name = f"reel_{p['id']}.mp4"
+        video = os.path.join(out, name)
+        shutil.copy(src, video)
+        post = {"type": "reel", "file": name, "thumb_offset": p.get("thumb_offset", 1000),
+                "caption": p["caption"], "motif": p["id"], "kind": "promo", "title": p["title"],
+                "created_at": now.isoformat(timespec="seconds")}
+        return video, post, {"id": p["id"], "kind": "promo", "title": p["title"]}
+    return None
+
+
 def write_output(**kv):
     path = os.environ.get("GITHUB_OUTPUT")
     if path:
@@ -732,6 +756,9 @@ def main():
         # Vorgemerkte Reels nur mittags/abends verbrauchen - der Muster-Termin bleibt ein Muster
         ready = (load_ready(args.ready_dir, args.out, cfg)
                  if attempt == 0 and not args.preview and slot != "pattern" else None)
+        promo = load_promo(cfg, slot, log, args.out) if attempt == 0 and not args.preview else None
+        if promo:  # Werbe-Reel ersetzt diesen Termin (mit 🔄 kommt doch das normale Reel)
+            ready = promo
         if ready:
             video, post, m = ready
             tried[-1] = m["id"]

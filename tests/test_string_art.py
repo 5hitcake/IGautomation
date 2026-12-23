@@ -428,3 +428,18 @@ def test_two_tone_black_and_red(tmp_path):
     m = next(x for x in _cfg()["motifs"] if x["id"] == "heart_3d")
     prompt = sp.prompt_for(m)
     assert "red and black" in prompt and "pure black background" in prompt
+
+
+def test_promo_replaces_pattern_slot_once(tmp_path):
+    cfg = _cfg()
+    p = cfg["promos"][0]
+    assert os.path.exists(os.path.join(ROOT, p["video"]))
+    day = datetime.fromisoformat(p["date"]).replace(hour=21, tzinfo=timezone.utc)
+    log = {"posts": []}
+    assert sp.load_promo(cfg, "noon", log, str(tmp_path), day) is None  # nur im eigenen Termin
+    assert sp.load_promo(cfg, p["slot"], log, str(tmp_path), day - timedelta(days=1)) is None
+    video, post, m = sp.load_promo(cfg, p["slot"], log, str(tmp_path), day)
+    assert os.path.exists(video) and post["file"] == os.path.basename(video)
+    assert "link in bio" in post["caption"].lower() and m["kind"] == "promo"
+    done = {"posts": [{"id": p["id"], "date": day.isoformat()}]}
+    assert sp.load_promo(cfg, p["slot"], done, str(tmp_path), day) is None  # nie doppelt
