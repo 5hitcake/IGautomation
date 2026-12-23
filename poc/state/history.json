@@ -59,9 +59,10 @@
   "Johannes 11",
   "Henoch 24-25",
   "Josua 6",
-  "Lukas 22,7-20"
+  "Lukas 22,7-20",
+  "1. Mose 37"
  ],
- "story_count": 27,
+ "story_count": 28,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -352,6 +353,11 @@
    "time": "2026-12-23T06:54+01:00",
    "kind": "verse",
    "id": "Jesaja 46,4"
+  },
+  {
+   "time": "2026-12-23T16:25+01:00",
+   "kind": "story",
+   "id": "1. Mose 37"
   }
  ]
 }
