@@ -29,7 +29,8 @@
   "Hebräer 13,5",
   "Rut 1,16",
   "Sprüche 16,24",
-  "Psalm 30,6"
+  "Psalm 30,6",
+  "Jesaja 46,4"
  ],
  "stories": [
   "Daniel 6",
@@ -346,6 +347,11 @@
    "time": "2026-12-22T16:24+01:00",
    "kind": "story",
    "id": "Lukas 22,7-20"
+  },
+  {
+   "time": "2026-12-23T06:54+01:00",
+   "kind": "verse",
+   "id": "Jesaja 46,4"
   }
  ]
 }
