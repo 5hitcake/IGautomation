@@ -4049,6 +4049,48 @@
       "kicker": "WAHRER KERN",
       "source": "https://en.wikipedia.org/wiki/Ufology",
       "generated": "2026-12-23"
+    },
+    {
+      "id": "mkultra_2",
+      "hook": {
+        "text": "Tausende ahnungslose Menschen wurden in einem geheimen CIA-Programm *vergiftet und gefoltert*.",
+        "image": "a silhouette of a person in a hospital bed, 1950s United States, dim lighting"
+      },
+      "scenes": [
+        {
+          "text": "Das MKULTRA-Programm lief von 1953 bis in die 1970er Jahre und umfasste 149 Unterprojekte.",
+          "image": "a CIA document with a red stamp, 1950s United States, black and white"
+        },
+        {
+          "text": "Das Ziel war die Entwicklung eines *Wahrheitsserums* und die Kontrolle des menschlichen Geistes.",
+          "image": "a scientist in a lab coat, 1950s United States, test tubes and equipment"
+        },
+        {
+          "text": "Die Experimente umfassten *Psychedelika* und andere Substanzen, die ohne Zustimmung verabreicht wurden.",
+          "image": "a person in a straitjacket, 1950s United States, dark and ominous"
+        },
+        {
+          "text": "Viele Versuchspersonen trugen schwere körperliche und psychische Schäden davon, einige starben bei den Experimenten.",
+          "image": "a person with a bandaged head, 1950s United States, hospital setting"
+        },
+        {
+          "text": "Die CIA arbeitete mit Universitäten, Krankenhäusern und Gefängnissen zusammen, um die Experimente durchzuführen.",
+          "image": "a university building, 1950s United States, sunny day"
+        },
+        {
+          "text": "Die CIA gab später zu, dass die Experimente wertlos waren und die Menschenrechte verletzt hatten, ein *skandalöser* Vorfall in der Geschichte der CIA.",
+          "image": "a CIA document with a red stamp, 1970s United States, black and white"
+        }
+      ],
+      "question": "Wissenschaft oder Folter?",
+      "tags": [
+        "#MKULTRA",
+        "#CIA",
+        "#Menschenrechte"
+      ],
+      "kicker": "Das steht in keinem Schulbuch",
+      "source": "https://de.wikipedia.org/wiki/MKULTRA",
+      "generated": "2026-12-23"
     }
   ]
 }
