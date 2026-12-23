@@ -300,6 +300,12 @@
    "kind": "animal",
    "date": "2026-12-23T09:53:34+00:00",
    "title": "Gorilla"
+  },
+  {
+   "id": "trend_zendaya",
+   "kind": "trending",
+   "date": "2026-12-23T15:53:25+00:00",
+   "title": "Zendaya"
   }
  ],
  "skipped": [
@@ -374,6 +380,21 @@
   {
    "id": "panda",
    "date": "2026-12-22T15:53:21+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "reindeer",
+   "date": "2026-12-23T15:53:25+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "raccoon",
+   "date": "2026-12-23T15:53:25+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "zebra",
+   "date": "2026-12-23T15:53:25+00:00",
    "reason": "quality"
   }
  ]
