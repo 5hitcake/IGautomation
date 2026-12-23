@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261222_2343_0138.mp4",
-  "caption": "This person does not exist.\n\nHow old is she? Guess in the comments before the end 👀\n\nPerson No. 0138 · \"Kabita\"\n\nIs this your doppelgänger? Drop a comment 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n31\n\n#thispersondoesnotexist #aiportrait #aigenerated #aiphotography #notreal",
+  "file": "reel_20261223_1713_0139.mp4",
+  "caption": "Not a real person. Not a real moment.\n\nHow old is she? Guess in the comments before the end 👀\n\nPerson No. 0139 · \"Aoife\"\n\nDo they look like someone you know? Tag them below 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n23\n\n#thispersondoesnotexist #aiportrait #aigenerated #portrait #lookalike",
   "model": "@cf/black-forest-labs/flux-2-klein-9b",
-  "prompt": "Close-up headshot photo of a strikingly attractive 31-year-old Nepali woman with a short pixie cut, a muscular build, colorful sleeve tattoos on both arms and light freckles, wearing a football jersey, a slight smirk, looking directly into the camera, on a busy city street, overcast diffused daylight, shot on Fujifilm X-T4, 56mm f/1.2, looks exactly 31 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 138,
-  "name": "Kabita",
-  "age": 31,
-  "image": "assets/people_generated/person_20261222_2343_0138.jpg",
+  "prompt": "Head and shoulders portrait photo of a beautiful 23-year-old young Irish woman with long hair in a loose braid, classic winged eyeliner, a fine-line tattoo behind the ear, stretched earlobes with plugs and a slightly uneven skin tone, wearing a chef's white jacket, laughing naturally, looking directly into the camera, in a workshop, warm indoor lamp light, shot on Sony A7 III, 50mm f/1.8, looks exactly 23 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 139,
+  "name": "Aoife",
+  "age": 23,
+  "image": "assets/people_generated/person_20261223_1713_0139.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }
