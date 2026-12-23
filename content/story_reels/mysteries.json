@@ -3965,6 +3965,90 @@
       "kicker": "Wusstest du…?",
       "source": "https://en.wikipedia.org/wiki/Cold_War_espionage",
       "generated": "2026-12-22"
+    },
+    {
+      "id": "daemonen_ufo",
+      "hook": {
+        "text": "Einige glauben, UFOs seien *dämonische Manifestationen*.",
+        "image": "a dark and ominous sky with a UFO in the distance, 1950s America"
+      },
+      "scenes": [
+        {
+          "text": "Die Dämonen-UFO-Hypothese besagt, dass UFO-Sichtungen das Ergebnis satanischer Einflüsse sind.",
+          "image": "a person reading a book about occultism, 1960s London"
+        },
+        {
+          "text": "Occultist Marjorie Cameron verband 1952 einen UFO-Vorfall mit dem Tod ihres Partners.",
+          "image": "a woman in her 30s, 1950s Los Angeles, looking at a photo of a man"
+        },
+        {
+          "text": "Faith Healer Walter Vinson Grant Sr. schrieb 1954, UFOs seien *dämonisch*.",
+          "image": "a man in his 40s, 1950s America, holding a booklet"
+        },
+        {
+          "text": "In den 1970er Jahren popularisierte Clifford Wilson die Dämonen-UFO-Hypothese.",
+          "image": "a man in his 50s, 1970s America, writing at a desk"
+        },
+        {
+          "text": "Einige Autoren interpretieren UFO-Sichtungen als *dämonische Manifestationen*.",
+          "image": "a person looking at a UFO in the sky, 1980s America, with a sense of fear"
+        },
+        {
+          "text": "Die katholische Kirche hat die Dämonen-UFO-Hypothese kritisiert.",
+          "image": "a priest in his 60s, 2020s Rome, looking at a book about exorcism"
+        }
+      ],
+      "question": "Sind UFOs dämonisch oder nicht?",
+      "tags": [
+        "#UFO",
+        "#Daemonen",
+        "#Ufologie"
+      ],
+      "kicker": "Unglaublich, aber wahr",
+      "source": "https://en.wikipedia.org/wiki/Demonic_UFO_hypothesis",
+      "generated": "2026-12-23"
+    },
+    {
+      "id": "ufologie",
+      "hook": {
+        "text": "Ein Flugzeugpilot entdeckt ein *unidentifiziertes Flugobjekt*.",
+        "image": "aerial view of a pilot in a plane looking at a strange object in the sky, 1940s USA"
+      },
+      "scenes": [
+        {
+          "text": "Die Ufologie ist die Erforschung solcher Phänomene.",
+          "image": "a researcher studying books and papers in a library, 1950s"
+        },
+        {
+          "text": "Die ersten Berichte über *unidentifizierte Flugobjekte* gab es in den 1890er Jahren.",
+          "image": "old newspaper clippings about mystery airships, late 19th century"
+        },
+        {
+          "text": "Nach dem Zweiten Weltkrieg nahm das Interesse an Ufologie zu.",
+          "image": "people looking up at the sky, watching a UFO, 1950s"
+        },
+        {
+          "text": "Regierungen und private Organisationen untersuchen diese Phänomene.",
+          "image": "government officials and scientists discussing UFO sightings, 1960s"
+        },
+        {
+          "text": "Einige Wissenschaftler betrachten die Ufologie als *Pseudowissenschaft*, andere sehen sie als Chance, neue Erkenntnisse zu gewinnen.",
+          "image": "a scientist looking skeptical, holding a book, modern times"
+        },
+        {
+          "text": "Trotzdem gibt es weiterhin Berichte über unidentifizierte Flugobjekte und neue Forschungsprojekte.",
+          "image": "a person looking up at a UFO in the night sky, modern times"
+        }
+      ],
+      "question": "Sind UFOs von außerirdischem Ursprung?",
+      "tags": [
+        "#Ufologie",
+        "#UFO",
+        "#UnidentifizierteFlugobjekte"
+      ],
+      "kicker": "WAHRER KERN",
+      "source": "https://en.wikipedia.org/wiki/Ufology",
+      "generated": "2026-12-23"
     }
   ]
 }
