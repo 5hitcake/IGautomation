@@ -4,6 +4,10 @@
     "language": "en"
   },
   "start_queue": ["batman", "gta6_lucia", "lion", "spiderman", "eagle", "jack_skellington"],
+  "_promos": "Fertige Werbe-Reels: ersetzen am Datum (UTC) den Termin slot (noon/evening/pattern), je einmal",
+  "promos": [
+    {"id": "promo_xmas_2026", "date": "2026-12-23", "slot": "pattern", "title": "Christmas promo", "video": "assets/string_art/promo/xmas_2026.mp4", "thumb_offset": 1000, "caption": "Still need a Christmas gift? 🎄🧵\n\nOne selfie → 360 nails → 5,219 lines of thread.\nThe most personal gift you can give this year.\n\n🎁 How it works:\n1️⃣ Upload a selfie – free preview\n2️⃣ Order for just €5\n3️⃣ Get your video reel + 2 HD images by e-mail – instantly, right in time for Christmas\n\n👉 Link in bio – String Art Studio\n\n(The portrait in this video is AI-generated.)\n\n#stringart #christmasgift #lastminutegift #personalizedgift #giftideas #stringartportrait #handmadegift #christmas #xmas #portrait #art"}
+  ],
   "weights": {
     "trending": 1,
     "superhero": 5,
