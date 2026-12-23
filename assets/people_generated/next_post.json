@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261223_1713_0139.mp4",
-  "caption": "Not a real person. Not a real moment.\n\nHow old is she? Guess in the comments before the end 👀\n\nPerson No. 0139 · \"Aoife\"\n\nDo they look like someone you know? Tag them below 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n23\n\n#thispersondoesnotexist #aiportrait #aigenerated #portrait #lookalike",
+  "file": "reel_20261223_2343_0140.mp4",
+  "caption": "Every detail is made up. Every single one.\n\nHow old is he? Guess in the comments before the end 👀\n\nPerson No. 0140 · \"Mitch\"\n\nDoes this face remind you of someone? Tell us who 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n37\n\n#thispersondoesnotexist #aiportrait #aigenerated #streetportrait #peopleofinstagram",
   "model": "@cf/black-forest-labs/flux-2-klein-9b",
-  "prompt": "Head and shoulders portrait photo of a beautiful 23-year-old young Irish woman with long hair in a loose braid, classic winged eyeliner, a fine-line tattoo behind the ear, stretched earlobes with plugs and a slightly uneven skin tone, wearing a chef's white jacket, laughing naturally, looking directly into the camera, in a workshop, warm indoor lamp light, shot on Sony A7 III, 50mm f/1.8, looks exactly 23 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 139,
-  "name": "Aoife",
-  "age": 23,
-  "image": "assets/people_generated/person_20261223_1713_0139.jpg",
+  "prompt": "Close-up headshot photo of a 37-year-old white Australian man with tight curls dyed copper red, a trimmed moustache and light freckles, wearing a colorful vintage 70s shirt, a confident gaze into the camera, in a snowy street, neon city lights at night, shot on iPhone, candid snapshot, looks exactly 37 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 140,
+  "name": "Mitch",
+  "age": 37,
+  "image": "assets/people_generated/person_20261223_2343_0140.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }
