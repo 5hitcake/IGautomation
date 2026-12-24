@@ -70,5 +70,15 @@
  "tomatensauce": "a small ceramic bowl filled with smooth red tomato passata",
  "holz": "a small stack of split beech firewood logs",
  "cheddar_jalapeno": "a small heap of grated orange cheddar cheese topped with green jalapeno slices",
- "cheddar": "a block of orange cheddar cheese with a few cheese cubes next to it"
+ "cheddar": "a block of orange cheddar cheese with a few cheese cubes next to it",
+ "g_schuessel": "viewed exactly from directly above, perfect top-down orthographic view, one large empty round matte cream ceramic mixing bowl, perfectly circular rim, smooth empty inside",
+ "g_pfanne": "viewed exactly from directly above, perfect top-down orthographic view, one empty black cast iron skillet with short handle pointing down, perfectly circular pan, seasoned oily surface",
+ "g_topf": "viewed exactly from directly above, perfect top-down orthographic view, one large empty open black cast iron dutch oven pot without lid, perfectly circular rim, two small side handles, dark empty inside",
+ "g_deckel": "viewed exactly from directly above, perfect top-down orthographic view, one round black cast iron dutch oven lid with a central loop handle, perfectly circular",
+ "g_loeffel": "one long wooden cooking spoon lying vertically, spoon head at the bottom, handle pointing up, seen from above",
+ "g_schneebesen": "one stainless steel balloon whisk lying vertically, wire head at the bottom, handle pointing up, seen from above",
+ "g_pinsel": "one basting brush with wooden handle and dark bristles lying vertically, bristles at the bottom, handle pointing up, seen from above",
+ "g_messer": "one large chef knife with dark wooden handle lying vertically, blade tip pointing down, seen from the side",
+ "g_mixer": "front view of one modern kitchen blender with a completely empty clear glass jar and a black base with a silver dial, no lid, eye level",
+ "g_zange": "one pair of stainless steel grill tongs lying vertically, gripping end at the bottom, slightly open, seen from above"
 }
