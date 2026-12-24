@@ -14,18 +14,27 @@ import sys
 import requests
 
 
-def telegram(methode, daten):
+def telegram(methode, daten, dateien=None):
     bot = (os.environ.get("GRILLBIBEL_TELEGRAM_BOT_TOKEN") or os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
     chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not bot or not chat:
         return False
     try:
-        r = requests.post(f"https://api.telegram.org/bot{bot}/{methode}", json={"chat_id": chat, **daten}, timeout=60)
+        r = requests.post(f"https://api.telegram.org/bot{bot}/{methode}", timeout=180,
+                          **({"data": {"chat_id": chat, **daten}, "files": dateien} if dateien else
+                             {"json": {"chat_id": chat, **daten}}))
     except requests.RequestException:
         return False  # keine Fehlermeldung ausgeben, darin stuende der Bot-Token
     if not r.ok:
         print(f"::warning::Telegram lehnt ab (HTTP {r.status_code}). Beim Grillbibel-Bot schon auf Start getippt?")
     return r.ok
+
+
+def video(pfad, text):
+    """Schickt ein Video (Bots duerfen hoechstens 50 MB)."""
+    with open(pfad, "rb") as f:
+        return telegram("sendVideo", {"caption": text, "width": 1080, "height": 1920, "supports_streaming": "true"},
+                        {"video": ("reel.mp4", f, "video/mp4")})
 
 
 def text_fuer(art, post):

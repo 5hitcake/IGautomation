@@ -1,0 +1,51 @@
+name: Grillbibel Vorschau
+
+# Schickt das naechste Reel einen Tag vorher per Telegram zur Pruefung (Bot der Grillbibel).
+# Startet nach jedem Lauf von "Grillbibel Post". Das verschickte Rezept steht in grillbibel_vorschau.json,
+# grillbibel_post.py postet am naechsten Tag genau dieses. Schon verschickt = der Lauf endet sofort.
+on:
+  workflow_run:
+    workflows: ["Grillbibel Post"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: grillbibel-vorschau
+
+jobs:
+  vorschau:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installieren
+        run: |
+          pip install requests Pillow numpy scipy opencv-python-headless imageio-ffmpeg==0.6.0
+          if ! ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264; then
+            sudo ln -sf "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          fi
+      - name: Reel bauen und verschicken
+        id: vorschau
+        env:
+          GRILLBIBEL_TELEGRAM_BOT_TOKEN: ${{ secrets.GRILLBIBEL_TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/grillbibel_post.py vorschau
+      - name: Merken, welches Reel verschickt wurde
+        if: steps.vorschau.outputs.verschickt == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add grillbibel_vorschau.json
+          git commit -m "Grillbibel: Vorschau verschickt"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 6; done
+          exit 1
