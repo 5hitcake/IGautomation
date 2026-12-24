@@ -3817,6 +3817,88 @@
       },
       "source": "https://en.wikipedia.org/wiki/Trans-Allegheny_Lunatic_Asylum",
       "generated": "2026-12-22"
+    },
+    {
+      "id": "udston_mining_disaster",
+      "hook": {
+        "text": "Am 28. Mai 1887 explodierte es in einem schottischen Bergwerk.",
+        "image": "mining disaster scene at night in Hamilton, Scotland with flames and dust"
+      },
+      "scenes": [
+        {
+          "text": "184 Männer waren in der Mine. Plötzlich gab es eine massive Explosion.",
+          "image": "miners working underground in 1880s Scotland, coal seams and pickaxes"
+        },
+        {
+          "text": "Die Explosion richtete massive Zerstörung an und tötete 73 Männer.",
+          "image": "destroyed mining equipment and debris, 19th century Scotland"
+        },
+        {
+          "text": "Der Lärm der Explosion war in benachbarten Bergwerken zu hören.",
+          "image": "miners covering their ears, 1880s Scotland, coal mine background"
+        },
+        {
+          "text": "Rettungsarbeiten begannen sofort. Zwei Männer wurden lebend gefunden.",
+          "image": "rescue workers in 19th century Scotland, mining helmets and lanterns"
+        },
+        {
+          "text": "Die offizielle Untersuchung ergab, dass die Explosion durch unerlaubtes Sprengen verursacht wurde.",
+          "image": "investigator examining mining equipment, 19th century Scotland, serious expression"
+        },
+        {
+          "text": "Heute erinnern Gedenktafeln an die Opfer des Udston-Bergwerksunglücks.",
+          "image": "memorial plaque in Hamilton, Scotland, miner statue in background"
+        }
+      ],
+      "question": "War es Mord oder Unfall?",
+      "tags": [
+        "#Bergwerksunglueck",
+        "#UdstonMiningDisaster"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "source": "https://en.wikipedia.org/wiki/Udston_mining_disaster",
+      "generated": "2026-12-24"
+    },
+    {
+      "id": "bellbird_mining_disaster",
+      "hook": {
+        "text": "Am 1. September 1923 brach in einer australischen Kohlemine ein *Feuer* aus.",
+        "image": "coal mine at night in Australia with flames and smoke"
+      },
+      "scenes": [
+        {
+          "text": "21 Bergleute und ihre Pferde kamen ums Leben. Die Mine war als relativ sicher bekannt.",
+          "image": "coal mine entrance in Australia with miners and horses, 1920s"
+        },
+        {
+          "text": "Die Ursache des Feuers blieb ungeklärt. Einige vermuteten *Fahrlässigkeit* der Arbeiter.",
+          "image": "miners working with naked lights in a coal mine, 1920s"
+        },
+        {
+          "text": "Eine Untersuchung ergab, dass die Mine unsichere Arbeitsbedingungen hatte.",
+          "image": "coroner's court in Australia, 1920s with a jury and witnesses"
+        },
+        {
+          "text": "Die Explosionen verbreiteten das Feuer. Viele Bergleute starben an *Kohlenmonoxidvergiftung*.",
+          "image": "rescue teams in a coal mine with breathing apparatus, 1920s"
+        },
+        {
+          "text": "Die Katastrophe führte zu einer Debatte über die Sicherheit in Minen.",
+          "image": "miners marching in a funeral procession in Australia, 1920s"
+        },
+        {
+          "text": "Die Regierung verabschiedete neue Gesetze, um die Sicherheit in Minen zu verbessern.",
+          "image": "Australian parliament building, 1920s with a sign that says Mines Rescue Act"
+        }
+      ],
+      "question": "Könnte ein solches Unglück heute noch passieren?",
+      "tags": [
+        "#Bergbaukatastrophe",
+        "#SicherheitInMinen"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "source": "https://en.wikipedia.org/wiki/1923_Bellbird_Mining_Disaster",
+      "generated": "2026-12-24"
     }
   ]
 }
