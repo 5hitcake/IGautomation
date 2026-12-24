@@ -122,6 +122,7 @@ class Reel:
         self.t1 = 2.0 + len(self.zut) * self.schritt  # Zutaten fertig
         self.t2 = self.t1 + GAR
         self.dauer = self.t2 + ENDE
+        self.roh_foto = foto
         self._buehne(foto)
         self._texte(texte, ohne_bio)
         r = self.rng
