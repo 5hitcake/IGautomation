@@ -127,7 +127,7 @@ class Reel:
         self.t2 = self.t1 + len(schritte) * self.lang
         heiss = [i for i, e in enumerate(schritte) if e[0] in vorgang.HEISS]
         # hier stehen Kerntemperatur und Garprobe
-        self.kern_nr = heiss[-1] if heiss and not self.kalt else len(schritte) - 1
+        self.kern_nr = heiss[-1] if heiss and heiss[-1] >= len(schritte) - 2 and not self.kalt else len(schritte) - 1
         self.dauer = self.t2 + ENDE
         self.roh_foto = foto
         self._buehne(foto)
