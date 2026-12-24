@@ -188,3 +188,37 @@ def test_statistik_text():
     text = ge.statistik_text(s)
     assert "Besuche: 1.234" in text and "1. Instagram: 1.200" in text and "2. Pulled Pork: 5" in text
     assert "Klicks auf Partnerlinks: 0" in text and "Shop-Klicks" not in text
+
+
+def test_vorgang_szenen_und_bilder_vorhanden():
+    import inspect
+
+    import grillbibel_vorgang as vg
+    with open(gd.TEXTE, encoding="utf-8") as f:
+        texte = json.load(f)
+    for url, t in texte.items():
+        assert 2 <= len(t["vorgang"]) <= 3, url
+        for art, wort, zutaten, *rest in t["vorgang"]:
+            opt = rest[0] if rest else {}
+            erlaubt = inspect.signature(vg.SZENEN[art].__init__).parameters
+            assert wort and set(opt) <= set(erlaubt), (url, art)
+            namen = zutaten + opt.get("stuecke", []) + [opt[k] for k in ("zu", "ganz", "mit", "huelle") if k in opt]
+            for name in namen:
+                assert gd.bild_da(name) or name in vg.FARBEN, (url, name)
+
+
+def test_automatische_szenen_fuer_neue_rezepte():
+    import grillbibel_reel as gr
+    import grillbibel_vorgang as vg
+    r = rezept("gulasch")
+    r["methoden"] = ["dutch"]
+    szenen = vg.automatisch(r, ["rindfleisch", "zwiebel", "bier"])
+    assert [s[0] for s in szenen] == ["pfanne", "topf"]
+    r["methoden"], r["varianten"][0]["schritte"] = ["ohne"], [{"titel": "Fertig", "text": ""}]
+    assert vg.automatisch(r, ["mayo", "senf"])[0][0] == "ruehren"
+    assert vg.automatisch(r, ["rub"])[0][2] == ["rub"]
+    foto = np.full((300, 300, 3), 120, np.uint8)
+    for bilder in (["rindfleisch", "zwiebel"], ["mayo", "senf"], ["rub", "salz_pfeffer"]):
+        texte = {"hook": ["A.", "B.", "C."], "pointe": "D.", "zutaten": [[b, b, ""] for b in bilder]}
+        reel = gr.Reel(r, foto, texte)
+        assert reel.bild(reel.t1 + 1).shape == (1920, 1080, 3)
