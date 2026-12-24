@@ -1,18 +1,6 @@
 {
-  "count": 140,
+  "count": 141,
   "recent": [
-    {
-      "gender": "man",
-      "age_range": [
-        50,
-        59
-      ],
-      "heritage": [
-        "Mexican",
-        "mexican"
-      ],
-      "setting": "on a rooftop"
-    },
     {
       "gender": "woman",
       "age_range": [
@@ -720,6 +708,18 @@
         "white_australian"
       ],
       "setting": "in a snowy street"
+    },
+    {
+      "gender": "woman",
+      "age_range": [
+        50,
+        59
+      ],
+      "heritage": [
+        "Central Asian",
+        "central_asian"
+      ],
+      "setting": "on a mountain trail"
     }
   ],
   "reserve_used": [
