@@ -48,7 +48,8 @@
     73,
     55,
     9,
-    80
+    80,
+    57
   ],
   "posted_reel_ids": [
     5,
@@ -84,6 +85,7 @@
       "reel_04_mountain_walk.mp4"
     ],
     "galaxy": [
+      "bg_09_starry_sky.png",
       "bg_09_starry_sky.png",
       "bg_09_starry_sky.png",
       "bg_09_starry_sky.png",
