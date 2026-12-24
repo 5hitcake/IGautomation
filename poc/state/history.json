@@ -30,7 +30,8 @@
   "Rut 1,16",
   "Sprüche 16,24",
   "Psalm 30,6",
-  "Jesaja 46,4"
+  "Jesaja 46,4",
+  "Matthäus 11,28"
  ],
  "stories": [
   "Daniel 6",
@@ -358,6 +359,11 @@
    "time": "2026-12-23T16:25+01:00",
    "kind": "story",
    "id": "1. Mose 37"
+  },
+  {
+   "time": "2026-12-24T06:54+01:00",
+   "kind": "verse",
+   "id": "Matthäus 11,28"
   }
  ]
 }
