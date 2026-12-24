@@ -4091,6 +4091,90 @@
       "kicker": "Das steht in keinem Schulbuch",
       "source": "https://de.wikipedia.org/wiki/MKULTRA",
       "generated": "2026-12-23"
+    },
+    {
+      "id": "london_hammer",
+      "hook": {
+        "text": "Ein Paar entdeckt einen merkwürdigen Felsbrocken mit einem Holzstück.",
+        "image": "a couple walking along a creek in 1930s Texas, holding a rock with a piece of wood embedded in it, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Der Fundort: London, Texas, im Jahr 1936.",
+          "image": "aerial view of London, Texas, in the 1930s, vast open fields"
+        },
+        {
+          "text": "Das Paar, Max und Emma Hahn, findet den Felsbrocken am Red Creek.",
+          "image": "a couple walking along a creek, spotting a rock, 1930s Texas, serene atmosphere"
+        },
+        {
+          "text": "Zehn Jahre später entdeckt ihr Sohn Max den *Hammerkopf* im Fels.",
+          "image": "a young man breaking open a rock to reveal a hammerhead, 1940s Texas, surprised expression"
+        },
+        {
+          "text": "Der Hammerkopf ist 15 Zentimeter lang und besteht aus 96,6% *Eisen*.",
+          "image": "close-up of the hammerhead, measuring 15 centimeters, with a rusty texture, industrial background"
+        },
+        {
+          "text": "Einige glauben, der Hammer sei für feine Arbeiten oder weiches Metall gedacht.",
+          "image": "a miner's hammer on a workbench, with various mining tools, 19th-century setting"
+        },
+        {
+          "text": "Andere sehen darin einen Beweis für die Theorie von *Riesen* auf der Erde.",
+          "image": "a creationist museum exhibit, with the London Hammer on display, dim lighting, mysterious atmosphere"
+        }
+      ],
+      "question": "Naturwunder oder Beweis für Riesen?",
+      "tags": [
+        "#LondonHammer",
+        "#UngelöstesRätsel",
+        "#Archäologie"
+      ],
+      "kicker": "Unglaublich, aber wahr",
+      "source": "https://en.wikipedia.org/wiki/London_Hammer",
+      "generated": "2026-12-24"
+    },
+    {
+      "id": "saqqara_bird",
+      "hook": {
+        "text": "Ein Holzvogel aus Saqqara wirkt wie ein Flugzeug—doch er kann nicht fliegen.",
+        "image": "Saqqara plateau excavation in 1898 Egypt, dusty ruins, warm afternoon light, sycamore-wood model bird on a stick in a museum-style display, silhouettes in background"
+      },
+      "scenes": [
+        {
+          "text": "Saqqara, Ägypten, 1898: Bei Ausgrabungen im Grab von Pa-di-Imen taucht ein Modellvogel auf.",
+          "image": "Saqqara plateau excavation site in 1898 Egypt, warm afternoon light, wooden model bird on a stick displayed on a cloth-covered table, archaeologists silhouettes, dusty air, no text"
+        },
+        {
+          "text": "Der *Holzvogel* besteht aus Sykomorenholz und ist auf einem Stab montiert.",
+          "image": "close-up of a sycamore-wood model bird mounted on a stick, matte light-wood surface grain, museum-like dim lighting, shallow depth of field, ancient atmosphere, no readable text"
+        },
+        {
+          "text": "Er wird auf etwa *200 v. Chr.* datiert, mit 18 cm Spannweite und 39,12 g Gewicht.",
+          "image": "museum display scene with the small wooden bird centered, a soft spotlight, a ruler-like measuring scale placed beside it, Cairo museum ambiance, subdued colors, no numbers"
+        },
+        {
+          "text": "Der Zweck ist unklar: Zeremonie, Elite-Spielzeug, Wetterfahne oder Teil eines Boot-Mastkopfs fürs Opet-Fest.",
+          "image": "Karnak-like stone relief atmosphere in late New Kingdom style, warm torchlight, silhouetted guide figures, a miniature boat mast in the foreground with the wooden bird replica resting nearby, no text"
+        },
+        {
+          "text": "Manche behaupten Aerodynamik: Der Arzt Khalil Messiha spekuliert über frühe Flugzeuge.",
+          "image": "dim study room with the wooden bird under a desk lamp, papers and reference books implied as blank pages, moody shadows, focused lighting on the artifact, no readable text"
+        },
+        {
+          "text": "Doch eine CFD-Simulation 2023 zeigt niedrige Gleitwerte und instabil in der Nicklage—also kein Flugzeugbeweis.",
+          "image": "2023 laboratory setting with abstract blue airflow lines visualized around a generic bird-shaped model, dark background, high-contrast lighting, digital simulation look, no labels"
+        }
+      ],
+      "question": "Zeremonie oder Fluggerät—unmöglich oder doch?",
+      "tags": [
+        "#saqqara",
+        "#ägypten",
+        "#rätsel"
+      ],
+      "kicker": "Belegt – nicht erfunden",
+      "source": "https://en.wikipedia.org/wiki/Saqqara_Bird",
+      "generated": "2026-12-24"
     }
   ]
 }
