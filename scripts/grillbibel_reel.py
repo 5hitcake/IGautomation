@@ -2,7 +2,8 @@
 
   0-2 s   Hook: drei Woerter im Takt ueber dem Rezeptfoto, dann die Pointe
   danach  2-4 Zutaten fallen im Takt aufs Brett und werden eingesammelt
-  3 s     Garen: Teller auf dem Grill, der Ring laeuft voll, dazu Dauer und Kerntemperatur
+  4-6 s   Arbeitsschritte, animiert (grillbibel_vorgang.py): puerieren, wickeln, grillen ...;
+          im letzten Schritt stehen Dauer und Kerntemperatur
   3,5 s   Auflösung: Foto, Rezeptname, Hinweis auf die Bio
 
   python grillbibel_reel.py --rezept pulled-pork --aus /tmp/test.mp4
@@ -20,6 +21,7 @@ import zlib
 import cv2
 import grillbibel_daten as gd
 import grillbibel_ton as ton
+import grillbibel_vorgang as vorgang
 import numpy as np
 import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -27,7 +29,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H, FPS = 1080, 1920, 30
 CREME, ORANGE = (255, 240, 214), (255, 122, 66)
 BEBAS, MONO = "BebasNeue.ttf", "PlexMono-SemiBold.ttf"
-GAR, ENDE = 3.0, 3.5
+ENDE = 3.5
 PLATZ = [(300, 930), (780, 930), (300, 1330), (780, 1330)]
 MITTE = (540, 1130)
 
@@ -120,11 +122,16 @@ class Reel:
         self.zut = [(b, zutat_bild(b), g, k) for b, g, k in texte["zutaten"]]
         self.schritt = 1.5 if len(self.zut) == 2 else 1.0
         self.t1 = 2.0 + len(self.zut) * self.schritt  # Zutaten fertig
-        self.t2 = self.t1 + GAR
+        schritte = texte.get("vorgang") or vorgang.automatisch(rezept, [z[0] for z in self.zut])
+        self.lang = 2.0 if len(schritte) > 2 else 2.5  # Sekunden je Schritt, im Takt der Musik
+        self.t2 = self.t1 + len(schritte) * self.lang
         self.dauer = self.t2 + ENDE
         self.roh_foto = foto
         self._buehne(foto)
         self._texte(texte, ohne_bio)
+        self.szenen = [(text([(wort.upper(), BEBAS, 200, CREME, 34), (self.gar_info if i == len(schritte) - 1 else
+                              f"Schritt {i + 1} von {len(schritte)}", MONO, 50, ORANGE, 0)]), szene)
+                       for i, (wort, szene) in enumerate(vorgang.baue(self, schritte, zutat_bild))]
         r = self.rng
         self.funken = [(r.uniform(0, W), r.uniform(0, H), r.uniform(250, 620), r.uniform(0, 6), r.uniform(1.6, 4))
                        for _ in range(46)]
@@ -149,37 +156,6 @@ class Reel:
         b[oben - n:oben + n] = (b[oben - n:oben + n] * (1 - a) + naht * a).astype(np.uint8)
         self.foto = b
         self.foto_dunkel = abdunkeln(b, .90, .44)
-        # Teller fuer die Garszene
-        k = min(h, w)
-        q = cv2.resize(foto[(h - k) // 2:(h + k) // 2, (w - k) // 2:(w + k) // 2], (760, 760),
-                       interpolation=cv2.INTER_AREA)
-        yy, xx = np.mgrid[0:920, 0:920].astype(np.float32) - 459.5
-        rr = np.hypot(xx, yy)
-        platte = np.zeros((920, 920, 4), np.float32)
-        winkel = np.arctan2(yy, xx)
-        glanz = .5 + .5 * np.cos(winkel + 2.2)
-        rand = (1 - np.clip((rr - 415) / 2.5, 0, 1))[..., None]
-        eisen = np.dstack([34 + 40 * glanz, 36 + 42 * glanz, 40 + 46 * glanz])
-        if self.kalt:
-            eisen = np.dstack([188 + 34 * glanz, 214 + 26 * glanz, 226 + 22 * glanz])
-        eisen *= (1 - .55 * np.exp(-((rr - 384) / 9) ** 2))[..., None]
-        platte[..., :3] = eisen * rand
-        platte[..., 3:] = rand * 255
-        innen = np.zeros((920, 920, 3), np.float32)
-        innen[80:840, 80:840] = q
-        self.innen = innen
-        self.maske = (1 - np.clip((rr - 376) / 3, 0, 1))[..., None]
-        self.vignette = np.clip(1.06 - .5 * (rr / 376) ** 5, .3, 1.06)[..., None]
-        self.platte = platte
-
-    def teller(self, gar):
-        roh = self.innen
-        grau = roh.mean(2, keepdims=True)
-        blass = (roh * .35 + grau * .65) * np.array([.86, .84, .92], np.float32) * .62
-        farbe = np.clip((roh * gar + blass * (1 - gar)) * self.vignette, 0, 255)
-        p = self.platte.copy()
-        p[..., :3] = p[..., :3] * (1 - self.maske) + farbe * self.maske
-        return p.astype(np.uint8)
 
     def _texte(self, texte, ohne_bio):
         r, v = self.r, self.v
@@ -192,7 +168,7 @@ class Reel:
         if len(r["varianten"]) > 1:
             dauer = r["dauer"]  # Spanne ueber alle Methoden
         dauer = re.sub(r"\s*\(.*?\)", "", dauer).replace("~", "ca. ")
-        self.gar_text = text([(dauer.upper(), BEBAS, 200, CREME, 34), (kopf, MONO, 50, ORANGE, 0)])
+        self.gar_info = f"{dauer} · {kopf}"
         kern = v["werte"].get("Kerntemperatur", "")
         self.kern = [int(x) for x in re.findall(r"\d+", kern)]
         self.kern_text = kern
@@ -269,7 +245,7 @@ class Reel:
         if t < self.t1:
             return self.zutaten(t)
         if t < self.t2:
-            return self.garen(t)
+            return self.vorgang(t)
         q = t - self.t2
         fr = self.dampf(self.foto_bild(1 + .16 * (1 - weich(q / .6))), t, 0 if self.kalt else .7)
         if not self.kalt:
@@ -311,38 +287,31 @@ class Reel:
             fr = self.schild(fr, sp, t, 2 + i * self.schritt + (.2 if i == 0 else 0), 2 + (i + 1) * self.schritt)
         return self.ruck(fr, t, schlaege)
 
-    def garen(self, t):
-        q = t - self.t1
-        p = min(1.0, max(0.0, (q - .25) / 2.1))
-        p = p * p * (3 - 2 * p)
-        fr = (self.brett if self.kalt else self.grill).copy()
-        rein = weich(q / .25)
-        gr = (.55 + .45 * rein) * (1 + .02 * q)
-        fr = drauf(fr, self.teller(p), 540, 1130, gr * .93, 0, 1, 26)
-        # Fortschrittsring
-        rad, dick = int(420 * gr * .93), 16
-        ueber = np.zeros((H, W), np.uint8)
-        cv2.ellipse(ueber, (540, 1130), (rad, rad), -90, 0, 360 * p, 255, dick, cv2.LINE_AA)
-        m = cv2.merge([ueber] * 3)
-        fr = cv2.add(cv2.multiply(fr, 255 - m, scale=1 / 255),
-                     cv2.multiply(m, np.full_like(m, (66, 122, 255)), scale=1 / 255))
-        if not self.kalt:
-            fr = self.glut(self.dampf(fr, t, .7), t, 1)
-        fr = self.schild(fr, self.gar_text, t, self.t1, self.t2)
-        if self.kern:
-            ziel = self.kern[0]
-            wert = f"{int(round(7 + (ziel - 7) * p))} °C" if p < 1 else self.kern_text.upper()
-            fr = drauf(fr, text([(wert + " IM KERN", BEBAS, 100, CREME, 0)], 820), W / 2, 1610 - 20)
-        elif self.unten_bild is not None and q > .5:
-            fr = drauf(fr, self.unten_bild, W / 2, 1590, 1, 0, weich((q - .5) / .2))
+    def vorgang(self, t):
+        nr = min(len(self.szenen) - 1, int((t - self.t1) / self.lang))
+        ab = self.t1 + nr * self.lang
+        q = t - ab
+        schild, szene = self.szenen[nr]
+        fr = szene.bild(q, self.lang)
+        fr = self.schild(fr, schild, t, ab, ab + self.lang)
+        if nr == len(self.szenen) - 1:
+            if self.kern:
+                p = min(1.0, max(0.0, (q - .2) / (self.lang - .7)))
+                ziel = self.kern[0]
+                wert = f"{int(round(7 + (ziel - 7) * p * p * (3 - 2 * p)))} °C" if p < 1 else self.kern_text.upper()
+                fr = drauf(fr, text([(wert + " IM KERN", BEBAS, 100, CREME, 0)], 820), W / 2, 1610)
+            elif self.unten_bild is not None and q > .5:
+                fr = drauf(fr, self.unten_bild, W / 2, 1610, 1, 0, weich((q - .5) / .2))
         if q < .1:
-            fr = cv2.addWeighted(fr, 1, np.full_like(fr, (40, 110, 255)), .5 * (1 - q / .1), 0)
+            fr = cv2.addWeighted(fr, 1, np.full_like(fr, (40, 110, 255)), .4 * (1 - q / .1), 0)
         return fr
 
     def ton_datei(self, pfad):
         lands = [2 + i * self.schritt + .25 for i in range(len(self.zut))]
-        schlaege = [(.5, .5), (1, .5), (1.5, .7)] + [(x, .9) for x in lands] + [(self.t2, 1.1)]
-        wuschen = [(x - .3, .3, .35) for x in lands] + [(self.t1 - .3, .3, .4), (self.t2 - .8, .8, .5)]
+        schlaege = [(.5, .5), (1, .5), (1.5, .7)] + [(x, .9) for x in lands] + \
+            [(self.t1 + i * self.lang, .6) for i in range(len(self.szenen))] + [(self.t2, 1.1)]
+        wuschen = [(x - .3, .3, .35) for x in lands] + [(self.t1 - .3, .3, .4), (self.t2 - .8, .8, .5)] + \
+            [(self.t1 + i * self.lang - .3, .3, .35) for i in range(1, len(self.szenen))]
         ton.erzeuge(pfad, self.dauer, schlaege, wuschen, self.t1, self.t2, self.nummer, not self.kalt)
 
     def rendern(self, aus):
@@ -383,7 +352,7 @@ def main():
     reel = baue(r, os.path.join(args.fotos, r["bild"]) if args.fotos else None)
     if args.bilder:
         ts = [.1, 1.7] + [2 + (i + .6) * reel.schritt for i in range(len(reel.zut))] + \
-             [reel.t1 + .5, reel.t2 - .3, reel.dauer - 1]
+             [reel.t1 + (i + x) * reel.lang for i in range(len(reel.szenen)) for x in (.25, .55, .9)] + [reel.dauer - 1]
         cv2.imwrite(args.bilder, np.hstack([cv2.resize(reel.bild(t), (324, 576), interpolation=cv2.INTER_AREA)
                                             for t in ts]))
     if args.aus:

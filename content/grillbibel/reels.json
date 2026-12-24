@@ -27,6 +27,29 @@
     "BBQ-Sauce",
     "zum Servieren"
    ]
+  ],
+  "vorgang": [
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "schweinenacken"
+    ]
+   ],
+   [
+    "garen",
+    "Räuchern",
+    [
+     "schweinenacken"
+    ]
+   ],
+   [
+    "zupfen",
+    "Zerzupfen",
+    [
+     "schweinenacken"
+    ]
+   ]
   ]
  },
  "beef-brisket": {
@@ -51,6 +74,32 @@
     "bbqsauce",
     "BBQ-Sauce",
     "zum Servieren"
+   ]
+  ],
+  "vorgang": [
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "brisket"
+    ],
+    {
+     "mit": "salz_pfeffer"
+    }
+   ],
+   [
+    "garen",
+    "Räuchern",
+    [
+     "brisket"
+    ]
+   ],
+   [
+    "schneiden",
+    "Anschneiden",
+    [
+     "brisket_gar"
+    ]
    ]
   ]
  },
@@ -77,6 +126,25 @@
     "Rapsöl",
     "für den Rost"
    ]
+  ],
+  "vorgang": [
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "ribeye"
+    ],
+    {
+     "mit": "salz_pfeffer"
+    }
+   ],
+   [
+    "wenden",
+    "Angrillen",
+    [
+     "ribeye"
+    ]
+   ]
   ]
  },
  "burger-patties": {
@@ -96,6 +164,38 @@
     "salz_pfeffer",
     "Salz + Pfeffer",
     "vor dem Wolfen"
+   ]
+  ],
+  "vorgang": [
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "rindfleisch"
+    ],
+    {
+     "mit": "salz_pfeffer"
+    }
+   ],
+   [
+    "formen",
+    "Formen",
+    [
+     "hack"
+    ],
+    {
+     "zu": "patty"
+    }
+   ],
+   [
+    "wenden",
+    "Grillen",
+    [
+     "patty"
+    ],
+    {
+     "anzahl": 2
+    }
    ]
   ]
  },
@@ -127,6 +227,36 @@
     "Ahornsirup",
     "für die Glasur"
    ]
+  ],
+  "vorgang": [
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "ribs"
+    ]
+   ],
+   [
+    "garen",
+    "Dämpfen",
+    [
+     "ribs"
+    ]
+   ],
+   [
+    "pinseln",
+    "Glasieren",
+    [
+     "ribs"
+    ],
+    {
+     "farbe": [
+      120,
+      30,
+      12
+     ]
+    }
+   ]
   ]
  },
  "nackensteaks": {
@@ -151,6 +281,22 @@
     "oel",
     "Öl",
     "für den Rost"
+   ]
+  ],
+  "vorgang": [
+   [
+    "wuerzen",
+    "Marinieren",
+    [
+     "nackensteak"
+    ]
+   ],
+   [
+    "wenden",
+    "Anbraten",
+    [
+     "nackensteak"
+    ]
    ]
   ]
  },
@@ -182,6 +328,25 @@
     "Bacon",
     "Rand und Deckel"
    ]
+  ],
+  "vorgang": [
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "schweinenacken"
+    ]
+   ],
+   [
+    "topf",
+    "Schichten",
+    [
+     "bacon",
+     "kartoffeln",
+     "schweinenacken",
+     "paprika"
+    ]
+   ]
   ]
  },
  "chicken-wings": {
@@ -207,6 +372,36 @@
     "Glasur",
     "die letzten Minuten"
    ]
+  ],
+  "vorgang": [
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "wings"
+    ]
+   ],
+   [
+    "wenden",
+    "Angrillen",
+    [
+     "wings"
+    ]
+   ],
+   [
+    "pinseln",
+    "Glasieren",
+    [
+     "wings"
+    ],
+    {
+     "farbe": [
+      120,
+      30,
+      12
+     ]
+    }
+   ]
   ]
  },
  "ganzes-haehnchen": {
@@ -231,6 +426,22 @@
     "rub",
     "BBQ-Rub",
     "rundherum"
+   ]
+  ],
+  "vorgang": [
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "haehnchen"
+    ]
+   ],
+   [
+    "garen",
+    "Garen",
+    [
+     "haehnchen"
+    ]
    ]
   ]
  },
@@ -262,6 +473,40 @@
     "BBQ-Sauce",
     "mild und süß"
    ]
+  ],
+  "vorgang": [
+   [
+    "wenden",
+    "Angrillen",
+    [
+     "haehnchenkeulen"
+    ]
+   ],
+   [
+    "einkochen",
+    "Einkochen",
+    [
+     "bbqsauce",
+     "saft"
+    ],
+    {
+     "farbe": [
+      128,
+      38,
+      18
+     ]
+    }
+   ],
+   [
+    "zupfen",
+    "Zerzupfen",
+    [
+     "haehnchenkeulen"
+    ],
+    {
+     "zu": "pulled_chicken"
+    }
+   ]
   ]
  },
  "putenbrust": {
@@ -286,6 +531,22 @@
     "oel",
     "Rapsöl",
     "nur ein wenig"
+   ]
+  ],
+  "vorgang": [
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "putenbrust"
+    ]
+   ],
+   [
+    "wenden",
+    "Angrillen",
+    [
+     "putenbrust"
+    ]
    ]
   ]
  },
@@ -317,6 +578,22 @@
     "Zitrone",
     "zum Servieren"
    ]
+  ],
+  "vorgang": [
+   [
+    "pfanne",
+    "Kartoffeln braten",
+    [
+     "kartoffeln"
+    ]
+   ],
+   [
+    "wenden",
+    "Lachs grillen",
+    [
+     "lachs"
+    ]
+   ]
   ]
  },
  "garnelen-spiesse": {
@@ -346,6 +623,24 @@
     "rosmarin",
     "Rosmarin",
     "gehackt"
+   ]
+  ],
+  "vorgang": [
+   [
+    "mengen",
+    "Marinieren",
+    [
+     "garnelen",
+     "limette",
+     "chili"
+    ]
+   ],
+   [
+    "wenden",
+    "Grillen",
+    [
+     "garnelen"
+    ]
    ]
   ]
  },
@@ -377,6 +672,28 @@
     "Chiliflocken",
     "nach Geschmack"
    ]
+  ],
+  "vorgang": [
+   [
+    "mengen",
+    "Vermengen",
+    [
+     "garnelen",
+     "tomaten",
+     "chili"
+    ]
+   ],
+   [
+    "pfanne",
+    "Garen",
+    [
+     "tomaten",
+     "chili"
+    ],
+    {
+     "ganz": "garnelen"
+    }
+   ]
   ]
  },
  "lammlachs": {
@@ -401,6 +718,26 @@
     "rosmarin",
     "Marinade",
     "vorher ziehen lassen"
+   ]
+  ],
+  "vorgang": [
+   [
+    "belegen",
+    "Marinieren",
+    [
+     "lammkarree",
+     "rosmarin"
+    ],
+    {
+     "teile": 14
+    }
+   ],
+   [
+    "wenden",
+    "Karo-Muster grillen",
+    [
+     "lammkarree"
+    ]
    ]
   ]
  },
@@ -432,6 +769,24 @@
     "Pflanzenöl",
     "ein guter Schluck"
    ]
+  ],
+  "vorgang": [
+   [
+    "belegen",
+    "Marinieren",
+    [
+     "lammkarree",
+     "rosmarin",
+     "knoblauch"
+    ]
+   ],
+   [
+    "wenden",
+    "Angrillen",
+    [
+     "lammkarree"
+    ]
+   ]
   ]
  },
  "lammkeule": {
@@ -462,6 +817,38 @@
     "Rosmarin",
     "3 Zweige"
    ]
+  ],
+  "vorgang": [
+   [
+    "schneiden",
+    "Gemüsebett",
+    [
+     "moehren"
+    ]
+   ],
+   [
+    "pinseln",
+    "Bestreichen",
+    [
+     "lammkeule"
+    ],
+    {
+     "farbe": [
+      196,
+      120,
+      30
+     ],
+     "gar": false,
+     "grill": false
+    }
+   ],
+   [
+    "garen",
+    "Garen",
+    [
+     "lammkeule"
+    ]
+   ]
   ]
  },
  "bratwurst-klassiker": {
@@ -481,6 +868,31 @@
     "oel",
     "Neutrales Öl",
     "zum Einfetten"
+   ]
+  ],
+  "vorgang": [
+   [
+    "pinseln",
+    "Einfetten",
+    [
+     "bratwurst"
+    ],
+    {
+     "farbe": [
+      214,
+      176,
+      80
+     ],
+     "gar": false,
+     "grill": false
+    }
+   ],
+   [
+    "wenden",
+    "Wenden",
+    [
+     "bratwurst"
+    ]
    ]
   ]
  },
@@ -512,6 +924,37 @@
     "Zwiebel",
     "fein gewürfelt"
    ]
+  ],
+  "vorgang": [
+   [
+    "ruehren",
+    "Käsesauce rühren",
+    [
+     "butter",
+     "frischkaese",
+     "kaese"
+    ],
+    {
+     "farbe": [
+      246,
+      190,
+      70
+     ],
+     "mit": "g_schneebesen",
+     "topf": true
+    }
+   ],
+   [
+    "pfanne",
+    "Überbacken",
+    [
+     "nudeln"
+    ],
+    {
+     "kruste": true,
+     "gar": false
+    }
+   ]
   ]
  },
  "gegrillte-salatherzen": {
@@ -537,6 +980,32 @@
     "Öl",
     "tröpfchenweise"
    ]
+  ],
+  "vorgang": [
+   [
+    "ruehren",
+    "Dressing",
+    [
+     "oel",
+     "senf",
+     "joghurt"
+    ],
+    {
+     "farbe": [
+      236,
+      208,
+      120
+     ],
+     "mit": "g_schneebesen"
+    }
+   ],
+   [
+    "wenden",
+    "Angrillen",
+    [
+     "salatherz"
+    ]
+   ]
   ]
  },
  "rosmarinkartoffeln": {
@@ -561,6 +1030,23 @@
     "rosmarin",
     "Rosmarin",
     "erst am Ende"
+   ]
+  ],
+  "vorgang": [
+   [
+    "schneiden",
+    "Halbieren",
+    [
+     "kartoffeln"
+    ]
+   ],
+   [
+    "pfanne",
+    "Braten",
+    [
+     "kartoffeln",
+     "rosmarin"
+    ]
    ]
   ]
  },
@@ -592,6 +1078,29 @@
     "Ahornsirup",
     "ein Schluck"
    ]
+  ],
+  "vorgang": [
+   [
+    "wenden",
+    "Rösten",
+    [
+     "mais"
+    ]
+   ],
+   [
+    "pinseln",
+    "Mit Butter bestreichen",
+    [
+     "mais"
+    ],
+    {
+     "farbe": [
+      250,
+      196,
+      60
+     ]
+    }
+   ]
   ]
  },
  "gefuellte-backkartoffeln": {
@@ -621,6 +1130,41 @@
     "kaese",
     "Parmesan",
     "zum Überbacken"
+   ]
+  ],
+  "vorgang": [
+   [
+    "mengen",
+    "Füllung mischen",
+    [
+     "mais",
+     "paprika",
+     "kaese"
+    ],
+    {
+     "dressing": [
+      248,
+      246,
+      238
+     ]
+    }
+   ],
+   [
+    "formen",
+    "Füllen",
+    [
+     "kartoffeln"
+    ],
+    {
+     "zu": "backkartoffel"
+    }
+   ],
+   [
+    "garen",
+    "Überbacken",
+    [
+     "backkartoffel"
+    ]
    ]
   ]
  },
@@ -652,6 +1196,29 @@
     "Thymian + Rosmarin",
     "frisch"
    ]
+  ],
+  "vorgang": [
+   [
+    "belegen",
+    "Belegen",
+    [
+     "feta",
+     "tomaten",
+     "knoblauch",
+     "rosmarin"
+    ]
+   ],
+   [
+    "pfanne",
+    "Grillen",
+    [
+     "tomaten",
+     "rosmarin"
+    ],
+    {
+     "ganz": "feta"
+    }
+   ]
   ]
  },
  "grillgemuese-aus-dem-lochwok": {
@@ -681,6 +1248,35 @@
     "zwiebel_rot",
     "Rote Zwiebeln",
     "in Spalten"
+   ]
+  ],
+  "vorgang": [
+   [
+    "schneiden",
+    "Schneiden",
+    [
+     "zucchini"
+    ]
+   ],
+   [
+    "mengen",
+    "Marinieren",
+    [
+     "zucchini",
+     "aubergine",
+     "paprika",
+     "zwiebel_rot"
+    ]
+   ],
+   [
+    "pfanne",
+    "Grillen",
+    [
+     "zucchini",
+     "aubergine",
+     "paprika",
+     "zwiebel_rot"
+    ]
    ]
   ]
  },
@@ -712,6 +1308,43 @@
     "1 Baguette",
     "für ca. 4 Portionen"
    ]
+  ],
+  "vorgang": [
+   [
+    "ruehren",
+    "Butter anrühren",
+    [
+     "butter",
+     "knoblauch"
+    ],
+    {
+     "farbe": [
+      248,
+      224,
+      136
+     ],
+     "stuecke": [
+      "kraeuter"
+     ]
+    }
+   ],
+   [
+    "schneiden",
+    "Einschneiden",
+    [
+     "baguette"
+    ]
+   ],
+   [
+    "wenden",
+    "Aufbacken",
+    [
+     "baguette"
+    ],
+    {
+     "streifen": false
+    }
+   ]
   ]
  },
  "tornado-kartoffeln": {
@@ -736,6 +1369,32 @@
     "rub",
     "Paprikagewürz",
     "darüberstreuen"
+   ]
+  ],
+  "vorgang": [
+   [
+    "formen",
+    "Spiralen schneiden",
+    [
+     "kartoffeln"
+    ],
+    {
+     "zu": "tornado"
+    }
+   ],
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "tornado"
+    ]
+   ],
+   [
+    "garen",
+    "Grillen",
+    [
+     "tornado"
+    ]
    ]
   ]
  },
@@ -767,6 +1426,37 @@
     "1 Zehe Knoblauch",
     "gepresst"
    ]
+  ],
+  "vorgang": [
+   [
+    "einkochen",
+    "Honigbutter",
+    [
+     "butter",
+     "honig"
+    ],
+    {
+     "farbe": [
+      224,
+      142,
+      34
+     ]
+    }
+   ],
+   [
+    "pfanne",
+    "Karamellisieren",
+    [
+     "moehren"
+    ],
+    {
+     "sosse": [
+      206,
+      124,
+      30
+     ]
+    }
+   ]
   ]
  },
  "feta-pfaennchen": {
@@ -791,6 +1481,28 @@
     "tomaten",
     "Tomaten",
     "fein gehackt"
+   ]
+  ],
+  "vorgang": [
+   [
+    "belegen",
+    "Belegen",
+    [
+     "feta",
+     "tomaten",
+     "zwiebel_rot"
+    ]
+   ],
+   [
+    "pfanne",
+    "Grillen",
+    [
+     "tomaten",
+     "zwiebel_rot"
+    ],
+    {
+     "ganz": "feta"
+    }
    ]
   ]
  },
@@ -822,6 +1534,35 @@
     "Knoblauchöl",
     "oder Butter"
    ]
+  ],
+  "vorgang": [
+   [
+    "pfanne",
+    "Tomaten grillen",
+    [
+     "tomaten"
+    ]
+   ],
+   [
+    "wenden",
+    "Brot rösten",
+    [
+     "brot"
+    ]
+   ],
+   [
+    "belegen",
+    "Belegen",
+    [
+     "brot_gar",
+     "burrata",
+     "tomaten"
+    ],
+    {
+     "teile": 18,
+     "groesse": 150
+    }
+   ]
   ]
  },
  "zucchini-feta-spiesse": {
@@ -846,6 +1587,35 @@
     "oel",
     "Olivenöl",
     "erst kurz vorm Grillen"
+   ]
+  ],
+  "vorgang": [
+   [
+    "schneiden",
+    "Hobeln",
+    [
+     "zucchini"
+    ]
+   ],
+   [
+    "formen",
+    "Einrollen",
+    [
+     "feta"
+    ],
+    {
+     "zu": "zucchinirolle"
+    }
+   ],
+   [
+    "wenden",
+    "Anbraten",
+    [
+     "zucchinirolle"
+    ],
+    {
+     "streifen": false
+    }
    ]
   ]
  },
@@ -877,6 +1647,35 @@
     "Zitronensaft",
     "einer halben Zitrone"
    ]
+  ],
+  "vorgang": [
+   [
+    "ruehren",
+    "Teig rühren",
+    [
+     "teig",
+     "maismehl",
+     "ei",
+     "butter"
+    ],
+    {
+     "farbe": [
+      246,
+      216,
+      120
+     ],
+     "mit": "g_schneebesen"
+    }
+   ],
+   [
+    "pfanne",
+    "Backen",
+    [],
+    {
+     "ganz": "pancake",
+     "zu": "maisbrot"
+    }
+   ]
   ]
  },
  "mango-chili-mayo": {
@@ -906,6 +1705,47 @@
     "senf",
     "2 EL Senf",
     "dazu Currypulver"
+   ]
+  ],
+  "vorgang": [
+   [
+    "schneiden",
+    "Mango schneiden",
+    [
+     "mango"
+    ]
+   ],
+   [
+    "puerieren",
+    "Pürieren",
+    [
+     "mango",
+     "chili",
+     "mayo"
+    ],
+    {
+     "farbe": [
+      246,
+      196,
+      92
+     ]
+    }
+   ],
+   [
+    "ruehren",
+    "Verrühren",
+    [
+     "mayo",
+     "mango",
+     "senf"
+    ],
+    {
+     "farbe": [
+      247,
+      204,
+      108
+     ]
+    }
    ]
   ]
  },
@@ -937,6 +1777,31 @@
     "1 Zwiebel",
     "gehackt"
    ]
+  ],
+  "vorgang": [
+   [
+    "pfanne",
+    "Bacon anbraten",
+    [
+     "bacon"
+    ]
+   ],
+   [
+    "einkochen",
+    "Einkochen",
+    [
+     "ketchup",
+     "bourbon",
+     "bbqsauce"
+    ],
+    {
+     "farbe": [
+      108,
+      32,
+      16
+     ]
+    }
+   ]
   ]
  },
  "bunter-kaesesalat": {
@@ -966,6 +1831,49 @@
     "gurke",
     "1 Salatgurke",
     "entkernt!"
+   ]
+  ],
+  "vorgang": [
+   [
+    "schneiden",
+    "Würfeln",
+    [
+     "gurke"
+    ]
+   ],
+   [
+    "ruehren",
+    "Dressing anrühren",
+    [
+     "joghurt",
+     "mayo",
+     "senf"
+    ],
+    {
+     "farbe": [
+      246,
+      236,
+      204
+     ]
+    }
+   ],
+   [
+    "mengen",
+    "Vermengen",
+    [
+     "kaese",
+     "cheddar",
+     "mais",
+     "gurke",
+     "paprika"
+    ],
+    {
+     "dressing": [
+      246,
+      240,
+      220
+     ]
+    }
    ]
   ]
  },
@@ -997,6 +1905,31 @@
     "4 EL BBQ-Sauce",
     "mild"
    ]
+  ],
+  "vorgang": [
+   [
+    "schneiden",
+    "Schneiden",
+    [
+     "gurke"
+    ]
+   ],
+   [
+    "mengen",
+    "Dressing unterheben",
+    [
+     "gurke",
+     "zwiebel_rot",
+     "kraeuter"
+    ],
+    {
+     "dressing": [
+      150,
+      56,
+      30
+     ]
+    }
+   ]
   ]
  },
  "mayo-zitronen-kraeuter-sosse": {
@@ -1026,6 +1959,42 @@
     "kraeuter",
     "Petersilie",
     "+ Schnittlauch"
+   ]
+  ],
+  "vorgang": [
+   [
+    "puerieren",
+    "Aufmixen",
+    [
+     "oel",
+     "ei",
+     "zitrone"
+    ],
+    {
+     "farbe": [
+      246,
+      234,
+      184
+     ]
+    }
+   ],
+   [
+    "ruehren",
+    "Kräuter unterrühren",
+    [
+     "mayo",
+     "zitrone"
+    ],
+    {
+     "farbe": [
+      244,
+      236,
+      196
+     ],
+     "stuecke": [
+      "kraeuter"
+     ]
+    }
    ]
   ]
  },
@@ -1057,6 +2026,32 @@
     "1 TL Senf",
     "+ 1 EL Essig"
    ]
+  ],
+  "vorgang": [
+   [
+    "pfanne",
+    "Andünsten",
+    [
+     "zwiebel",
+     "knoblauch"
+    ]
+   ],
+   [
+    "einkochen",
+    "Einkochen",
+    [
+     "tomatensauce",
+     "bourbon",
+     "senf"
+    ],
+    {
+     "farbe": [
+      142,
+      36,
+      18
+     ]
+    }
+   ]
   ]
  },
  "honig-senf-sosse": {
@@ -1087,6 +2082,43 @@
     "1 Zehe Knoblauch",
     "dazu Olivenöl"
    ]
+  ],
+  "vorgang": [
+   [
+    "ruehren",
+    "Verrühren",
+    [
+     "senf",
+     "honig"
+    ],
+    {
+     "farbe": [
+      222,
+      162,
+      48
+     ],
+     "mit": "g_schneebesen"
+    }
+   ],
+   [
+    "ruehren",
+    "Kräuter einrühren",
+    [
+     "senf",
+     "honig"
+    ],
+    {
+     "farbe": [
+      222,
+      162,
+      48
+     ],
+     "stuecke": [
+      "rosmarin",
+      "kraeuter"
+     ]
+    }
+   ]
   ]
  },
  "frischkaese-cognac-dip": {
@@ -1111,6 +2143,40 @@
     "bourbon",
     "1 TL Cognac",
     "mehr nicht"
+   ]
+  ],
+  "vorgang": [
+   [
+    "ruehren",
+    "Verrühren",
+    [
+     "frischkaese",
+     "ketchup"
+    ],
+    {
+     "farbe": [
+      240,
+      170,
+      140
+     ],
+     "mit": "g_schneebesen"
+    }
+   ],
+   [
+    "ruehren",
+    "Cognac einrühren",
+    [
+     "frischkaese",
+     "bourbon",
+     "ketchup"
+    ],
+    {
+     "farbe": [
+      238,
+      176,
+      142
+     ]
+    }
    ]
   ]
  },
@@ -1142,6 +2208,42 @@
     "Rosmarin + Thymian",
     "fein gehackt"
    ]
+  ],
+  "vorgang": [
+   [
+    "ruehren",
+    "Verrühren",
+    [
+     "joghurt",
+     "mayo"
+    ],
+    {
+     "farbe": [
+      248,
+      244,
+      228
+     ],
+     "mit": "g_schneebesen"
+    }
+   ],
+   [
+    "ruehren",
+    "Kräuter unterrühren",
+    [
+     "joghurt",
+     "mayo"
+    ],
+    {
+     "farbe": [
+      240,
+      242,
+      222
+     ],
+     "stuecke": [
+      "kraeuter"
+     ]
+    }
+   ]
   ]
  },
  "orangen-senf-sosse-vegan": {
@@ -1166,6 +2268,39 @@
     "senf",
     "2 Sorten Senf",
     "süß + mittelscharf"
+   ]
+  ],
+  "vorgang": [
+   [
+    "einkochen",
+    "Saft einkochen",
+    [
+     "orange",
+     "saft"
+    ],
+    {
+     "farbe": [
+      226,
+      120,
+      20
+     ]
+    }
+   ],
+   [
+    "ruehren",
+    "Verrühren",
+    [
+     "mayo",
+     "senf",
+     "orange"
+    ],
+    {
+     "farbe": [
+      246,
+      204,
+      104
+     ]
+    }
    ]
   ]
  },
@@ -1192,6 +2327,40 @@
     "Rauchpaprika",
     "1 TL reicht"
    ]
+  ],
+  "vorgang": [
+   [
+    "ruehren",
+    "Verrühren",
+    [
+     "mayo",
+     "ketchup"
+    ],
+    {
+     "farbe": [
+      232,
+      136,
+      104
+     ],
+     "mit": "g_schneebesen"
+    }
+   ],
+   [
+    "ruehren",
+    "Würzen",
+    [
+     "mayo",
+     "rub",
+     "ketchup"
+    ],
+    {
+     "farbe": [
+      222,
+      122,
+      88
+     ]
+    }
+   ]
   ]
  },
  "curry-ananas-sosse-vegan": {
@@ -1216,6 +2385,49 @@
     "rub",
     "1 TL Currypulver",
     "mild und süßlich"
+   ]
+  ],
+  "vorgang": [
+   [
+    "schneiden",
+    "Ananas schneiden",
+    [
+     "ananas"
+    ]
+   ],
+   [
+    "ruehren",
+    "Curry einrühren",
+    [
+     "frischkaese",
+     "senf"
+    ],
+    {
+     "farbe": [
+      242,
+      204,
+      92
+     ],
+     "mit": "g_schneebesen"
+    }
+   ],
+   [
+    "ruehren",
+    "Ananas unterheben",
+    [
+     "frischkaese",
+     "senf"
+    ],
+    {
+     "farbe": [
+      242,
+      204,
+      92
+     ],
+     "stuecke": [
+      "ananas"
+     ]
+    }
    ]
   ]
  },
@@ -1247,6 +2459,47 @@
     "3 EL BBQ-Sauce",
     "ins Dressing"
    ]
+  ],
+  "vorgang": [
+   [
+    "ruehren",
+    "Dressing anrühren",
+    [
+     "mayo",
+     "bbqsauce",
+     "senf"
+    ],
+    {
+     "farbe": [
+      206,
+      120,
+      76
+     ]
+    }
+   ],
+   [
+    "pfanne",
+    "Bacon anbraten",
+    [
+     "bacon"
+    ]
+   ],
+   [
+    "mengen",
+    "Vermengen",
+    [
+     "kartoffeln",
+     "bohnen",
+     "bacon"
+    ],
+    {
+     "dressing": [
+      206,
+      120,
+      76
+     ]
+    }
+   ]
   ]
  },
  "cheeseburger-kartoffelsalat": {
@@ -1276,6 +2529,51 @@
     "gewuerzgurken",
     "100 g Essiggurken",
     "in Scheiben"
+   ]
+  ],
+  "vorgang": [
+   [
+    "pfanne",
+    "Hack anbraten",
+    [
+     "hack"
+    ],
+    {
+     "groesse": 80,
+     "teile": 60
+    }
+   ],
+   [
+    "ruehren",
+    "Dressing anrühren",
+    [
+     "mayo",
+     "ketchup",
+     "senf"
+    ],
+    {
+     "farbe": [
+      234,
+      160,
+      110
+     ]
+    }
+   ],
+   [
+    "mengen",
+    "Unterheben",
+    [
+     "kartoffeln",
+     "cheddar",
+     "gewuerzgurken"
+    ],
+    {
+     "dressing": [
+      234,
+      170,
+      120
+     ]
+    }
    ]
   ]
  },
@@ -1307,6 +2605,52 @@
     "Tortilla-Chips",
     "erst zum Schluss"
    ]
+  ],
+  "vorgang": [
+   [
+    "pfanne",
+    "Hack anbraten",
+    [
+     "hack"
+    ],
+    {
+     "groesse": 80,
+     "teile": 60
+    }
+   ],
+   [
+    "puerieren",
+    "Avocado-Dressing",
+    [
+     "avocado",
+     "limette",
+     "joghurt"
+    ],
+    {
+     "farbe": [
+      176,
+      196,
+      98
+     ]
+    }
+   ],
+   [
+    "mengen",
+    "Vermengen",
+    [
+     "kidneybohnen",
+     "avocado",
+     "mais",
+     "tomaten"
+    ],
+    {
+     "dressing": [
+      190,
+      206,
+      120
+     ]
+    }
+   ]
   ]
  },
  "bier-bbq-sauce": {
@@ -1336,6 +2680,31 @@
     "limette",
     "½ Limette",
     "der Saft"
+   ]
+  ],
+  "vorgang": [
+   [
+    "pfanne",
+    "Andünsten",
+    [
+     "zwiebel"
+    ]
+   ],
+   [
+    "einkochen",
+    "Einkochen",
+    [
+     "ketchup",
+     "bier",
+     "honig"
+    ],
+    {
+     "farbe": [
+      100,
+      30,
+      14
+     ]
+    }
    ]
   ]
  },
@@ -1367,6 +2736,47 @@
     "10 Gewürzgurken",
     "+ etwas Gurkenwasser"
    ]
+  ],
+  "vorgang": [
+   [
+    "schneiden",
+    "Schneiden",
+    [
+     "fleischwurst"
+    ]
+   ],
+   [
+    "ruehren",
+    "Basis anrühren",
+    [
+     "mayo",
+     "joghurt",
+     "senf"
+    ],
+    {
+     "farbe": [
+      248,
+      236,
+      198
+     ]
+    }
+   ],
+   [
+    "mengen",
+    "Unterheben",
+    [
+     "kartoffeln",
+     "fleischwurst",
+     "gewuerzgurken"
+    ],
+    {
+     "dressing": [
+      248,
+      240,
+      214
+     ]
+    }
+   ]
   ]
  },
  "balkan-nudelsalat": {
@@ -1397,6 +2807,39 @@
     "150 g Mais",
     "abgetropft"
    ]
+  ],
+  "vorgang": [
+   [
+    "ruehren",
+    "Dressing anrühren",
+    [
+     "mayo",
+     "ajvar"
+    ],
+    {
+     "farbe": [
+      226,
+      122,
+      72
+     ]
+    }
+   ],
+   [
+    "mengen",
+    "Vermengen",
+    [
+     "nudeln",
+     "paprika",
+     "mais"
+    ],
+    {
+     "dressing": [
+      222,
+      120,
+      72
+     ]
+    }
+   ]
   ]
  },
  "schnittbohnensalat-mit-roten-zwiebeln": {
@@ -1421,6 +2864,24 @@
     "zwiebel_rot",
     "2 rote Zwiebeln",
     "fein gewürfelt"
+   ]
+  ],
+  "vorgang": [
+   [
+    "schneiden",
+    "Zwiebeln schneiden",
+    [
+     "zwiebel_rot"
+    ]
+   ],
+   [
+    "mengen",
+    "Vermengen",
+    [
+     "bohnen",
+     "kidneybohnen",
+     "zwiebel_rot"
+    ]
    ]
   ]
  },
@@ -1452,6 +2913,36 @@
     "Ca. 12 Scheiben",
     "Bacon"
    ]
+  ],
+  "vorgang": [
+   [
+    "wickeln",
+    "In Bacon wickeln",
+    [
+     "cannelloni"
+    ]
+   ],
+   [
+    "garen",
+    "Grillen",
+    [
+     "baconrolle"
+    ]
+   ],
+   [
+    "pinseln",
+    "Glasieren",
+    [
+     "baconrolle"
+    ],
+    {
+     "farbe": [
+      120,
+      30,
+      12
+     ]
+    }
+   ]
   ]
  },
  "moink-balls": {
@@ -1481,6 +2972,32 @@
     "bacon",
     "Ca. 12 Streifen",
     "Bacon drumherum"
+   ]
+  ],
+  "vorgang": [
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "hack"
+    ]
+   ],
+   [
+    "formen",
+    "In Bacon wickeln",
+    [
+     "hack"
+    ],
+    {
+     "zu": "moink"
+    }
+   ],
+   [
+    "garen",
+    "Grillen",
+    [
+     "moink"
+    ]
    ]
   ]
  },
@@ -1512,6 +3029,41 @@
     "Tortilla-Chips",
     "zum Dippen"
    ]
+  ],
+  "vorgang": [
+   [
+    "belegen",
+    "Belegen",
+    [
+     "brie",
+     "knoblauch",
+     "rosmarin"
+    ],
+    {
+     "hoch": 0.16
+    }
+   ],
+   [
+    "garen",
+    "Grillen",
+    [
+     "brie"
+    ]
+   ],
+   [
+    "pinseln",
+    "Mit Honig bestreichen",
+    [
+     "brie"
+    ],
+    {
+     "farbe": [
+      236,
+      160,
+      40
+     ]
+    }
+   ]
   ]
  },
  "butterfly-haehnchenkeulen": {
@@ -1537,6 +3089,36 @@
     "Süße BBQ-Sauce",
     "zum Glasieren"
    ]
+  ],
+  "vorgang": [
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "haehnchenkeulen"
+    ]
+   ],
+   [
+    "wenden",
+    "Grillen",
+    [
+     "haehnchenkeulen"
+    ]
+   ],
+   [
+    "pinseln",
+    "Glasieren",
+    [
+     "haehnchenkeulen"
+    ],
+    {
+     "farbe": [
+      120,
+      30,
+      12
+     ]
+    }
+   ]
   ]
  },
  "wuerstchen-im-blaetterteig-schlafrock": {
@@ -1556,6 +3138,25 @@
     "bratwurst",
     "4 Grillwürste",
     "gern mit Käse"
+   ]
+  ],
+  "vorgang": [
+   [
+    "wickeln",
+    "Einwickeln",
+    [
+     "bratwurst"
+    ],
+    {
+     "huelle": "blaetterteig"
+    }
+   ],
+   [
+    "garen",
+    "Backen",
+    [
+     "schlafrock"
+    ]
    ]
   ]
  },
@@ -1587,6 +3188,29 @@
     "Ca. 12 Scheiben",
     "Bacon"
    ]
+  ],
+  "vorgang": [
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "hack"
+    ]
+   ],
+   [
+    "wickeln",
+    "In Bacon einrollen",
+    [
+     "hack"
+    ]
+   ],
+   [
+    "garen",
+    "Grillen",
+    [
+     "baconrolle"
+    ]
+   ]
   ]
  },
  "cowboy-steak-vom-holzkohlegrill": {
@@ -1611,6 +3235,25 @@
     "oel",
     "Etwas Öl",
     "neutral"
+   ]
+  ],
+  "vorgang": [
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "ribeye"
+    ],
+    {
+     "mit": "salz_pfeffer"
+    }
+   ],
+   [
+    "wenden",
+    "Direkt grillen",
+    [
+     "ribeye"
+    ]
    ]
   ]
  },
@@ -1637,6 +3280,25 @@
     "Buchenholz",
     "zum Nachlegen"
    ]
+  ],
+  "vorgang": [
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "lachs"
+    ],
+    {
+     "mit": "salz_pfeffer"
+    }
+   ],
+   [
+    "garen",
+    "Am Feuer garen",
+    [
+     "lachs"
+    ]
+   ]
   ]
  },
  "kartoffel-bacon-spiesse": {
@@ -1661,6 +3323,24 @@
     "rub",
     "Steak-Rub",
     "1–2 EL"
+   ]
+  ],
+  "vorgang": [
+   [
+    "spiess",
+    "Aufspießen",
+    [
+     "kartoffeln",
+     "bacon"
+    ]
+   ],
+   [
+    "spiess_grill",
+    "Grillen",
+    [
+     "kartoffeln",
+     "bacon"
+    ]
    ]
   ]
  },
@@ -1692,6 +3372,39 @@
     "Steak-Rub",
     "1–2 EL"
    ]
+  ],
+  "vorgang": [
+   [
+    "formen",
+    "Aufwickeln",
+    [
+     "bacon"
+    ],
+    {
+     "zu": "fackel"
+    }
+   ],
+   [
+    "garen",
+    "Grillen",
+    [
+     "fackel"
+    ]
+   ],
+   [
+    "pinseln",
+    "Glasieren",
+    [
+     "fackel"
+    ],
+    {
+     "farbe": [
+      150,
+      72,
+      18
+     ]
+    }
+   ]
   ]
  },
  "bacon-pancakes-mit-ahornsirup": {
@@ -1717,6 +3430,39 @@
     "Ahornsirup",
     "zum Servieren"
    ]
+  ],
+  "vorgang": [
+   [
+    "pfanne",
+    "Bacon anbraten",
+    [
+     "bacon"
+    ]
+   ],
+   [
+    "ruehren",
+    "Teig rühren",
+    [
+     "teig",
+     "ei"
+    ],
+    {
+     "farbe": [
+      246,
+      226,
+      170
+     ],
+     "mit": "g_schneebesen"
+    }
+   ],
+   [
+    "pfanne",
+    "Backen",
+    [],
+    {
+     "ganz": "pancake"
+    }
+   ]
   ]
  },
  "schaschlik": {
@@ -1741,6 +3487,32 @@
     "tomaten",
     "3 Tomaten",
     "richtig reif"
+   ]
+  ],
+  "vorgang": [
+   [
+    "mengen",
+    "Marinieren",
+    [
+     "schweinenacken",
+     "zwiebel"
+    ]
+   ],
+   [
+    "spiess",
+    "Aufspießen",
+    [
+     "schweinenacken",
+     "zwiebel"
+    ]
+   ],
+   [
+    "spiess_grill",
+    "Grillen",
+    [
+     "schweinenacken",
+     "zwiebel"
+    ]
    ]
   ]
  }
