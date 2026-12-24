@@ -325,6 +325,12 @@
    "date": "2026-12-24T15:53:26+00:00",
    "title": "Triangle Tunnel",
    "fallback": true
+  },
+  {
+   "id": "mandala",
+   "kind": "illusion",
+   "date": "2026-12-24T20:53:37+00:00",
+   "title": "Thread Mandala"
   }
  ],
  "skipped": [
