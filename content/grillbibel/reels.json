@@ -194,7 +194,8 @@
      "patty"
     ],
     {
-     "anzahl": 2
+     "anzahl": 2,
+     "groesse": 430
     }
    ]
   ]
@@ -636,7 +637,17 @@
     ]
    ],
    [
-    "wenden",
+    "spiess",
+    "Aufspießen",
+    [
+     "garnelen"
+    ],
+    {
+     "groesse": 160
+    }
+   ],
+   [
+    "spiess_grill",
     "Grillen",
     [
      "garnelen"
@@ -1216,7 +1227,8 @@
      "rosmarin"
     ],
     {
-     "ganz": "feta"
+     "ganz": "feta",
+     "wurf": false
     }
    ]
   ]
@@ -1501,7 +1513,8 @@
      "zwiebel_rot"
     ],
     {
-     "ganz": "feta"
+     "ganz": "feta",
+     "wurf": false
     }
    ]
   ]
@@ -1673,7 +1686,8 @@
     [],
     {
      "ganz": "pancake",
-     "zu": "maisbrot"
+     "zu": "maisbrot",
+     "wurf": false
     }
    ]
   ]
@@ -2493,6 +2507,7 @@
      "bacon"
     ],
     {
+     "gar": true,
      "dressing": [
       206,
       120,
@@ -2564,10 +2579,12 @@
     "Unterheben",
     [
      "kartoffeln",
+     "hack",
      "cheddar",
      "gewuerzgurken"
     ],
     {
+     "gar": true,
      "dressing": [
       234,
       170,
@@ -2638,12 +2655,14 @@
     "mengen",
     "Vermengen",
     [
+     "hack",
      "kidneybohnen",
      "avocado",
      "mais",
      "tomaten"
     ],
     {
+     "gar": true,
      "dressing": [
       190,
       206,

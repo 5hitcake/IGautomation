@@ -3,7 +3,7 @@
   0-2 s   Hook: drei Woerter im Takt ueber dem Rezeptfoto, dann die Pointe
   danach  2-4 Zutaten fallen im Takt aufs Brett und werden eingesammelt
   4-6 s   Arbeitsschritte, animiert (grillbibel_vorgang.py): puerieren, wickeln, grillen ...;
-          im letzten Schritt stehen Dauer und Kerntemperatur
+          im letzten Schritt steht die Dauer, beim Garen die Kerntemperatur
   3,5 s   Auflösung: Foto, Rezeptname, Hinweis auf die Bio
 
   python grillbibel_reel.py --rezept pulled-pork --aus /tmp/test.mp4
@@ -125,6 +125,9 @@ class Reel:
         schritte = texte.get("vorgang") or vorgang.automatisch(rezept, [z[0] for z in self.zut])
         self.lang = 2.0 if len(schritte) > 2 else 2.5  # Sekunden je Schritt, im Takt der Musik
         self.t2 = self.t1 + len(schritte) * self.lang
+        heiss = [i for i, e in enumerate(schritte) if e[0] in vorgang.HEISS]
+        # hier stehen Kerntemperatur und Garprobe
+        self.kern_nr = heiss[-1] if heiss and not self.kalt else len(schritte) - 1
         self.dauer = self.t2 + ENDE
         self.roh_foto = foto
         self._buehne(foto)
@@ -294,7 +297,7 @@ class Reel:
         schild, szene = self.szenen[nr]
         fr = szene.bild(q, self.lang)
         fr = self.schild(fr, schild, t, ab, ab + self.lang)
-        if nr == len(self.szenen) - 1:
+        if nr == self.kern_nr:
             if self.kern:
                 p = min(1.0, max(0.0, (q - .2) / (self.lang - .7)))
                 ziel = self.kern[0]
