@@ -312,6 +312,12 @@
    "kind": "promo",
    "date": "2026-12-23T20:53:25+00:00",
    "title": "Christmas promo"
+  },
+  {
+   "id": "santa",
+   "kind": "icon",
+   "date": "2026-12-24T09:53:27+00:00",
+   "title": "Santa Claus"
   }
  ],
  "skipped": [
