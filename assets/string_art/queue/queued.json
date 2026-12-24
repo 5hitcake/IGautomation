@@ -1,23 +1,15 @@
 {
   "type": "reel",
-  "file": "reel_trend_zendaya_20261223_1557.mp4",
+  "file": "reel_tri_tunnel_20261224_1558.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Zendaya – made from nails and a single thread 🧵\n\n360 nails · 6306 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #zendaya #satisfying #oddlysatisfying",
-  "motif": "trend_zendaya",
-  "kind": "trending",
-  "title": "Zendaya",
-  "template_source": "pollinations:flux",
-  "nails": 360,
-  "threads": 6306,
-  "quality": {
-    "seen": "oval portrait outline with dark hair, one light face area, visible eyes and nose/mouth lines in string lines",
-    "score": 7.6,
-    "match": 6.1,
-    "problem": "Quality is decent with visible eyes, but facial features (especially mouth/contours) are a bit smudgy. Match to Zendaya is only plausible based on general face/",
-    "ok": true,
-    "by": "pollinations"
-  },
-  "created_at": "2026-12-23T16:00:26+00:00",
-  "teased": true
+  "caption": "Only straight threads – and your brain still sees 3D 🤯\n\n390 nails · 390 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #illusion #opticalillusion #satisfying",
+  "motif": "tri_tunnel",
+  "kind": "illusion",
+  "title": "Triangle Tunnel",
+  "template_source": null,
+  "nails": 390,
+  "threads": 390,
+  "quality": null,
+  "created_at": "2026-12-24T15:59:59+00:00"
 }

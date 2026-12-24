@@ -318,6 +318,13 @@
    "kind": "icon",
    "date": "2026-12-24T09:53:27+00:00",
    "title": "Santa Claus"
+  },
+  {
+   "id": "tri_tunnel",
+   "kind": "illusion",
+   "date": "2026-12-24T15:53:26+00:00",
+   "title": "Triangle Tunnel",
+   "fallback": true
   }
  ],
  "skipped": [
@@ -407,6 +414,26 @@
   {
    "id": "zebra",
    "date": "2026-12-23T15:53:25+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "nutcracker",
+   "date": "2026-12-24T15:53:26+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_dirty_harry",
+   "date": "2026-12-24T15:53:26+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_sarah_connor",
+   "date": "2026-12-24T15:53:26+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_carmel_by_the_sea_california",
+   "date": "2026-12-24T15:53:26+00:00",
    "reason": "quality"
   }
  ]
