@@ -61,9 +61,10 @@
   "Henoch 24-25",
   "Josua 6",
   "Lukas 22,7-20",
-  "1. Mose 37"
+  "1. Mose 37",
+  "Lukas 10,25-37"
  ],
- "story_count": 28,
+ "story_count": 29,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -364,6 +365,11 @@
    "time": "2026-12-24T06:54+01:00",
    "kind": "verse",
    "id": "Matthäus 11,28"
+  },
+  {
+   "time": "2026-12-24T16:25+01:00",
+   "kind": "story",
+   "id": "Lukas 10,25-37"
   }
  ]
 }
