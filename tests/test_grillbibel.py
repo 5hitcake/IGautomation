@@ -231,3 +231,33 @@ def test_rub_bleibt_im_naechsten_schritt():
     reel = gr.Reel(rezept("a"), np.full((300, 300, 3), 120, np.uint8), texte)
     roh = gr.vorgang.Kueche(reel, gr.zutat_bild).geraet("schweinenacken", 840)
     assert np.abs(reel.szenen[1][1].roh.astype(int) - roh).max() > 60
+
+
+def test_verschickte_vorschau_wird_gepostet(tmp_path, monkeypatch):
+    alle, plan = [rezept("a"), rezept("b")], tmp_path / "plan.json"
+    assert gp.geplant(alle, log(), str(plan)) is None
+    plan.write_text(json.dumps({"url": "b", "nach": 0}))
+    assert gp.geplant(alle, log(), str(plan))["url"] == "b"
+    assert gp.geplant(alle, log(("b", "2026-12-25")), str(plan)) is None  # schon gepostet
+    monkeypatch.setattr(wahl, "PAUSE", {"b"})
+    assert gp.geplant(alle, log(), str(plan)) is None
+
+
+def test_vorschau_nur_einmal_und_nur_wenn_verschickt(tmp_path, monkeypatch):
+    import pytest
+    plan, gesendet = tmp_path / "plan.json", []
+    original = gp.geplant
+    monkeypatch.setattr(gp, "PLAN", str(plan))
+    monkeypatch.setattr(gp, "geplant", lambda r, lg: original(r, lg, str(plan)))
+    monkeypatch.setattr(gd, "AUSGABE", str(tmp_path / "aus"))
+    monkeypatch.setattr(gd, "lade_rezepte", lambda: [rezept("a")])
+    monkeypatch.setattr(gd, "lade_log", log)
+    monkeypatch.setattr(gp, "baue_reel", lambda r, ziel: None)
+    monkeypatch.setattr(gp.tg, "video", lambda pfad, text: False)
+    with pytest.raises(SystemExit):
+        gp.vorschau()
+    assert not plan.exists()
+    monkeypatch.setattr(gp.tg, "video", lambda pfad, text: gesendet.append(text) or True)
+    gp.vorschau()
+    gp.vorschau()
+    assert len(gesendet) == 1 and json.loads(plan.read_text())["url"] == "a"

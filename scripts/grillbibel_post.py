@@ -4,6 +4,7 @@
   python grillbibel_post.py bauen --art reel             naechstes Reel bauen
   python grillbibel_post.py bauen --art beitrag          Wischbeitrag zum Reel von vor zwei Tagen bauen
   python grillbibel_post.py bauen --art reel --rezept steak
+  python grillbibel_post.py vorschau                     Reel fuer morgen bauen, per Telegram schicken und festlegen
   python grillbibel_post.py merken                       nach dem Veroeffentlichen ins Log schreiben
 
 'bauen' legt alles unter out_grillbibel/ ab: medien/ (kommt auf den Branch grillbibel-media) und next_post.json.
@@ -22,10 +23,12 @@ import grillbibel_auswahl as wahl
 import grillbibel_beitrag as beitrag
 import grillbibel_daten as gd
 import grillbibel_reel as reel
+import grillbibel_telegram as tg
 import requests
 
 NAECHSTER = os.path.join(gd.AUSGABE, "next_post.json")
 STORY = os.path.join(gd.AUSGABE, "next_story.json")
+PLAN = os.path.join(gd.ROOT, "grillbibel_vorschau.json")  # das schon zur Pruefung verschickte Reel
 MEDIEN = os.path.join(gd.AUSGABE, "medien")
 AUFGABEN = {
     "reel": ["Schick das dem, der am Wochenende am Grill steht.", "Wen lädst du dazu ein? Markier ihn. 👇",
@@ -125,6 +128,36 @@ def ausgabe(**werte):
                 f.write(f"{k}={v}\n")
 
 
+def geplant(rezepte, log, pfad=PLAN):
+    """Das Reel, das Jan schon zur Pruefung bekommen hat, damit genau dieses kommt. Sonst None."""
+    if not os.path.exists(pfad):
+        return None
+    with open(pfad, encoding="utf-8") as f:
+        plan = json.load(f)
+    if plan["nach"] != len(log["reels"]) or plan["url"] in wahl.PAUSE:
+        return None  # veraltet oder inzwischen pausiert
+    return next((r for r in rezepte if r["url"] == plan["url"]), None)
+
+
+def vorschau():
+    """Einen Tag vorher: naechstes Reel bauen und per Telegram schicken. Laeuft nur einmal je Reel."""
+    rezepte, log = gd.lade_rezepte(), gd.lade_log()
+    if geplant(rezepte, log):
+        print("Vorschau ist schon verschickt.")
+        return ausgabe(verschickt="false")
+    rezept = wahl.naechstes_reel(rezepte, log, gd.bilder_fertig)
+    os.makedirs(gd.AUSGABE, exist_ok=True)
+    video = os.path.join(gd.AUSGABE, "vorschau.mp4")
+    baue_reel(rezept, video)
+    if not tg.video(video, f"👀 Nächstes Reel zur Prüfung: {rezept['name']}\nGeht morgen gegen 10 Uhr (Buenos Aires) automatisch "
+                    "raus. Passt etwas nicht, sag Claude vorher Bescheid. Sonst musst du nichts tun."):
+        raise SystemExit("Vorschau konnte nicht verschickt werden.")
+    with open(PLAN, "w", encoding="utf-8") as f:
+        json.dump({"url": rezept["url"], "nach": len(log["reels"]), "verschickt": heute()}, f)
+        f.write("\n")
+    return ausgabe(verschickt="true")
+
+
 def bauen(art, url=None):
     rezepte, log = gd.lade_rezepte(), gd.lade_log()
     if url:
@@ -132,8 +165,8 @@ def bauen(art, url=None):
         if rezept is None:
             raise SystemExit(f"Rezept '{url}' gibt es nicht. Moeglich: " + ", ".join(r["url"] for r in rezepte))
     else:
-        rezept = wahl.naechstes_reel(rezepte, log, gd.bilder_fertig) if art == "reel" else wahl.naechster_beitrag(
-            rezepte, log, fertig=gd.bilder_fertig)
+        rezept = (geplant(rezepte, log) or wahl.naechstes_reel(rezepte, log, gd.bilder_fertig)) if art == "reel" else \
+            wahl.naechster_beitrag(rezepte, log, fertig=gd.bilder_fertig)
     print(f"{art}: {rezept['name']}")
     shutil.rmtree(gd.AUSGABE, ignore_errors=True)
     os.makedirs(MEDIEN)
@@ -200,11 +233,14 @@ def main():
     b.add_argument("--rezept", default="")
     sub.add_parser("merken")
     sub.add_parser("pruefen")
+    sub.add_parser("vorschau")
     args = parser.parse_args()
     if args.befehl == "bauen":
         bauen(args.art, args.rezept.strip() or None)
     elif args.befehl == "merken":
         merken()
+    elif args.befehl == "vorschau":
+        vorschau()
     else:
         pruefen()
 
