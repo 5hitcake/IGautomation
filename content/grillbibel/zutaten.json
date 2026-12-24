@@ -157,5 +157,12 @@
  "s_burrata": "one single torn piece of creamy white burrata cheese",
  "s_avocado": "one single green avocado flesh cube",
  "s_limette": "one single round lime slice, seen from directly above",
- "s_fleischwurst": "one single small cube of pink german bologna sausage"
+ "s_fleischwurst": "one single small cube of pink german bologna sausage",
+ "schweinenacken_rauch": "one large boneless pork butt roast after light smoking, pinkish red like a smoked ham, moist smooth surface with a little spice rub, not dark, not black",
+ "brisket_rauch": "one large whole beef brisket after two hours of smoking, reddish mahogany brown surface with spices, not black",
+ "brisket_papier": "one large parcel tightly wrapped in brown butcher paper, folded barbecue brisket parcel, closed, a few grease stains",
+ "ribs_angegrillt": "one full rack of pork spare ribs lightly seared, pale golden brown with a few grill marks, no sauce",
+ "g_schale": "one empty rectangular stainless steel roasting pan with a wire rack inside, seen exactly from directly above",
+ "g_folie": "one rectangular roasting pan tightly covered with crinkled shiny aluminium foil, seen exactly from directly above",
+ "knoblauch_gar": "three roasted whole garlic bulbs with the tops cut off, golden brown caramelized cloves"
 }
