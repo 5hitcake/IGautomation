@@ -44,7 +44,8 @@
     ],
     {
      "zu": "schweinenacken_rauch",
-     "zeit": "2 Std"
+     "zeit": "2 Std",
+     "rub": true
     }
    ],
    [
@@ -804,7 +805,8 @@
      "rosmarin"
     ],
     {
-     "teile": 14
+     "teile": 14,
+     "gegart": false
     }
    ],
    [
@@ -853,7 +855,10 @@
      "lammkarree",
      "rosmarin",
      "knoblauch"
-    ]
+    ],
+    {
+     "bleibt": false
+    }
    ],
    [
     "wenden",

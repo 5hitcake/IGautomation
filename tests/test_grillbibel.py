@@ -222,3 +222,12 @@ def test_automatische_szenen_fuer_neue_rezepte():
         texte = {"hook": ["A.", "B.", "C."], "pointe": "D.", "zutaten": [[b, b, ""] for b in bilder]}
         reel = gr.Reel(r, foto, texte)
         assert reel.bild(reel.t1 + 1).shape == (1920, 1080, 3)
+
+
+def test_rub_bleibt_im_naechsten_schritt():
+    import grillbibel_reel as gr
+    texte = {"hook": ["A.", "B.", "C."], "pointe": "D.", "zutaten": [["schweinenacken", "Nacken", ""], ["rub", "Rub", ""]],
+             "vorgang": [["wuerzen", "Würzen", ["schweinenacken"]], ["garen", "Garen", ["schweinenacken"]]]}
+    reel = gr.Reel(rezept("a"), np.full((300, 300, 3), 120, np.uint8), texte)
+    roh = gr.vorgang.Kueche(reel, gr.zutat_bild).geraet("schweinenacken", 840)
+    assert np.abs(reel.szenen[1][1].roh.astype(int) - roh).max() > 60
