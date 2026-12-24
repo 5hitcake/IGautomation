@@ -171,7 +171,7 @@ class Reel:
         if len(r["varianten"]) > 1:
             dauer = r["dauer"]  # Spanne ueber alle Methoden
         dauer = re.sub(r"\s*\(.*?\)", "", dauer).replace("~", "ca. ")
-        self.gar_info = f"{dauer} · {kopf}"
+        self.gar_info = f"{dauer} · {kopf}" if len(r["methoden"]) < 3 else f"Dauer: {dauer}"  # drei Methoden: zu klein
         kern = v["werte"].get("Kerntemperatur", "")
         self.kern = [int(x) for x in re.findall(r"\d+", kern)]
         self.kern_text = kern
