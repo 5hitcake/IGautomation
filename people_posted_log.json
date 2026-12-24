@@ -1,18 +1,6 @@
 {
-  "count": 141,
+  "count": 142,
   "recent": [
-    {
-      "gender": "woman",
-      "age_range": [
-        50,
-        59
-      ],
-      "heritage": [
-        "French",
-        "french"
-      ],
-      "setting": "in a snowy street"
-    },
     {
       "gender": "woman",
       "age_range": [
@@ -720,6 +708,18 @@
         "central_asian"
       ],
       "setting": "on a mountain trail"
+    },
+    {
+      "gender": "man",
+      "age_range": [
+        30,
+        39
+      ],
+      "heritage": [
+        "Japanese",
+        "japanese"
+      ],
+      "setting": "at a bus stop"
     }
   ],
   "reserve_used": [

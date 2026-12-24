@@ -1,13 +1,13 @@
 {
   "type": "reel",
-  "file": "reel_20261224_1713_0141.mp4",
-  "caption": "This person does not exist.\n\nHow old is she? Guess in the comments before the end 👀\n\nPerson No. 0141 · \"Madina\"\n\nKnow someone who looks just like them? Tag their real-life doppelgänger 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n51\n\n#thispersondoesnotexist #aiportrait #aigenerated #generativeai #aiphotography",
-  "model": "@cf/black-forest-labs/flux-2-klein-9b",
-  "prompt": "Head and shoulders portrait photo of a 51-year-old Central Asian woman with a sleek bob dyed honey blonde highlights, dark red lipstick and a faint, long-healed scar on the chin, wearing a work uniform, a warm genuine smile, looking directly into the camera, on a mountain trail, blue hour twilight, shot on Leica M6, 35mm, Ilford HP5 black and white film, looks exactly 51 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
-  "number": 141,
-  "name": "Madina",
-  "age": 51,
-  "image": "assets/people_generated/person_20261224_1713_0141.jpg",
+  "file": "reel_20261224_2343_0142.mp4",
+  "caption": "This face belongs to no one.\n\nHow old is he? Guess in the comments before the end 👀\n\nPerson No. 0142 · \"Haruto\"\n\nKnow someone who looks just like them? Tag their real-life doppelgänger 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n34\n\n#thispersondoesnotexist #aiportrait #aigenerated #peopleofinstagram #fakeface",
+  "model": "pollinations:tongyi-mai/z-image-turbo",
+  "prompt": "Close-up headshot photo of a good-looking 34-year-old Japanese man with long loose hair, a well-groomed full beard and light freckles, wearing a tank top, a confident gaze into the camera, at a bus stop, overcast diffused daylight, shot on Leica M6, 35mm, Ilford HP5 black and white film, looks exactly 34 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "number": 142,
+  "name": "Haruto",
+  "age": 34,
+  "image": "assets/people_generated/person_20261224_2343_0142.jpg",
   "branch": "people-media",
   "thumb_offset": 6300
 }
