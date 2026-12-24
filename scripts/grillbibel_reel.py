@@ -124,16 +124,20 @@ class Reel:
         self.t1 = 2.0 + len(self.zut) * self.schritt  # Zutaten fertig
         schritte = texte.get("vorgang") or vorgang.automatisch(rezept, [z[0] for z in self.zut])
         self.lang = 2.0 if len(schritte) > 2 else 2.5  # Sekunden je Schritt, im Takt der Musik
-        self.t2 = self.t1 + len(schritte) * self.lang
+        self.von = max([vorgang.opt(e).get("von", 7) for e in schritte])  # Kerntemperatur zu Beginn
+        self.laengen = [vorgang.opt(e).get("sek", self.lang) for e in schritte]
+        self.anfang = [self.t1 + sum(self.laengen[:i]) for i in range(len(schritte))]
+        self.t2 = self.t1 + sum(self.laengen)
         heiss = [i for i, e in enumerate(schritte) if e[0] in vorgang.HEISS]
         # hier stehen Kerntemperatur und Garprobe
         self.kern_nr = heiss[-1] if heiss and heiss[-1] >= len(schritte) - 2 and not self.kalt else len(schritte) - 1
+        self.kern_nr = next((i for i, e in enumerate(schritte) if vorgang.opt(e).get("probe")), self.kern_nr)
         self.dauer = self.t2 + ENDE
         self.roh_foto = foto
         self._buehne(foto)
         self._texte(texte, ohne_bio)
         self.szenen = [(text([(wort.upper(), BEBAS, 200, CREME, 34), (self.gar_info if i == len(schritte) - 1 else
-                              f"Schritt {i + 1} von {len(schritte)}", MONO, 50, ORANGE, 0)]), szene)
+                              vorgang.opt(schritte[i]).get("zeit") or f"Schritt {i + 1} von {len(schritte)}", MONO, 50, ORANGE, 0)]), szene)
                        for i, (wort, szene) in enumerate(vorgang.baue(self, schritte, zutat_bild))]
         r = self.rng
         self.funken = [(r.uniform(0, W), r.uniform(0, H), r.uniform(250, 620), r.uniform(0, 6), r.uniform(1.6, 4))
@@ -291,17 +295,17 @@ class Reel:
         return self.ruck(fr, t, schlaege)
 
     def vorgang(self, t):
-        nr = min(len(self.szenen) - 1, int((t - self.t1) / self.lang))
-        ab = self.t1 + nr * self.lang
+        nr = max(i for i, x in enumerate(self.anfang) if t >= x)
+        ab, lang = self.anfang[nr], self.laengen[nr]
         q = t - ab
         schild, szene = self.szenen[nr]
-        fr = szene.bild(q, self.lang)
-        fr = self.schild(fr, schild, t, ab, ab + self.lang)
+        fr = szene.bild(q, lang)
+        fr = self.schild(fr, schild, t, ab, ab + lang)
         if nr == self.kern_nr:
             if self.kern:
-                p = min(1.0, max(0.0, (q - .2) / (self.lang - .7)))
+                p = min(1.0, max(0.0, (q - .2) / (lang - .7)))
                 ziel = self.kern[0]
-                wert = f"{int(round(7 + (ziel - 7) * p * p * (3 - 2 * p)))} °C" if p < 1 else self.kern_text.upper()
+                wert = f"{int(round(self.von + (ziel - self.von) * p * p * (3 - 2 * p)))} °C" if p < 1 else self.kern_text.upper()
                 fr = drauf(fr, text([(wert + " IM KERN", BEBAS, 100, CREME, 0)], 820), W / 2, 1610)
             elif self.unten_bild is not None and q > .5:
                 fr = drauf(fr, self.unten_bild, W / 2, 1610, 1, 0, weich((q - .5) / .2))
@@ -312,9 +316,9 @@ class Reel:
     def ton_datei(self, pfad):
         lands = [2 + i * self.schritt + .25 for i in range(len(self.zut))]
         schlaege = [(.5, .5), (1, .5), (1.5, .7)] + [(x, .9) for x in lands] + \
-            [(self.t1 + i * self.lang, .6) for i in range(len(self.szenen))] + [(self.t2, 1.1)]
+            [(x, .6) for x in self.anfang] + [(self.t2, 1.1)]
         wuschen = [(x - .3, .3, .35) for x in lands] + [(self.t1 - .3, .3, .4), (self.t2 - .8, .8, .5)] + \
-            [(self.t1 + i * self.lang - .3, .3, .35) for i in range(1, len(self.szenen))]
+            [(x - .3, .3, .35) for x in self.anfang[1:]]
         ton.erzeuge(pfad, self.dauer, schlaege, wuschen, self.t1, self.t2, self.nummer, not self.kalt)
 
     def rendern(self, aus):
@@ -355,7 +359,7 @@ def main():
     reel = baue(r, os.path.join(args.fotos, r["bild"]) if args.fotos else None)
     if args.bilder:
         ts = [.1, 1.7] + [2 + (i + .6) * reel.schritt for i in range(len(reel.zut))] + \
-             [reel.t1 + (i + x) * reel.lang for i in range(len(reel.szenen)) for x in (.25, .55, .9)] + [reel.dauer - 1]
+             [a + x * b for a, b in zip(reel.anfang, reel.laengen) for x in (.25, .55, .9)] + [reel.dauer - 1]
         cv2.imwrite(args.bilder, np.hstack([cv2.resize(reel.bild(t), (324, 576), interpolation=cv2.INTER_AREA)
                                             for t in ts]))
     if args.aus:

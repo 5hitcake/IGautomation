@@ -41,7 +41,24 @@
     "Räuchern",
     [
      "schweinenacken"
-    ]
+    ],
+    {
+     "zu": "schweinenacken_rauch",
+     "zeit": "2 Std"
+    }
+   ],
+   [
+    "dampfgaren",
+    "Garen im Dampf",
+    [
+     "schweinenacken_rauch"
+    ],
+    {
+     "zu": "schweinenacken_gar",
+     "zeit": "3–6 Std",
+     "sek": 3,
+     "von": 55
+    }
    ],
    [
     "zupfen",
@@ -92,7 +109,25 @@
     "Räuchern",
     [
      "brisket"
-    ]
+    ],
+    {
+     "zu": "brisket_rauch",
+     "zeit": "2–3 Std"
+    }
+   ],
+   [
+    "dampfgaren",
+    "Eingewickelt garen",
+    [
+     "brisket_rauch"
+    ],
+    {
+     "zu": "brisket_gar",
+     "papier": "brisket_papier",
+     "zeit": "ca. 3 Std",
+     "sek": 3,
+     "von": 55
+    }
    ],
    [
     "schneiden",
@@ -231,18 +266,34 @@
   ],
   "vorgang": [
    [
+    "garen",
+    "Angrillen",
+    [
+     "ribs"
+    ],
+    {
+     "zu": "ribs_angegrillt",
+     "zeit": "15 Min"
+    }
+   ],
+   [
     "wuerzen",
     "Würzen",
     [
-     "ribs"
+     "ribs_angegrillt"
     ]
    ],
    [
-    "garen",
+    "dampfgaren",
     "Dämpfen",
     [
-     "ribs"
-    ]
+     "ribs_angegrillt"
+    ],
+    {
+     "zu": "ribs_gar",
+     "zeit": "ca. 3 Std",
+     "sek": 3
+    }
    ],
    [
     "pinseln",
@@ -484,8 +535,21 @@
     ]
    ],
    [
+    "topf",
+    "Schmoren",
+    [
+     "zwiebel",
+     "haehnchenkeulen"
+    ],
+    {
+     "zeit": "2–2,5 Std",
+     "probe": true,
+     "gar": true
+    }
+   ],
+   [
     "einkochen",
-    "Einkochen",
+    "Sauce einkochen",
     [
      "bbqsauce",
      "saft"
@@ -1322,6 +1386,17 @@
    ]
   ],
   "vorgang": [
+   [
+    "garen",
+    "Knoblauch rösten",
+    [
+     "knoblauch"
+    ],
+    {
+     "zeit": "45–60 Min",
+     "probe": true
+    }
+   ],
    [
     "ruehren",
     "Butter anrühren",
@@ -3017,6 +3092,20 @@
     [
      "moink"
     ]
+   ],
+   [
+    "pinseln",
+    "Glasieren",
+    [
+     "moink"
+    ],
+    {
+     "farbe": [
+      120,
+      30,
+      12
+     ]
+    }
    ]
   ]
  },
@@ -3229,6 +3318,20 @@
     [
      "baconrolle"
     ]
+   ],
+   [
+    "pinseln",
+    "Glasieren",
+    [
+     "baconrolle"
+    ],
+    {
+     "farbe": [
+      120,
+      30,
+      12
+     ]
+    }
    ]
   ]
  },
@@ -3515,7 +3618,10 @@
     [
      "schweinenacken",
      "zwiebel"
-    ]
+    ],
+    {
+     "zeit": "24 Std"
+    }
    ],
    [
     "spiess",

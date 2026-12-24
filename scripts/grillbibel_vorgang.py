@@ -565,6 +565,58 @@ class Garen:
         return self.k.feuer(fr, q, 1.5)
 
 
+class Dampfgaren:
+    """Stundenlang zugedeckt garen: in der Schale unter Alufolie oder im Papier, dazu laeuft eine Uhr im Zeitraffer."""
+
+    def __init__(self, k, zutaten, zu=None, papier=None):
+        self.k = k
+        gr = 800 if papier else 610
+        self.vor = k.geraet(zutaten[0], gr)
+        self.nach = k.geraet(zu or zutaten[0] + "_gar", gr)
+        self.schale = None if papier else k.geraet("g_schale", 960)
+        self.deckel = k.geraet(papier or "g_folie", 900 if papier else 985)
+        n = 420
+        m = runde_maske(n, n * .20, n * .55) * np.clip(rauschen(k.rng, n, n, 70) * 1.3 - .1, 0, 1)
+        self.wolke = np.dstack([np.ones((n, n, 3)) * np.array([206, 212, 218]) * m[..., None], m * 255]).astype(np.uint8)
+        self.quellen = [(k.rng.uniform(-430, 430), k.rng.choice([-1, 1]), k.rng.uniform(0, 1)) for _ in range(12)]
+
+    def uhr(self, fr, x, y, r, p):
+        """Kleine Uhr, deren Zeiger mehrere Stunden durchlaufen."""
+        for rad, f in ((r + 9, (30, 34, 40)), (r, (214, 240, 255))):
+            cv2.circle(fr, (x, y), rad, f, -1, cv2.LINE_AA)
+        for i in range(12):
+            c, s = math.cos(i * math.pi / 6), math.sin(i * math.pi / 6)
+            cv2.line(fr, (int(x + r * .80 * c), int(y + r * .80 * s)), (int(x + r * .92 * c), int(y + r * .92 * s)),
+                     (40, 46, 56), 5 if i % 3 == 0 else 3, cv2.LINE_AA)
+        for runden, lang, dick, f in ((5 / 12, .52, 10, (30, 34, 40)), (5, .76, 6, (66, 122, 255))):
+            a = 2 * math.pi * runden * p - math.pi / 2
+            cv2.line(fr, (x, y), (int(x + r * lang * math.cos(a)), int(y + r * lang * math.sin(a))), f, dick, cv2.LINE_AA)
+        cv2.circle(fr, (x, y), 9, (30, 34, 40), -1, cv2.LINE_AA)
+
+    def bild(self, q, d):
+        k = self.k
+        fr = k.grill.copy()
+        zu, auf = .55, d - .75
+        if self.schale is not None:
+            kleb(fr, self.schale, CX, CY, 1, 0, schatten=40)
+        rein = weich((q + .05) / .22)
+        kleb(fr, self.vor if q < (zu + auf) / 2 else self.nach, CX, CY - (1 - rein) * 260, 1, 0, schatten=18)
+        p = min(1, max(0, (q - zu + .22) / .22))
+        weg = sanft((q - auf) / .35)
+        if p > 0 and weg < 1:
+            puls = 1 + .012 * math.sin(q * 17) * (p == 1)
+            kleb(fr, self.deckel, CX + 420 * weg, CY - (1 - p * p) * 900 - 1000 * weg, (1.15 - .15 * p) * puls, 14 * weg, schatten=30)
+        for x, seite, ph in self.quellen:  # Dampf zieht am Rand heraus, beim Oeffnen eine Schwade
+            z = (q * 1.3 + ph) % 1
+            stark = min(1, max(0, (q - zu) / .4)) * math.sin(math.pi * z) * (1 if q < auf else 1.5 * max(0, 1 - (q - auf) / .6))
+            if stark > .04:
+                kleb(fr, self.wolke, CX + x, CY + seite * 290 - 260 * z, .7 + .9 * z, 90 * ph, deck=min(1, .75 * stark))
+        fr = k.feuer(fr, q, 1.0, .8)
+        if q > zu:
+            self.uhr(fr, 900, 1490, int(92 * weich((q - zu) / .2)) + 1, sanft((q - zu) / (auf - zu)))
+        return fr
+
+
 class Formen:
     """Aus dem einen wird das andere: zusammendruecken, aufspringen (Patty formen, Rolle fuellen ...)."""
 
@@ -680,13 +732,16 @@ class Pfanne:
 class Topf:
     """Dutch Oven: Zutaten fallen Schicht fuer Schicht hinein, dann kommt der Deckel drauf."""
 
-    def __init__(self, k, zutaten, deckel=True):
+    def __init__(self, k, zutaten, deckel=True, gar=False):
         self.k = k
         self.topf = k.geraet("g_topf", 1040)
         self.r = .325 * self.topf.shape[1]
         self.deckel = k.geraet("g_deckel", 900) if deckel else None
         fest = [z for z in zutaten if z not in PULVER and z not in ("saft", "bbqsauce", "oel")]
         self.lagen = [k.streuung([z], 22, self.r * .90, 168 if z in FLEISCH else 140) for z in fest]
+        for lage, z in zip(self.lagen, fest):
+            for t in lage:
+                t[0] = t[5] if gar and z in FLEISCH else t[0]
 
     def bild(self, q, d):
         k = self.k
@@ -952,9 +1007,11 @@ class Zupfen:
 SZENEN = {"puerieren": Puerieren, "ruehren": Ruehren, "mengen": Mengen, "schneiden": Schneiden, "spiess": Spiess,
           "spiess_grill": SpiessGrill, "wenden": Wenden, "garen": Garen, "pfanne": Pfanne, "topf": Topf,
           "einkochen": Einkochen, "wuerzen": Wuerzen, "pinseln": Pinseln, "wickeln": Wickeln, "zupfen": Zupfen,
-          "formen": Formen, "belegen": Belegen}
+          "formen": Formen, "dampfgaren": Dampfgaren, "belegen": Belegen}
 
-HEISS = {"garen", "wenden", "spiess_grill", "pfanne", "topf"}
+# Angaben fuers Reel statt fuer die Szene: Dauer im Rezept, Laenge im Reel, Kerntemperatur/Garprobe hier zeigen, Starttemperatur
+ANGABEN = {"zeit", "sek", "probe", "von"}
+HEISS = {"garen", "dampfgaren", "wenden", "spiess_grill", "pfanne", "topf"}
 
 # Neue Rezepte ohne eigenen Eintrag: Szene nach der Ueberschrift des Schritts
 REGELN = [("pürier|mixen", "puerieren", "Pürieren"), ("wickel|einroll", "wickeln", "Einwickeln"),
@@ -988,8 +1045,9 @@ def automatisch(rezept, zutaten):
         szenen.append(["topf", "In den Topf", fest])
     if "zupfen" in [x[0] for x in szenen] and fleisch[0].startswith("haehnchen"):
         next(x for x in szenen if x[0] == "zupfen").append({"zu": "pulled_chicken"})
-    if len(szenen) > 3:
-        szenen = [szenen[0], szenen[len(szenen) // 2], szenen[-1]]
+    if len(szenen) > 4:  # langes Garen nie weglassen
+        mitte = sorted(range(1, len(szenen) - 1), key=lambda i: szenen[i][0] not in HEISS)[:2]
+        szenen = [szenen[i] for i in [0, *sorted(mitte), len(szenen) - 1]]
     if not szenen:
         art, wort = ("ruehren", "Verrühren") if creme and not fest else ("mengen", "Vermengen") \
             if rezept["methoden"] == ["ohne"] else ("wenden", "Grillen")
@@ -997,7 +1055,11 @@ def automatisch(rezept, zutaten):
     return szenen
 
 
+def opt(eintrag):
+    return eintrag[3] if len(eintrag) > 3 else {}
+
+
 def baue(reel, eintraege, lade):
     """[(Beschriftung, Szene)] fuer die Eintraege aus reels.json oder automatisch()."""
     k = Kueche(reel, lade)
-    return [(e[1], SZENEN[e[0]](k, list(e[2]), **(e[3] if len(e) > 3 else {}))) for e in eintraege]
+    return [(e[1], SZENEN[e[0]](k, list(e[2]), **{a: b for a, b in opt(e).items() if a not in ANGABEN})) for e in eintraege]

@@ -197,12 +197,12 @@ def test_vorgang_szenen_und_bilder_vorhanden():
     with open(gd.TEXTE, encoding="utf-8") as f:
         texte = json.load(f)
     for url, t in texte.items():
-        assert 2 <= len(t["vorgang"]) <= 3, url
+        assert 2 <= len(t["vorgang"]) <= 4, url
         for art, wort, zutaten, *rest in t["vorgang"]:
             opt = rest[0] if rest else {}
             erlaubt = inspect.signature(vg.SZENEN[art].__init__).parameters
-            assert wort and set(opt) <= set(erlaubt), (url, art)
-            namen = zutaten + opt.get("stuecke", []) + [opt[k] for k in ("zu", "ganz", "mit", "huelle") if k in opt]
+            assert wort and set(opt) - vg.ANGABEN <= set(erlaubt), (url, art)
+            namen = zutaten + opt.get("stuecke", []) + [opt[k] for k in ("zu", "ganz", "mit", "huelle", "papier") if k in opt]
             for name in namen:
                 assert gd.bild_da(name) or name in vg.FARBEN, (url, name)
 
