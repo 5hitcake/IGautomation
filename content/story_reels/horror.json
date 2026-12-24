@@ -3899,6 +3899,105 @@
       "kicker": "WAHRE GESCHICHTE",
       "source": "https://en.wikipedia.org/wiki/1923_Bellbird_Mining_Disaster",
       "generated": "2026-12-24"
+    },
+    {
+      "id": "bestie_des_gevaudan",
+      "hook": {
+        "text": "Im 18. Jahrhundert terrorisierte ein mysteriöses Tier Südfrankreich.",
+        "image": "18th century French countryside with rolling hills and trees, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "1764: Die Bestie des Gévaudan tötet ihre ersten Opfer, hauptsächlich Kinder und Frauen.",
+          "image": "rural landscape with a few houses, 18th century France, people in the distance"
+        },
+        {
+          "text": "Die Opferzahl steigt: über 100 Tote, viele Verletzte, die Bestie wird zu einem Albtraum.",
+          "image": "map of the Gévaudan region with marked attack locations, 18th century"
+        },
+        {
+          "text": "Die Bestie ist *sehr stark* und *äußerst wendig*, ihre Angriffe sind brutal und unerwartet.",
+          "image": "illustration of the Beast of Gévaudan, ref: true, 18th century style"
+        },
+        {
+          "text": "Zeugen beschreiben das Tier als *groß* und *wolfähnlich*, mit einem auffallenden Fell und einem starken Körper.",
+          "image": "close-up of a wolf-like creature, 18th century illustration style"
+        },
+        {
+          "text": "Die Bestie greift oft bei *Tageslicht* an, ihre Opfer werden oft in offener Landschaft gefunden.",
+          "image": "rural landscape with a few people working in the fields, 18th century France, sunny day"
+        },
+        {
+          "text": "Trotz vielen Jagden bleibt die Bestie *unfänglich*, ihre Identität und ihr Schicksal bleiben ein Rätsel.",
+          "image": "hunters with dogs and guns, 18th century France, forest landscape"
+        }
+      ],
+      "question": "War es ein Wolf?",
+      "tags": [
+        "#BestiedesGévaudan",
+        "#historischeKriminalfälle"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "original": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Gevaudan_Monster.jpg/3840px-Gevaudan_Monster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "file": "Gevaudan_Monster.jpg",
+        "author": "AnonymousUnknown author",
+        "license": "Public domain",
+        "description": "Engraving depicting the Beast of Gévaudan.",
+        "page": "https://commons.wikimedia.org/wiki/File:Gevaudan_Monster.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Bestie_des_G%C3%A9vaudan",
+      "generated": "2026-12-24"
+    },
+    {
+      "id": "bhangarh_fort",
+      "hook": {
+        "text": "Ein Fluch legt ein ganzes Dorf in Indien still.",
+        "image": "abandoned fort in the Aravali range of hills, Rajasthan, India, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Das Bhangarh-Fort liegt im Bundesstaat Rajasthan, Indien, und wurde im 16. Jahrhundert erbaut.",
+          "image": "16th-century fort in the Aravali range of hills, Rajasthan, India, sunny day",
+          "ref": true
+        },
+        {
+          "text": "Die Stadt wurde während der Herrschaft von Bhagwant Das als Residenz seines zweiten Sohnes, Madho Singh, gegründet.",
+          "image": "old Indian town with hills in the background, Rajasthan, India, sunny day"
+        },
+        {
+          "text": "Ein *Sadhu* lebte innerhalb der Festungsanlage und verfluchte den Ort, als ein Schatten auf sein Haus fiel.",
+          "image": "old Indian sadhu in a ruined temple, Rajasthan, India, sunny day"
+        },
+        {
+          "text": "Eine andere Legende erzählt von einem Priester, der sich in eine Prinzessin verliebte und den Ort verfluchte, als sie ihn ablehnte.",
+          "image": "old Indian marketplace with a large rock, Rajasthan, India, sunny day"
+        },
+        {
+          "text": "Heute ist das Fort verlassen und die Gebäude sind verfallen, aber die Tempel und Paläste sind noch erhalten.",
+          "image": "ruined temples and palaces in the Bhangarh Fort, Rajasthan, India, sunny day"
+        },
+        {
+          "text": "Der Fluch des Sadhu oder des Priesters - was ist die Wahrheit hinter dem verlassenen Dorf?",
+          "image": "abandoned fort in the Aravali range of hills, Rajasthan, India, sunset"
+        }
+      ],
+      "question": "Fluch oder Legende?",
+      "tags": [
+        "#BhangarhFort",
+        "#Indien"
+      ],
+      "kicker": "Ein vergessener Fall",
+      "original": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Bhangarh_Fort_-_Royal_Palace_Bhangarh_%28July_2022%29_-_img_16.jpg/3840px-Bhangarh_Fort_-_Royal_Palace_Bhangarh_%28July_2022%29_-_img_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "file": "Bhangarh_Fort_-_Royal_Palace_Bhangarh_(July_2022)_-_img_16.jpg",
+        "author": "Chainwit.",
+        "license": "CC BY-SA 4.0",
+        "description": "Royal Palace Bhangarh",
+        "page": "https://commons.wikimedia.org/wiki/File:Bhangarh_Fort_-_Royal_Palace_Bhangarh_(July_2022)_-_img_16.jpg"
+      },
+      "source": "https://en.wikipedia.org/wiki/Bhangarh_Fort",
+      "generated": "2026-12-24"
     }
   ]
 }
