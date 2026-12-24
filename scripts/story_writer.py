@@ -38,7 +38,13 @@ LLM_MODELS = [
     "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "@cf/zai-org/glm-4.7-flash",
     "@cf/google/gemma-4-26b-a4b-it",
+    # Reserve, wenn das Cloudflare-Tageskontingent (10.000 Neurons, geteilt mit anderen Accounts)
+    # aufgebraucht ist: Pollinations mit Pollen-Guthaben (Secret POLLI_TOKEN), ca. 0,001 Pollen/Geschichte.
+    "pollinations:openai/gpt-5.4-nano",
 ]
+POLLI_CHAT = "https://gen.pollinations.ai/v1/chat/completions"
+QUOTA_HINTS = ("daily free allocation", "neurons")
+DEAD_PROVIDERS = set()  # in diesem Lauf ausgefallene Anbieter (z.B. Kontingent leer)
 MAX_ARTICLE_CHARS = 9000
 MIN_ARTICLE_CHARS = 1500
 MAX_CANDIDATES_PER_RUN = 8
@@ -153,6 +159,35 @@ def candidates(account_cfg, account_state, rng):
 
 
 # --------------------------------------------------------------------------- KI
+
+
+def polli_chat(messages, model):
+    key = os.environ.get("POLLINATIONS_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError(f"{model}: kein POLLINATIONS_API_KEY")
+    resp = HTTP.post(
+        POLLI_CHAT,
+        headers={"Authorization": f"Bearer {key}"},
+        timeout=180,
+        json={"model": model, "messages": messages, "max_tokens": 2500, "temperature": 0.6},
+    )
+    if not resp.ok:
+        raise RuntimeError(f"{model}: HTTP {resp.status_code} {resp.text[:200]}")
+    return resp.json()["choices"][0]["message"]["content"] or ""
+
+
+def llm_chat(messages, creds, model):
+    """Cloudflare-Modelle ("@cf/...") oder Pollinations ("pollinations:<modell>")."""
+    if model.startswith("pollinations:"):
+        return polli_chat(messages, model.split(":", 1)[1])
+    if "cloudflare" in DEAD_PROVIDERS:
+        raise RuntimeError(f"{model}: Cloudflare-Kontingent fuer heute aufgebraucht")
+    try:
+        return cf_chat(messages, *creds, model)
+    except RuntimeError as exc:
+        if any(h in str(exc) for h in QUOTA_HINTS):
+            DEAD_PROVIDERS.add("cloudflare")
+        raise
 
 
 def cf_chat(messages, account_id, api_token, model):
@@ -369,11 +404,11 @@ def write_story(account_cfg, title, text, covered, creds, models=None, series=Fa
     for model in models or LLM_MODELS:
         for attempt in range(2):
             try:
-                raw = extract_json(cf_chat(messages, *creds, model))
+                raw = extract_json(llm_chat(messages, creds, model))
             except Exception as exc:  # noqa: BLE001
-                errors.append(f"{model}: {exc}")
-                if "HTTP 4" in str(exc) and "429" not in str(exc):
-                    break  # Modell nicht verfuegbar -> naechstes
+                errors.append(f"{model}: {str(exc)[:160]}")
+                if "HTTP 4" in str(exc) or "Kontingent" in str(exc) or "POLLINATIONS_API_KEY" in str(exc):
+                    break  # Modell/Anbieter gerade nicht nutzbar -> naechstes
                 continue
             if not raw.get("suitable", True):
                 return None, f"abgelehnt: {raw.get('reason', '')}"
@@ -461,7 +496,11 @@ def generate(account, count, dry_run=False, rng=None):
                 account_cfg, real_title, text, covered, creds, series=want_series(stories), original=original
             )
         except Exception as exc:  # noqa: BLE001
-            print(f"- {real_title}: fehlgeschlagen ({exc})")
+            print(f"- {real_title}: fehlgeschlagen ({str(exc)[:300]})")
+            # Thema nicht verbrauchen - es lag am Schreib-Dienst, nicht am Artikel
+            for k in {title, key} | (others - seen_before):
+                while k in used:
+                    used.remove(k)
             continue
         if not new:
             print(f"- {real_title}: {info}")

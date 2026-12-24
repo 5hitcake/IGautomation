@@ -339,3 +339,44 @@ def test_want_series_at_most_every_four_days():
     assert sw.want_series([{"id": "a"}], today)
     assert not sw.want_series([recent], today)
     assert sw.want_series([old], today)
+
+
+def test_cloudflare_quota_falls_back_to_pollinations(monkeypatch):
+    sw.DEAD_PROVIDERS.clear()
+    calls = []
+
+    def cf_quota(msgs, a, t, m):
+        calls.append(m)
+        raise RuntimeError(f"{m}: HTTP 429 you have used up your daily free allocation of 10,000 neurons")
+
+    monkeypatch.setattr(sw, "cf_chat", cf_quota)
+    monkeypatch.setattr(sw, "polli_chat", lambda msgs, m: calls.append(m) or json.dumps(make_story_json(8)))
+    cfg, _ = sr.load_account("horror")
+    stories, model = sw.write_story(cfg, "T", "X", "", ("a", "t"))
+    assert model.startswith("pollinations:") and len(stories) == 1
+    assert (
+        sum(1 for c in calls if c.startswith("@cf/")) == 1
+    )  # nach dem ersten Kontingent-Fehler kein CF mehr
+    sw.DEAD_PROVIDERS.clear()
+
+
+def test_failed_writing_does_not_burn_topic(tmp_path, monkeypatch, tmp_state):
+    def boom(*a, **k):
+        raise RuntimeError("alle Anbieter ausgefallen")
+
+    content = tmp_path / "content"
+    content.mkdir()
+    import shutil as _sh
+
+    _sh.copy(sr.CONTENT_DIR + "/horror.json", content / "horror.json")
+    monkeypatch.setattr(sr, "CONTENT_DIR", str(content))
+    monkeypatch.setattr(sw, "write_story", boom)
+    monkeypatch.setattr(
+        sw, "wiki_article", lambda t: (t, t, "x" * 3000, "https://de.wikipedia.org/wiki/X", set())
+    )
+    monkeypatch.setattr(sw, "candidates", lambda cfg, st, rng: iter(["Thema A", "Thema B"]))
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "a")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
+    assert sw.generate("horror", 1) == 0
+    used = json.load(open(tmp_state))["horror"].get("wiki_used", [])
+    assert "Thema A" not in used and "Thema B" not in used
