@@ -14,7 +14,6 @@ Posen entstehen daraus, damit die Figuren immer exakt gleich aussehen:
 import math
 import os
 
-import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
