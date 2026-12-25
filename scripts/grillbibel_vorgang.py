@@ -809,7 +809,7 @@ class Pfanne:
         if self.sosse is not None and self.teile:  # Sosse legt sich ueber alles
             kleb(fr, self.zug, px, py, deck=1 if self.drin else sanft((q - .5) / .9))
         if self.kruste:
-            kleb(fr, self.kruste_bild, px, py, .97, 0, deck=sanft((q - .55) / (d - .9)) * .96)
+            kleb(fr, self.kruste_bild, px, py, .97, 0, deck=sanft((q - .55) / (d - .9)) * .60)
         return k.feuer(fr, q, 1.1, .8)
 
 
