@@ -826,19 +826,9 @@ def main():
             break
     quality_fail = any(e.get("reason") == "quality" for e in log["skipped"]
                        if e.get("date") == now.isoformat(timespec="seconds"))
-    slot = {"11:07": "noon", "17:07": "evening", "22:07": "pattern"}.get(args.target or "")
-    if quality_fail and slot == "evening" and not args.preview:
-        # Kein Muster als Ersatz: es wuerde als Raetsel eingereiht (24./25.12.). Das Reel vom Vorabend
-        # wird trotzdem aufgeloest, morgen Abend gibt es dann nur ein neues Raetsel.
-        if tg:
-            tg.call("sendMessage", chat_id=tg.chat_id,
-                    text="⚠️ Motive nicht gut erkennbar – heute nur die Auflösung, kein neues Rätsel.")
-        with open(LOG, "w", encoding="utf-8") as f:
-            json.dump(log, f, ensure_ascii=False, indent=1)
-        write_output(publish="true", reveal_only="true", motif="nur-aufloesung")
-        return
-    if quality_fail and slot is None and not args.preview and datetime.now(timezone.utc) < deadline:
-        # Ersatz statt Ausfall: ein Muster (immer klar erkennbar, braucht keinen Qualitaetscheck)
+    if quality_fail and not args.preview and datetime.now(timezone.utc) < deadline:
+        # Notfall (erst nach allen Versuchen): ein Muster statt Ausfall - immer klar erkennbar.
+        # Abends landet es in der Warteschlange und kommt am naechsten Abend ohne Raetsel-Story.
         pats = [x for x in cfg["motifs"] if x["kind"] == "illusion" and not x.get("season")]
         m = pick_pattern(pats, log, rng)
         print(f"Ersatz-Motiv: {m['title']}")

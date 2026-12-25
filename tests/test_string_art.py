@@ -226,24 +226,15 @@ def _run_all_quality_fail(tmp_path, monkeypatch, target):
     return out.read_text(), json.loads(log_path.read_text())
 
 
-def test_no_pattern_as_substitute_at_noon_or_evening(tmp_path, monkeypatch):
-    """24.12.: 4 Motive nicht erkennbar -> Muster als Ersatz, abends sogar als Raetsel eingereiht.
-    Jetzt: mehr Versuche, dann mittags kein Post, abends nur die Aufloesung - nie ein Muster."""
-    res, log = _run_all_quality_fail(tmp_path, monkeypatch, "11:07")
-    assert "publish=false" in res and not log["posts"]
-    assert len([e for e in log["skipped"] if e.get("reason") == "quality"]) == \
-        sp.MAX_REROLLS + 1 + sp.MAX_QUALITY_FAILS
-    res, log = _run_all_quality_fail(tmp_path, monkeypatch, "17:07")
-    assert "publish=true" in res and "reveal_only=true" in res and not log["posts"]
-
-
-def test_queue_clear_after_reveal_only(tmp_path, monkeypatch):
-    import string_queue as sq
-    queued = tmp_path / "queued.json"
-    queued.write_text("{}")
-    monkeypatch.setattr(sq, "QUEUED", str(queued))
-    sq.main(["clear", str(tmp_path)])
-    assert not queued.exists()
+def test_pattern_only_as_last_resort(tmp_path, monkeypatch):
+    """24.12.: schon nach 4 nicht erkennbaren Motiven kam ein Muster. Jetzt erst nach allen
+    weiteren Versuchen - als Notfall bleibt das Muster (Wunsch 26.12.)."""
+    for target in ("11:07", "17:07"):
+        res, log = _run_all_quality_fail(tmp_path, monkeypatch, target)
+        assert "publish=true" in res
+        assert log["posts"][-1]["kind"] == "illusion" and log["posts"][-1]["fallback"]
+        assert len([e for e in log["skipped"] if e.get("reason") == "quality"]) == \
+            sp.MAX_REROLLS + 1 + sp.MAX_QUALITY_FAILS
 
 
 def test_template_style_matches_the_reference_posts():
