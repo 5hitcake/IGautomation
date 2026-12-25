@@ -24,7 +24,6 @@ import grillbibel_beitrag as beitrag
 import grillbibel_daten as gd
 import grillbibel_reel as reel
 import grillbibel_telegram as tg
-import requests
 
 NAECHSTER = os.path.join(gd.AUSGABE, "next_post.json")
 STORY = os.path.join(gd.AUSGABE, "next_story.json")
@@ -75,7 +74,7 @@ def tiktok_caption(rezept, texte):
 
 
 def lade(url, ziel):
-    resp = requests.get(url, timeout=120)
+    resp = gd.hole(url)
     if resp.status_code == 404:
         return None
     resp.raise_for_status()

@@ -261,3 +261,21 @@ def test_vorschau_nur_einmal_und_nur_wenn_verschickt(tmp_path, monkeypatch):
     gp.vorschau()
     gp.vorschau()
     assert len(gesendet) == 1 and json.loads(plan.read_text())["url"] == "a"
+
+
+def test_website_kurz_weg_dann_github(monkeypatch):
+    class Antwort:
+        def __init__(self, code):
+            self.status_code = code
+    urls = []
+    monkeypatch.setattr(gd.time, "sleep", lambda s: None)
+    monkeypatch.setattr(gd.requests, "get",
+                        lambda url, **k: urls.append(url) or Antwort(503 if url.startswith(gd.SEITE) else 200))
+    assert gd.hole(gd.SEITE + "rezepte.json").status_code == 200
+    assert len(urls) == 5 and urls[-1] == gd.QUELLE + "rezepte.json"
+
+
+def test_reel_zum_schon_geposteten_wischbeitrag_kommt_als_naechstes():
+    alle = [rezept("a"), rezept("b"), rezept("c", "fisch"), rezept("d", "beilagen")]
+    stand = log(("a", "2026-12-24"), beitraege=[("b", "2026-12-25")])
+    assert wahl.naechstes_reel(alle, stand)["url"] == "b"

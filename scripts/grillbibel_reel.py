@@ -23,7 +23,6 @@ import grillbibel_daten as gd
 import grillbibel_ton as ton
 import grillbibel_vorgang as vorgang
 import numpy as np
-import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS = 1080, 1920, 30
@@ -89,7 +88,7 @@ def abdunkeln(img, oben, hoehe):
 
 def lade_bild(quelle):
     if quelle.startswith("http"):
-        resp = requests.get(quelle, timeout=60)
+        resp = gd.hole(quelle)
         resp.raise_for_status()
         roh = cv2.imdecode(np.frombuffer(resp.content, np.uint8), cv2.IMREAD_COLOR)
     else:

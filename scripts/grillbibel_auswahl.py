@@ -29,9 +29,11 @@ def naechstes_reel(rezepte, log, fertig=lambda rezept: True):
     for r in offen:
         anteil[r["kategorie"]] = anteil.get(r["kategorie"], 0) + 1
 
+    schon_gewischt = {e["url"] for e in log.get("beitraege", [])}  # Wischbeitrag ist online, das Reel fehlt noch
+
     def rang(r):
         kat = r["kategorie"]
-        return (not fertig(r), not r.get("credit"), bool(vorher) and kat == vorher[-1], zuletzt.get(kat, -1),
+        return (not fertig(r), r["url"] not in schon_gewischt, not r.get("credit"), bool(vorher) and kat == vorher[-1], zuletzt.get(kat, -1),
                 -anteil[kat], rezepte.index(r))
     return min(offen, key=rang)
 
