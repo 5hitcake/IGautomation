@@ -48,6 +48,8 @@ OUT = os.path.join(ROOT, "assets", "string_art", "out")
 READY = os.path.join(ROOT, "assets", "string_art", "queue", "ready.json")
 MEDIA_BRANCH = "string-art-media"
 MAX_REROLLS = 3
+# Rätsel ("Who is it?") nur bei Personen; trending = Person (Tiere/Bauwerke haben eigene Kinds)
+RIDDLE_KINDS = ("superhero", "game", "icon", "trending")
 # Nicht erkennbare Motive (Qualitaetscheck) kosten nur 1-2 Minuten: so viele weitere Versuche,
 # bevor der Termin ausfaellt (24.12.: 4 Fehlschlaege in Folge -> Muster als Ersatz, falsch)
 MAX_QUALITY_FAILS = 8
@@ -334,10 +336,14 @@ def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=(), slot=None):
     ill_ids = {m["id"] for m in motifs if m["kind"] == "illusion"}
     if slot in ("noon", "evening") or not pattern_allowed(log, ill_ids):
         weights.pop("illusion", None)
+    if slot == "evening":  # Raetsel nur bei Personen (Wunsch 25.12.): Tiere/Bauwerke/Dinge mittags
+        weights = {k: w for k, w in weights.items() if k in RIDDLE_KINDS} or weights
     for _ in range(6):
         k = kind or rng.choices(list(weights), weights=list(weights.values()))[0]
         if k == "trending":
             cands = trending_motifs(avoid)
+            if slot == "evening":
+                cands = [m for m in cands if m["kind"] in RIDDLE_KINDS]
         else:
             cands = [m for m in motifs if m["kind"] == k and (m["id"] not in avoid or k == "illusion")]
             if k == "illusion":  # Muster duerfen wiederkommen, aber erst die laenger nicht gezeigten
@@ -805,8 +811,12 @@ def main():
             left = max(1, int((deadline - datetime.now(timezone.utc)).total_seconds() // 60))
             import string_quality as sq
             check = (sq.summary(post["quality"]) + "\n") if post.get("quality") else ""
-            when = (f"Rätsel-Story in ~{left} Min., Auflösung als Reel beim nächsten Termin"
-                    if os.environ.get("STRINGART_QUEUE") == "1" else f"postet automatisch in ~{left} Min.")
+            if slot != "evening" or os.environ.get("STRINGART_QUEUE") != "1":
+                when = f"postet automatisch in ~{left} Min."
+            elif m["kind"] in RIDDLE_KINDS:
+                when = f"Rätsel-Story in ~{left} Min., Auflösung als Reel morgen Abend"
+            else:
+                when = "wird eingereiht, Post morgen Abend (ohne Rätsel)"
             msg = tg.send_video(video, f"🧵 Fadenbild: {m['title']} – {when}\n"
                                        f"{check}\n{post['caption']}", tok)
             decision = tg.wait_for_decision(tok, deadline) or pr.APPROVE
