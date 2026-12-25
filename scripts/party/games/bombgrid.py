@@ -211,8 +211,13 @@ class BombGrid:
             alive_idx = alive_idx[:1]
         winner = alive_idx[0] if alive_idx else out_order.pop()
         ranking = [winner] + out_order[::-1]
-        kills = [sum(1 for e in events if e[1] == i and e[2] == "smug") for i in range(4)]
-        stats = [f"{kills[i]} KO" for i in range(4)]
+        stats = []
+        for i in range(4):
+            if i in out_frames and i != winner:
+                sec = out_frames[i] / FPS
+                stats.append(f"OUT {int(sec // 60)}:{int(sec % 60):02d}")
+            else:
+                stats.append("SURVIVED")
         last = max(out_frames.values()) if out_frames else len(states) - 1
         for _ in range(int(0.6 * FPS)):
             states.append(states[-1])

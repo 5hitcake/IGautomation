@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """QUAD PONG: Pong mit vier Seiten. Jeder verteidigt seine Wand, 3 Leben, der Letzte gewinnt.
 
 Die Schlaeger werden von Bots gesteuert (alle mit denselben Faehigkeiten): Sie berechnen,

@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """LIGHT SNAKES: vier Leuchtschlangen ziehen eine Wand hinter sich her. Wer zuletzt faehrt, gewinnt.
 
 Bots entscheiden bei jedem Schritt zwischen geradeaus, links und rechts: Sie bewerten den
