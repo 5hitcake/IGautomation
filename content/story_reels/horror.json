@@ -4090,6 +4090,55 @@
       "kicker": "WAHRE GESCHICHTE",
       "source": "https://de.wikipedia.org/wiki/Arnold_Paole",
       "generated": "2026-12-25"
+    },
+    {
+      "id": "mv_joyita",
+      "hook": {
+        "text": "Ein Schiff mit 25 Menschen an Bord verschwindet spurlos im Pazifik.",
+        "image": "abandoned ship at sea, sunny day, 1950s"
+      },
+      "scenes": [
+        {
+          "text": "Die MV Joyita verlässt am 3. Oktober 1955 den Hafen von Apia, Samoa, mit Kurs auf die Tokelau-Inseln.",
+          "image": "harbour of Apia, Samoa, 1950s, sunny day, with a ship leaving"
+        },
+        {
+          "text": "Das Schiff hat nur einen funktionierenden Motor und eine defekte Funkanlage mit einer Reichweite von nur 2 Meilen.",
+          "image": "engine room of a ship, 1950s, with a broken engine and tools scattered around"
+        },
+        {
+          "text": "Fünf Wochen später wird die Joyita 600 Meilen westlich von ihrer geplanten Route treibend gefunden, teilweise unter Wasser und stark nach Backbord geneigt.",
+          "image": "abandoned ship at sea, sunny day, 1950s, with a heavy list to port side, ref: true"
+        },
+        {
+          "text": "Es fehlen 4 Tonnen Fracht und alle 25 Menschen an Bord, aber das Schiff ist nicht gesunken, dank seiner Korkauskleidung und leerer Ölfässer.",
+          "image": "cargo hold of a ship, 1950s, with empty oil drums and cork lining"
+        },
+        {
+          "text": "Die Ermittler finden eine beschädigte Funkanlage und einen defekten Pumpenmotor, aber keine Spur von den Passagieren und der Besatzung.",
+          "image": "radio room of a ship, 1950s, with a broken radio and tools scattered around"
+        },
+        {
+          "text": "Die genaue Ursache für das Verschwinden der Menschen bleibt ungeklärt, aber das Schiff selbst wird geborgen und nach Suva gebracht.",
+          "image": "harbour of Suva, 1950s, sunny day, with a ship being towed in"
+        }
+      ],
+      "question": "Sind sie über Bord gegangen?",
+      "tags": [
+        "#MV_Joyita",
+        "#Schiffsvanish"
+      ],
+      "kicker": "UNGELÖST",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/MV_Joyita_1955.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "MV_Joyita_1955.jpg",
+        "author": "Unknown photographer",
+        "license": "Public domain",
+        "description": "MV Joyita when found adrift in November 1955, partially submerged and listing heavily to the port side.",
+        "page": "https://commons.wikimedia.org/wiki/File:MV_Joyita_1955.jpg"
+      },
+      "source": "https://en.wikipedia.org/wiki/MV_Joyita",
+      "generated": "2026-12-25"
     }
   ]
 }
