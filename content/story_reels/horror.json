@@ -3998,6 +3998,98 @@
       },
       "source": "https://en.wikipedia.org/wiki/Bhangarh_Fort",
       "generated": "2026-12-24"
+    },
+    {
+      "id": "ss_baychimo",
+      "hook": {
+        "text": "Ein Frachter verschwand 1931 in der Arktis. Doch er war nicht weg.",
+        "image": "cargo ship in ice pack, arctic landscape, 1930s"
+      },
+      "scenes": [
+        {
+          "text": "Die SS Baychimo wurde 1914 in Schweden gebaut und fuhr für die Hudson's Bay Company.",
+          "image": "steel-hulled cargo ship in harbor, 1910s Sweden"
+        },
+        {
+          "text": "1931 blieb sie im Packeis stecken. Die Crew verließ das Schiff, kehrte aber zurück.",
+          "image": "crew walking on ice towards ship, arctic landscape, 1930s"
+        },
+        {
+          "text": "Nach einem Blizzard war das Schiff verschwunden. Doch es war nicht untergegangen.",
+          "image": "blizzard in arctic landscape, 1930s, ship in distance"
+        },
+        {
+          "text": "In den nächsten Jahrzehnten wurde die Baychimo mehrmals gesichtet, aber nie geborgen.",
+          "image": "inuit people on ice, looking at ship in distance, arctic landscape, 1930s",
+          "ref": true
+        },
+        {
+          "text": "1950er und 60er Jahre: Die Sichtungen gingen weiter. Das Schiff blieb ein *Geisterschiff*.",
+          "image": "ship stuck in ice pack, arctic landscape, 1950s"
+        },
+        {
+          "text": "Die letzte Sichtung war 1969. Seitdem ist die Baychimo verschwunden.",
+          "image": "ship frozen in ice pack, arctic landscape, 1960s",
+          "ref": true
+        }
+      ],
+      "question": "Wurde die Baychimo jemals gefunden?",
+      "tags": [
+        "#SSBaychimo",
+        "#Geisterschiff"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Baychimo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Baychimo.jpg",
+        "author": "Aldus Books London",
+        "license": "Public domain",
+        "description": "Cargoship Baychimo somewhere in Canada.",
+        "page": "https://commons.wikimedia.org/wiki/File:Baychimo.jpg"
+      },
+      "source": "https://en.wikipedia.org/wiki/SS_Baychimo",
+      "generated": "2026-12-25"
+    },
+    {
+      "id": "arnold_paole",
+      "hook": {
+        "text": "Ein Soldat kehrt nach Hause zurück, aber sein Tod ist erst der Anfang.",
+        "image": "a 18th century soldier returning home to a small village in Serbia, sunset"
+      },
+      "scenes": [
+        {
+          "text": "Arnold Paole war ein serbischer Hajduk, der in Gossowa von einem Vampir geplagt wurde.",
+          "image": "a man in 18th century clothing, looking worried, in a dark forest"
+        },
+        {
+          "text": "Er aß Erde von dem Grab des Vampirs und beschmierte sich mit dessen Blut.",
+          "image": "a man eating dirt from a grave, in a deserted landscape"
+        },
+        {
+          "text": "Nach seinem Tod sollen 4 Personen in seinem Dorf gestorben sein, ohne Blutsaugen.",
+          "image": "a small village in Serbia, with people mourning, 18th century"
+        },
+        {
+          "text": "Die Dorfbewohner exhumierten seinen Leichnam und fanden ihn unverwest, mit nachgewachsenen Haaren.",
+          "image": "villagers opening a grave, finding a well-preserved body, shocked expressions"
+        },
+        {
+          "text": "Sie pfählten und verbrannten den Leichnam, um zu verhindern, dass er ein Vampir wird.",
+          "image": "villagers staking and burning a body, in a dramatic scene"
+        },
+        {
+          "text": "Die habsburgische Militärverwaltung untersuchte den Fall und fand 13 weitere Leichen im Vampir-Stande.",
+          "image": "officials in 18th century uniforms, investigating graves, serious expressions"
+        }
+      ],
+      "question": "Glaubst du an Vampire?",
+      "tags": [
+        "#Vampir",
+        "#ArnoldPaole"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "source": "https://de.wikipedia.org/wiki/Arnold_Paole",
+      "generated": "2026-12-25"
     }
   ]
 }
