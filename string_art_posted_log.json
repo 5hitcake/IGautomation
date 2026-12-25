@@ -343,6 +343,12 @@
    "kind": "trending",
    "date": "2026-12-25T15:53:26+00:00",
    "title": "Sylvester Stallone"
+  },
+  {
+   "id": "tri_twist",
+   "kind": "illusion",
+   "date": "2026-12-25T20:53:39+00:00",
+   "title": "Twisted Triangle"
   }
  ],
  "skipped": [
