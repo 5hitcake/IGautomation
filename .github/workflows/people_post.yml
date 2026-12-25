@@ -53,8 +53,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
+      # Immer den aktuellen Stand von main holen, nicht den Stand beim Start des Laufs:
+      # Der 11:13-Lauf wartet (concurrency) auf die Morgen-Freigabe, und erst danach
+      # liegt die frisch freigegebene Person in assets/people_queue/.
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}
           fetch-depth: 50
 
       - name: Pruefen, ob Secrets gesetzt sind
@@ -138,7 +142,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A assets/people_generated
           git commit -m "Neue Person: Story (nachgeholt)" || true
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          for i in 1 2 3; do { git pull --rebase -q || { git rebase --abort; false; }; } && git push && break; sleep 5; done
           python scripts/publish.py --post-file assets/people_generated/next_story.json
           python scripts/people_review.py --notify "📲 Story (nachgeholt) ist online"
 
@@ -160,7 +164,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A assets/people_queue
           git commit -m "Freigabe-Warteschlange: $(date -u +'%Y-%m-%d')" || echo "nichts zu committen"
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          for i in 1 2 3; do { git pull --rebase -q || { git rebase --abort; false; }; } && git push && break; sleep 5; done
 
       - name: Reel rendern (Zoom, Glitch, Text, eigener Song)
         if: >-
@@ -178,7 +182,7 @@ jobs:
           git add -A assets/people_generated people_posted_log.json
           git add -A assets/people_queue 2>/dev/null || true
           git commit -m "Neue Person: $(date -u +'%Y-%m-%d %H:%M') UTC"
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          for i in 1 2 3; do { git pull --rebase -q || { git rebase --abort; false; }; } && git push && break; sleep 5; done
 
       - name: Reel auf den Medien-Branch legen (haelt main klein)
         if: >-
@@ -218,7 +222,7 @@ jobs:
           python scripts/people_story.py
           git add -A assets/people_generated
           git commit -m "Neue Person: Story"
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          for i in 1 2 3; do { git pull --rebase -q || { git rebase --abort; false; }; } && git push && break; sleep 5; done
 
       - name: Story posten
         id: story
