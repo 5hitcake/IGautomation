@@ -31,7 +31,8 @@
   "Sprüche 16,24",
   "Psalm 30,6",
   "Jesaja 46,4",
-  "Matthäus 11,28"
+  "Matthäus 11,28",
+  "2. Mose 14,14"
  ],
  "stories": [
   "Daniel 6",
@@ -370,6 +371,11 @@
    "time": "2026-12-24T16:25+01:00",
    "kind": "story",
    "id": "Lukas 10,25-37"
+  },
+  {
+   "time": "2026-12-25T06:54+01:00",
+   "kind": "verse",
+   "id": "2. Mose 14,14"
   }
  ]
 }
