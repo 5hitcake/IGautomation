@@ -47,7 +47,7 @@ RESULT_S = 6.5
 # Reaktionen -> Gesichtsausdruck (Pose) und moegliche Woerter
 REACTIONS = {
     "good": ("laugh", ["YES!", "HAHA", "NICE!", "WOO!"]),
-    "cheer": ("fistpump", ["GO!", "YEAH!", "LET'S GO"[:6]]),
+    "cheer": ("fistpump", ["GO!", "YEAH!", "WOO!"]),
     "bad": ("shock", ["NO!", "OOPS", "EEK!", "WHAT?"]),
     "out": ("sad", ["NOOO", "BYE..", "UGH.."]),
     "smug": ("point", ["HEHE", "EASY", "GOTCHA"]),
