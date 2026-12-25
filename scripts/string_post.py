@@ -48,6 +48,10 @@ OUT = os.path.join(ROOT, "assets", "string_art", "out")
 READY = os.path.join(ROOT, "assets", "string_art", "queue", "ready.json")
 MEDIA_BRANCH = "string-art-media"
 MAX_REROLLS = 3
+# Nicht erkennbare Motive (Qualitaetscheck) kosten nur 1-2 Minuten: so viele weitere Versuche,
+# bevor der Termin ausfaellt (24.12.: 4 Fehlschlaege in Folge -> Muster als Ersatz, falsch)
+MAX_QUALITY_FAILS = 8
+QUALITY_TIME_RESERVE = timedelta(minutes=15)  # danach keine neuen Versuche mehr
 NO_REPEAT_DAYS = 30
 UA = {"User-Agent": "IGautomation-stringart/1.0 (GitHub Actions)"}
 
@@ -275,7 +279,7 @@ SEASON_REPEAT_DAYS = 300  # Feiertags-Motive duerfen im naechsten Jahr wiederkom
 
 def special_for(cfg, slot, log, now=None):
     """Sonder-Termine (motifs.json -> specials, z. B. Advent/Weihnachten).
-    mittags: Motiv fuer heute; abends: Motiv fuer MORGEN Abend (wird heute eingereiht und als
+    mittags/Muster-Termin: Motiv fuer heute; abends: Motiv fuer MORGEN Abend (wird heute eingereiht und als
     Raetsel-Story gezeigt, Aufloesung morgen Abend). -> Motiv mit 'special'-Infos oder None."""
     now = now or datetime.now(timezone.utc)
     target = (now + timedelta(days=1 if slot == "evening" else 0)).date()
@@ -283,7 +287,7 @@ def special_for(cfg, slot, log, now=None):
     if not entry:
         key = next((k for k, d in occasion_dates(target.year).items() if d == target), None)
         entry = cfg.get("occasions", {}).get(key) if key else None
-    if not entry or slot not in ("noon", "evening") or not entry.get(slot):
+    if not entry or slot not in ("noon", "evening", "pattern") or not entry.get(slot):
         return None
     m = next((x for x in cfg["motifs"] if x["id"] == entry[slot]), None)
     if not m or m["id"] in recent_posts(log, SEASON_REPEAT_DAYS, now):
@@ -310,7 +314,10 @@ def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=(), slot=None):
     if motif_id:
         return next(m for m in cfg["motifs"] if m["id"] == motif_id)
     motifs = [m for m in cfg["motifs"] if not m.get("season")]  # Saison-Motive nur als Sonder-Termin
-    if slot == "pattern":
+    if slot == "pattern":  # Feiertags-Muster (occasions -> pattern) haben Vorrang
+        special = special_for(cfg, slot, log)
+        if special and special["id"] not in exclude:
+            return special
         m = pick_pattern(motifs, log, rng, exclude)
         if m:
             return m
@@ -746,7 +753,14 @@ def main():
     if tg:
         tg.skip_old_updates()
     tried = []
-    for attempt in range(MAX_REROLLS + 1):
+    attempt, quality_fails = -1, 0
+    while True:
+        attempt += 1
+        if attempt > MAX_REROLLS + min(quality_fails, MAX_QUALITY_FAILS):
+            break
+        if quality_fails and datetime.now(timezone.utc) > deadline - QUALITY_TIME_RESERVE:
+            print("Keine Zeit mehr fuer weitere Motive.")
+            break
         slot = {"11:07": "noon", "17:07": "evening", "22:07": "pattern"}.get(args.target or "")
         m = pick_motif(cfg, log, rng, kind=args.kind if attempt == 0 else None,
                        motif_id=args.motif if attempt == 0 else None, exclude=tried, slot=slot)
@@ -768,6 +782,7 @@ def main():
                 video, post = produce(m, rng, args.out, notify)
         except QualityError as e:
             print(f"Qualitaetscheck: {e} - anderes Motiv")
+            quality_fails += 1
             log["skipped"].append({"id": m["id"], "date": now.isoformat(timespec="seconds"),
                                    "reason": "quality"})
             continue
@@ -811,7 +826,18 @@ def main():
             break
     quality_fail = any(e.get("reason") == "quality" for e in log["skipped"]
                        if e.get("date") == now.isoformat(timespec="seconds"))
-    if quality_fail and not args.preview and datetime.now(timezone.utc) < deadline:
+    slot = {"11:07": "noon", "17:07": "evening", "22:07": "pattern"}.get(args.target or "")
+    if quality_fail and slot == "evening" and not args.preview:
+        # Kein Muster als Ersatz: es wuerde als Raetsel eingereiht (24./25.12.). Das Reel vom Vorabend
+        # wird trotzdem aufgeloest, morgen Abend gibt es dann nur ein neues Raetsel.
+        if tg:
+            tg.call("sendMessage", chat_id=tg.chat_id,
+                    text="⚠️ Motive nicht gut erkennbar – heute nur die Auflösung, kein neues Rätsel.")
+        with open(LOG, "w", encoding="utf-8") as f:
+            json.dump(log, f, ensure_ascii=False, indent=1)
+        write_output(publish="true", reveal_only="true", motif="nur-aufloesung")
+        return
+    if quality_fail and slot is None and not args.preview and datetime.now(timezone.utc) < deadline:
         # Ersatz statt Ausfall: ein Muster (immer klar erkennbar, braucht keinen Qualitaetscheck)
         pats = [x for x in cfg["motifs"] if x["kind"] == "illusion" and not x.get("season")]
         m = pick_pattern(pats, log, rng)
@@ -835,6 +861,9 @@ def main():
     if tg and quality_fail:
         tg.call("sendMessage", chat_id=tg.chat_id,
                 text="⚠️ Kein Fadenbild-Post in diesem Termin: die Motive waren nicht gut erkennbar.")
+    if quality_fail and not args.preview:  # abgelehnte Motive merken (nicht gleich wieder versuchen)
+        with open(LOG, "w", encoding="utf-8") as f:
+            json.dump(log, f, ensure_ascii=False, indent=1)
     write_output(publish="false")
 
 

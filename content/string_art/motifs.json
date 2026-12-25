@@ -30,7 +30,7 @@
     },
     "new_year": {
       "label": "🥂 Happy New Year!",
-      "noon": "newyear_mandala",
+      "pattern": "newyear_mandala",
       "tags": [
         "happynewyear",
         "newyear"
@@ -56,7 +56,7 @@
     },
     "st_patricks": {
       "label": "☘️ St. Patrick's Day special",
-      "noon": "shamrock_mandala",
+      "pattern": "shamrock_mandala",
       "evening": "leprechaun",
       "tags": [
         "stpatricksday"
@@ -82,7 +82,7 @@
     },
     "mothers_day": {
       "label": "💐 Happy Mother's Day!",
-      "noon": "flower_mandala",
+      "pattern": "flower_mandala",
       "evening": "lioness",
       "tags": [
         "mothersday"
@@ -90,7 +90,7 @@
     },
     "halloween": {
       "label": "🎃 Halloween special",
-      "noon": "spider_web",
+      "pattern": "spider_web",
       "evening": "frankenstein",
       "tags": [
         "halloween",
@@ -159,7 +159,7 @@
     },
     "christmas": {
       "label": "🎁 Merry Christmas!",
-      "noon": "xmas_mandala",
+      "pattern": "xmas_mandala",
       "evening": "nutcracker",
       "tags": [
         "christmas",
