@@ -4225,6 +4225,58 @@
       },
       "source": "https://en.wikipedia.org/wiki/Dendera_light",
       "generated": "2026-12-25"
+    },
+    {
+      "id": "stein_kugeln_costa_rica",
+      "hook": {
+        "text": "In Costa Rica wurden über 300 *Stein-Kugeln* entdeckt.",
+        "image": "stone spheres in the jungle of Costa Rica, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Die Kugeln liegen im Diquís-Delta und auf Isla del Caño.",
+          "image": "aerial view of the Diquís Delta, Costa Rica, morning"
+        },
+        {
+          "text": "Sie sind zwischen 6 Zentimetern und 2 Metern groß und wiegen bis zu 15 Tonnen.",
+          "image": "large stone sphere in the jungle, Costa Rica, afternoon"
+        },
+        {
+          "text": "Die Kugeln sind aus Gabbro, Kalkstein und Sandstein gefertigt.",
+          "image": "stone spheres of different sizes and materials, Costa Rica, cloudy day",
+          "ref": true
+        },
+        {
+          "text": "Ihre Bedeutung ist unklar, aber sie könnten *Sonnensysteme* darstellen.",
+          "image": "stone sphere with a mysterious glow, Costa Rica, night"
+        },
+        {
+          "text": "Die Kugeln wurden erstmals in den 1930er Jahren entdeckt.",
+          "image": "United Fruit Company workers clearing the jungle, Costa Rica, 1930s"
+        },
+        {
+          "text": "Heute sind sie ein UNESCO-Welterbe und ein National-Symbol Costa Ricas.",
+          "image": "stone spheres in the National Museum of Costa Rica, San José, daytime",
+          "ref": true
+        }
+      ],
+      "question": "Sind sie Kunst oder Natur?",
+      "tags": [
+        "#SteinKugeln",
+        "#CostaRica",
+        "#UNESCO"
+      ],
+      "kicker": "Das steht in keinem Schulbuch",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Parque_de_las_Esferas_de_Costa_Rica.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Parque_de_las_Esferas_de_Costa_Rica.JPG",
+        "author": "Axxis10",
+        "license": "CC BY-SA 3.0",
+        "description": "Some of the stone spheres found in Finca 6 in the care of the National Museum of Costa Rica",
+        "page": "https://commons.wikimedia.org/wiki/File:Parque_de_las_Esferas_de_Costa_Rica.JPG"
+      },
+      "source": "https://en.wikipedia.org/wiki/Stone_spheres_of_Costa_Rica",
+      "generated": "2026-12-25"
     }
   ]
 }
