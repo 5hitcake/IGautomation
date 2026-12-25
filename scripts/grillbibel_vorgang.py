@@ -115,6 +115,7 @@ class Kueche:
         self.rng = np.random.default_rng(reel.nummer + 77)
         self.brett = reel.brett
         self.stand = {}  # Zutaten, die ein frueherer Schritt veraendert hat (gewuerzt, bestrichen, belegt)
+        self.pfannen_teile = None  # Stuecke der letzten Pfannenszene, damit sie im naechsten Schritt genau so liegen
         self.krumen = {}  # Gewuerzfarben je Zutat fuer geschnittene Stuecke
         self.grill = reel.brett if reel.kalt else reel.grill  # ohne Grill: Topf und Pfanne stehen auf dem Holz
         k = cv2.resize(reel.roh_foto, (90, 90), interpolation=cv2.INTER_AREA)[32:58, 32:58].reshape(-1, 3)
@@ -332,18 +333,25 @@ class Puerieren:
 class Ruehren:
     """Schuessel von oben: Cremiges wird mit Loeffel oder Schneebesen zu einer Farbe verruehrt."""
 
-    def __init__(self, k, zutaten, farbe=None, mit="g_loeffel", stuecke=(), topf=False):
+    def __init__(self, k, zutaten, farbe=None, mit="g_loeffel", stuecke=(), topf=False, pfanne=False, basis=None,
+                 drin=()):
+        """basis: Farbe aus dem vorigen Schritt, zutaten kommen dann nur noch dazu. drin: Gegartes, das schon drin liegt.
+        pfanne: in derselben Pfanne weiter, in der gerade angebraten wurde."""
         self.k = k
-        self.topf = topf
+        self.topf = topf or pfanne
+        self.cy, self.dy = (CY - 70, 0) if pfanne else (CY, 0)
         self.gefaess = k.geraet("g_topf", 1040) if topf else k.geraet("g_schuessel", 900)
-        r = self.r = int((.345 * self.gefaess.shape[1]) if topf else .40 * self.gefaess.shape[1])
+        if pfanne:
+            self.gefaess = k.geraet("g_pfanne", 1320)
+            self.dy = int((.5 - .347) * self.gefaess.shape[0])
+        r = self.r = int(.272 * self.gefaess.shape[0]) if pfanne else int((.345 * self.gefaess.shape[1]) if topf else .40 * self.gefaess.shape[1])
         n = self.n = 2 * r + 8
         self.maske = runde_maske(n, r)
         self.ziel = bgr(farbe or k.foto_farbe)
-        grund = k.farbe(zutaten[0])
+        grund = bgr(basis) if basis else k.farbe(zutaten[0])
         tex = np.ones((n, n, 3), np.float32) * grund
         y, x = np.mgrid[0:n, 0:n].astype(np.float32) - n / 2
-        uebrige = zutaten[1:] or zutaten[:1]
+        uebrige = zutaten if basis else zutaten[1:] or zutaten[:1]
         for i, z in enumerate(uebrige * (2 if len(uebrige) < 3 else 1)):
             w = i * 2.4 + 1
             px, py, rad = .46 * r * math.cos(w), .46 * r * math.sin(w), r * (.36 if z not in PULVER else .28)
@@ -357,24 +365,26 @@ class Ruehren:
                               ).astype(np.uint8)
         self.rand = np.clip(1.0 - .30 * np.clip((rr - .80) / .2, 0, 1), 0, 1)[..., None]
         self.werkzeug = k.geraet(mit, 900)
+        self.neu = bool(basis)  # Stuecke fallen erst hinein
         self.teile = k.streuung(list(stuecke), 22, r * .8, 52) if stuecke else []
+        if drin:
+            self.teile += [[t[5], *t[1:]] for t in k.streuung(list(drin), 20, r * .85, 62)]
+        self.fest_ab = len(self.teile) - (20 if drin and stuecke else 0)
 
     def bild(self, q, d):
         k = self.k
         fr = (k.grill if self.topf else k.brett).copy()
-        fr = kleb(fr, self.gefaess, CX, CY, 1, 0, schatten=44)
+        fr = kleb(fr, self.gefaess, CX, self.cy + self.dy, 1, 0, schatten=44)
         p = sanft(q / (d - .15))
         winkel = q * 5.6
         t = kreisel(self.tex, 9 * p, winkel * .35)
         fertig = kreisel(self.fertig, 0, winkel * .55)
         t = mische(t, fertig, sanft((p - .30) / .55)).astype(np.float32) * self.rand
         sp = np.dstack([t * self.maske[..., None], self.maske * 255]).astype(np.uint8)
-        kleb(fr, sp, CX, CY)
-        for s, x, y, w, *_ in self.teile:
-            c, si = math.cos(winkel * .35), math.sin(winkel * .35)
-            kleb(fr, s, CX + x * c - y * si, CY + x * si + y * c, 1, w + winkel * 20, schatten=6)
+        kleb(fr, sp, CX, self.cy)
+        self.schwimmt(fr, q, winkel * .35)
         # Werkzeug: Kopf kreist in der Schuessel, der Stiel zeigt nach rechts oben
-        wx, wy = CX + self.r * .46 * math.cos(winkel), CY + self.r * .46 * math.sin(winkel)
+        wx, wy = CX + self.r * .46 * math.cos(winkel), self.cy + self.r * .46 * math.sin(winkel)
         cv2.ellipse(fr, (int(wx), int(wy)), (74, 74), math.degrees(winkel) - 200, 0, 150,
                     tuple(int(min(255, c * 1.12)) for c in self.ziel), 7, cv2.LINE_AA)
         neig = -34 + 9 * math.cos(winkel)
@@ -383,11 +393,19 @@ class Ruehren:
         kleb(fr, self.werkzeug, wx - s * lg, wy - c * lg, 1, neig, schatten=30)
         return fr if not self.topf else k.feuer(fr, q, .8, .7)
 
+    def schwimmt(self, fr, q, w0):
+        c, si = math.cos(w0), math.sin(w0)
+        for i, (s, x, y, w, *_) in enumerate(self.teile):
+            fall = min(1, max(0, (q - .25 - .02 * i) / .22)) if self.neu and i < self.fest_ab else 1
+            if fall > 0:
+                kleb(fr, s, CX + x * c - y * si, self.cy + x * si + y * c - (1 - fall ** 2) * 800, 1, w + w0 * 57, schatten=6)
+
 
 class Mengen:
     """Salat: viele Stuecke in der Schuessel, die beim Umheben durcheinanderwirbeln."""
 
-    def __init__(self, k, zutaten, dressing=None, gar=False):
+    def __init__(self, k, zutaten, dressing=None, gar=False, sosse_drin=False):
+        """sosse_drin: Das Dressing aus dem vorigen Schritt liegt schon in der Schuessel."""
         self.k = k
         self.gefaess = k.geraet("g_schuessel", 920)
         self.r = .37 * self.gefaess.shape[1]
@@ -398,11 +416,22 @@ class Mengen:
                 t[0] = t[5]
         self.werkzeug = k.geraet("g_loeffel", 900)
         self.dressing = bgr(dressing) if dressing else None
+        self.see = None
+        if sosse_drin:
+            n = int(.80 * self.gefaess.shape[1]) + 8
+            y, x = np.mgrid[0:n, 0:n].astype(np.float32) - n / 2
+            rr, a = np.hypot(x, y) / (n / 2 - 4), np.arctan2(y, x)
+            rille = np.sin(a * 2 + rr * 17) * np.clip(1.1 - rr, 0, 1) * np.clip(rr * 5, 0, 1)
+            m = runde_maske(n, n / 2 - 4)[..., None]
+            f = self.dressing * (1 + .11 * rille[..., None]) * np.clip(1 - .3 * np.clip((rr - .8) / .2, 0, 1), 0, 1)[..., None]
+            self.see = np.dstack([np.clip(f, 0, 255) * m, m * 255]).astype(np.uint8)
 
     def bild(self, q, d):
         k = self.k
         fr = kleb(k.brett.copy(), self.gefaess, CX, CY, 1, 0, schatten=44)
         winkel = max(0, q - .5) * 5.2
+        if self.see is not None:
+            kleb(fr, self.see, CX, CY, 1, winkel * 12)
         for i, (sp, x, y, w, art, _) in enumerate(self.teile):
             fall = min(1, max(0, (q - .004 * i - .05 * art) / .22))
             if fall <= 0:
@@ -702,8 +731,11 @@ class Pfanne:
     """Gusspfanne auf dem Grill: Stuecke brutzeln, werden geschwenkt und braun; auf Wunsch mit Kaesekruste."""
 
     def __init__(self, k, zutaten, ganz=None, zu=None, sosse=None, kruste=False, gar=True, teile=40, groesse=104,
-                 wurf=True):
+                 wurf=True, drin=False, unten=()):
+        """drin: alles liegt noch so in der Pfanne wie am Ende des vorigen Schritts."""
         self.k = k
+        self.drin = drin
+        self.unten = [(t[5], *t[1:4]) for t in k.streuung(list(unten), 20, .23 * 1320, 62)] if unten else []
         self.pf = k.geraet("g_pfanne", 1320)
         h, w = self.pf.shape[:2]
         self.dy = (.5 - .347) * h
@@ -715,6 +747,8 @@ class Pfanne:
             m = runde_maske(n, self.r, 6)[..., None]
             rau = rauschen(k.rng, n, n, 40)[..., None]
             self.sosse = np.dstack([np.clip(bgr(sosse) * (.86 + .28 * rau), 0, 255) * m, m * 255]).astype(np.uint8)
+            fein = np.clip(rauschen(k.rng, n, n, 34)[..., None] * 1.5 - .25, 0, 1) * m * .62
+            self.zug = np.dstack([np.clip(bgr(sosse) * 1.04, 0, 255) * fein, fein * 255]).astype(np.uint8)
         self.ganz = None
         fest = [z for z in zutaten if z not in PULVER]
         if ganz:
@@ -730,6 +764,9 @@ class Pfanne:
             self.teile.append((sp, fertig if gar else sp, x, y, dr, art))
         if ganz:
             self.teile = [t for t in self.teile if math.hypot(t[2], t[3]) > self.r * .60]
+        if drin and k.pfannen_teile:
+            self.teile = k.pfannen_teile
+        k.pfannen_teile = self.teile
         if kruste:
             n = int(self.r * 2) + 6
             rau = rauschen(k.rng, n, n, 34) * .6 + rauschen(k.rng, n, n, 11) * .4
@@ -743,11 +780,13 @@ class Pfanne:
         k = self.k
         fr = k.grill.copy()
         p = sanft(q / (d - .3))
-        sw = 26 * math.sin(q * 9) * sanft((q - .5) / .3) * (1 - sanft((q - d + .5) / .4)) * (0 if self.kruste else 1)
+        sw = 26 * math.sin(q * 9) * sanft((q - .5) / .3) * (1 - sanft((q - d + .5) / .4)) * (0 if self.kruste or self.drin else 1)
         px, py = CX + sw, CY - 70
         kleb(fr, self.pf, px, py + self.dy, 1, 0, schatten=40)
         if self.sosse is not None:
-            kleb(fr, self.sosse, px, py, deck=min(1, q / .25 + .2))
+            kleb(fr, self.sosse, px, py)
+        for sp, x, y, dr in self.unten:  # liegt schon in der Sosse
+            kleb(fr, sp, px + x, py + y, 1, dr, schatten=6)
         for a, r, ph in self.blasen:
             s = (q * 2.6 + ph) % 1
             c = int(190 * (1 - s))
@@ -760,13 +799,15 @@ class Pfanne:
             kleb(fr, self.ganz[f > .5] if self.wurf else mische(*self.ganz, p), px, py - (1 - rein) * 500 - 210 * hub, 1 + .12 * hub, 0,
                  gy=max(.06, abs(math.cos(math.pi * f))), schatten=int(16 + 30 * hub))
         for i, (roh, gar, x, y, dr, art) in enumerate(self.teile):
-            fall = min(1, max(0, (q - .10 * art - .005 * i) / .2))
+            fall = 1 if self.drin else min(1, max(0, (q - .10 * art - .005 * i) / .2))
             if fall <= 0:
                 continue
             wirf = max(0, math.sin(q * 9 + i * .9)) * abs(sw) * 1.6
             x2, y2 = x - sw * .8 * math.sin(i), y - wirf
             kleb(fr, mische(roh, gar, min(1, p)), px + x2, py + y2 - (1 - fall ** 2) * 700, 1, dr + sw * 2 * (i % 3 - 1),
                  schatten=8)
+        if self.sosse is not None and self.teile:  # Sosse legt sich ueber alles
+            kleb(fr, self.zug, px, py, deck=1 if self.drin else sanft((q - .5) / .9))
         if self.kruste:
             kleb(fr, self.kruste_bild, px, py, .97, 0, deck=sanft((q - .55) / (d - .9)) * .96)
         return k.feuer(fr, q, 1.1, .8)
@@ -806,25 +847,26 @@ class Topf:
 class Einkochen(Ruehren):
     """Sosse im Topf: Sie blubbert, wird dunkler und dicker, der Loeffel ruehrt langsam."""
 
-    def __init__(self, k, zutaten, farbe=None):
-        super().__init__(k, zutaten, farbe, topf=True)
+    def __init__(self, k, zutaten, farbe=None, pfanne=False, drin=()):
+        super().__init__(k, zutaten, farbe, topf=True, pfanne=pfanne, drin=drin)
         self.blasen = [(k.rng.uniform(0, 6.28), math.sqrt(k.rng.uniform(.02, .9)), k.rng.uniform(0, 1), k.rng.uniform(12, 34))
                        for _ in range(30)]
         self.hell = np.clip(self.fertig.astype(np.float32) * 1.12 + 8, 0, 255).astype(np.uint8)
 
     def bild(self, q, d):
         k = self.k
-        fr = kleb(k.grill.copy(), self.gefaess, CX, CY, 1, 0, schatten=44)
+        fr = kleb(k.grill.copy(), self.gefaess, CX, self.cy + self.dy, 1, 0, schatten=44)
         p = sanft(q / (d - .2))
         winkel = q * 3.4
         t = mische(kreisel(self.tex, 7 * p + 2, winkel * .3), kreisel(self.hell, 0, winkel * .4), sanft(p / .4))
         t = mische(t, kreisel(self.fertig, 0, winkel * .4), sanft((p - .3) / .7))
         sp = np.dstack([t.astype(np.float32) * self.rand * self.maske[..., None], self.maske * 255]).astype(np.uint8)
-        kleb(fr, sp, CX, CY)
+        kleb(fr, sp, CX, self.cy)
+        self.schwimmt(fr, q, winkel * .3)
         farbe = np.array(t[self.n // 2, self.n // 2], np.float32)
         for a, r, ph, gr in self.blasen:
             s = (q * 1.7 + ph) % 1
-            x, y = int(CX + self.r * .9 * r * math.cos(a + winkel * .3)), int(CY + self.r * .9 * r * math.sin(a + winkel * .3))
+            x, y = int(CX + self.r * .9 * r * math.cos(a + winkel * .3)), int(self.cy + self.r * .9 * r * math.sin(a + winkel * .3))
             if s < .75:
                 g = gr * s / .75
                 cv2.circle(fr, (x, y), int(g), tuple(int(c) for c in farbe * .82), -1, cv2.LINE_AA)
@@ -832,7 +874,7 @@ class Einkochen(Ruehren):
                 cv2.circle(fr, (int(x - g * .35), int(y - g * .35)), max(1, int(g * .18)), (226, 236, 246), -1, cv2.LINE_AA)
             else:
                 cv2.circle(fr, (x, y), int(gr * (1 + (s - .75))), tuple(int(c) for c in farbe * .9), 2, cv2.LINE_AA)
-        wx, wy = CX + self.r * .5 * math.cos(winkel), CY + self.r * .5 * math.sin(winkel)
+        wx, wy = CX + self.r * .5 * math.cos(winkel), self.cy + self.r * .5 * math.sin(winkel)
         neig = -34 + 9 * math.cos(winkel)
         c, s = math.cos(math.radians(neig)), math.sin(math.radians(neig))
         lg = self.werkzeug.shape[0] / 2 - 70
@@ -1099,6 +1141,13 @@ def automatisch(rezept, zutaten):
     if len(szenen) > 4:  # langes Garen nie weglassen
         mitte = sorted(range(1, len(szenen) - 1), key=lambda i: szenen[i][0] not in HEISS)[:2]
         szenen = [szenen[i] for i in [0, *sorted(mitte), len(szenen) - 1]]
+    arten = [x[0] for x in szenen]
+    if "pfanne" in arten:  # nahtlos weiter: gleiche Pfanne, Angebratenes bleibt sichtbar und braun
+        for x in szenen[arten.index("pfanne") + 1:]:
+            if x[0] == "einkochen":
+                x.append({"pfanne": True, "drin": fest[:2]})
+            elif x[0] == "topf":
+                x.append({"gar": True})
     if not szenen:
         art, wort = ("ruehren", "Verrühren") if creme and not fest else ("mengen", "Vermengen") \
             if rezept["methoden"] == ["ohne"] else ("wenden", "Grillen")

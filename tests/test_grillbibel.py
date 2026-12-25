@@ -202,7 +202,7 @@ def test_vorgang_szenen_und_bilder_vorhanden():
             opt = rest[0] if rest else {}
             erlaubt = inspect.signature(vg.SZENEN[art].__init__).parameters
             assert wort and set(opt) - vg.ANGABEN <= set(erlaubt), (url, art)
-            namen = zutaten + opt.get("stuecke", []) + [opt[k] for k in ("zu", "ganz", "mit", "huelle", "papier") if k in opt]
+            namen = zutaten + opt.get("stuecke", []) + (opt["drin"] if isinstance(opt.get("drin"), list) else []) + [opt[k] for k in ("zu", "ganz", "mit", "huelle", "papier") if k in opt]
             for name in namen:
                 assert gd.bild_da(name) or name in vg.FARBEN, (url, name)
 
