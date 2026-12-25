@@ -63,9 +63,10 @@
   "Josua 6",
   "Lukas 22,7-20",
   "1. Mose 37",
-  "Lukas 10,25-37"
+  "Lukas 10,25-37",
+  "Henoch 20"
  ],
- "story_count": 29,
+ "story_count": 30,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -376,6 +377,11 @@
    "time": "2026-12-25T06:54+01:00",
    "kind": "verse",
    "id": "2. Mose 14,14"
+  },
+  {
+   "time": "2026-12-25T16:25+01:00",
+   "kind": "story",
+   "id": "Henoch 20"
   }
  ]
 }
