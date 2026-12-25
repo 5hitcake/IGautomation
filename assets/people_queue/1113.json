@@ -2,32 +2,34 @@
   "slot": "11:13",
   "rejected": false,
   "persona": {
-    "gender": "man",
-    "age": 42,
+    "gender": "woman",
+    "age": 25,
     "age_range": [
-      40,
-      49
+      20,
+      29
     ],
     "heritage": [
-      "Aboriginal Australian",
-      "aboriginal_australian"
+      "West African",
+      "west_african"
     ],
-    "name": "Yarran",
-    "hair": "thinning hair",
-    "facial_hair": "a handlebar moustache",
-    "detail": "a gap between the front teeth",
+    "name": "Fatou",
+    "hair": "a messy bun",
+    "facial_hair": null,
+    "detail": "a faint, long-healed scar on the chin",
     "clothing": "a chef's white jacket",
-    "setting": "on a rainy sidewalk",
-    "lighting": "soft golden hour light",
-    "camera": "shot on Sony A7 III, 50mm f/1.8",
+    "setting": "in a sunflower field",
+    "lighting": "blue hour twilight",
+    "camera": "shot on iPhone, candid snapshot",
     "framing": "close-up headshot",
-    "expression": "a tired but friendly look, looking directly into the camera",
-    "attractive": "good-looking",
-    "traits": [],
+    "expression": "a thoughtful look, looking directly into the camera",
+    "attractive": "naturally pretty",
+    "traits": [
+      "dark red lipstick"
+    ],
     "bold": false
   },
-  "prompt": "Close-up headshot photo of a good-looking 42-year-old Aboriginal Australian man with thinning hair, a handlebar moustache and a gap between the front teeth, wearing a chef's white jacket, a tired but friendly look, looking directly into the camera, on a rainy sidewalk, soft golden hour light, shot on Sony A7 III, 50mm f/1.8, looks exactly 42 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
+  "prompt": "Close-up headshot photo of a naturally pretty 25-year-old young West African woman with a messy bun, dark red lipstick and a faint, long-healed scar on the chin, wearing a chef's white jacket, a thoughtful look, looking directly into the camera, in a sunflower field, blue hour twilight, shot on iPhone, candid snapshot, looks exactly 25 years old, age-accurate face, photorealistic, real photograph, natural skin texture with visible pores, unretouched, authentic everyday person, subtle film grain, sharp focus on the eyes, shallow depth of field, no fresh wounds, no cuts, no blood, no injuries, no text, no watermark",
   "model": "@cf/black-forest-labs/flux-2-klein-9b",
   "reserve": null,
-  "caption": "This person does not exist.\n\nHow old is he? Guess in the comments before the end 👀\n\nPerson No. 0141 · \"Yarran\"\n\nDoes this face remind you of someone? Tell us who 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n42\n\n#thispersondoesnotexist #aiportrait #aigenerated #lookalike #twinstranger"
+  "caption": "Nobody has ever met this person. Nobody ever will.\n\nHow old is she? Guess in the comments before the end 👀\n\nPerson No. 0143 · \"Fatou\"\n\nFind their real-life twin. Tag them in the comments 👇\n\n100% AI-generated. Any resemblance to real people is purely coincidental.\n\n🎨 Enjoying the portraits? Support the project – link in bio\n\n.\n.\n⬇️ Age ⬇️\n25\n\n#thispersondoesnotexist #aiportrait #aigenerated #faces #streetportrait"
 }
