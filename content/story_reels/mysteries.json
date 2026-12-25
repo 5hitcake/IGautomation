@@ -4175,6 +4175,56 @@
       "kicker": "Belegt – nicht erfunden",
       "source": "https://en.wikipedia.org/wiki/Saqqara_Bird",
       "generated": "2026-12-24"
+    },
+    {
+      "id": "dendera_licht",
+      "hook": {
+        "text": "Ein uraltes Relief zeigt eine *Lampe* ohne Flamme.",
+        "image": "ancient egyptian relief in the Hathor temple at Dendera, warm light, ref: true"
+      },
+      "scenes": [
+        {
+          "text": "Im Hathor-Tempel von Dendera in Ägypten befindet sich das Relief.",
+          "image": "Hathor temple at Dendera, Egypt, sunny day"
+        },
+        {
+          "text": "Es zeigt den Gott Harsomtus in einer ovalen *Kammer*.",
+          "image": "ancient egyptian relief of Harsomtus in an oval container, crypt, dim light, ref: true"
+        },
+        {
+          "text": "Die Kammer könnte die *Gebärmutter* der Göttin Nut darstellen.",
+          "image": "ancient egyptian relief of Nut, goddess of the sky, stars, night"
+        },
+        {
+          "text": "Einige Forscher glauben, es handle sich um eine Art *Lampe*.",
+          "image": "ancient egyptian relief of a djed pillar supporting a snake, warm light"
+        },
+        {
+          "text": "Andere sehen darin eine Darstellung der ägyptischen *Schöpfungsgeschichte*.",
+          "image": "ancient egyptian relief of Harsomtus emerging from a lotus flower, sunny day"
+        },
+        {
+          "text": "Bis heute ist die Bedeutung des Dendera-Lichts *unerklärt*.",
+          "image": "ancient egyptian relief in the Hathor temple at Dendera, mysterious, night, ref: true"
+        }
+      ],
+      "question": "Lampe oder Mythos?",
+      "tags": [
+        "#DenderaLicht",
+        "#ÄgyptischeMythologie",
+        "#Archäologie"
+      ],
+      "kicker": "Das steht in keinem Schulbuch",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Dendera_Krypta_48_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Dendera_Krypta_48_(cropped).jpg",
+        "author": "Olaf Tausch",
+        "license": "CC BY 3.0",
+        "description": "Krypta des Hathor-Tempels von Dendera, Ägypten",
+        "page": "https://commons.wikimedia.org/wiki/File:Dendera_Krypta_48_(cropped).jpg"
+      },
+      "source": "https://en.wikipedia.org/wiki/Dendera_light",
+      "generated": "2026-12-25"
     }
   ]
 }
