@@ -19,7 +19,6 @@ Beim allerersten Lauf ist die Warteschlange leer: dann gibt es nur die Raetsel-S
 
   python scripts/string_queue.py reveal  assets/string_art/out
   python scripts/string_queue.py enqueue assets/string_art/out
-  python scripts/string_queue.py clear   assets/string_art/out   (abends nur Aufloesung, nichts Neues)
 """
 import argparse
 import json
@@ -177,21 +176,13 @@ def cmd_teaser(out_dir):
     write_output(teaser=teaser)
 
 
-def cmd_clear(out_dir):
-    """Nach einer Aufloesung ohne neues Reel: Warteschlange leeren, sonst kaeme dasselbe Reel
-    morgen Abend noch einmal."""
-    if os.path.exists(QUEUED):
-        os.remove(QUEUED)
-    write_output(queued_video="", teaser="")
-
-
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["reveal", "enqueue", "teaser", "direct", "clear"])
+    ap.add_argument("command", choices=["reveal", "enqueue", "teaser", "direct"])
     ap.add_argument("out_dir")
     args = ap.parse_args(argv)
     {"reveal": cmd_reveal, "enqueue": cmd_enqueue, "teaser": cmd_teaser,
-     "direct": cmd_direct, "clear": cmd_clear}[args.command](args.out_dir)
+     "direct": cmd_direct}[args.command](args.out_dir)
 
 
 if __name__ == "__main__":
