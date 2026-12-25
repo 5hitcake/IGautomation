@@ -202,8 +202,7 @@ def test_trends_rarely_and_enough_iconic_motifs():
 
 
 
-def test_fallback_pattern_when_no_motif_is_recognisable(tmp_path, monkeypatch):
-    """12.12.: alle Motive unter der Qualitaetsgrenze -> kein Post. Jetzt: Muster als Ersatz."""
+def _run_all_quality_fail(tmp_path, monkeypatch, target):
     import sys
 
     log_path = tmp_path / "log.json"
@@ -211,6 +210,7 @@ def test_fallback_pattern_when_no_motif_is_recognisable(tmp_path, monkeypatch):
     monkeypatch.setattr(sp, "LOG", str(log_path))
     monkeypatch.setattr(sp, "telegram", lambda: None)
     monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [])
+    monkeypatch.setattr(sp, "special_for", lambda *a, **k: None)  # unabhaengig vom heutigen Datum
     monkeypatch.setattr(sp, "READY", str(tmp_path / "ready.json"))  # echtes ready.json nicht anfassen
     out = tmp_path / "out.txt"
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
@@ -218,19 +218,32 @@ def test_fallback_pattern_when_no_motif_is_recognisable(tmp_path, monkeypatch):
     def produce(m, rng, workdir, notify=None):
         if m["kind"] != "illusion":
             raise sp.QualityError(f"{m['title']}: 4/10")
-        video = os.path.join(workdir, "reel.mp4")
-        return video, {"motif": m["id"], "kind": m["kind"]}
+        return os.path.join(workdir, "reel.mp4"), {"motif": m["id"], "kind": m["kind"]}
 
     monkeypatch.setattr(sp, "produce", produce)
-    target = (datetime.now(timezone.utc) + timedelta(hours=1)).strftime("%H:%M")
     monkeypatch.setattr(sys, "argv", ["string_post.py", "--target", target, "--out", str(tmp_path)])
     sp.main()
-    res = out.read_text()
-    assert "publish=true" in res
-    log = json.loads(log_path.read_text())
-    assert log["posts"][-1]["kind"] == "illusion" and log["posts"][-1]["fallback"]
-    assert len([e for e in log["skipped"] if e.get("reason") == "quality"]) == sp.MAX_REROLLS + 1
+    return out.read_text(), json.loads(log_path.read_text())
 
+
+def test_no_pattern_as_substitute_at_noon_or_evening(tmp_path, monkeypatch):
+    """24.12.: 4 Motive nicht erkennbar -> Muster als Ersatz, abends sogar als Raetsel eingereiht.
+    Jetzt: mehr Versuche, dann mittags kein Post, abends nur die Aufloesung - nie ein Muster."""
+    res, log = _run_all_quality_fail(tmp_path, monkeypatch, "11:07")
+    assert "publish=false" in res and not log["posts"]
+    assert len([e for e in log["skipped"] if e.get("reason") == "quality"]) == \
+        sp.MAX_REROLLS + 1 + sp.MAX_QUALITY_FAILS
+    res, log = _run_all_quality_fail(tmp_path, monkeypatch, "17:07")
+    assert "publish=true" in res and "reveal_only=true" in res and not log["posts"]
+
+
+def test_queue_clear_after_reveal_only(tmp_path, monkeypatch):
+    import string_queue as sq
+    queued = tmp_path / "queued.json"
+    queued.write_text("{}")
+    monkeypatch.setattr(sq, "QUEUED", str(queued))
+    sq.main(["clear", str(tmp_path)])
+    assert not queued.exists()
 
 
 def test_template_style_matches_the_reference_posts():
@@ -326,6 +339,7 @@ def test_enqueue_ready_writes_next_post(tmp_path, monkeypatch):
 
 def test_pattern_slot_every_day_never_at_noon_or_evening(monkeypatch):
     monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [])
+    monkeypatch.setattr(sp, "special_for", lambda *a, **k: None)  # unabhaengig vom heutigen Datum
     cfg = _cfg()
     now = datetime.now(timezone.utc)
     posted = [{"id": i, "date": (now - timedelta(days=30)).isoformat()} for i in cfg.get("start_queue", [])]
@@ -367,6 +381,9 @@ def test_christmas_specials():
                                             for i in cfg["start_queue"]]}, random.Random(s))["id"]
               for s in range(60)}
     assert not normal & {m["id"] for m in cfg["motifs"] if m.get("season")}
+    xmas = datetime(2026, 12, 25, 10, tzinfo=timezone.utc)
+    assert sp.special_for(cfg, "noon", log, xmas) is None  # Weihnachts-Mandala nicht mehr mittags
+    assert sp.special_for(cfg, "pattern", log, xmas)["id"] == "xmas_mandala"
     for mid in ("xmas_mandala", "spider_web"):
         m = next(x for x in cfg["motifs"] if x["id"] == mid)
         spec, shape = sp.build_spec(m, None, random.Random(1))
@@ -386,9 +403,10 @@ def test_every_occasion_motif_exists_and_builds():
     cfg = _cfg()
     ids = {m["id"]: m for m in cfg["motifs"]}
     for key, occ in cfg["occasions"].items():
-        for slot in ("noon", "evening"):
+        for slot in ("noon", "evening", "pattern"):
             if occ.get(slot):
                 m = ids[occ[slot]]
+                assert (m["kind"] == "illusion") == (slot == "pattern"), (key, slot)  # Muster nur spaetabends
                 if m["kind"] == "illusion":
                     spec, _ = sp.build_spec(m, None, random.Random(1))
                     assert 150 < len(spec["segs"]) < 2500, m["id"]
@@ -400,7 +418,8 @@ def test_specials_from_occasions_and_yearly_repeat():
     cfg = _cfg()
     log = {"posts": [], "skipped": []}
     hallo = datetime(2027, 10, 31, 10, tzinfo=timezone.utc)
-    assert sp.special_for(cfg, "noon", log, hallo)["id"] == "spider_web"
+    assert sp.special_for(cfg, "pattern", log, hallo)["id"] == "spider_web"  # Muster-Termin
+    assert sp.special_for(cfg, "noon", log, hallo) is None
     # abends am 30.10. wird schon das Halloween-Abend-Motiv eingereiht (Raetsel-Story 24 h vorher)
     assert sp.special_for(cfg, "evening", log, hallo - timedelta(days=1))["id"] == "frankenstein"
     # 2026: Nikolaus = 2. Advent -> der Advent gewinnt

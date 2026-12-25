@@ -206,6 +206,10 @@ jobs:
             git fetch -q --depth 1 origin string-art-queue && git show "origin/string-art-queue:$file" > "$out/$file" || rm -f "$out/$file"
           fi
           python scripts/string_queue.py reveal "$out"
+          if [ "${{ steps.make.outputs.reveal_only }}" = "true" ]; then
+            python scripts/string_queue.py clear "$out"   # kein neues Reel (Motive nicht erkennbar)
+            exit 0
+          fi
           python scripts/string_queue.py enqueue "$out"
           python scripts/string_queue.py teaser "$out"   # Raetsel-Story fuer morgen Abend
 
