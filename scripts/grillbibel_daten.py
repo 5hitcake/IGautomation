@@ -6,6 +6,7 @@ Neue Rezepte, auch von der Community, landen damit automatisch in der Auswahl.
 import json
 import os
 import re
+import time
 
 import requests
 
@@ -15,6 +16,7 @@ TEXTE = os.path.join(ROOT, "content", "grillbibel", "reels.json")
 LOG = os.path.join(ROOT, "grillbibel_posted_log.json")
 AUSGABE = os.path.join(ROOT, "out_grillbibel")
 SEITE = os.environ.get("GRILLBIBEL_SEITE", "https://diegrillbibel.de/")
+QUELLE = "https://raw.githubusercontent.com/5hitcake/Grillbibel/main/"  # dieselben Dateien, falls die Seite ausfaellt
 MEDIEN_BRANCH = "grillbibel-media"
 SPEZIAL_BRANCH = "grillbibel-spezial"  # von Hand gebaute Reels: <url>.mp4
 METHODEN = {"gas": "Gasgrill", "kohle": "Holzkohle", "dutch": "Dutch Oven", "ohne": "Ohne Grill",
@@ -65,12 +67,32 @@ def _aufbereiten(rezepte):
     return rezepte
 
 
+def hole(url, wartezeiten=(5, 20, 45)):
+    """GET mit Geduld: antwortet die Website nicht, mehrmals versuchen, dann dieselbe Datei direkt von GitHub."""
+    ziele = [(url, w) for w in (0, *wartezeiten)]
+    if url.startswith(SEITE):
+        ziele.append((QUELLE + url[len(SEITE):], 0))
+    for i, (ziel, warten) in enumerate(ziele):
+        time.sleep(warten)
+        try:
+            resp = requests.get(ziel, timeout=60)
+            if resp.status_code < 500 and resp.status_code != 429:
+                return resp
+            fehler = f"HTTP {resp.status_code}"
+        except requests.RequestException as exc:
+            fehler = type(exc).__name__
+            if i == len(ziele) - 1:
+                raise
+        print(f"::warning::{ziel} antwortet nicht ({fehler})")
+    return resp
+
+
 def lade_rezepte(quelle=None):
     """Alle Rezepte. quelle: lokaler Pfad (Tests) oder None = live von der Website."""
     if quelle:
         with open(quelle, encoding="utf-8") as f:
             return _aufbereiten(json.load(f)["rezepte"])
-    resp = requests.get(SEITE + "rezepte.json", timeout=30)
+    resp = hole(SEITE + "rezepte.json")
     resp.raise_for_status()
     return _aufbereiten(resp.json()["rezepte"])
 

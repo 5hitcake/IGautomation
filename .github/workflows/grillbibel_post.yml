@@ -187,3 +187,11 @@ jobs:
           if [ -z "$TIKTOK_CLIENT_KEY" ] || [ -z "$TIKTOK_REFRESH_TOKEN" ]; then echo "Kein TikTok-Zugang hinterlegt."; exit 0; fi
           python scripts/tiktok_story_publish.py --post-file out_grillbibel/next_post.json
           python scripts/grillbibel_telegram.py tiktok
+
+      - name: Bescheid geben, wenn etwas schiefging
+        if: failure() && env.PUBLISH == 'true' && steps.publish.outcome != 'success'
+        env:
+          GRILLBIBEL_TELEGRAM_BOT_TOKEN: ${{ secrets.GRILLBIBEL_TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: pip install -q requests && python scripts/grillbibel_telegram.py fehler

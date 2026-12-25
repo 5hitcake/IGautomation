@@ -4,6 +4,7 @@ Secrets: GRILLBIBEL_TELEGRAM_BOT_TOKEN (neuer Bot von @BotFather, dort einmal au
 Ersatz TELEGRAM_BOT_TOKEN; TELEGRAM_CHAT_ID (gilt fuer alle Bots desselben Telegram-Kontos).
 
   python scripts/grillbibel_telegram.py gepostet   Bestaetigung nach dem Instagram-Post
+  python scripts/grillbibel_telegram.py fehler     Hinweis, wenn ein geplanter Post scheitert
   python scripts/grillbibel_telegram.py tiktok     Entwurf liegt bereit, Text zum Kopieren
 """
 import html
@@ -52,6 +53,11 @@ def kopierfeld(text):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "fehler":
+        was = "Reel" if os.environ.get("ART") == "reel" else "Wischbeitrag"
+        telegram("sendMessage", {"text": f"⚠️ Grillbibel: Das {was} von heute hat beim ersten Versuch nicht geklappt."
+                                 .replace("Das Wisch", "Der Wisch")})
+        sys.exit()
     with open(os.path.join(os.path.dirname(__file__), "..", "out_grillbibel", "next_post.json"), encoding="utf-8") as datei:
         inhalt = json.load(datei)
     ok = telegram("sendMessage", {"text": text_fuer(sys.argv[1], inhalt)})
