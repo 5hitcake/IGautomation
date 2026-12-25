@@ -14,8 +14,19 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from common import (  # noqa: E402
-    CHARACTERS, FIELD_H, FIELD_Y0, FPS, GOLD, GREY, INK, WHITE, SimResult, darken,
-                    draw_text, lighten)
+    CHARACTERS,
+    FIELD_H,
+    FIELD_Y0,
+    FPS,
+    GOLD,
+    GREY,
+    INK,
+    WHITE,
+    SimResult,
+    darken,
+    draw_text,
+    lighten,
+)
 
 SIZE = 172
 AX0 = (180 - SIZE) // 2
