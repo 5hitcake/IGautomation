@@ -560,6 +560,9 @@
       128,
       38,
       18
+     ],
+     "drin": [
+      "zwiebel"
      ]
     }
    ],
@@ -1007,6 +1010,17 @@
   ],
   "vorgang": [
    [
+    "pfanne",
+    "Zwiebel anschwitzen",
+    [
+     "zwiebel"
+    ],
+    {
+     "groesse": 64,
+     "teile": 46
+    }
+   ],
+   [
     "ruehren",
     "Käsesauce rühren",
     [
@@ -1021,7 +1035,29 @@
       70
      ],
      "mit": "g_schneebesen",
-     "topf": true
+     "pfanne": true,
+     "drin": [
+      "zwiebel"
+     ]
+    }
+   ],
+   [
+    "pfanne",
+    "Nudeln unterheben",
+    [
+     "nudeln"
+    ],
+    {
+     "sosse": [
+      246,
+      190,
+      70
+     ],
+     "gar": false,
+     "teile": 64,
+     "unten": [
+      "zwiebel"
+     ]
     }
    ],
    [
@@ -1031,8 +1067,14 @@
      "nudeln"
     ],
     {
-     "kruste": true,
-     "gar": false
+     "sosse": [
+      246,
+      190,
+      70
+     ],
+     "gar": false,
+     "drin": true,
+     "kruste": true
     }
    ]
   ]
@@ -1532,7 +1574,8 @@
       224,
       142,
       34
-     ]
+     ],
+     "pfanne": true
     }
    ],
    [
@@ -1893,6 +1936,28 @@
       108,
       32,
       16
+     ],
+     "pfanne": true
+    }
+   ],
+   [
+    "ruehren",
+    "Bacon zurückgeben",
+    [],
+    {
+     "farbe": [
+      108,
+      32,
+      16
+     ],
+     "basis": [
+      108,
+      32,
+      16
+     ],
+     "pfanne": true,
+     "drin": [
+      "bacon"
      ]
     }
    ]
@@ -1964,9 +2029,10 @@
     {
      "dressing": [
       246,
-      240,
-      220
-     ]
+      236,
+      204
+     ],
+     "sosse_drin": true
     }
    ]
   ]
@@ -2075,10 +2141,7 @@
    [
     "ruehren",
     "Kräuter unterrühren",
-    [
-     "mayo",
-     "zitrone"
-    ],
+    [],
     {
      "farbe": [
       244,
@@ -2087,6 +2150,11 @@
      ],
      "stuecke": [
       "kraeuter"
+     ],
+     "basis": [
+      246,
+      234,
+      184
      ]
     }
    ]
@@ -2143,6 +2211,10 @@
       142,
       36,
       18
+     ],
+     "pfanne": true,
+     "drin": [
+      "zwiebel"
      ]
     }
    ]
@@ -2197,10 +2269,7 @@
    [
     "ruehren",
     "Kräuter einrühren",
-    [
-     "senf",
-     "honig"
-    ],
+    [],
     {
      "farbe": [
       222,
@@ -2210,6 +2279,11 @@
      "stuecke": [
       "rosmarin",
       "kraeuter"
+     ],
+     "basis": [
+      222,
+      162,
+      48
      ]
     }
    ]
@@ -2260,15 +2334,18 @@
     "ruehren",
     "Cognac einrühren",
     [
-     "frischkaese",
-     "bourbon",
-     "ketchup"
+     "bourbon"
     ],
     {
      "farbe": [
       238,
       176,
       142
+     ],
+     "basis": [
+      240,
+      170,
+      140
      ]
     }
    ]
@@ -2323,10 +2400,7 @@
    [
     "ruehren",
     "Kräuter unterrühren",
-    [
-     "joghurt",
-     "mayo"
-    ],
+    [],
     {
      "farbe": [
       240,
@@ -2335,6 +2409,11 @@
      ],
      "stuecke": [
       "kraeuter"
+     ],
+     "basis": [
+      248,
+      244,
+      228
      ]
     }
    ]
@@ -2443,15 +2522,18 @@
     "ruehren",
     "Würzen",
     [
-     "mayo",
-     "rub",
-     "ketchup"
+     "rub"
     ],
     {
      "farbe": [
       222,
       122,
       88
+     ],
+     "basis": [
+      232,
+      136,
+      104
      ]
     }
    ]
@@ -2508,10 +2590,7 @@
    [
     "ruehren",
     "Ananas unterheben",
-    [
-     "frischkaese",
-     "senf"
-    ],
+    [],
     {
      "farbe": [
       242,
@@ -2520,6 +2599,11 @@
      ],
      "stuecke": [
       "ananas"
+     ],
+     "basis": [
+      242,
+      204,
+      92
      ]
     }
    ]
@@ -2592,7 +2676,8 @@
       206,
       120,
       76
-     ]
+     ],
+     "sosse_drin": true
     }
    ]
   ]
@@ -2667,9 +2752,10 @@
      "gar": true,
      "dressing": [
       234,
-      170,
-      120
-     ]
+      160,
+      110
+     ],
+     "sosse_drin": true
     }
    ]
   ]
@@ -2744,10 +2830,11 @@
     {
      "gar": true,
      "dressing": [
-      190,
-      206,
-      120
-     ]
+      176,
+      196,
+      98
+     ],
+     "sosse_drin": true
     }
    ]
   ]
@@ -2802,6 +2889,10 @@
       100,
       30,
       14
+     ],
+     "pfanne": true,
+     "drin": [
+      "zwiebel"
      ]
     }
    ]
@@ -2871,9 +2962,10 @@
     {
      "dressing": [
       248,
-      240,
-      214
-     ]
+      236,
+      198
+     ],
+     "sosse_drin": true
     }
    ]
   ]
@@ -2933,10 +3025,11 @@
     ],
     {
      "dressing": [
-      222,
-      120,
+      226,
+      122,
       72
-     ]
+     ],
+     "sosse_drin": true
     }
    ]
   ]
