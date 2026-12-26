@@ -1,0 +1,53 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #16122c; color: #fff; overscroll-behavior: none; }
+body { font: 15px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+.page { max-width: 420px; margin: 0 auto; padding: 28px 20px 40px; text-align: center; }
+h1 { font-size: 40px; line-height: 1; letter-spacing: 3px; color: #ffd640; text-shadow: 3px 3px 0 #b02a7a, 6px 6px 0 #180f22; margin: 8px 0 14px; }
+h2 { color: #ffd640; }
+.tag, .rules, .fine { color: #b8b2d8; }
+.fine { font-size: 12px; }
+.me { font-size: 22px; font-weight: bold; letter-spacing: 2px; margin: 4px 0 18px; }
+canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+#preview, #home-puck { display: block; margin: 6px auto 12px; }
+label { display: block; text-align: left; margin: 12px 0; color: #b8b2d8; }
+input[type=text], input:not([type]) { display: block; width: 100%; margin-top: 4px; padding: 12px; font: inherit; font-size: 20px; letter-spacing: 2px;
+  color: #fff; background: #211a3c; border: 2px solid #3a3060; border-radius: 8px; text-transform: uppercase; }
+input:focus { outline: none; border-color: #ffd640; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; }
+.check input { width: 22px; height: 22px; flex: none; accent-color: #ffd640; }
+.row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
+button { font: inherit; color: #fff; background: #2e2652; border: 2px solid #3a3060; border-radius: 10px; padding: 10px 14px; cursor: pointer; }
+button:active { transform: translateY(2px); }
+button.big { display: block; width: 100%; font-size: 20px; font-weight: bold; padding: 16px; background: #ffd640; color: #180f22; border-color: #180f22;
+  box-shadow: 0 5px 0 #b08a10; margin: 10px 0 18px; }
+.swatch { width: 38px; height: 38px; padding: 0; border-radius: 50%; }
+.swatch.on, .face.on, .tabs .on { border-color: #ffd640; box-shadow: 0 0 0 2px #ffd640; }
+.face { padding: 4px; }
+.err { color: #ff6a6a; min-height: 1.4em; margin: 0; }
+footer { margin-top: 30px; font-size: 12px; }
+footer a { color: #8a84a8; }
+#board-list { list-style: none; padding: 0; margin: 10px 0 20px; text-align: left; }
+#board-list li { display: grid; grid-template-columns: 30px 28px 1fr auto auto; gap: 8px; align-items: center; padding: 8px 10px;
+  background: #211a3c; border-radius: 8px; margin: 6px 0; }
+#board-list li.mine { outline: 2px solid #ffd640; }
+#board-list li.empty { display: block; text-align: center; color: #8a84a8; background: none; }
+#board-list b { color: #ffd640; text-align: right; }
+#board-list small { color: #8a84a8; }
+#board-list .p { font-weight: bold; color: #7cf29a; }
+#board-list canvas { width: 24px; height: 24px; }
+
+#play { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+#screen { display: block; }
+#pad { position: absolute; inset: 0; touch-action: none; }
+#dash { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(120px, calc(env(safe-area-inset-bottom) + 110px));
+  width: 92px; height: 92px; border-radius: 50%; font-weight: bold; font-size: 17px; background: rgba(255, 214, 64, .85); color: #180f22;
+  border: 3px solid #180f22; box-shadow: 0 5px 0 #b08a10; touch-action: none; }
+body:not([data-screen=play]) #dash, body:not([data-phase=play]):not([data-phase=countdown]) #dash { display: none; }
+#stick { position: fixed; width: 0; height: 0; pointer-events: none; }
+#stick::before { content: ""; position: absolute; width: 96px; height: 96px; transform: translate(-50%, -50%); border-radius: 50%;
+  border: 3px solid rgba(255,255,255,.35); background: rgba(255,255,255,.06); }
+#stick i { position: absolute; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.45); transform: translate(-50%, -50%); }
+#over { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); width: min(300px, 80vw); text-align: center; z-index: 2; }
+#over button:not(.big) { width: 100%; }
+@media (hover: hover) and (pointer: fine) { #dash { display: none; } }
