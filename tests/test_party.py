@@ -1,0 +1,83 @@
+"""Party-Reels: jedes Minispiel simuliert vollstaendig und liefert eine gueltige Rangliste."""
+import os
+import re
+import sys
+
+import pytest
+
+REPO = os.path.join(os.path.dirname(__file__), "..")
+ROOT = os.path.join(REPO, "scripts", "party")
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "games"))
+
+pytest.importorskip("scipy")
+
+from make_reel import GAMES, WEEK, load  # noqa: E402
+
+
+@pytest.mark.parametrize("name", list(GAMES))
+def test_game_simulates(name):
+    game = load(name)
+    res = game.simulate(3)
+    assert sorted(res.ranking) == [0, 1, 2, 3]
+    assert len(res.stats) == 4
+    assert len(res.states) > 30
+    st = res.states[-1]
+    assert len(game.values(st)) == 4
+    assert len(game.alive(st)) == 4
+    ok, why = game.exciting(res)
+    assert isinstance(ok, bool) and isinstance(why, str)
+
+
+def test_week_has_seven_games():
+    assert len(WEEK) == 7 and set(WEEK) == set(GAMES)
+    assert sorted(load(n).NO for n in WEEK) == list(range(1, 8))
+
+
+# --- Posten: Caption, Telegram-Klicks, Kommentar-Antworten, Zeitgeber -------------------------
+
+def test_caption_and_week():
+    import party_post as pp
+    cap = pp.caption_for("blockstack", 7)
+    assert "Episode #7" in cap and "Tomorrow: Light Snakes" in cap
+    assert "3 TAY" in cap and "SOL" not in cap
+    assert len(cap) < 2200
+    assert pp.caption_for("lavaclimb", 1).count("Tomorrow: Block Stack") == 1
+
+
+def test_parse_callback_only_own_chat():
+    import party_post as pp
+    def upd(chat, user, data):
+        return {"callback_query": {"message": {"chat": {"id": chat}}, "from": {"id": user}, "data": data}}
+    assert pp.parse_callback(upd(5, 5, "ok:ab"), "5", "ab") == "ok"
+    assert pp.parse_callback(upd(5, 5, "new:ab"), "5", "ab") == "new"
+    assert pp.parse_callback(upd(5, 6, "ok:ab"), "5", "ab") is None
+    assert pp.parse_callback(upd(5, 5, "ok:zz"), "5", "ab") is None
+
+
+def test_party_comment_replies():
+    sys.path.insert(0, os.path.join(REPO, "scripts"))
+    import ig_comment_replies as cr
+    log = [{"episode": 3, "winner": "REX", "ranking": ["REX", "TAY", "LUMI", "NYX"]}]
+    media = {"caption": "🎮 GAME 1 · Block Stack  |  Episode #3\n..."}
+    assert cr.party_guess("4!") == 3 and cr.party_guess("Tay 🔥") == 2
+    assert cr.party_guess("1 or 2") is None
+    _, msg = cr.reply_party({"id": "a", "text": "4"}, media, log)
+    assert "Rex" in msg
+    _, msg = cr.reply_party({"id": "b", "text": "tay"}, media, log)
+    assert "Tay" in msg and "2nd" in msg
+    # People-Posts werden weiter wie bisher beantwortet
+    action, msg = cr.reply_people({"id": "c", "text": "nice"}, {"caption": 'Person No. 0001 · "Ana"'})
+    assert action == "reply" and "Episode" not in msg
+
+
+def test_scheduler_switches_people_to_party():
+    js_path = os.path.join(REPO, "cloudflare", "people_scheduler", "src", "index.js")
+    js = open(js_path, encoding="utf-8").read()
+    assert 'PARTY_WORKFLOW = "party_post.yml"' in js
+    wf = open(os.path.join(REPO, ".github", "workflows", "party_post.yml"), encoding="utf-8").read()
+    block = js.split("export const PARTY_MODES = {", 1)[1].split("};", 1)[0]
+    modes = re.findall(r'"([^"]+)"', block)
+    assert len(modes) == 2
+    for mode in modes:
+        assert f'- "{mode}"' in wf

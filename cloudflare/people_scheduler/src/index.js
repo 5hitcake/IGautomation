@@ -10,6 +10,26 @@ export const SCHEDULE = {
   "43 20 * * *": "Abend-Freigabe (Reel fuer 20:43)",
 };
 
+// Ab Mo 28.12.2026 wird @people.that.dont.exist zu ARCADE RIVALS: die People-Termine oben enden
+// (der letzte Lauf ist die Abend-Freigabe am So 27.12.), stattdessen taeglich ein Spiel-Reel
+// (party_post.yml): Freigabe per Telegram 11:22-12:45 UTC (zwischen den Fenstern der anderen Seiten),
+// Post aus der Warteschlange um 18:22 deutscher Zeit.
+export const PEOPLE_END = Date.parse("2026-12-28T00:00:00Z");
+export const PARTY_WORKFLOW = "party_post.yml";
+export const PARTY_START = Date.parse("2026-12-27T23:00:00Z"); // Mo 28.12. 00:00 deutscher Zeit
+export const PARTY_REVIEW_UTC = "11:22";
+export const PARTY_POST_BERLIN = "18:22";
+export const PARTY_MODES = { review: "Freigabe (Post spaeter um 18:22)", post: "Warteschlange jetzt posten" };
+
+export function partyMode(scheduledTime) {
+  if (new Date(scheduledTime).getTime() < PARTY_START) return null;
+  const d = new Date(scheduledTime);
+  const utc = `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
+  if (utc === PARTY_REVIEW_UTC) return PARTY_MODES.review;
+  if (berlinTime(scheduledTime).hhmm === PARTY_POST_BERLIN) return PARTY_MODES.post;
+  return null;
+}
+
 // Story-Reels (story_reels.yml) + Grillbibel (grillbibel_post.yml): EIN gemeinsamer
 // Cron-Trigger (Gratis-Tarif: max. 5 pro Konto). Der Worker schaut auf die Uhrzeit und startet
 // nur zu den Zeiten in STORY_SLOTS (UTC) bzw. GRILLBIBEL_SLOTS (deutsche Zeit).
@@ -242,6 +262,10 @@ export function jobsFor(cron, scheduledTime, times = null) {
         workflow: POC_WORKFLOW,
       });
     }
+    const party = partyMode(scheduledTime);
+    if (party) {
+      jobs.push({ label: `Arcade Rivals: ${party}`, inputs: { mode: party, game: "" }, workflow: PARTY_WORKFLOW });
+    }
     if (mindsetDue(scheduledTime)) {
       jobs.push({ label: "Mindset-Zitat-Reel", inputs: { slot: "mindset" }, workflow: MINDSET_WORKFLOW });
     }
@@ -258,7 +282,9 @@ export function jobsFor(cron, scheduledTime, times = null) {
     return jobs;
   }
   const mode = SCHEDULE[cron];
-  if (mode) jobs.push({ label: mode, inputs: { mode } });
+  if (mode && new Date(scheduledTime).getTime() >= PEOPLE_END) {
+    console.log(`People-Termin beendet (ARCADE RIVALS seit 28.12.2026): ${mode}`);
+  } else if (mode) jobs.push({ label: mode, inputs: { mode } });
   else console.log(`Unbekannter Termin: ${cron}`);
   return jobs;
 }
