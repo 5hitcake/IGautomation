@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from common import (  # noqa: E402
+from partykit import (  # noqa: E402
     CHARACTERS,
     FIELD_H,
     FIELD_Y0,
@@ -369,5 +369,5 @@ class QuadPong:
 
 
 if __name__ == "__main__":
-    from common import run_cli
+    from partykit import run_cli
     run_cli(QuadPong)

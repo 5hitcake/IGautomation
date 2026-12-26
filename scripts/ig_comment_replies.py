@@ -21,6 +21,7 @@ Die Tokens brauchen die Berechtigung instagram_business_manage_comments.
 """
 import argparse
 import hashlib
+import json
 import os
 import re
 from datetime import datetime, timedelta, timezone
@@ -160,7 +161,54 @@ def age_guess(text):
     return int(nums[0]) if len(nums) == 1 and 10 <= int(nums[0]) <= 99 else None
 
 
+PARTY_NAMES = ["LUMI", "NYX", "TAY", "REX"]
+PARTY_LOG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "party_posted_log.json")
+PARTY_RIGHT = ["🏆 Called it! {winner} won Episode #{ep}. Nice one!",
+               "Yes! 🎯 {winner} took the trophy. You know your players 👀",
+               "Spot on! {winner} wins 🏆 Who's your pick for tomorrow?"]
+PARTY_WRONG = ["So close! {guess} came {place}, {winner} took the trophy 🏆 Try again tomorrow!",
+               "Not this time 😅 {winner} won, {guess} finished {place}. New game tomorrow!",
+               "Ouch! {guess} ended up {place}. {winner} was unstoppable 🏆"]
+PARTY_OTHER = ["Thanks for watching! 🕹️ Who's your favorite: Lumi, Nyx, Tay or Rex?",
+               "Glad you like it! 🎮 New game every day, follow so you don't miss it.",
+               "Thank you! 🙌 Which game should we play next?"]
+PLACES = ["1st", "2nd", "3rd", "4th"]
+
+
+def party_guess(text):
+    """'3', 'Tay!', 'I think 2 🔥' -> Index 0-3; nichts Eindeutiges -> None."""
+    t = text.strip().upper()
+    if len(t) > 40:
+        return None
+    hits = {int(n) - 1 for n in re.findall(r"(?<!\d)([1-4])(?!\d)", t)}
+    hits |= {i for i, n in enumerate(PARTY_NAMES) if re.search(rf"\b{n}\b", t)}
+    return hits.pop() if len(hits) == 1 else None
+
+
+def reply_party(comment, media, log=None):
+    ep = re.search(r"Episode #(\d+)", media.get("caption", "") or "")
+    if log is None:
+        try:
+            with open(PARTY_LOG, encoding="utf-8") as fh:
+                log = json.load(fh)
+        except (OSError, ValueError):
+            log = []
+    entry = next((e for e in log if ep and e.get("episode") == int(ep.group(1))), None)
+    guess = party_guess(comment.get("text", ""))
+    if entry and guess is not None:
+        name = PARTY_NAMES[guess]
+        if name == entry["winner"]:
+            return "reply", pick(PARTY_RIGHT, comment["id"]).format(winner=entry["winner"].title(),
+                                                                    ep=entry["episode"])
+        place = PLACES[entry["ranking"].index(name)] if name in entry["ranking"] else "behind"
+        return "reply", pick(PARTY_WRONG, comment["id"]).format(winner=entry["winner"].title(),
+                                                                guess=name.title(), place=place)
+    return "reply", pick(PARTY_OTHER, comment["id"])
+
+
 def reply_people(comment, media):
+    if re.search(r"Episode #\d+", media.get("caption", "") or ""):
+        return reply_party(comment, media)  # ARCADE RIVALS (ab 28.12.2026 auf derselben Seite)
     text = comment.get("text", "")
     ans = people_answer(media.get("caption", ""))
     guess = age_guess(text)

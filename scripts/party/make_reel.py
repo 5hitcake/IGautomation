@@ -13,11 +13,12 @@ import json
 import os
 import random
 import sys
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "games"))
 
-from common import CHARACTERS, build_reel, find_result  # noqa: E402
+from partykit import CHARACTERS, build_reel, find_result  # noqa: E402
 
 GAMES = {
     "blockstack": ("blockstack", "BlockStack"),
@@ -48,7 +49,8 @@ def main():
     name = args.game
     if not name:
         day = args.day or "today"
-        idx = datetime.datetime.utcnow().weekday() if day == "today" else DAYS.index(day)
+        today = datetime.datetime.now(ZoneInfo("Europe/Berlin"))
+        idx = today.weekday() if day == "today" else DAYS.index(day)
         name = WEEK[idx]
     game = load(name)
     sysrng = random.SystemRandom()

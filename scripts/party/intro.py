@@ -1,7 +1,8 @@
+# ruff: noqa: E501
 """Das feste Intro aller Party-Reels (ca. 6 s).
 
 Ablauf:
-  0.0  Logo PIXEL PARTY faellt Buchstabe fuer Buchstabe ins Bild
+  0.0  Logo ARCADE RIVALS faellt Buchstabe fuer Buchstabe ins Bild
   1.0  Logo wandert nach oben, die vier Spieler springen nacheinander in ihre Farbfelder
   3.4  alle jubeln, WHO WINS? knallt ins Bild
   4.0  COMMENT 1 2 3 OR 4 mit 3-2-1-Countdown, die Felder blinken reihum
@@ -27,7 +28,7 @@ BG = (22, 18, 44)
 INK = (24, 16, 34)
 WHITE = (255, 255, 255)
 GOLD = (255, 214, 64)
-LOGO = "PIXEL PARTY"
+LOGO = "ARCADE RIVALS"
 ENTRANCE = [1.05, 1.60, 2.15, 2.70]          # Auftritt je Spieler
 SIGNATURE = ["wave", "point", "thumbsup", "idle"]  # Lumi winkt, Nyx zeigt, Sol Daumen, Rex Arme verschraenkt
 CHEER = ["cheer", "fistpump", "fistpump", "laugh"]
@@ -76,14 +77,14 @@ def _logo(img, t):
     move = ease((t - 0.85) / 0.3)
     big = move < 0.5
     scale = 4 if big else 2
-    lines = ["PIXEL", "PARTY"] if big else [LOGO]
+    lines = ["ARCADE", "RIVALS"] if big else [LOGO]
     y0 = 112 if big else int(12 + (1 - move) * 50)
     k = 0
     for li, line in enumerate(lines):
         x = (W - text_width(line, scale)) // 2
         for ch in line:
             if ch != " ":
-                p = (t - (0.06 + k * 0.07)) / 0.22
+                p = (t - (0.05 + k * 0.06)) / 0.22
                 if p > 0:
                     color = CHARACTERS[k % 4]["color"]
                     drop = (1 - ease_out_back(p)) * -50 if big else 0
@@ -229,9 +230,9 @@ def frames(duration=DURATION, fps=FPS):
 def audio(track, t0=0.0):
     """Intro-Jingle ab t0 in die Spur legen."""
     # Logo: aufsteigende Blips je Buchstabe
-    scale = ["C5", "D5", "E5", "G5", "A5", "C6", "D6", "E6", "G6", "A6"]
-    for k in range(10):
-        track.add(t0 + 0.06 + k * 0.07, tone(freq(scale[k]), 0.07, "square", 0.10, 0.25))
+    scale = ["C5", "D5", "E5", "G5", "A5", "C6", "D6", "E6", "G6", "A6", "C7", "D7"]
+    for k in range(12):
+        track.add(t0 + 0.05 + k * 0.06, tone(freq(scale[k]), 0.06, "square", 0.10, 0.25))
     track.add(t0 + 0.8, tone(freq("C4"), 0.25, "triangle", 0.3, slide=0.0))
     track.add(t0 + 0.85, noise(0.25, 0.10, seed=3))
     # Auftritte: jede Figur hat ihren eigenen Akkord

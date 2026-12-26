@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Zerlegt generierte Posen-Sheets (weisser Hintergrund) in einzelne Pixel-Sprites.
 
 python scripts/party/cut_poses.py <key> <sheet> <namen,komma,getrennt> [indizes] [--height N]

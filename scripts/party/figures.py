@@ -17,7 +17,7 @@ CHARACTERS = [
      "dark": (120, 30, 80), "title": "STAR PRINCESS"},
     {"key": "nyx", "name": "NYX", "player": 2, "color": (156, 78, 230), "light": (206, 164, 255),
      "dark": (60, 24, 104), "title": "MOON PRINCESS"},
-    {"key": "sol", "name": "SOL", "player": 3, "color": (40, 130, 255), "light": (150, 200, 255),
+    {"key": "sol", "name": "TAY", "player": 3, "color": (40, 130, 255), "light": (150, 200, 255),
      "dark": (16, 50, 120), "title": "SKY HERO"},
     {"key": "rex", "name": "REX", "player": 4, "color": (232, 44, 44), "light": (255, 150, 140),
      "dark": (100, 16, 24), "title": "WILD RIVAL"},

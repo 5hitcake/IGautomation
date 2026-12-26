@@ -30,3 +30,7 @@ assets/story_reels/*/next_story.json
 out_grillbibel/
 assets/grillbibel/zutaten_roh/
 out_rezeptfotos/
+
+# ARCADE RIVALS: Reels liegen auf dem Branch party-media
+assets/party_generated/*.mp4
+assets/party_generated/reel_*.json

@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Gemeinsames Geruest fuer alle Minispiel-Reels.
 
 Ein Reel besteht aus:

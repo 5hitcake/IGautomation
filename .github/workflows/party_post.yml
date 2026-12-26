@@ -1,0 +1,152 @@
+name: Arcade Rivals
+
+# Taeglich ein Minispiel-Reel auf @people.that.dont.exist (ab 28.12.2026 ARCADE RIVALS).
+# Wochenplan (deutsche Zeit): Mo Block Stack, Di Light Snakes, Mi Coin Maze, Do Quad Pong,
+# Fr Bomb Grid, Sa Sumo Ice, So Lava Climb.
+# Der Cloudflare-Worker cloudflare/people_scheduler startet zwei Laeufe:
+#   11:22 UTC  Freigabe: Reel rendern (Sieger fair ausgelost) -> Telegram (✅ / 🔄 / ❌) bis 12:45 UTC,
+#              ohne Antwort gilt es als freigegeben -> Warteschlange (Video auf Branch party-media)
+#   18:22 deutsche Zeit  Post aus der Warteschlange
+# Das Freigabe-Fenster liegt zwischen den Telegram-Fenstern der anderen Seiten (gleicher Bot moeglich).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Was soll passieren?"
+        type: choice
+        default: "Freigabe (Post spaeter um 18:22)"
+        options:
+          - "Freigabe (Post spaeter um 18:22)"
+          - "Warteschlange jetzt posten"
+          - "Sofort: rendern, 15 Min. Bedenkzeit, posten"
+          - "Nur Vorschau per Telegram (kein Post)"
+      game:
+        description: "Spiel erzwingen (leer = Spiel des Tages)"
+        type: choice
+        default: ""
+        options: ["", blockstack, snakes, coinmaze, quadpong, bombgrid, sumoice, lavaclimb]
+
+permissions:
+  contents: write
+
+env:
+  IG_AI_LABEL: "true"
+  REVIEW_UNTIL: "12:45"   # UTC
+  POST_TIME: "18:22"      # deutsche Zeit (nur fuer den Telegram-Text; Start kommt vom Worker)
+
+concurrency:
+  group: party-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Modus bestimmen
+        id: mode
+        env:
+          HAS_IG: ${{ secrets.PTNE_API_TOKEN != '' && secrets.PTNE_ACCOUNT_TOKEN != '' }}
+        run: |
+          if [ "$HAS_IG" != "true" ]; then
+            echo "::warning::PTNE_API_TOKEN / PTNE_ACCOUNT_TOKEN fehlen."
+            exit 0
+          fi
+          game=""
+          [ -n "${{ github.event.inputs.game }}" ] && game="--game ${{ github.event.inputs.game }}"
+          case "${{ github.event.inputs.mode }}" in
+            Warteschlange*) echo "kind=post" >> "$GITHUB_OUTPUT" ;;
+            Sofort*) echo "kind=now" >> "$GITHUB_OUTPUT"; echo "args=--wait-minutes 15 --post-time sofort $game" >> "$GITHUB_OUTPUT" ;;
+            Nur*) echo "kind=preview" >> "$GITHUB_OUTPUT"; echo "args=--wait-minutes 30 --dry-run $game" >> "$GITHUB_OUTPUT" ;;
+            *) echo "kind=review" >> "$GITHUB_OUTPUT"; echo "args=--until $REVIEW_UNTIL --post-time $POST_TIME $game" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - uses: actions/setup-python@v5
+        if: steps.mode.outputs.kind != ''
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        if: steps.mode.outputs.kind != ''
+        run: pip install requests Pillow numpy scipy
+
+      - name: Schon erledigt? (eine Freigabe bzw. ein Post pro Tag)
+        id: gate
+        if: steps.mode.outputs.kind != ''
+        run: python scripts/party/party_post.py --check-queue
+
+      - name: Reel rendern + Freigabe per Telegram
+        id: review
+        if: >-
+          (steps.mode.outputs.kind == 'review' && steps.gate.outputs.queued != 'true' && steps.gate.outputs.posted_today != 'true')
+          || (steps.mode.outputs.kind == 'now' && steps.gate.outputs.posted_today != 'true')
+          || steps.mode.outputs.kind == 'preview'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          python scripts/party/party_post.py ${{ steps.mode.outputs.args }}
+
+      - name: Freigegebenes Reel auf den Medien-Branch + Warteschlange committen
+        if: steps.review.outputs.queued == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tmp=$(mktemp -d)
+          cp "assets/party_generated/${{ steps.review.outputs.file }}" "$tmp/"
+          ( cd "$tmp"
+            git init -q -b party-media
+            git add .
+            git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -qm "Aktuelles Reel"
+            git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" party-media )
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/party_generated/next_post.json
+          git commit -m "Arcade Rivals: Freigabe $(TZ=Europe/Berlin date +%Y-%m-%d)"
+          for i in 1 2 3; do { git pull --rebase -q || { git rebase --abort; false; }; } && git push && break; sleep 5; done
+
+      - name: Publish to Instagram
+        id: publish
+        if: >-
+          github.ref == 'refs/heads/main' && (
+            (steps.mode.outputs.kind == 'post' && steps.gate.outputs.queued == 'true')
+            || (steps.mode.outputs.kind == 'now' && steps.review.outputs.queued == 'true'))
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.PTNE_API_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.PTNE_ACCOUNT_TOKEN }}
+        run: |
+          sleep 20  # raw.githubusercontent.com braucht nach dem Push einen Moment
+          python scripts/publish.py --post-file assets/party_generated/next_post.json
+
+      - name: Log committen
+        if: steps.publish.outcome == 'success'
+        run: |
+          python scripts/party/party_post.py --mark-posted
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add party_posted_log.json assets/party_generated/next_post.json
+          ep=$(python -c "import json;print(json.load(open('assets/party_generated/next_post.json'))['episode'])")
+          git commit -m "Arcade Rivals: Episode $ep"
+          for i in 1 2 3; do { git pull --rebase -q || { git rebase --abort; false; }; } && git push && break; sleep 5; done
+
+      - name: Ergebnis per Telegram melden
+        if: always() && steps.mode.outputs.kind != '' && steps.mode.outputs.kind != 'preview'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${{ steps.publish.outcome }}" = "success" ]; then
+            msg="🎮 Arcade-Rivals-Reel ist online"
+          elif [ "${{ steps.publish.outcome }}" = "failure" ] || [ "${{ steps.review.outcome }}" = "failure" ]; then
+            msg="⚠️ Arcade Rivals: Fehler - Details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          elif [ "${{ steps.mode.outputs.kind }}" = "post" ] && [ "${{ steps.gate.outputs.queued }}" != "true" ]; then
+            msg="ℹ️ Arcade Rivals: Heute liegt kein freigegebenes Reel bereit, es wurde nichts gepostet."
+          else
+            exit 0
+          fi
+          python scripts/party/party_post.py --notify "$msg"
