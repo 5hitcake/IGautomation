@@ -11,10 +11,10 @@ export const SCHEDULE = {
 };
 
 // Ab Mo 28.12.2026 wird @people.that.dont.exist zu ARCADE RIVALS: die People-Termine oben enden
-// (der letzte Lauf ist die Abend-Freigabe am So 27.12.), stattdessen taeglich ein Spiel-Reel
+// (People auf Wunsch schon ab Sa 26.12. gestoppt), ab Mo 28.12. taeglich ein Spiel-Reel
 // (party_post.yml): Freigabe per Telegram 11:22-12:45 UTC (zwischen den Fenstern der anderen Seiten),
 // Post aus der Warteschlange um 18:22 deutscher Zeit.
-export const PEOPLE_END = Date.parse("2026-12-28T00:00:00Z");
+export const PEOPLE_END = Date.parse("2026-12-26T00:00:00Z");
 export const PARTY_WORKFLOW = "party_post.yml";
 export const PARTY_START = Date.parse("2026-12-27T23:00:00Z"); // Mo 28.12. 00:00 deutscher Zeit
 export const PARTY_REVIEW_UTC = "11:22";
@@ -283,7 +283,7 @@ export function jobsFor(cron, scheduledTime, times = null) {
   }
   const mode = SCHEDULE[cron];
   if (mode && new Date(scheduledTime).getTime() >= PEOPLE_END) {
-    console.log(`People-Termin beendet (ARCADE RIVALS seit 28.12.2026): ${mode}`);
+    console.log(`People-Termin beendet (People gestoppt am 26.12.2026): ${mode}`);
   } else if (mode) jobs.push({ label: mode, inputs: { mode } });
   else console.log(`Unbekannter Termin: ${cron}`);
   return jobs;
