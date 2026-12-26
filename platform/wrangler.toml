@@ -1,0 +1,30 @@
+# ARCADE RIVALS – Online-Plattform (Prototyp). Lokal: npm run dev
+name = "arcade-rivals"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/ws/*"]
+
+[vars]
+LOBBY_SECONDS = "30"
+
+[[durable_objects.bindings]]
+name = "MATCHMAKER"
+class_name = "Matchmaker"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Matchmaker", "Room"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "arcade-rivals"
+database_id = "00000000-0000-0000-0000-000000000000"  # wird beim ersten Deploy ersetzt
+migrations_dir = "migrations"
