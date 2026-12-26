@@ -16,6 +16,7 @@ const DT = 1 / (FPS * SUB);
 const ACC = 230;
 const FRICTION = 0.9;
 const DASH = 150;
+const HUMAN_SPEED = 115;
 export const DASH_CD = Math.round(2.4 * FPS);
 const STARTS = [Math.PI / 2, -Math.PI / 2, Math.PI, 0];
 
@@ -97,9 +98,19 @@ export class SumoGame {
       if (this.bots[p.i]) {
         if (--p.think <= 0) this.decide(p, r);
       } else {
+        // Wie die Bots: der Stick gibt die Wunsch-Geschwindigkeit vor, der Puck bremst und
+        // lenkt selbst dorthin (gutes Ice-Feeling, aber kein endloses Wegrutschen).
         const inp = this.inputs[p.i];
-        p.ax = inp.x * ACC;
-        p.ay = inp.y * ACC;
+        const mag = Math.hypot(inp.x, inp.y);
+        let ax, ay, lim;
+        if (mag > 0.08) {
+          ax = (inp.x * HUMAN_SPEED - p.vx) * 5; ay = (inp.y * HUMAN_SPEED - p.vy) * 5; lim = ACC * 1.4;
+        } else {
+          ax = -p.vx * 2; ay = -p.vy * 2; lim = ACC * 0.7;   // Stick los = sanft abbremsen
+        }
+        const a = Math.hypot(ax, ay);
+        if (a > lim) { ax = ax / a * lim; ay = ay / a * lim; }
+        p.ax = ax; p.ay = ay;
         if (inp.dash) {
           inp.dash = false;
           let ux = inp.x, uy = inp.y;
@@ -253,6 +264,7 @@ export class SumoGame {
       p: this.pucks.map((p) => [
         Math.round(p.x * 10), Math.round(p.y * 10), p.alive ? 1 : 0, p.fall ?? -1,
         p.heavy > 0 ? 1 : 0, p.dashing > 0 ? 1 : 0, Math.round(p.face[0] * 100), Math.round(p.face[1] * 100), p.cd,
+        Math.round(p.vx), Math.round(p.vy),
       ]),
       e: this.events,
     };

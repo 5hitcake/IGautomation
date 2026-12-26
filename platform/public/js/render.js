@@ -178,7 +178,7 @@ export function strip(ctx, slots, seat, status) {
 }
 
 // Live-Spielbild aus einem (interpolierten) Zustand
-export function drawGame(ctx, st, slots, seat, t, fx) {
+export function drawGame(ctx, st, slots, seat, t, fx, aim = null) {
   rect(ctx, 0, 0, W - 1, H - 1, BG);
   water(ctx, t);
   floe(ctx, st.r);
@@ -211,6 +211,14 @@ export function drawGame(ctx, st, slots, seat, t, fx) {
     }
     ellipse(ctx, p.x - PR, p.y - PR + 3, p.x + PR, p.y + PR + 3, "#5a82aa");
     puck(ctx, p.x, p.y, s.color, s.face, [p.dx, p.dy], { gold: p.heavy && Math.floor(st.f / 3) % 2 });
+    if (i === seat && aim && Math.hypot(aim.x, aim.y) > 0.1) {
+      // Zielrichtung sofort anzeigen (reagiert ohne Netz-Verzoegerung)
+      for (let k = 0; k < 3; k++) {
+        const d = PR + 4 + k * 4;
+        const ax = p.x + aim.x * d, ay = p.y + aim.y * d;
+        rect(ctx, ax - (k < 2 ? 1 : 0), ay - (k < 2 ? 1 : 0), ax, ay, k === 2 ? WHITE : GOLD);
+      }
+    }
     if (i === seat) {
       const by = p.y - PR - 12 + (Math.floor(t * 4) % 2);
       text(ctx, p.x, by, "YOU", GOLD, { center: true, shadow: INK });

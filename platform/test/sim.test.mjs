@@ -35,3 +35,11 @@ test("Eingaben werden begrenzt", () => {
   g.setInput(1, NaN, Infinity, false);
   assert.equal(g.inputs[1].x, 0);
 });
+
+test("Schwierigkeit: ein durchschnittlicher Mensch hat faire Chancen gegen die Bots", async () => {
+  const { stats } = await import("./human.mjs");
+  const s = stats(200, (r) => 0.35 + r() * 0.5);
+  console.log("Mensch gegen Bots", s);
+  assert.ok(s.places[0] / 200 >= 0.25, "zu selten Sieger");
+  assert.ok(s.places[3] / 200 <= 0.3, "zu oft Letzter");
+});
