@@ -47,6 +47,7 @@ SIDES = ["bottom", "top", "left", "right"]
 class QuadPong:
     NO = 4
     NAME = "QUAD PONG"
+    SONG = "quadpong"   # platform/public/music/quadpong.mp3 (gleiche Musik wie online)
     RULE = "3 MISSES AND YOU'RE OUT"
     MUSIC = {"bpm": 150,
              "bass": ["A2", None, "A2", "E3", "G2", None, "G2", "D3", "F2", None, "F2", "C3", "E2", "E2", "G#2", "B2"],
