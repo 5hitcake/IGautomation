@@ -11,12 +11,12 @@ export const SCHEDULE = {
 };
 
 // Ab Mo 28.12.2026 wird @people.that.dont.exist zu ARCADE RIVALS: die People-Termine oben enden
-// (People auf Wunsch schon ab Sa 26.12. gestoppt), ab Mo 28.12. taeglich ein Spiel-Reel
+// (People auf Wunsch ab Sa 26.12. gestoppt), ab Sa 26.12. taeglich ein Spiel-Reel
 // (party_post.yml): Freigabe per Telegram 11:22-12:45 UTC (zwischen den Fenstern der anderen Seiten),
 // Post aus der Warteschlange um 18:22 deutscher Zeit.
 export const PEOPLE_END = Date.parse("2026-12-26T00:00:00Z");
 export const PARTY_WORKFLOW = "party_post.yml";
-export const PARTY_START = Date.parse("2026-12-27T23:00:00Z"); // Mo 28.12. 00:00 deutscher Zeit
+export const PARTY_START = Date.parse("2026-12-26T00:00:00Z"); // Start vorgezogen auf Sa 26.12.
 export const PARTY_REVIEW_UTC = "11:22";
 export const PARTY_POST_BERLIN = "18:22";
 export const PARTY_MODES = { review: "Freigabe (Post spaeter um 18:22)", post: "Warteschlange jetzt posten" };
