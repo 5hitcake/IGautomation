@@ -4190,6 +4190,55 @@
       },
       "source": "https://de.wikipedia.org/wiki/Hexenprozesse_von_Salem",
       "generated": "2026-12-26"
+    },
+    {
+      "id": "bell_witch",
+      "hook": {
+        "text": "Ein Farmer in Tennessee hörte plötzlich seltsame Geräusche auf seinem Hof.",
+        "image": "old farmhouse in rural Tennessee, 19th century, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Die Familie Bell wurde von 1817 bis 1821 von einer unsichtbaren Entität heimgesucht.",
+          "image": "family gathered around a table, concerned faces, candlelight"
+        },
+        {
+          "text": "Die Entität, genannt *Kate*, konnte sprechen, die Umgebung beeinflussen und ihre Form ändern.",
+          "image": "old, mysterious woman in a green dress, standing in a forest, misty atmosphere"
+        },
+        {
+          "text": "Die Familie hörte seltsame Geräusche, wie das Knarren von Bäumen und das Rasseln von Ketten.",
+          "image": "old, creepy forest at night, branches creaking, moonlight"
+        },
+        {
+          "text": "Die Entität zeigte sich auch als *poltergeistartig*, indem sie Gegenstände bewegte und die Familie belästigte.",
+          "image": "objects moving on their own, family members looking frightened, dark room"
+        },
+        {
+          "text": "Die Familie suchte Hilfe bei Freunden und Nachbarn, aber die Entität blieb ein Rätsel.",
+          "image": "family and friends gathered around a table, discussing the strange occurrences, concerned faces"
+        },
+        {
+          "text": "Die Entität prophezeite sogar den Tod des Familienvaters, John Bell, und hielt ihr Versprechen.",
+          "image": "old, mysterious woman in a green dress, standing in a forest, pointing to a grave, misty atmosphere"
+        }
+      ],
+      "question": "Glaubst du an übernatürliche Erscheinungen?",
+      "tags": [
+        "#BellWitch",
+        "#Poltergeist"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/WmPorterBurnWitch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "WmPorterBurnWitch.jpg",
+        "author": "M. V. Ingram",
+        "license": "Public domain",
+        "description": "William Porter Attempts to Burn the Witch",
+        "page": "https://commons.wikimedia.org/wiki/File:WmPorterBurnWitch.jpg"
+      },
+      "source": "https://en.wikipedia.org/wiki/Bell_Witch",
+      "generated": "2026-12-26"
     }
   ]
 }
