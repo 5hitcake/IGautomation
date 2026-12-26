@@ -361,6 +361,12 @@
    "kind": "superhero",
    "date": "2026-12-26T15:53:55+00:00",
    "title": "King Kong"
+  },
+  {
+   "id": "tri_hexagon",
+   "kind": "illusion",
+   "date": "2026-12-26T20:53:37+00:00",
+   "title": "Hexagon Twist"
   }
  ],
  "skipped": [

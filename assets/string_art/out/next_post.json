@@ -1,22 +1,15 @@
 {
   "type": "reel",
-  "file": "reel_trend_king_kong_20261226_1555.mp4",
+  "file": "reel_tri_hexagon_20261226_2053.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Hard to believe this is just thread. King Kong 🔨🧵\n\n360 nails · 6050 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #kingkong #satisfying #oddlysatisfying",
-  "motif": "trend_king_kong",
-  "kind": "superhero",
-  "title": "King Kong",
-  "template_source": "pollinations:flux",
-  "nails": 360,
-  "threads": 6050,
-  "quality": {
-    "seen": "dark gorilla-like face with heavy brow and an expressive eye area, centered portrait in monotone lines",
-    "score": 6.2,
-    "match": 6.0,
-    "problem": "The eyes are not clearly defined as distinct dark shapes; facial features blend into the dark mass, making the King Kong identification only somewhat plausible ",
-    "ok": true,
-    "by": "pollinations"
-  },
-  "created_at": "2026-12-26T15:57:23+00:00"
+  "caption": "1260 straight lines. Not a single curve. 🌀\n\n1260 nails · 1260 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #illusion #opart #satisfying",
+  "motif": "tri_hexagon",
+  "kind": "illusion",
+  "title": "Hexagon Twist",
+  "template_source": null,
+  "nails": 1260,
+  "threads": 1260,
+  "quality": null,
+  "created_at": "2026-12-26T20:55:32+00:00"
 }
