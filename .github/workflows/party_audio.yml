@@ -1,0 +1,48 @@
+name: Arcade Rivals Audio (Pollinations)
+
+# Erzeugt Musik und Figuren-Stimmen ueber pollinations.ai und laedt sie als Artefakt hoch
+# (wird erst nach Pruefung per Pull Request uebernommen). Braucht POLLINATIONS_API_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      music:
+        description: "Musik erzeugen (Namen, Komma-getrennt; 'all' = alle; leer = keine)"
+        default: "all"
+      voices:
+        description: "Stimmen erzeugen fuer (lumi,nyx,sol,rex; 'all' = alle; leer = keine)"
+        default: "all"
+      duration:
+        description: "Songlaenge in Sekunden"
+        default: "60"
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Abhaengigkeiten
+        run: |
+          pip install requests numpy scipy
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Erzeugen
+        env:
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          MUSIC: ${{ inputs.music }}
+          VOICES: ${{ inputs.voices }}
+          DURATION: ${{ inputs.duration }}
+        run: |
+          args=()
+          if [ -n "$MUSIC" ]; then args+=(--music --duration "$DURATION"); [ "$MUSIC" != "all" ] && args+=(--only "$MUSIC"); fi
+          if [ -n "$VOICES" ]; then args+=(--voices); [ "$VOICES" != "all" ] && args+=(--chars "$VOICES"); fi
+          python scripts/party/gen_audio_pollinations.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arcade-audio
+          path: |
+            assets/party/music/
+            assets/party/voices/*.wav
+          retention-days: 14
