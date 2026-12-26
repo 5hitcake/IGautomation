@@ -4139,6 +4139,57 @@
       },
       "source": "https://en.wikipedia.org/wiki/MV_Joyita",
       "generated": "2026-12-25"
+    },
+    {
+      "id": "salem_hexenprozesse",
+      "hook": {
+        "text": "Ein Dorf in Neuengland, wo 19 Menschen wegen Hexerei hingerichtet wurden.",
+        "image": "17th century village in New England with thatched roof houses and a church, autumn leaves"
+      },
+      "scenes": [
+        {
+          "text": "Im Jahr 1692 begannen die Hexenprozesse in Salem, ausgelöst durch seltsame Verhaltensweisen von Mädchen.",
+          "image": "17th century girls in New England, dressed in colonial clothing, looking frightened, autumn leaves",
+          "ref": true
+        },
+        {
+          "text": "Die Mädchen beschuldigten drei Frauen, darunter eine Sklavin namens Tituba, der Hexerei.",
+          "image": "17th century women in New England, dressed in colonial clothing, looking accused, autumn leaves"
+        },
+        {
+          "text": "Die Anschuldigungen dehnten sich auf weitere Personen aus, darunter eine bettlägerige Großmutter.",
+          "image": "17th century grandmother in New England, dressed in colonial clothing, looking ill, autumn leaves"
+        },
+        {
+          "text": "Das Gericht verhandelte die Fälle und verurteilte fast alle Beschuldigten zum Tod.",
+          "image": "17th century courtroom in New England, with judges and accused, autumn leaves"
+        },
+        {
+          "text": "Ein achtzigjähriger Bauer weigerte sich, sich als schuldig oder unschuldig zu bekennen, und wurde gefoltert.",
+          "image": "17th century old man in New England, dressed in colonial clothing, looking tortured, autumn leaves"
+        },
+        {
+          "text": "Die Hexenprozesse endeten im Januar 1693, nachdem viele Menschen ihr Leben verloren hatten.",
+          "image": "17th century village in New England, with thatched roof houses and a church, winter snow",
+          "ref": true
+        }
+      ],
+      "question": "Waren die Hexenprozesse gerechtfertigt?",
+      "tags": [
+        "#salemhexenprozesse",
+        "#hexenverfolgung"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/SalemWitchcraftTrial.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "SalemWitchcraftTrial.jpg",
+        "author": "William A. Crafts",
+        "license": "Public domain",
+        "description": "Pioneers in the Settlement of America",
+        "page": "https://commons.wikimedia.org/wiki/File:SalemWitchcraftTrial.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Hexenprozesse_von_Salem",
+      "generated": "2026-12-26"
     }
   ]
 }
