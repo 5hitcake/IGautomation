@@ -4318,6 +4318,47 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Vela_incident",
       "generated": "2026-12-26"
+    },
+    {
+      "id": "westall_ufo",
+      "hook": {
+        "text": "Schüler sahen 1966 ein *fliegendes Objekt* über Melbourne.",
+        "image": "students watching a flying object in the sky, 1960s Melbourne, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Am 6. April 1966 beobachteten Schüler und ein Lehrer der Westall High School ein Objekt.",
+          "image": "students and teacher looking up at the sky, 1960s Melbourne, trees in the background"
+        },
+        {
+          "text": "Es wurde als rund mit einer gewölbten Oberseite und weiß, grau oder silbern beschrieben.",
+          "image": "close-up of a round, domed object in the sky, 1960s Melbourne, cloudy background"
+        },
+        {
+          "text": "Einige Zeugen berichteten, das Objekt sei von fünf unbekannten Flugzeugen verfolgt worden.",
+          "image": "five planes chasing a flying object in the sky, 1960s Melbourne, dramatic clouds"
+        },
+        {
+          "text": "Andere sahen das Objekt landen und wieder starten, oder es schweben.",
+          "image": "a flying object hovering above a field, 1960s Melbourne, trees in the background"
+        },
+        {
+          "text": "Die Schüler fanden eine Landestelle mit einem Kreis aus verbranntem oder niedergedrücktem Gras.",
+          "image": "students looking at a circular area of burnt or pressed-down grass, 1960s Melbourne, sunny day"
+        },
+        {
+          "text": "Die Erklärungen reichen von einem Wetterballon bis hin zu einem *UFO*.",
+          "image": "a weather balloon in the sky, 1960s Melbourne, cloudy background"
+        }
+      ],
+      "question": "Wetterballon oder UFO?",
+      "tags": [
+        "#UFO",
+        "#Westall",
+        "#Australien"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Westall_UFO",
+      "generated": "2026-12-26"
     }
   ]
 }
