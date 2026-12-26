@@ -517,7 +517,8 @@ def build_reel(game, res, out):
     tr.add(t_title + 3 * COUNT_S / 4, tone(freq("A6"), 0.3, "square", 0.12, 0.5))
     if getattr(game, "SONG", None):   # Synthwave-Song wie auf der Online-Plattform (songs.json)
         import synth
-        tr.add(t_game, synth.render(game.SONG, len(seq) / FPS))
+        song = synth.render_file(game.SONG, len(seq) / FPS)
+        tr.add(t_game, song if song is not None else synth.render(game.SONG, len(seq) / FPS))
     else:
         music(tr, t_game, (len(seq)) / FPS, game.MUSIC)
     lib = sfx_library()

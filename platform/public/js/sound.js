@@ -94,7 +94,7 @@ export function sfx(name) { try { SFX[name]?.(); } catch { /* kein Audio */ } }
 // ------------------------------------------------------------------ Musik
 // Eigene Kompositionen in a-Moll. 16 Schritte pro Takt; "." = Pause.
 // Songs liegen in songs.json (gemeinsam mit den Instagram-Reels, scripts/party/synth.py)
-const { chords: CHORDS, songs: SONGS } = await fetch("/js/songs.json").then((r) => r.json());
+const { chords: CHORDS, songs: SONGS, files: SONGS_FILES } = await fetch("/js/songs.json").then((r) => r.json());
 
 function parseLead(line) { return line.split(/\s+/); }
 
@@ -132,11 +132,42 @@ function prepare(name) {
   return { song, stepDur: 60 / song.bpm / 4, leads: song.lead && song.lead.map(parseLead) };
 }
 
+// Fertige Songdateien (KI-generiert, platform/public/music/<name>.mp3) haben Vorrang vor dem Synthesizer
+const FILES = SONGS_FILES || {};
+const buffers = {};
+
+async function loadFile(name) {
+  if (!(name in buffers)) {
+    buffers[name] = fetch(FILES[name]).then((r) => r.arrayBuffer()).then((b) => ac.decodeAudioData(b)).catch(() => null);
+  }
+  return buffers[name];
+}
+
 export function music(name) {
   if (current?.name === name) return;
   stopMusic();
-  if (!name || !SONGS[name]) return;
+  if (!name || (!SONGS[name] && !FILES[name])) return;
   try { ctx(); } catch { return; }
+  if (FILES[name]) {
+    const st = { name, src: null, gain: null };
+    current = st;
+    loadFile(name).then((buf) => {
+      if (current !== st) return;
+      if (!buf) { current = null; if (SONGS[name]) synthMusic(name); return; }
+      const src = ac.createBufferSource(), g = ac.createGain();
+      src.buffer = buf; src.loop = true;
+      g.gain.setValueAtTime(0.0001, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.9, ac.currentTime + 0.6);
+      src.connect(g).connect(master);
+      src.start();
+      st.src = src; st.gain = g;
+    });
+    return;
+  }
+  synthMusic(name);
+}
+
+function synthMusic(name) {
   const { song, stepDur, leads } = prepare(name);
   const st = { name, step: 0, next: ac.currentTime + 0.1 };
   st.timer = setInterval(() => {
@@ -150,7 +181,14 @@ export function music(name) {
 }
 
 export function stopMusic() {
-  if (current) clearInterval(current.timer);
+  if (current) {
+    clearInterval(current.timer);
+    if (current.src) {
+      const { src, gain } = current;
+      gain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.15);
+      src.stop(ac.currentTime + 0.6);
+    }
+  }
   current = null;
 }
 
