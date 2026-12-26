@@ -191,7 +191,7 @@ export function drawGame(ctx, st, slots, seat, t, fx, aim = null) {
     }
   }
   if (st.s) star(ctx, st.s[0], st.s[1], st.f);
-  const order = [0, 1, 2, 3].sort((a, b) => st.p[a].y - st.p[b].y);
+  const order = [0, 1, 2, 3].sort((a, b) => (a === seat) - (b === seat) || st.p[a].y - st.p[b].y);   // eigener Puck zuletzt (oben)
   for (const i of order) {
     const p = st.p[i], s = slots[i];
     if (!p.alive) {

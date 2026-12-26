@@ -72,13 +72,17 @@ export class SumoGame {
   get t() { return this.f / FPS; }
   get radius() { return radiusAt(this.t); }
 
-  setInput(i, x, y, dash) {
+  // x/y: Stick (Wunsch-Richtung), dash: rammen; ax/ay: Richtung fuer den Dash, falls der Stick gerade losgelassen ist
+  setInput(i, x, y, dash, ax, ay) {
     const d = Math.hypot(x, y);
     if (d > 1) { x /= d; y /= d; }
     const inp = this.inputs[i];
     inp.x = Number.isFinite(x) ? x : 0;
     inp.y = Number.isFinite(y) ? y : 0;
-    if (dash) inp.dash = true;
+    if (dash) {
+      inp.dash = true;
+      inp.aim = Number.isFinite(ax) && Number.isFinite(ay) && Math.hypot(ax, ay) > 0.2 ? [ax, ay] : null;
+    }
   }
 
   step() {
@@ -114,7 +118,7 @@ export class SumoGame {
         if (inp.dash) {
           inp.dash = false;
           let ux = inp.x, uy = inp.y;
-          if (Math.hypot(ux, uy) < 0.2) [ux, uy] = p.face;
+          if (Math.hypot(ux, uy) < 0.2) [ux, uy] = inp.aim || p.face;
           this.dash(p, ux, uy);
         }
         const sp = Math.hypot(p.vx, p.vy);
