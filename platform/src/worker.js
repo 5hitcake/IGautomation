@@ -159,7 +159,7 @@ export class Room extends DurableObject {
       return;
     }
     if (msg.t === "in" && conn.slot >= 0 && this.game && this.phase === "play") {
-      this.game.setInput(conn.slot, Number(msg.x) || 0, Number(msg.y) || 0, !!msg.d);
+      this.game.setInput(conn.slot, Number(msg.x) || 0, Number(msg.y) || 0, !!msg.d, Number(msg.ax), Number(msg.ay));
     }
   }
 

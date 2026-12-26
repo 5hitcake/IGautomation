@@ -2,7 +2,7 @@
 import { W, H, FPS } from "./sumo.js";
 import { COLORS, FACES } from "./looks.js";
 import * as R from "./render.js";
-import { sfx, setMuted, isMuted } from "./sound.js";
+import { sfx, setMuted, isMuted, music, stopMusic } from "./sound.js";
 
 const $ = (s) => document.querySelector(s);
 const screens = ["setup", "home", "play", "board"];
@@ -80,8 +80,9 @@ $("#btn-play").onclick = () => play();
 $("#btn-board").onclick = () => board("day");
 $("#btn-edit").onclick = () => { draft = { color: me.color, face: me.face }; buildSetup(); show("setup"); };
 $("#btn-back").onclick = () => goHome();
-$("#btn-mute").onclick = () => { setMuted(!isMuted()); $("#btn-mute").textContent = isMuted() ? "🔇" : "🔊"; };
-$("#btn-mute").textContent = isMuted() ? "🔇" : "🔊";
+function muteLabels() { for (const b of ["#btn-mute", "#btn-mute2"]) $(b).textContent = isMuted() ? "🔇" : "🔊"; }
+for (const b of ["#btn-mute", "#btn-mute2"]) $(b).onclick = () => { setMuted(!isMuted()); muteLabels(); };
+muteLabels();
 
 // ---------------------------------------------------------------- Rangliste
 document.querySelectorAll("[data-period]").forEach((b) => (b.onclick = () => board(b.dataset.period)));
@@ -133,13 +134,14 @@ let game = null;
 
 function play() {
   show("play");
-  requestAnimationFrame(stickHome);
+  requestAnimationFrame(() => joyShow(0, 0));
+  music("lobby");
   $("#over").hidden = true;
   if (game) game.close();
   game = new Match();
 }
 $("#btn-again").onclick = () => play();
-$("#btn-menu").onclick = () => { if (game) game.close(); game = null; document.body.dataset.phase = ""; goHome(); };
+$("#btn-menu").onclick = () => { if (game) game.close(); game = null; stopMusic(); document.body.dataset.phase = ""; goHome(); };
 
 class Match {
   constructor() {
@@ -176,7 +178,7 @@ class Match {
       this.slots = m.slots; this.left = m.left;
       if (this.slots.filter(Boolean).length > before && before) sfx("join");
     }
-    if (m.t === "start") { this.slots = m.slots; this.phase = "countdown"; this.goAt = performance.now() + m.go * 1000; this.lastCount = -1; }
+    if (m.t === "start") { music("game"); this.slots = m.slots; this.phase = "countdown"; this.goAt = performance.now() + m.go * 1000; this.lastCount = -1; }
     if (m.t === "s") {
       const st = decode(m);
       for (const [type, who] of m.e) {
@@ -186,12 +188,15 @@ class Match {
         if (type === "power") sfx("power");
       }
       st.at = performance.now();
+      const mine = st.p[this.seat];
+      if (mine) { const btn = $("#dash"); btn.classList.toggle("ready", mine.alive && mine.cd === 0); btn.classList.toggle("cooling", !mine.alive || mine.cd > 0); }
       this.snaps.push(st);
       if (this.snaps.length > 30) this.snaps.shift();
       if (this.phase === "countdown" && st.f > 0) this.phase = "play";
     }
     if (m.t === "end") {
       this.result = m; this.slots = m.slots; this.phase = "end"; this.endAt = performance.now();
+      stopMusic();
       sfx(m.ranking[0] === this.seat ? "win" : "end");
       setTimeout(() => { if (game === this) $("#over").hidden = false; }, 1200);
     }
@@ -259,8 +264,11 @@ class Match {
     if (this.phase !== "play" || !this.ws || this.ws.readyState !== 1) return;
     const i = this.input;
     const changed = Math.abs(i.x - i.lx) > 0.05 || Math.abs(i.y - i.ly) > 0.05;
+    if (Math.hypot(i.x, i.y) > 0.3) { i.aim = [i.x, i.y]; i.aimAt = now; }
     if (i.dash || (changed && now - i.sent > 33) || now - i.sent > 250) {
-      this.ws.send(JSON.stringify({ t: "in", x: +i.x.toFixed(2), y: +i.y.toFixed(2), d: i.dash ? 1 : 0 }));
+      const msg = { t: "in", x: +i.x.toFixed(2), y: +i.y.toFixed(2), d: i.dash ? 1 : 0 };
+      if (i.dash && i.aim && now - i.aimAt < 600) { msg.ax = +i.aim[0].toFixed(2); msg.ay = +i.aim[1].toFixed(2); }
+      this.ws.send(JSON.stringify(msg));
       i.dash = false; i.sent = now; i.lx = i.x; i.ly = i.y;
     }
   }
@@ -281,44 +289,52 @@ function decode(m) {
 
 // ---------------------------------------------------------------- Steuerung
 // Touch: irgendwo ziehen = lenken (virtueller Stick), DASH-Knopf = rammen
+// Der Daumen kann links irgendwo aufsetzen; der Ursprung wandert mit, wenn man ueber den Rand
+// hinauszieht. So zeigt die Richtung immer dorthin, wohin der Daumen gerade schiebt.
 const stick = { id: null, ox: 0, oy: 0 };
-const knob = $("#stick");
 const pad = $("#pad");
-function stickAt(x, y, dx = 0, dy = 0) {
-  knob.style.left = `${x}px`; knob.style.top = `${y}px`;
-  knob.firstElementChild.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+const MAX = 36;
+function joyShow(x, y) {
+  // Arcade-Stick: Kugel kippt in Eingaberichtung (leichte Draufsicht)
+  const bx = x * 30, by = y * 22;
+  $("#joyShaft").setAttribute("d", `M0 10 L${bx} ${-40 + by}`);
+  $("#joyBall").setAttribute("transform", `translate(${bx} ${by})`);
+  $("#joyShadow").setAttribute("cx", bx * 0.6);
 }
-function stickHome() {
-  const r = pad.getBoundingClientRect();
-  stickAt(r.left + Math.min(110, r.width * 0.27), r.top + r.height / 2);
-  knob.classList.remove("active");
-}
-window.addEventListener("resize", stickHome);
 pad.addEventListener("pointerdown", (e) => {
-  if (e.target.closest("#dash")) return;
+  if (e.target.closest("#dash, #btn-mute2")) return;
   stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY;
   pad.setPointerCapture(e.pointerId);
-  knob.classList.add("active");
-  stickAt(e.clientX, e.clientY);
 });
 pad.addEventListener("pointermove", (e) => {
   if (e.pointerId !== stick.id || !game) return;
-  const dx = e.clientX - stick.ox, dy = e.clientY - stick.oy, d = Math.hypot(dx, dy), max = 40;
-  const k = d > max ? max / d : 1;
-  // kleine tote Zone, danach sofort kraeftig (0.25 Auslenkung = schon 40 % Tempo)
-  const m = Math.min(1, d / max), mm = m < 0.08 ? 0 : 0.25 + 0.75 * m;
-  game.input.x = d ? (dx / d) * mm : 0; game.input.y = d ? (dy / d) * mm : 0;
-  stickAt(stick.ox, stick.oy, dx * k, dy * k);
+  let dx = e.clientX - stick.ox, dy = e.clientY - stick.oy;
+  const d = Math.hypot(dx, dy);
+  if (d > MAX) {   // Ursprung nachziehen
+    stick.ox = e.clientX - (dx / d) * MAX; stick.oy = e.clientY - (dy / d) * MAX;
+    dx = (dx / d) * MAX; dy = (dy / d) * MAX;
+  }
+  const m = Math.min(1, Math.hypot(dx, dy) / MAX), mm = m < 0.12 ? 0 : 0.3 + 0.7 * m;
+  const n = Math.hypot(dx, dy) || 1;
+  game.input.x = (dx / n) * mm; game.input.y = (dy / n) * mm;
+  joyShow(game.input.x, game.input.y);
 });
 const release = (e) => {
   if (e.pointerId !== stick.id) return;
   stick.id = null;
-  stickHome();
+  joyShow(0, 0);
   if (game) { game.input.x = 0; game.input.y = 0; }
 };
 pad.addEventListener("pointerup", release);
 pad.addEventListener("pointercancel", release);
-$("#dash").addEventListener("pointerdown", (e) => { e.preventDefault(); if (game) game.input.dash = true; navigator.vibrate?.(20); });
+const dashBtn = $("#dash");
+dashBtn.addEventListener("pointerdown", (e) => {
+  e.preventDefault(); e.stopPropagation();
+  dashBtn.classList.add("down");
+  if (game) game.input.dash = true;
+  navigator.vibrate?.(20);
+});
+for (const ev of ["pointerup", "pointercancel", "pointerleave"]) dashBtn.addEventListener(ev, () => dashBtn.classList.remove("down"));
 
 // Tastatur: Pfeile/WASD + Leertaste
 const keys = new Set();
@@ -329,6 +345,7 @@ function keyInput() {
   for (const k of keys) if (KEYMAP[k]) { x += KEYMAP[k][0]; y += KEYMAP[k][1]; }
   const d = Math.hypot(x, y) || 1;
   game.input.x = x / d; game.input.y = y / d;
+  joyShow(game.input.x, game.input.y);
 }
 window.addEventListener("keydown", (e) => {
   if (document.body.dataset.screen !== "play") return;
