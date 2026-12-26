@@ -55,44 +55,12 @@
 <section id="play" hidden>
   <canvas id="screen"></canvas>
   <div id="pad">
-    <div class="bolt tl"></div><div class="bolt tr"></div><div class="bolt bl"></div><div class="bolt br"></div>
     <div id="joy" aria-hidden="true">
-      <svg viewBox="-80 -95 160 160">
-        <defs>
-          <radialGradient id="gBall" cx="38%" cy="30%" r="70%"><stop offset="0" stop-color="#ffd0d0"/><stop offset=".18" stop-color="#ff5a5a"/><stop offset=".6" stop-color="#d40f0f"/><stop offset="1" stop-color="#6a0000"/></radialGradient>
-          <radialGradient id="gWasher" cx="50%" cy="35%" r="65%"><stop offset="0" stop-color="#3c3c48"/><stop offset=".7" stop-color="#15151b"/><stop offset="1" stop-color="#050507"/></radialGradient>
-          <linearGradient id="gShaft" x1="0" x2="1"><stop offset="0" stop-color="#6e6e7a"/><stop offset=".35" stop-color="#f2f2f8"/><stop offset=".6" stop-color="#9a9aa6"/><stop offset="1" stop-color="#4a4a54"/></linearGradient>
-          <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a34"/><stop offset="1" stop-color="#111117"/></linearGradient>
-        </defs>
-        <rect x="-62" y="-30" width="124" height="80" rx="10" fill="url(#gPlate)" stroke="#000" stroke-width="2"/>
-        <circle cx="-52" cy="-20" r="3" fill="#777"/><circle cx="52" cy="-20" r="3" fill="#777"/><circle cx="-52" cy="40" r="3" fill="#777"/><circle cx="52" cy="40" r="3" fill="#777"/>
-        <ellipse cx="0" cy="10" rx="44" ry="30" fill="url(#gWasher)" stroke="#000" stroke-width="2"/>
-        <ellipse cx="0" cy="10" rx="13" ry="9" fill="#020203"/>
-        <ellipse id="joyShadow" cx="0" cy="12" rx="24" ry="9" fill="rgba(0,0,0,.45)"/>
-        <g id="joyStick">
-          <path id="joyShaft" d="M0 10 L0 -40" stroke="url(#gShaft)" stroke-width="11" stroke-linecap="round"/>
-          <g id="joyBall">
-            <circle cx="0" cy="-48" r="27" fill="url(#gBall)" stroke="#3a0000" stroke-width="2"/>
-            <ellipse cx="-9" cy="-60" rx="9" ry="6" fill="rgba(255,255,255,.55)"/>
-          </g>
-        </g>
-      </svg>
+      <div class="joy-wrap"><img class="base" src="/img/joy_base.png" alt=""><img id="joyLever" class="lever" src="/img/joy_stick.png" alt=""></div>
       <span class="label">MOVE</span>
     </div>
     <div id="dashwrap">
-      <button id="dash" type="button" aria-label="Dash">
-        <svg viewBox="-60 -60 120 120">
-          <defs>
-            <radialGradient id="gBtn" cx="40%" cy="32%" r="70%"><stop offset="0" stop-color="#fff8c8"/><stop offset=".25" stop-color="#ffe14a"/><stop offset=".75" stop-color="#f0b400"/><stop offset="1" stop-color="#a87400"/></radialGradient>
-            <radialGradient id="gBezel" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#444"/><stop offset="1" stop-color="#050505"/></radialGradient>
-            <linearGradient id="gChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fafafa"/><stop offset=".5" stop-color="#8a8a94"/><stop offset="1" stop-color="#e0e0e8"/></linearGradient>
-          </defs>
-          <circle r="56" fill="url(#gBezel)"/>
-          <circle r="48" fill="none" stroke="url(#gChrome)" stroke-width="5"/>
-          <g class="cap"><circle cy="5" r="42" fill="#7a5400"/><circle r="42" fill="url(#gBtn)" stroke="#6a4800" stroke-width="2"/>
-            <ellipse cx="-12" cy="-18" rx="16" ry="9" fill="rgba(255,255,255,.55)"/></g>
-        </svg>
-      </button>
+      <button id="dash" type="button" aria-label="Dash"><img src="/img/dash.png" alt=""></button>
       <span class="label">DASH</span>
     </div>
     <button id="btn-mute2" type="button" aria-label="Sound"></button>

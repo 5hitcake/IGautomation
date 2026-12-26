@@ -295,11 +295,8 @@ const stick = { id: null, ox: 0, oy: 0 };
 const pad = $("#pad");
 const MAX = 36;
 function joyShow(x, y) {
-  // Arcade-Stick: Kugel kippt in Eingaberichtung (leichte Draufsicht)
-  const bx = x * 30, by = y * 22;
-  $("#joyShaft").setAttribute("d", `M0 10 L${bx} ${-40 + by}`);
-  $("#joyBall").setAttribute("transform", `translate(${bx} ${by})`);
-  $("#joyShadow").setAttribute("cx", bx * 0.6);
+  // Hebel kippt um den Drehpunkt im Sockel: seitlich drehen, vor/zurueck verkuerzen
+  $("#joyLever").style.transform = `translateY(${y * 7}px) rotate(${x * 20}deg) scaleY(${1 - Math.abs(y) * 0.14})`;
 }
 pad.addEventListener("pointerdown", (e) => {
   if (e.target.closest("#dash, #btn-mute2")) return;
