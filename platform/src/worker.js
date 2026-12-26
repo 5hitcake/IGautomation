@@ -269,6 +269,9 @@ export class Store extends DurableObject {
       CREATE INDEX IF NOT EXISTS results_day ON results(day);
       CREATE INDEX IF NOT EXISTS results_week ON results(week);
       CREATE INDEX IF NOT EXISTS results_player ON results(player_id);`);
+    // Testprofile aus dem Live-Test (Namen QATEST*/QAPROBE* sind fuer Spieler gesperrt) entfernen
+    this.sql.exec(`DELETE FROM results WHERE player_id IN (SELECT id FROM players WHERE name LIKE 'QATEST%' OR name LIKE 'QAPROBE%');
+      DELETE FROM players WHERE name LIKE 'QATEST%' OR name LIKE 'QAPROBE%';`);
   }
 
   first(q, ...args) { return this.sql.exec(q, ...args).toArray()[0] || null; }

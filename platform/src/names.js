@@ -22,7 +22,7 @@ export function checkName(raw) {
   const plain = name.replace(/[_-]/g, "").replace(/0/g, "O").replace(/1/g, "I").replace(/3/g, "E")
     .replace(/4/g, "A").replace(/5/g, "S").replace(/7/g, "T");
   if (BLOCKED.some((b) => plain.includes(b) || name.includes(b))) return { ok: false, name, reason: "This name is not allowed" };
-  if (RESERVED.includes(name)) return { ok: false, name, reason: "This name is reserved" };
+  if (RESERVED.includes(name) || /^QA(TEST|PROBE)/.test(name)) return { ok: false, name, reason: "This name is reserved" };
   return { ok: true, name };
 }
 
