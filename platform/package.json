@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler d1 migrations apply arcade-rivals --local && wrangler dev",
+    "dev": "wrangler dev",
     "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {

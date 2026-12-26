@@ -3,7 +3,7 @@
 // Worker:      /api/profile, /api/leaderboard, /api/match, /ws/<raum>
 // Matchmaker:  ein Durable Object, verteilt Spieler auf den gerade offenen Raum
 // Room:        ein Durable Object pro Runde: Lobby (30 s), Bots auffuellen, Spiel rechnen, Punkte
-// D1:          Profile und Ergebnisse (Ranglisten)
+// Store:       ein Durable Object mit SQLite: Profile und Ergebnisse (Ranglisten)
 import { DurableObject } from "cloudflare:workers";
 import { SumoGame, FPS } from "../public/js/sumo.js";
 import { checkName, botName, COLORS, FACES } from "./names.js";
@@ -37,53 +37,20 @@ export function berlinPeriods(ms = Date.now()) {
   return { day, week: `${year}-W${String(week).padStart(2, "0")}` };
 }
 
-export async function auth(env, id, token) {
-  if (!id || !token) return null;
-  const row = await env.DB.prepare("SELECT id, name, color, face, public_ok, token_hash FROM players WHERE id = ?").bind(id).first();
-  if (!row || row.token_hash !== (await sha256(token))) return null;
-  delete row.token_hash;
-  return row;
-}
+const store = (env) => env.STORE.get(env.STORE.idFromName("main"));
+export const auth = (env, id, token) => (id && token ? store(env).auth(String(id), String(token)) : null);
 
 async function profile(request, env) {
   const body = await request.json().catch(() => ({}));
-  const check = checkName(body.name);
-  if (!check.ok) return json({ error: check.reason }, 400);
-  const color = Math.max(0, Math.min(COLORS.length - 1, body.color | 0));
-  const face = Math.max(0, Math.min(FACES - 1, body.face | 0));
-  const publicOk = body.public_ok ? 1 : 0;
-  const me = await auth(env, body.id, body.token);
-  const clash = await env.DB.prepare("SELECT id FROM players WHERE name = ? COLLATE NOCASE").bind(check.name).first();
-  if (clash && (!me || clash.id !== me.id)) return json({ error: "This name is already taken" }, 409);
-  if (me) {
-    await env.DB.prepare("UPDATE players SET name = ?, color = ?, face = ?, public_ok = ? WHERE id = ?")
-      .bind(check.name, color, face, publicOk, me.id).run();
-    return json({ id: me.id, token: body.token, name: check.name, color, face, public_ok: publicOk });
-  }
-  const id = crypto.randomUUID(), token = randomToken();
-  await env.DB.prepare("INSERT INTO players (id, name, token_hash, color, face, public_ok, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
-    .bind(id, check.name, await sha256(token), color, face, publicOk, Date.now()).run();
-  return json({ id, token, name: check.name, color, face, public_ok: publicOk });
+  const { status, data } = await store(env).saveProfile(body);
+  return json(data, status);
 }
 
 async function leaderboard(request, env) {
   const url = new URL(request.url);
-  const period = url.searchParams.get("period") || "day";
-  const { day, week } = berlinPeriods();
-  let where = "", arg = [];
-  if (period === "day") { where = "WHERE r.day = ?"; arg = [day]; }
-  else if (period === "week") { where = "WHERE r.week = ?"; arg = [week]; }
-  const onlyPublic = url.searchParams.get("public") === "1" ? (where ? " AND p.public_ok = 1" : "WHERE p.public_ok = 1") : "";
-  const sql = `SELECT p.id, p.name, p.color, p.face, p.public_ok, SUM(r.points) AS points,
-      SUM(r.place = 1) AS wins, COUNT(*) AS games
-    FROM results r JOIN players p ON p.id = r.player_id ${where}${onlyPublic}
-    GROUP BY p.id ORDER BY points DESC, wins DESC, games ASC, MIN(r.played_at) ASC LIMIT 200`;
-  const { results } = await env.DB.prepare(sql).bind(...arg).all();
-  const me = request.headers.get("x-player-id");
-  const rows = results.map((r, k) => ({ rank: k + 1, ...r }));
-  const mine = rows.find((r) => r.id === me) || null;
-  const strip = ({ id, ...r }) => r;
-  return json({ period, day, week, top: rows.slice(0, 20).map(strip), me: mine && strip(mine) });
+  const period = ["day", "week", "all"].includes(url.searchParams.get("period")) ? url.searchParams.get("period") : "day";
+  const data = await store(env).leaderboard(period, url.searchParams.get("public") === "1", request.headers.get("x-player-id") || "");
+  return json(data);
 }
 
 export default {
@@ -268,21 +235,93 @@ export class Room extends DurableObject {
     g.ranking.forEach((seat, place) => { if (!this.slots[seat].bot) points[seat] = POINTS[place] * mult; });
     const hits = g.pucks.map((p) => p.hits);
     this.broadcast({ t: "end", ranking: g.ranking, points, hits, slots: this.publicSlots(), mult, seconds: Math.round(g.f / FPS) });
-    const { day, week } = berlinPeriods();
-    const stmts = [];
+    const rows = [];
     g.ranking.forEach((seat, place) => {
       const s = this.slots[seat];
-      if (s.bot) return;
-      stmts.push(this.env.DB.prepare(
-        "INSERT INTO results (match_id, player_id, place, points, humans, day, week, played_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-      ).bind(this.matchId, s.id, place + 1, points[seat], humans, day, week, Date.now()));
+      if (!s.bot) rows.push({ player: s.id, place: place + 1, points: points[seat], humans });
     });
-    if (stmts.length) await this.env.DB.batch(stmts);
+    if (rows.length) await store(this.env).addResults(this.matchId, rows);
     setTimeout(() => this.shutdown(), 5000);
   }
 
   shutdown() {
     clearInterval(this.timer);
     for (const s of this.slots) if (s && s.ws) try { s.ws.close(1000, "Runde vorbei"); } catch { /* weg */ }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Profile + Ergebnisse in der eingebauten SQLite-Datenbank eines Durable Objects
+// (braucht keine eigene D1-Datenbank und keine zusaetzlichen Token-Rechte).
+export class Store extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec(`
+      CREATE TABLE IF NOT EXISTS players (
+        id TEXT PRIMARY KEY, name TEXT NOT NULL UNIQUE COLLATE NOCASE, token_hash TEXT NOT NULL,
+        color INTEGER NOT NULL DEFAULT 0, face INTEGER NOT NULL DEFAULT 0,
+        public_ok INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS results (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, match_id TEXT NOT NULL, player_id TEXT NOT NULL,
+        place INTEGER NOT NULL, points INTEGER NOT NULL, humans INTEGER NOT NULL,
+        day TEXT NOT NULL, week TEXT NOT NULL, played_at INTEGER NOT NULL);
+      CREATE INDEX IF NOT EXISTS results_day ON results(day);
+      CREATE INDEX IF NOT EXISTS results_week ON results(week);
+      CREATE INDEX IF NOT EXISTS results_player ON results(player_id);`);
+  }
+
+  first(q, ...args) { return this.sql.exec(q, ...args).toArray()[0] || null; }
+
+  async auth(id, token) {
+    const row = this.first("SELECT id, name, color, face, public_ok, token_hash FROM players WHERE id = ?", id);
+    if (!row || row.token_hash !== (await sha256(token))) return null;
+    delete row.token_hash;
+    return row;
+  }
+
+  async saveProfile(body) {
+    const check = checkName(body.name);
+    if (!check.ok) return { status: 400, data: { error: check.reason } };
+    const color = Math.max(0, Math.min(COLORS.length - 1, body.color | 0));
+    const face = Math.max(0, Math.min(FACES - 1, body.face | 0));
+    const publicOk = body.public_ok ? 1 : 0;
+    const me = body.id && body.token ? await this.auth(String(body.id), String(body.token)) : null;
+    const clash = this.first("SELECT id FROM players WHERE name = ? COLLATE NOCASE", check.name);
+    if (clash && (!me || clash.id !== me.id)) return { status: 409, data: { error: "This name is already taken" } };
+    if (me) {
+      this.sql.exec("UPDATE players SET name = ?, color = ?, face = ?, public_ok = ? WHERE id = ?", check.name, color, face, publicOk, me.id);
+      return { status: 200, data: { id: me.id, token: body.token, name: check.name, color, face, public_ok: publicOk } };
+    }
+    const id = crypto.randomUUID(), token = randomToken();
+    this.sql.exec("INSERT INTO players (id, name, token_hash, color, face, public_ok, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      id, check.name, await sha256(token), color, face, publicOk, Date.now());
+    return { status: 200, data: { id, token, name: check.name, color, face, public_ok: publicOk } };
+  }
+
+  addResults(matchId, rows) {
+    const { day, week } = berlinPeriods();
+    const now = Date.now();
+    for (const r of rows) {
+      this.sql.exec("INSERT INTO results (match_id, player_id, place, points, humans, day, week, played_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        matchId, r.player, r.place, r.points, r.humans, day, week, now);
+    }
+  }
+
+  leaderboard(period, publicOnly, me) {
+    const { day, week } = berlinPeriods();
+    const cond = [], args = [];
+    if (period === "day") { cond.push("r.day = ?"); args.push(day); }
+    if (period === "week") { cond.push("r.week = ?"); args.push(week); }
+    if (publicOnly) cond.push("p.public_ok = 1");
+    const where = cond.length ? "WHERE " + cond.join(" AND ") : "";
+    const rows = this.sql.exec(`SELECT p.id, p.name, p.color, p.face, p.public_ok, SUM(r.points) AS points,
+        SUM(r.place = 1) AS wins, COUNT(*) AS games
+      FROM results r JOIN players p ON p.id = r.player_id ${where}
+      GROUP BY p.id ORDER BY points DESC, wins DESC, games ASC, MIN(r.played_at) ASC LIMIT 500`, ...args).toArray()
+      .map((r, k) => ({ rank: k + 1, ...r }));
+    const strip = ({ id, ...r }) => r;
+    const mine = rows.find((r) => r.id === me);
+    return { period, day, week, top: rows.slice(0, 20).map(strip), me: mine ? strip(mine) : null };
   }
 }

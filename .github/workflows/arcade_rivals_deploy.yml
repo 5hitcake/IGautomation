@@ -1,0 +1,57 @@
+name: Arcade Rivals Online deploy (Cloudflare)
+
+# Veroeffentlicht die Online-Plattform (platform/) als Cloudflare Worker mit Durable Objects.
+# Braucht nur die schon vorhandenen Secrets CF_WORKERS_API_TOKEN und CLOUDFLARE_ACCOUNT_ID.
+# Adresse: https://arcade-rivals.<konto>.workers.dev (steht in der Zusammenfassung des Laufs)
+on:
+  push:
+    branches: [main]
+    paths: ["platform/**", ".github/workflows/arcade_rivals_deploy.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: arcade-rivals-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pruefen, ob Secrets gesetzt sind
+        env:
+          HAS: ${{ secrets.CF_WORKERS_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          if [ "$HAS" != "true" ]; then
+            echo "::error::CF_WORKERS_API_TOKEN oder CLOUDFLARE_ACCOUNT_ID fehlt."
+            exit 1
+          fi
+      - name: Tests
+        working-directory: platform
+        run: npm test
+      - name: Deploy
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CF_WORKERS_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: platform
+          wranglerVersion: "4.177.0"
+      - name: Live-Test
+        env:
+          URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          echo "Adresse: $URL"
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS "$URL/api/leaderboard?period=day" | grep -q '"period"'; then
+              echo "### 🎮 Arcade Rivals ist online: $URL" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Seite antwortet nicht: $URL"
+          exit 1
