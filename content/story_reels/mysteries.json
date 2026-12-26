@@ -4277,6 +4277,47 @@
       },
       "source": "https://en.wikipedia.org/wiki/Stone_spheres_of_Costa_Rica",
       "generated": "2026-12-25"
+    },
+    {
+      "id": "vela_zwischenfall",
+      "hook": {
+        "text": "Ein Satellit entdeckte 1979 einen doppelten Lichtblitz über dem Indischen Ozean.",
+        "image": "Vela satellite in orbit above the Indian Ocean, night time, stars visible"
+      },
+      "scenes": [
+        {
+          "text": "Der Blitz wurde von dem amerikanischen Vela-Satelliten OPS 6911 detektiert.",
+          "image": "Vela satellite with sensors, Indian Ocean, 1970s"
+        },
+        {
+          "text": "Das Ereignis fand am 22. September 1979 statt, nahe den Prince Edward Islands.",
+          "image": "map of the Indian Ocean with Prince Edward Islands marked, 1970s"
+        },
+        {
+          "text": "Einige Experten glauben, es könnte ein israelischer Nukleartest gewesen sein.",
+          "image": "Israeli flag, 1970s, with a subtle nuclear symbol in the background"
+        },
+        {
+          "text": "Die US-Regierung hat Informationen über das Ereignis bis heute nicht freigegeben.",
+          "image": "US government building, 1970s, with a classified document in the foreground"
+        },
+        {
+          "text": "Ein unabhängiges Expertengremium kam zu dem Schluss, dass der Blitz wahrscheinlich nicht von einer Nuklearexplosion stammte.",
+          "image": "experts discussing data, 1970s, with a Vela satellite image on the screen"
+        },
+        {
+          "text": "Trotzdem bleibt der Vela-Zwischenfall ein ungelöstes Rätsel der Geschichte.",
+          "image": "Indian Ocean at sunset, with a question mark in the sky"
+        }
+      ],
+      "question": "Nukleartest oder Naturphänomen?",
+      "tags": [
+        "#VelaZwischenfall",
+        "#Nukleartest",
+        "#UngelöstesRätsel"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Vela_incident",
+      "generated": "2026-12-26"
     }
   ]
 }
