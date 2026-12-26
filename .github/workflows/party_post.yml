@@ -98,7 +98,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tmp=$(mktemp -d)
-          cp "assets/party_generated/${{ steps.review.outputs.file }}" "$tmp/"
+          cp "assets/party_generated/${{ steps.review.outputs.file }}" "assets/party_generated/${{ steps.review.outputs.story }}" "$tmp/"
           ( cd "$tmp"
             git init -q -b party-media
             git add .
@@ -106,7 +106,7 @@ jobs:
             git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" party-media )
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/party_generated/next_post.json
+          git add assets/party_generated/next_post.json assets/party_generated/next_story.json
           git commit -m "Arcade Rivals: Freigabe $(TZ=Europe/Berlin date +%Y-%m-%d)"
           for i in 1 2 3; do { git pull --rebase -q || { git rebase --abort; false; }; } && git push && break; sleep 5; done
 
@@ -122,6 +122,15 @@ jobs:
         run: |
           sleep 20  # raw.githubusercontent.com braucht nach dem Push einen Moment
           python scripts/publish.py --post-file assets/party_generated/next_post.json
+
+      - name: Story posten (Intro + "WHO WINS?"-Karte)
+        id: story
+        if: steps.publish.outcome == 'success'
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.PTNE_API_TOKEN }}
+          IG_ACCOUNT_ID: ${{ secrets.PTNE_ACCOUNT_TOKEN }}
+        run: python scripts/publish.py --post-file assets/party_generated/next_story.json
 
       - name: Log committen
         if: steps.publish.outcome == 'success'
@@ -142,6 +151,7 @@ jobs:
         run: |
           if [ "${{ steps.publish.outcome }}" = "success" ]; then
             msg="🎮 Arcade-Rivals-Reel ist online"
+            if [ "${{ steps.story.outcome }}" = "success" ]; then msg="$msg, Story auch 📲"; else msg="$msg - ⚠️ Story fehlgeschlagen: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; fi
           elif [ "${{ steps.publish.outcome }}" = "failure" ] || [ "${{ steps.review.outcome }}" = "failure" ]; then
             msg="⚠️ Arcade Rivals: Fehler - Details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           elif [ "${{ steps.mode.outputs.kind }}" = "post" ] && [ "${{ steps.gate.outputs.queued }}" != "true" ]; then
