@@ -1,7 +1,7 @@
 # ruff: noqa: E501
 """Musik und Figuren-Stimmen fuer ARCADE RIVALS ueber pollinations.ai erzeugen.
 
-Laeuft im Workflow party_audio.yml (braucht das Secret POLLINATIONS_API_KEY). Ergebnisse:
+Laeuft im Workflow party_audio.yml (Secret POLLI_TOKEN, im Skript als POLLINATIONS_API_KEY). Ergebnisse:
   assets/party/music/<name>.mp3          Instrumental-Songs (ElevenLabs Music), fuer Online-Spiel und Reels
   assets/party/voices/<figur>_<wort>.wav Ausrufe der Figuren (Qwen-TTS mit Stimmprobe + Emotions-Anweisung)
 

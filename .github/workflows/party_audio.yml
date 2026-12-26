@@ -1,7 +1,7 @@
 name: Arcade Rivals Audio (Pollinations)
 
 # Erzeugt Musik und Figuren-Stimmen ueber pollinations.ai und laedt sie als Artefakt hoch
-# (wird erst nach Pruefung per Pull Request uebernommen). Braucht POLLINATIONS_API_KEY.
+# (wird erst nach Pruefung per Pull Request uebernommen). Braucht das Secret POLLI_TOKEN.
 on:
   workflow_dispatch:
     inputs:
@@ -30,7 +30,7 @@ jobs:
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
       - name: Erzeugen
         env:
-          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLI_TOKEN || secrets.POLLINATIONS_API_KEY }}
           MUSIC: ${{ inputs.music }}
           VOICES: ${{ inputs.voices }}
           DURATION: ${{ inputs.duration }}
