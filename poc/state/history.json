@@ -32,7 +32,8 @@
   "Psalm 30,6",
   "Jesaja 46,4",
   "Matthäus 11,28",
-  "2. Mose 14,14"
+  "2. Mose 14,14",
+  "Nahum 1,7"
  ],
  "stories": [
   "Daniel 6",
@@ -382,6 +383,11 @@
    "time": "2026-12-25T16:25+01:00",
    "kind": "story",
    "id": "Henoch 20"
+  },
+  {
+   "time": "2026-12-26T06:54+01:00",
+   "kind": "verse",
+   "id": "Nahum 1,7"
   }
  ]
 }
