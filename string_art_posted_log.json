@@ -349,6 +349,12 @@
    "kind": "illusion",
    "date": "2026-12-25T20:53:39+00:00",
    "title": "Twisted Triangle"
+  },
+  {
+   "id": "trend_harry_potter",
+   "kind": "superhero",
+   "date": "2026-12-26T09:53:25+00:00",
+   "title": "Harry Potter"
   }
  ],
  "skipped": [
