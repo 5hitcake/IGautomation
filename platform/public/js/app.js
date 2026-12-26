@@ -178,7 +178,7 @@ class Match {
       this.slots = m.slots; this.left = m.left;
       if (this.slots.filter(Boolean).length > before && before) sfx("join");
     }
-    if (m.t === "start") { music("game"); this.slots = m.slots; this.phase = "countdown"; this.goAt = performance.now() + m.go * 1000; this.lastCount = -1; }
+    if (m.t === "start") { music("sumoice"); this.slots = m.slots; this.phase = "countdown"; this.goAt = performance.now() + m.go * 1000; this.lastCount = -1; }
     if (m.t === "s") {
       const st = decode(m);
       for (const [type, who] of m.e) {

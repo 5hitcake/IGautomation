@@ -69,6 +69,7 @@ class SumoIce:
     NO = 6
     NAME = "SUMO ICE"
     RULE = "PUSH THEM INTO THE WATER"
+    SONG = "sumoice"   # platform/public/js/songs.json (gleiche Musik wie online)
     MUSIC = {"bpm": 128,
              "bass": ["F2", None, "F3", None, "D#2", None, "D#3", None, "C#2", None, "C#3", None, "D#2", "D#3", "G#2", "C3"],
              "lead": ["F5", None, "G#5", "C6", None, "A#5", "G#5", None, "G5", None, "A#5", "D#6", None, "C6", "A#5", None,

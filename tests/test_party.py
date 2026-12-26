@@ -81,3 +81,19 @@ def test_scheduler_switches_people_to_party():
     assert len(modes) == 2
     for mode in modes:
         assert f'- "{mode}"' in wf
+
+
+def test_voices_for_every_reaction_word():
+    from partykit import CHARACTERS, REACTIONS, voice
+    words = {w for _, ws in REACTIONS.values() for w in ws} | {"WIN"}
+    for c in CHARACTERS:
+        for w in words:
+            assert voice(c["key"], w) is not None, (c["key"], w)
+
+
+def test_synth_song_renders_like_platform():
+    import synth
+    data = synth.songs()
+    assert {"lobby", "sumoice"} <= set(data["songs"])
+    x = synth.render("sumoice", 3.0)
+    assert len(x) == 3 * synth.SR and 0.05 < abs(x).max() < 2

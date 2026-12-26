@@ -390,6 +390,30 @@ def sfx_library():
     return SFX
 
 
+VOICE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "party", "voices")
+_voices = {}
+
+
+def voice(key, word, vol=0.55):
+    """KI-Stimme einer Figur zu einem Sprechblasen-Wort (assets/party/voices, siehe gen_voices.py)."""
+    name = "".join(c for c in word.lower() if c.isalnum())
+    k = (key, name)
+    if k not in _voices:
+        path = os.path.join(VOICE_DIR, f"{key}_{name}.wav")
+        sig = None
+        if os.path.exists(path):
+            from scipy.io import wavfile
+            from scipy.signal import resample_poly
+            sr, x = wavfile.read(path)
+            x = x.astype(np.float64) / 32768.0
+            if sr != SR:
+                x = resample_poly(x, SR, sr)
+            sig = x
+        _voices[k] = sig
+    sig = _voices[k]
+    return None if sig is None else sig * vol
+
+
 def music(track, t0, dur, style):
     """Chiptune-Loop fuer das Spiel. style: dict(bpm, bass, lead, drums)."""
     step = 60.0 / style["bpm"] / 2  # Achtel
@@ -491,7 +515,11 @@ def build_reel(game, res, out):
     for k in range(3):
         tr.add(t_title + k * COUNT_S / 4, tone(freq("A5"), 0.1, "square", 0.12, 0.5))
     tr.add(t_title + 3 * COUNT_S / 4, tone(freq("A6"), 0.3, "square", 0.12, 0.5))
-    music(tr, t_game, (len(seq)) / FPS, game.MUSIC)
+    if getattr(game, "SONG", None):   # Synthwave-Song wie auf der Online-Plattform (songs.json)
+        import synth
+        tr.add(t_game, synth.render(game.SONG, len(seq) / FPS))
+    else:
+        music(tr, t_game, (len(seq)) / FPS, game.MUSIC)
     lib = sfx_library()
     # Video-Zeit je Spiel-Frame (erstes Vorkommen)
     vt = {}
@@ -505,8 +533,20 @@ def build_reel(game, res, out):
                 continue
             budget[key] = 1
             tr.add(vt[f], lib[s])
+    # Stimmen der Figuren zu den Reaktionen (nicht zu dicht hintereinander)
+    last_voice = -9.0
+    for start, _end, p, _react, word in sorted(popups.items):
+        if start not in vt or vt[start] - last_voice < 0.35:
+            continue
+        v = voice(CHARACTERS[p]["key"], word)
+        if v is not None:
+            tr.add(vt[start] + 0.05, v)
+            last_voice = vt[start]
     tr.add(t_end - hold / FPS, lib["clear"])
     fanfare(tr, t_end)
+    win = voice(CHARACTERS[res.winner]["key"], "WIN", vol=0.7)
+    if win is not None:
+        tr.add(t_end + 0.55, win)
     n = write_video(frames(), tr.render(total), out)
     return n, total
 
