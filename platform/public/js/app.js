@@ -117,10 +117,14 @@ const canvas = $("#screen");
 const ctx = canvas.getContext("2d");
 canvas.width = W; canvas.height = H;
 
+const TOUCH = matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
+const PANEL = 170;   // Hoehe des Steuerfelds unter dem Spielbild (nur Touch)
 function fit() {
-  const s = Math.max(1, Math.min(window.innerWidth / W, window.innerHeight / H));
-  const k = s >= 2 ? Math.floor(s) : s;
-  canvas.style.width = `${W * k}px`; canvas.style.height = `${H * k}px`;
+  const panel = TOUCH ? PANEL : 0;
+  document.body.classList.toggle("touch", TOUCH);
+  const s = Math.min(window.innerWidth / W, (window.innerHeight - panel) / H);
+  const k = !TOUCH && s >= 2 ? Math.floor(s) : s;
+  canvas.style.width = `${Math.floor(W * k)}px`; canvas.style.height = `${Math.floor(H * k)}px`;
 }
 window.addEventListener("resize", fit);
 fit();
@@ -129,6 +133,7 @@ let game = null;
 
 function play() {
   show("play");
+  requestAnimationFrame(stickHome);
   $("#over").hidden = true;
   if (game) game.close();
   game = new Match();
@@ -192,25 +197,31 @@ class Match {
     }
   }
 
-  // Zustand zum Zeichnen: ~2 Ticks Puffer, dazwischen linear interpolieren
+  // Zustand zum Zeichnen: letzter Server-Stand, mit Geschwindigkeit hochgerechnet (kein Puffer).
+  // Der eigene Puck wird zusaetzlich mit der eigenen Eingabe vorhergesagt, damit er sofort reagiert.
   view(now) {
     const S = this.snaps;
     if (!S.length) return null;
     const last = S[S.length - 1];
-    const target = last.f - 2 + Math.min(1.5, (now - last.at) / (1000 / FPS));
-    let a = S[0], b = last;
-    for (let k = S.length - 1; k > 0; k--) if (S[k - 1].f <= target) { a = S[k - 1]; b = S[k]; break; }
-    const span = b.f - a.f || 1, u = Math.max(0, Math.min(1, (target - a.f) / span));
-    return {
-      ...b,
-      f: Math.round(a.f + (b.f - a.f) * u),
-      r: a.r + (b.r - a.r) * u,
-      p: b.p.map((pb, i) => {
-        const pa = a.p[i];
-        if (!pb.alive && pa.alive) return { ...pa, alive: true };
-        return { ...pb, x: pa.x + (pb.x - pa.x) * u, y: pa.y + (pb.y - pa.y) * u };
-      }),
-    };
+    const el = Math.min(0.06, (now - last.at) / 1000);
+    this.shown ||= [];
+    const p = last.p.map((pb, i) => {
+      if (!pb.alive) { this.shown[i] = null; return pb; }
+      let vx = pb.vx, vy = pb.vy, lead = el;
+      if (i === this.seat && this.phase === "play") {
+        const inp = this.input, m = Math.hypot(inp.x, inp.y);
+        const tvx = m > 0.08 ? inp.x * 115 : 0, tvy = m > 0.08 ? inp.y * 115 : 0;
+        vx += (tvx - vx) * 0.35; vy += (tvy - vy) * 0.35;
+        lead += 0.05;
+      }
+      const tx = pb.x + vx * lead, ty = pb.y + vy * lead;
+      const prev = this.shown[i];
+      let x = tx, y = ty;
+      if (prev && Math.hypot(tx - prev.x, ty - prev.y) < 14) { x = prev.x + (tx - prev.x) * 0.6; y = prev.y + (ty - prev.y) * 0.6; }
+      this.shown[i] = { x, y };
+      return { ...pb, x, y };
+    });
+    return { ...last, p };
   }
 
   frame(now) {
@@ -223,7 +234,7 @@ class Match {
       R.drawLobby(ctx, this.slots, this.seat, this.left, t);
     } else if (this.phase === "countdown" || this.phase === "play") {
       const st = this.view(now);
-      if (st) R.drawGame(ctx, st, this.slots, this.seat, t, this.fx);
+      if (st) R.drawGame(ctx, st, this.slots, this.seat, t, this.fx, this.input);
       if (this.phase === "countdown" || (st && st.f < 15)) {
         const n = Math.max(0, Math.ceil((this.goAt - now) / 1000));
         if (n !== this.lastCount) { this.lastCount = n; sfx(n > 0 ? "count" : "go"); }
@@ -264,7 +275,7 @@ class Match {
 function decode(m) {
   return {
     f: m.f, r: m.r / 10, s: m.s,
-    p: m.p.map(([x, y, alive, fall, heavy, dashing, dx, dy, cd]) => ({ x: x / 10, y: y / 10, alive: !!alive, fall, heavy: !!heavy, dashing: !!dashing, dx: dx / 100, dy: dy / 100, cd })),
+    p: m.p.map(([x, y, alive, fall, heavy, dashing, dx, dy, cd, vx, vy]) => ({ x: x / 10, y: y / 10, alive: !!alive, fall, heavy: !!heavy, dashing: !!dashing, dx: dx / 100, dy: dy / 100, cd, vx: vx || 0, vy: vy || 0 })),
   };
 }
 
@@ -273,23 +284,36 @@ function decode(m) {
 const stick = { id: null, ox: 0, oy: 0 };
 const knob = $("#stick");
 const pad = $("#pad");
+function stickAt(x, y, dx = 0, dy = 0) {
+  knob.style.left = `${x}px`; knob.style.top = `${y}px`;
+  knob.firstElementChild.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+}
+function stickHome() {
+  const r = pad.getBoundingClientRect();
+  stickAt(r.left + Math.min(110, r.width * 0.27), r.top + r.height / 2);
+  knob.classList.remove("active");
+}
+window.addEventListener("resize", stickHome);
 pad.addEventListener("pointerdown", (e) => {
   if (e.target.closest("#dash")) return;
   stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY;
   pad.setPointerCapture(e.pointerId);
-  knob.hidden = false; knob.style.left = `${e.clientX}px`; knob.style.top = `${e.clientY}px`;
-  knob.firstElementChild.style.transform = "translate(-50%,-50%)";
+  knob.classList.add("active");
+  stickAt(e.clientX, e.clientY);
 });
 pad.addEventListener("pointermove", (e) => {
   if (e.pointerId !== stick.id || !game) return;
-  const dx = e.clientX - stick.ox, dy = e.clientY - stick.oy, d = Math.hypot(dx, dy), max = 44;
+  const dx = e.clientX - stick.ox, dy = e.clientY - stick.oy, d = Math.hypot(dx, dy), max = 40;
   const k = d > max ? max / d : 1;
-  game.input.x = (dx * k) / max; game.input.y = (dy * k) / max;
-  knob.firstElementChild.style.transform = `translate(calc(-50% + ${dx * k}px), calc(-50% + ${dy * k}px))`;
+  // kleine tote Zone, danach sofort kraeftig (0.25 Auslenkung = schon 40 % Tempo)
+  const m = Math.min(1, d / max), mm = m < 0.08 ? 0 : 0.25 + 0.75 * m;
+  game.input.x = d ? (dx / d) * mm : 0; game.input.y = d ? (dy / d) * mm : 0;
+  stickAt(stick.ox, stick.oy, dx * k, dy * k);
 });
 const release = (e) => {
   if (e.pointerId !== stick.id) return;
-  stick.id = null; knob.hidden = true;
+  stick.id = null;
+  stickHome();
   if (game) { game.input.x = 0; game.input.y = 0; }
 };
 pad.addEventListener("pointerup", release);
