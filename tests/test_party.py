@@ -97,3 +97,14 @@ def test_synth_song_renders_like_platform():
     assert {"lobby", "sumoice"} <= set(data["songs"])
     x = synth.render("sumoice", 3.0)
     assert len(x) == 3 * synth.SR and 0.05 < abs(x).max() < 2
+
+
+def test_cover_for_every_game():
+    from cover import THEME, cover_frame
+    from make_reel import GAMES, load
+    from partykit import find_result
+    for name in GAMES:
+        game = load(name)
+        assert game.NAME in THEME
+        img = cover_frame(game, find_result(game, 0, 3, log=False), episode=12)
+        assert img.size == (180, 320)

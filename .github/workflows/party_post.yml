@@ -99,6 +99,7 @@ jobs:
         run: |
           tmp=$(mktemp -d)
           cp "assets/party_generated/${{ steps.review.outputs.file }}" "assets/party_generated/${{ steps.review.outputs.story }}" "$tmp/"
+          if [ -n "${{ steps.review.outputs.cover }}" ]; then cp "assets/party_generated/${{ steps.review.outputs.cover }}" "$tmp/"; fi
           ( cd "$tmp"
             git init -q -b party-media
             git add .
