@@ -7,7 +7,8 @@ Zwei Laeufe pro Tag (gestartet vom Cloudflare-Worker):
             Keine Reaktion bis 12:45 UTC -> gilt als freigegeben. Das freigegebene Reel kommt in die
             Warteschlange (assets/party_generated/next_post.json, Video auf dem Branch party-media).
             Das Fenster liegt bewusst zwischen den Telegram-Fenstern der anderen Seiten.
-  Post      (18:22 deutsche Zeit): publish.py postet die Warteschlange, danach --mark-posted.
+  Post      (18:22 deutsche Zeit): publish.py postet die Warteschlange, gleich danach die Story
+            (Intro + Titel + "WHO WINS?"-Karte, scripts/party/story.py), dann --mark-posted.
 
 Nur Klicks aus TELEGRAM_CHAT_ID zaehlen. Ohne TELEGRAM_BOT_TOKEN wird ohne Rueckfrage freigegeben.
 
@@ -298,11 +299,16 @@ def main():
     if args.dry_run:
         write_output(queued="false", file=fname)
         return
+    from story import make_story
+    story = fname.replace("reel_", "story_", 1)
+    make_story(os.path.join(OUT_DIR, fname), os.path.join(OUT_DIR, story))
+    with open(os.path.join(OUT_DIR, "next_story.json"), "w", encoding="utf-8") as fh:
+        json.dump({"type": "story", "file": story, "branch": MEDIA_BRANCH}, fh, indent=2)
     save_queue({"type": "reel", "file": fname, "branch": MEDIA_BRANCH, "thumb_offset": THUMB_MS,
                 "caption": caption_for(name, episode), "status": "queued", "date": today_berlin(),
                 "episode": episode, "game": name, "winner": info["winner"], "ranking": info["ranking"],
-                "seed": info["seed"]})
-    write_output(queued="true", file=fname)
+                "seed": info["seed"], "story": story})
+    write_output(queued="true", file=fname, story=story)
 
 
 if __name__ == "__main__":
