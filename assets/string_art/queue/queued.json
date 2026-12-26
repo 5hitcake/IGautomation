@@ -1,23 +1,23 @@
 {
   "type": "reel",
-  "file": "reel_trend_sylvester_stallone_20261225_1553.mp4",
+  "file": "reel_trend_king_kong_20261226_1555.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Hard to believe this is just thread. Sylvester Stallone 🔨🧵\n\n360 nails · 5067 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #sylvesterstallone #satisfying #oddlysatisfying",
-  "motif": "trend_sylvester_stallone",
-  "kind": "trending",
-  "title": "Sylvester Stallone",
+  "caption": "Hard to believe this is just thread. King Kong 🔨🧵\n\n360 nails · 6050 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #kingkong #satisfying #oddlysatisfying",
+  "motif": "trend_king_kong",
+  "kind": "superhero",
+  "title": "King Kong",
   "template_source": "pollinations:flux",
   "nails": 360,
-  "threads": 5067,
+  "threads": 6050,
   "quality": {
-    "seen": "Black thread portrait of a stern man’s face, looking forward, with dark eyes and a cap-like hairline.",
+    "seen": "dark gorilla-like face with heavy brow and an expressive eye area, centered portrait in monotone lines",
     "score": 6.2,
     "match": 6.0,
-    "problem": "Eyes are visible but somewhat merged in shadow; overall facial details are soft and the likeness to Stallone is only plausible, not clear.",
+    "problem": "The eyes are not clearly defined as distinct dark shapes; facial features blend into the dark mass, making the King Kong identification only somewhat plausible ",
     "ok": true,
     "by": "pollinations"
   },
-  "created_at": "2026-12-25T15:55:57+00:00",
+  "created_at": "2026-12-26T15:57:23+00:00",
   "teased": true
 }

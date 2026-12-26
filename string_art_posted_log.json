@@ -355,6 +355,12 @@
    "kind": "superhero",
    "date": "2026-12-26T09:53:25+00:00",
    "title": "Harry Potter"
+  },
+  {
+   "id": "trend_king_kong",
+   "kind": "superhero",
+   "date": "2026-12-26T15:53:55+00:00",
+   "title": "King Kong"
   }
  ],
  "skipped": [
