@@ -1,0 +1,20 @@
+{
+  "type": "reel",
+  "file": "reel_20261226_1123_sumoice_0.mp4",
+  "branch": "party-media",
+  "thumb_offset": 3700,
+  "caption": "🎮 GAME 6 · Sumo Ice  |  Episode #1\n\nWho wins this round? Comment 1, 2, 3 or 4 before the game starts 👇\n\n1 LUMI 💗   2 NYX 💜   3 TAY 💙   4 REX ❤️\n\nRule: Push them into the water\n\nA new game every day. Tomorrow: Lava Climb – follow so you don't miss it 🕹️\n\nOriginal characters. Every player gets the same skills, the winner is drawn at random and the game decides the rest.\n\n.\n.\n#pixelart #arcade #minigames #retrogaming #8bit #pixelgame #gaming #whowins #arcadegames #indiegame",
+  "status": "queued",
+  "date": "2026-12-26",
+  "episode": 1,
+  "game": "sumoice",
+  "winner": "LUMI",
+  "ranking": [
+    "LUMI",
+    "TAY",
+    "NYX",
+    "REX"
+  ],
+  "seed": 638205,
+  "story": "story_20261226_1123_sumoice_0.mp4"
+}
