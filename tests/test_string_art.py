@@ -453,3 +453,26 @@ def test_promo_replaces_pattern_slot_once(tmp_path):
     assert "link in bio" in post["caption"].lower() and m["kind"] == "promo"
     done = {"posts": [{"id": p["id"], "date": day.isoformat()}]}
     assert sp.load_promo(cfg, p["slot"], done, str(tmp_path), day) is None  # nie doppelt
+
+
+def test_riddles_only_for_people(monkeypatch, tmp_path):
+    """25.12.: Raetsel nur bei Personen - abends keine Tiere/Bauwerke/Dinge/Muster."""
+    import string_queue as sq
+    monkeypatch.setattr(sp, "special_for", lambda *a, **k: None)
+    monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [
+        {"id": "trend_cat", "kind": "animal", "title": "Cat", "subject": "a cat"},
+        {"id": "trend_person", "kind": "trending", "title": "Someone", "subject": "someone"}])
+    cfg = _cfg()
+    now = datetime.now(timezone.utc)
+    log = {"posts": [{"id": i, "date": (now - timedelta(days=30)).isoformat()} for i in cfg["start_queue"]]}
+    kinds = {sp.pick_motif(cfg, log, random.Random(s), slot="evening")["kind"] for s in range(60)}
+    assert kinds and kinds <= set(sp.RIDDLE_KINDS)
+    assert set(sq.RIDDLE_KINDS) == set(sp.RIDDLE_KINDS)
+    queued = tmp_path / "queued.json"
+    (tmp_path / "reel.mp4").write_bytes(b"x")
+    monkeypatch.setattr(sq, "QUEUED", str(queued))
+    for kind in ("illusion", "animal", "object"):
+        queued.write_text(json.dumps({"file": "reel.mp4", "kind": kind}))
+        monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+        sq.cmd_teaser(str(tmp_path))
+        assert not (tmp_path / "teaser_story.json").exists(), kind

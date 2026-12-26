@@ -40,6 +40,8 @@ THREAD_SECONDS = 18.0
 # Anteil der Faden-Phase im Raetsel-Bild. 0.88 war zu deutlich (Wolverine 11.12. sofort erkennbar);
 # bei ~0.62 sind nur Silhouette und grobe Schatten zu sehen, Augen/Mund noch nicht.
 TEASER_PROGRESS = 0.62
+# Raetsel nur bei Personen (wie string_post.RIDDLE_KINDS) - nie bei Mustern, Tieren, Dingen
+RIDDLE_KINDS = ("superhero", "game", "icon", "trending")
 
 
 def font(weight, size):
@@ -160,8 +162,8 @@ def cmd_teaser(out_dir):
     with open(QUEUED, encoding="utf-8") as f:
         post = json.load(f)
     video = os.path.join(out_dir, post["file"])
-    if post.get("kind") == "illusion" or post.get("teased") or not os.path.exists(video):
-        print("Keine Raetsel-Story (Muster, schon gezeigt oder Video fehlt).")
+    if post.get("kind") not in RIDDLE_KINDS or post.get("teased") or not os.path.exists(video):
+        print("Keine Raetsel-Story (keine Person, schon gezeigt oder Video fehlt).")
         write_output(teaser="")
         return
     stem = re.sub(r"\.mp4$", "", post["file"])
