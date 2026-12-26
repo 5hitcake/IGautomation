@@ -98,14 +98,23 @@ const CHORDS = {
 };
 
 const SONGS = {
-  // Warteraum: ruhig pulsierend, Arpeggio + weicher Bass, leichte Hi-Hats
+  // Warteraum: eingaengige Hook-Melodie (Frage-Antwort), federnder Groove
   lobby: {
-    bpm: 100,
+    bpm: 112,
     bars: ["Am", "F", "C", "G", "Am", "F", "Dm", "E"],
-    lead: null,
-    drums: { kick: "x.......x.......", snare: "................", hat: "..x...x...x...x." },
-    arp: { oct: 4, pattern: [0, 1, 2, 4, 2, 1, 0, 1, 2, 4, 2, 1, 0, 2, 1, 2], type: "triangle", vol: 0.07, len: 0.18 },
-    bass: { pattern: "x.....x.x.......", type: "sawtooth", vol: 0.11, cutoff: 500 },
+    lead: [
+      "E5 . E5 . A5 . G5 E5 . . C5 . D5 . E5 .",
+      "F5 . E5 . C5 . . . A4 . C5 . . . . .",
+      "E5 . E5 . G5 . A5 G5 . . E5 . D5 . C5 .",
+      "D5 . . . B4 . . . G4 . A4 . B4 . D5 .",
+      "E5 . E5 . A5 . G5 E5 . . C5 . D5 . E5 .",
+      "F5 . E5 . C5 . . . A4 . C5 . F5 . A5 .",
+      "G5 . F5 . E5 . D5 . F5 . E5 . D5 . C5 .",
+      "B4 . . . G#4 . B4 . E5 . . . . . . .",
+    ],
+    drums: { kick: "x.....x...x.....", snare: "....x.......x...", hat: "..x...x...x...xx" },
+    arp: { oct: 4, pattern: [0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 3], type: "triangle", vol: 0.045, len: 0.12 },
+    bass: { pattern: "x..x..x.x..x..x.", type: "sawtooth", vol: 0.11, cutoff: 600 },
   },
   // Spiel: treibender Synthwave mit Lead-Melodie
   game: {
