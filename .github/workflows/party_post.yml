@@ -1,6 +1,6 @@
 name: Arcade Rivals
 
-# Taeglich ein Minispiel-Reel auf @people.that.dont.exist (ab 28.12.2026 ARCADE RIVALS).
+# Taeglich ein Minispiel-Reel auf @people.that.dont.exist (seit 26.12.2026 ARCADE RIVALS).
 # Wochenplan (deutsche Zeit): Mo Block Stack, Di Light Snakes, Mi Coin Maze, Do Quad Pong,
 # Fr Bomb Grid, Sa Sumo Ice, So Lava Climb.
 # Der Cloudflare-Worker cloudflare/people_scheduler startet zwei Laeufe:
