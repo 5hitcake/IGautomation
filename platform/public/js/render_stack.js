@@ -97,7 +97,7 @@ export function drawStack(ctx, st, slots, seat, t, fx, mine) {
   if (!me.alive) {
     rect(ctx, x0, Y0 + 86, x0 + COLS * C - 1, Y0 + 112, INK);
     text(ctx, x0 + COLS * C / 2, Y0 + 90, "OUT", "#ff6a6a", { scale: 2, center: true });
-    text(ctx, x0 + COLS * C / 2, Y0 + 104, `YOUR SCORE STAYS: ${me.score}`, GREY, { center: true });
+    text(ctx, x0 + COLS * C / 2, Y0 + 104, `YOUR LINES STAY: ${me.lines}`, GREY, { center: true });
   }
 
   // rechts: NEXT
@@ -105,9 +105,8 @@ export function drawStack(ctx, st, slots, seat, t, fx, mine) {
   rect(ctx, MX - 2, Y0 + 9, 176, Y0 + 39, "#211a3c");
   frame(ctx, MX - 2, Y0 + 9, 176, Y0 + 39, "#3a3060");
   if (me.alive) miniPiece(ctx, me.next, (MX - 2 + 176) / 2, Y0 + 24, 6);
-  text(ctx, MX, Y0 + 45, "SCORE", GREY);
-  text(ctx, MX, Y0 + 54, String(me.score), WHITE, { scale: 2 });
-  text(ctx, MX + 2 + textWidth(String(me.score), 2) + 4, Y0 + 61, `${me.lines} LN`, GREY);
+  text(ctx, MX, Y0 + 45, "LINES", GREY);
+  text(ctx, MX, Y0 + 54, String(me.lines), WHITE, { scale: 2 });
 
   // drei Gegner klein
   let k = 0;
@@ -128,10 +127,10 @@ export function drawStack(ctx, st, slots, seat, t, fx, mine) {
     }
     const tx = MX + COLS * MC + 5;
     if (p.alive) {
-      text(ctx, tx, by + 4, String(p.score), WHITE);
-      text(ctx, tx, by + 13, "PTS", GREY);
+      text(ctx, tx, by + 4, String(p.lines), WHITE);
+      text(ctx, tx, by + 13, "LN", GREY);
       if (p.pending > 0) rect(ctx, MX - 3, by + VIS * MC - Math.min(VIS, p.pending) * MC, MX - 2, by + VIS * MC - 1, "#ff3c3c");
-    } else { text(ctx, tx, by + 4, String(p.score), GREY); text(ctx, tx, by + 13, "OUT", "#ff6a6a"); }
+    } else { text(ctx, tx, by + 4, String(p.lines), GREY); text(ctx, tx, by + 13, "OUT", "#ff6a6a"); }
   }
 
   // Angriffe als kurze Einblendung
@@ -149,11 +148,11 @@ export function drawStack(ctx, st, slots, seat, t, fx, mine) {
   // unter dem Schacht
   const by = Y0 + VIS * C + 6;
   if (me.alive && me.pending > 0) text(ctx, x0 + COLS * C / 2, by, `TRASH INCOMING ${me.pending}`, "#ff6a6a", { center: true });
-  else if (me.alive) text(ctx, x0 + COLS * C / 2, by, "4 LINES: 8 PTS!", GREY, { center: true });
+  else if (me.alive) text(ctx, x0 + COLS * C / 2, by, "MOST LINES WINS!", GREY, { center: true });
   if (st.f < 90) text(ctx, x0 + COLS * C / 2, by + 10, "YOU", GOLD, { center: true });
 
   const sec = Math.max(0, MAX_SECONDS - Math.floor(st.f / 30));   // Restzeit
   topBar(ctx, "BLOCK STACK", `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`);
-  strip(ctx, slots, seat, st.p.map((p) => (p.alive ? `${p.score} PTS` : `OUT ${p.score}`)));
+  strip(ctx, slots, seat, st.p.map((p) => (p.alive ? `${p.lines} LN` : `OUT ${p.lines}`)));
   void textWidth;
 }
