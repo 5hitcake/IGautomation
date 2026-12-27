@@ -4,15 +4,15 @@ import { BlockGame, FPS } from "../public/js/blockstack.js";
 import { botSkill } from "../public/js/games.js";
 import { rng } from "../public/js/sumo.js";
 
-export function stats(n = 120, think = 30) {
+export function stats(n = 300, think = 30) {
   let wins = 0, last = 0, secs = 0;
   for (let seed = 1; seed <= n; seed++) {
-    const R = rng(seed * 7 + 1);
+    const R = rng(seed * 7 + 1), H = rng(seed * 13 + 5);
     const g = new BlockGame(seed, [{ skill: 0.5, human: true }, ...[1, 2, 3].map(() => ({ skill: botSkill("blockstack", R.random) }))]);
     const orig = g.botStep.bind(g);
     g.botStep = (p) => {
       if (p.i !== 0) return orig(p);
-      if (!p.plan) { orig(p); p.wait = think + Math.floor(Math.random() * 12); return; }   // Ueberlegen
+      if (!p.plan) { orig(p); p.wait = think + Math.floor(H.random() * 12); return; }   // Ueberlegen
       if (p.done) return;
       if (p.wait-- > 0) return;
       p.wait = 3;

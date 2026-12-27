@@ -5,7 +5,7 @@ export const GAMES = {
     help: "Push the others into the water.<br>Drag to steer · <b>DASH</b> to ram · ⭐ makes you heavy.",
   },
   blockstack: {
-    title: "BLOCK STACK", rule: "MOST LINES IN 2:00 WINS", button: "TURN", skill: [0.15, 0.6],
+    title: "BLOCK STACK", rule: "MOST LINES IN 2:00 WINS", button: "TURN", skill: [0.1, 0.55],
     help: "Your own board – most lines after 2:00 wins. Clear 2+ lines at once to send trash to your rivals. "
       + "Top out and you're out (your lines count).<br>"
       + "Stick ← → move · ↓ faster · flick ↑ drop · <b>TURN</b> rotates<br><small>Keys: ← → ↓ · ↑ turn · space drop</small>",
