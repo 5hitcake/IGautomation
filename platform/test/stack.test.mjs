@@ -104,3 +104,16 @@ test("Muell schiebt einen hohen Stapel ueber den Rand -> raus mit Grund", async 
   assert.equal(g.addGarbage(p, 1), false);
   assert.ok(!p.alive && g.events.some((e) => e[0] === "out" && e[2] === "trash"));
 });
+
+test("Letzter Uebriger, der hinten liegt, spielt weiter bis Zeit um oder Fuehrung", () => {
+  const g = new BlockGame(11, [null, null, null, null]);
+  g.pl[1].lines = 15;
+  for (const i of [1, 2, 3]) g.out(g.pl[i]);
+  g.pl[0].lines = 10;
+  g.step();
+  assert.equal(g.over, false, "darf noch aufholen");
+  g.pl[0].lines = 16;
+  g.step();
+  assert.equal(g.over, true);
+  assert.equal(g.ranking[0], 0);
+});

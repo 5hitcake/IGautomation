@@ -49,7 +49,8 @@ export class StackClient {
     const btn = document.querySelector("#dash");
     if (btn && mine) { btn.classList.toggle("ready", false); btn.classList.toggle("cooling", !mine.alive); }
     this.st = st;
-    this.endText = st.f >= MAX_SECONDS * FPS - 1 ? "TIME!" : "KO!";
+    const alive = st.p.filter((p) => p.alive).length;
+    this.endText = st.f >= MAX_SECONDS * FPS - 1 ? "TIME!" : alive ? "FINISH!" : "KO!";
   }
 
   // eigener Stein = Server-Stand + noch unbestaetigte Eingaben

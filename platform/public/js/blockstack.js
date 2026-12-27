@@ -193,8 +193,11 @@ export class BlockGame {
       }
     }
     this.f++;
-    const left = this.pl.filter((p) => p.alive).length;
-    if (left <= 1 || this.f >= MAX_SECONDS * FPS) this.finish();
+    // Ende: Zeit um, alle raus, oder der letzte Uebrige hat schon die meisten Reihen.
+    // (Wer als Letzter uebrig ist, aber hinten liegt, darf bis zum Schluss aufholen.)
+    const alive = this.pl.filter((p) => p.alive);
+    const best = Math.max(0, ...this.pl.filter((p) => !p.alive).map((p) => p.lines));
+    if (!alive.length || this.f >= MAX_SECONDS * FPS || (alive.length === 1 && alive[0].lines > best)) this.finish();
   }
 
   lock(p, hard) {

@@ -150,7 +150,12 @@ export function drawStack(ctx, st, slots, seat, t, fx, mine) {
 
   // unter dem Schacht
   const by = Y0 + VIS * C + 6;
-  if (me.alive && me.pending > 0) text(ctx, x0 + COLS * C / 2, by, `TRASH INCOMING ${me.pending}`, "#ff6a6a", { center: true });
+  const others = st.p.filter((p, i) => i !== seat);
+  const target = Math.max(0, ...others.map((p) => p.lines));
+  if (me.alive && others.every((p) => !p.alive)) {   // als Letzter uebrig: Ziel anzeigen
+    text(ctx, x0 + COLS * C / 2, by, "LAST ONE LEFT!", GOLD, { center: true });
+    text(ctx, x0 + COLS * C / 2, by + 10, `BEAT ${target} LINES`, me.lines > target ? "#7cf29a" : WHITE, { center: true });
+  } else if (me.alive && me.pending > 0) text(ctx, x0 + COLS * C / 2, by, `TRASH INCOMING ${me.pending}`, "#ff6a6a", { center: true });
   else if (me.alive) text(ctx, x0 + COLS * C / 2, by, "MOST LINES WINS!", GREY, { center: true });
   if (st.f < 90) text(ctx, x0 + COLS * C / 2, by + 10, "YOU", GOLD, { center: true });
 
