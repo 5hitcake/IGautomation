@@ -60,7 +60,7 @@ export class PongClient {
     this.last = now;
     if (match.phase !== "play" || !match.ws || match.ws.readyState !== 1 || this.fx.myPad == null) return;
     const seat = match.seat, inp = match.input;
-    const dir = Math.abs(inp.x) > 0.3 ? Math.sign(inp.x) : 0;
+    const dir = Math.max(-1, Math.min(1, inp.x));   // stufenlos: wenig kippen = langsam
     this.fx.myPad = clampPad(this.fx.myPad + dir * SCREEN_SIGN[seat] * PAD_SPEED * 1.25 * dt);
     const msg = {};
     if (this.fx.myPad !== this.sentPad && now - this.sentAt > 30) msg.p = Math.round(this.fx.myPad * 10) / 10;

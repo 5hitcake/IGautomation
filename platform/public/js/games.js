@@ -23,7 +23,7 @@ export const GAMES = {
   quadpong: {
     title: "QUAD PONG", rule: "3 MISSES AND YOU'RE OUT", button: "SMASH", skill: [0.25, 0.75],
     help: "Defend your wall – you're always at the bottom. 3 misses and you're out, last one standing wins.<br>"
-      + "Hold ← → to move your paddle · <b>SMASH</b> makes your next hit extra fast",
+      + "Stick ← → moves your paddle (tilt a little = slow) · <b>SMASH</b> makes your next hit extra fast",
   },
 };
 export function botSkill(game, rand = Math.random) {

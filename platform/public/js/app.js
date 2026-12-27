@@ -338,7 +338,8 @@ function joyShow(x, y) {
 // Steuerkreuz: Richtung = wo der Daumen relativ zur Kreuzmitte liegt (die ganze linke Haelfte zaehlt).
 // Jeder Wechsel der Richtung ist sofort eine Kurve; Gleiten von Taste zu Taste geht ohne Absetzen.
 const TURN_GAMES = new Set(["snakes", "coinmaze"]);   // jeder Tipp = eine Kurve
-const HOLD_GAMES = new Set(["blockstack", "quadpong"]);           // gehaltene Richtung wirkt wie ein Stick (mit Wiederholung)
+const HOLD_GAMES = new Set(["blockstack"]);
+const X_ONLY_GAMES = new Set(["quadpong"]);         // Joystick nur links/rechts (stufenlos: wenig kippen = langsam)           // gehaltene Richtung wirkt wie ein Stick (mit Wiederholung)
 const DPAD_GAMES = new Set([...TURN_GAMES, ...HOLD_GAMES]);
 const dpadKeys = [...document.querySelectorAll("#dpad .cross i")];
 const DPAD_CLS = ["u", "r", "d", "l"];
@@ -377,6 +378,15 @@ pad.addEventListener("pointerdown", (e) => {
 pad.addEventListener("pointermove", (e) => {
   if (e.pointerId !== stick.id || !game) return;
   if (DPAD_GAMES.has(game.kind)) { dpadPress(dpadDir(e)); return; }
+  if (X_ONLY_GAMES.has(game.kind)) {   // nur die Seitwaerts-Bewegung zaehlt; Ursprung wandert seitlich mit
+    let dx = e.clientX - stick.ox;
+    if (Math.abs(dx) > MAX) { stick.ox = e.clientX - Math.sign(dx) * MAX; dx = Math.sign(dx) * MAX; }
+    const m = Math.abs(dx) / MAX;
+    game.input.x = m < 0.1 ? 0 : Math.sign(dx) * (0.15 + 0.85 * (m - 0.1) / 0.9);
+    game.input.y = 0;
+    joyShow(game.input.x, 0);
+    return;
+  }
   let dx = e.clientX - stick.ox, dy = e.clientY - stick.oy;
   const d = Math.hypot(dx, dy);
   if (d > MAX) {   // Ursprung nachziehen
