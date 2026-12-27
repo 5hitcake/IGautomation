@@ -4289,6 +4289,47 @@
       },
       "source": "https://de.wikipedia.org/wiki/Beelitz-Heilst%C3%A4tten",
       "generated": "2026-12-27"
+    },
+    {
+      "id": "eastern_state_penitentiary",
+      "hook": {
+        "text": "Ein Gefängnis wie ein mittelalterliches Schloss.",
+        "image": "aerial view of Eastern State Penitentiary in 19th century Philadelphia, resembling a medieval castle"
+      },
+      "scenes": [
+        {
+          "text": "1829 öffnete das Eastern State Penitentiary in Philadelphia.",
+          "image": "old photograph of the prison's entrance, 19th century Philadelphia, horse-drawn carriages"
+        },
+        {
+          "text": "Das Gefängnis war nach reformerischen Grundansätzen konstruiert.",
+          "image": "architectural drawing of the prison's radial design, 19th century"
+        },
+        {
+          "text": "Jede Zelle hatte einen abgetrennten Außenbereich für *Isolationshaft*.",
+          "image": "solitary confinement cell with a small outdoor area, 19th century prison architecture"
+        },
+        {
+          "text": "Berühmte Insassen waren Al Capone und Willie Sutton.",
+          "image": "reconstructed cell of Al Capone, 20th century prison interior"
+        },
+        {
+          "text": "Heute ist das Gefängnis ein Museum und *National Historic Landmark*.",
+          "image": "modern photograph of the prison's courtyard, tourists, 21st century Philadelphia"
+        },
+        {
+          "text": "Das Museum zeigt den Zustand von Zellen aus verschiedenen Phasen und eine Zelle wie in Guantánamo Bay.",
+          "image": "exhibition room with old prison cells and a replica of a Guantanamo Bay cell, museum visitors, 21st century"
+        }
+      ],
+      "question": "Würdest du es besuchen?",
+      "tags": [
+        "#EasternStatePenitentiary",
+        "#Geschichte"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "source": "https://de.wikipedia.org/wiki/Eastern_State_Penitentiary",
+      "generated": "2026-12-27"
     }
   ]
 }
