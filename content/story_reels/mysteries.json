@@ -4359,6 +4359,55 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Westall_UFO",
       "generated": "2026-12-26"
+    },
+    {
+      "id": "kecksburg_ufo",
+      "hook": {
+        "text": "Ein Feuerball über Detroit, dann ein seltsamer Gegenstand in den Wäldern.",
+        "image": "fireball streaking over Detroit, Michigan, at dusk, with a subtle hint of a mysterious object in the distance"
+      },
+      "scenes": [
+        {
+          "text": "Am 9. Dezember 1965 sahen Bürger in sechs US-Bundesstaaten und Kanada einen Feuerball.",
+          "image": "vast landscape of the Detroit-Windsor area at sunset, with a fireball visible in the sky"
+        },
+        {
+          "text": "Ein Astronom sagte, es sei wahrscheinlich ein *Meteor*, der in der Atmosphäre verglühte.",
+          "image": "a meteor burning up in the atmosphere, with a trail of sparks behind it, over a rural landscape"
+        },
+        {
+          "text": "Bewohner von Kecksburg berichteten von einem Gegenstand, der in den Wäldern gelandet sei.",
+          "image": "a dense forest in Pennsylvania, with a hint of a mysterious object in the underbrush, ref: true"
+        },
+        {
+          "text": "Die Armee und die Polizei sperrten das Gebiet ab, fanden aber *nichts*.",
+          "image": "US Army and State Police officials roping off the area, with a sense of mystery and confusion"
+        },
+        {
+          "text": "NASA sagte 2005, es seien Fragmente eines sowjetischen Satelliten gefunden worden, aber die Aufzeichnungen sind verloren gegangen.",
+          "image": "a NASA spokesperson at a press conference, with a serious expression, in a 2000s setting"
+        },
+        {
+          "text": "Heute spekulieren viele, es könnte ein *außerirdisches* Fahrzeug gewesen sein.",
+          "image": "a mysterious, acorn-shaped object with hieroglyphic-like writing, in a dark, misty forest, ref: true"
+        }
+      ],
+      "question": "Meteor oder UFO?",
+      "tags": [
+        "#Kecksburg_UFO",
+        "#UFO_Vorfall",
+        "#Pennsylvanias_Roswell"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Kecksburg_UFO.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Kecksburg_UFO.JPG",
+        "author": "Ryright",
+        "license": "CC BY-SA 3.0",
+        "description": "The model of the UFO that residents of Kecksburg, Pennsylvania, United States said they saw crash in the nearby woods in 1965. It was said to be shaped like an acorn, with writing like hieroglyphics around the base.",
+        "page": "https://commons.wikimedia.org/wiki/File:Kecksburg_UFO.JPG"
+      },
+      "source": "https://en.wikipedia.org/wiki/Kecksburg_UFO_incident",
+      "generated": "2026-12-27"
     }
   ]
 }
