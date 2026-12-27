@@ -51,7 +51,8 @@
     80,
     57,
     83,
-    26
+    26,
+    21
   ],
   "posted_reel_ids": [
     5,
@@ -95,7 +96,8 @@
     ],
     "city": [
       "reel_03_city_timelapse.mp4",
-      "bg_03_city_night.png"
+      "bg_03_city_night.png",
+      "reel_07_rooftop.mp4"
     ],
     "nature": [
       "bg_08_forest.png",
