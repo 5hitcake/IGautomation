@@ -5,6 +5,7 @@ import * as R from "./render.js";
 import { sfx, setMuted, isMuted, music, stopMusic } from "./sound.js";
 import { GAMES } from "./games.js";
 import { StackClient } from "./client_stack.js";
+import { SnakeClient } from "./client_snakes.js";
 
 const $ = (s) => document.querySelector(s);
 const screens = ["setup", "home", "play", "board"];
@@ -164,7 +165,7 @@ class Match {
   constructor(kind) {
     this.kind = kind;
     this.meta = GAMES[kind];
-    this.cl = kind === "blockstack" ? new StackClient() : new SumoClient();
+    this.cl = kind === "blockstack" ? new StackClient() : kind === "snakes" ? new SnakeClient() : new SumoClient();
     this.phase = "connect";
     this.slots = [null, null, null, null];
     this.seat = -1;

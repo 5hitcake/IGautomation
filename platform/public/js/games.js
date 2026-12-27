@@ -10,6 +10,11 @@ export const GAMES = {
       + "Top out and you're out (your lines count).<br>"
       + "Stick ← → move · ↓ faster · flick ↑ drop · <b>TURN</b> rotates<br><small>Keys: ← → ↓ · ↑ turn · space drop</small>",
   },
+  snakes: {
+    title: "LIGHT SNAKES", rule: "LAST SNAKE MOVING WINS", button: "BOOST", skill: [0, 0.4],
+    help: "Your snake leaves a wall of light. Don't crash into any wall – last one moving wins.<br>"
+      + "Push the stick where you want to go · <b>BOOST</b> for a short burst · ◆ = free boost",
+  },
 };
 export function botSkill(game, rand = Math.random) {
   const [lo, hi] = (GAMES[game] || GAMES.sumoice).skill;
