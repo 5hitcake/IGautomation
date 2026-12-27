@@ -4408,6 +4408,47 @@
       },
       "source": "https://en.wikipedia.org/wiki/Kecksburg_UFO_incident",
       "generated": "2026-12-27"
+    },
+    {
+      "id": "shag_harbour_ufo",
+      "hook": {
+        "text": "Ein riesiges, unbekanntes Objekt stürzt ins Meer.",
+        "image": "dark night sky with a large object crashing into the ocean, waves splashing, 1960s Nova Scotia"
+      },
+      "scenes": [
+        {
+          "text": "Am 4. Oktober 1967, gegen 23:20 Uhr, in Shag Harbour, Nova Scotia.",
+          "image": "small fishing village on the Atlantic coast, night, 1960s"
+        },
+        {
+          "text": "Mindestens elf Menschen sehen ein niedrig fliegendes, beleuchtetes Objekt.",
+          "image": "low-flying lit object heading towards the harbour, night, 1960s"
+        },
+        {
+          "text": "Ein *Pfeifton* ertönt, dann ein Zischen, und schließlich ein lauter Knall.",
+          "image": "people standing on the shore, looking out at the ocean, night, 1960s"
+        },
+        {
+          "text": "Die kanadische Militärpolizei und die Küstenwache starten eine Rettungsaktion.",
+          "image": "RCMP officers and Canadian Coast Guard personnel searching the waters, night, 1960s"
+        },
+        {
+          "text": "Trotz intensiver Suche finden sie keine Überlebenden, Leichen oder Trümmer.",
+          "image": "local fishing boats and a Canadian Coast Guard cutter searching the waters, night, 1960s"
+        },
+        {
+          "text": "Ein Unterwassersuchteam findet nach drei Tagen *keine Spur* des Objekts.",
+          "image": "Navy divers from Fleet Diving Unit Atlantic searching the seafloor, day, 1960s"
+        }
+      ],
+      "question": "UFO oder bekanntes Flugobjekt?",
+      "tags": [
+        "#UFO",
+        "#ShagHarbour",
+        "#Kanada"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Shag_Harbour_UFO_incident",
+      "generated": "2026-12-27"
     }
   ]
 }
