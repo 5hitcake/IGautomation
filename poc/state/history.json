@@ -33,7 +33,8 @@
   "Jesaja 46,4",
   "Matthäus 11,28",
   "2. Mose 14,14",
-  "Nahum 1,7"
+  "Nahum 1,7",
+  "1. Korinther 16,13-14"
  ],
  "stories": [
   "Daniel 6",
@@ -394,6 +395,11 @@
    "time": "2026-12-26T16:29+01:00",
    "kind": "story",
    "id": "1. Könige 17,7-24"
+  },
+  {
+   "time": "2026-12-27T06:55+01:00",
+   "kind": "verse",
+   "id": "1. Korinther 16,13-14"
   }
  ]
 }
