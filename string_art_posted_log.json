@@ -379,6 +379,12 @@
    "kind": "animal",
    "date": "2026-12-27T15:53:22+00:00",
    "title": "Gorilla"
+  },
+  {
+   "id": "iris",
+   "kind": "illusion",
+   "date": "2026-12-27T20:53:37+00:00",
+   "title": "Hypnotic Iris"
   }
  ],
  "skipped": [
