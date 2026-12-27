@@ -3,6 +3,8 @@ import { W, H, FPS } from "./sumo.js";
 import { COLORS, FACES } from "./looks.js";
 import * as R from "./render.js";
 import { sfx, setMuted, isMuted, music, stopMusic } from "./sound.js";
+import { GAMES } from "./games.js";
+import { StackClient } from "./client_stack.js";
 
 const $ = (s) => document.querySelector(s);
 const screens = ["setup", "home", "play", "board"];
@@ -76,7 +78,16 @@ function goHome() {
   show("home");
 }
 
-$("#btn-play").onclick = () => play();
+// Spiele-Auswahl (spaeter: automatisch das Spiel des Tages)
+const gl = $("#gamelist");
+for (const [key, g] of Object.entries(GAMES)) {
+  const b = document.createElement("button");
+  b.className = "big"; b.textContent = `▶ Play ${g.title}`;
+  b.onclick = () => play(key);
+  const help = document.createElement("p");
+  help.className = "rules"; help.innerHTML = g.help;
+  gl.append(b, help);
+}
 $("#btn-board").onclick = () => board("day");
 $("#btn-edit").onclick = () => { draft = { color: me.color, face: me.face }; buildSetup(); show("setup"); };
 $("#btn-back").onclick = () => goHome();
@@ -132,26 +143,33 @@ fit();
 
 let game = null;
 
-function play() {
+let lastKind = "sumoice";
+function play(kind = lastKind) {
+  lastKind = kind;
   show("play");
   requestAnimationFrame(() => joyShow(0, 0));
   music("lobby");
   $("#over").hidden = true;
+  const label = GAMES[kind].button;
+  $("#dashwrap .label").textContent = label;
+  $("#dash").ariaLabel = label;
+  document.body.dataset.game = kind;
   if (game) game.close();
-  game = new Match();
+  game = new Match(kind);
 }
 $("#btn-again").onclick = () => play();
 $("#btn-menu").onclick = () => { if (game) game.close(); game = null; stopMusic(); document.body.dataset.phase = ""; goHome(); };
 
 class Match {
-  constructor() {
+  constructor(kind) {
+    this.kind = kind;
+    this.meta = GAMES[kind];
+    this.cl = kind === "blockstack" ? new StackClient() : new SumoClient();
     this.phase = "connect";
     this.slots = [null, null, null, null];
     this.seat = -1;
     this.left = 30;
-    this.snaps = [];
-    this.fx = { splashes: [] };
-    this.input = { x: 0, y: 0, dash: false, sent: 0, lx: 9, ly: 9 };
+    this.input = { x: 0, y: 0, dash: false, acts: [], sent: 0, lx: 9, ly: 9 };
     this.closed = false;
     this.t0 = performance.now();
     this.connect();
@@ -159,10 +177,10 @@ class Match {
   }
 
   async connect(attempt = 0) {
-    const r = await fetch("/api/match");
+    const r = await fetch(`/api/match?g=${this.kind}`);
     const { room } = await r.json();
     const proto = location.protocol === "https:" ? "wss" : "ws";
-    const ws = new WebSocket(`${proto}://${location.host}/ws/${room}`);
+    const ws = new WebSocket(`${proto}://${location.host}/ws/${room}?g=${this.kind}`);
     this.ws = ws;
     ws.onopen = () => ws.send(JSON.stringify({ t: "hello", id: me.id, token: me.token }));
     ws.onmessage = (ev) => this.onMessage(JSON.parse(ev.data), attempt);
@@ -178,20 +196,10 @@ class Match {
       this.slots = m.slots; this.left = m.left;
       if (this.slots.filter(Boolean).length > before && before) sfx("join");
     }
-    if (m.t === "start") { music("sumoice"); this.slots = m.slots; this.phase = "countdown"; this.goAt = performance.now() + m.go * 1000; this.lastCount = -1; }
+    if (m.t === "start") { music(this.kind); this.slots = m.slots; this.phase = "countdown"; this.goAt = performance.now() + m.go * 1000; this.lastCount = -1; }
     if (m.t === "s") {
-      const st = decode(m);
-      for (const [type, who] of m.e) {
-        if (type === "out") { const p = st.p[who]; this.fx.splashes.push({ f: st.f, x: p.x, y: p.y }); sfx(who === this.seat ? "lose" : "splash"); if (who === this.seat) navigator.vibrate?.(200); }
-        if (type === "hit") sfx("hit");
-        if (type === "dash" && who === this.seat) sfx("dash");
-        if (type === "power") sfx("power");
-      }
-      st.at = performance.now();
-      const mine = st.p[this.seat];
-      if (mine) { const btn = $("#dash"); btn.classList.toggle("ready", mine.alive && mine.cd === 0); btn.classList.toggle("cooling", !mine.alive || mine.cd > 0); }
-      this.snaps.push(st);
-      if (this.snaps.length > 30) this.snaps.shift();
+      const st = this.cl.decode(m);
+      this.cl.onSnap(this, st, m);
       if (this.phase === "countdown" && st.f > 0) this.phase = "play";
     }
     if (m.t === "end") {
@@ -202,9 +210,78 @@ class Match {
     }
   }
 
+  frame(now) {
+    if (this.closed) return;
+    document.body.dataset.phase = this.phase;
+    const t = (now - this.t0) / 1000;
+    if (this.phase === "connect" || this.phase === "retry") {
+      R.drawLobby(ctx, this.slots, -1, this.left, t, this.meta.title, this.meta.rule);
+    } else if (this.phase === "lobby") {
+      R.drawLobby(ctx, this.slots, this.seat, this.left, t, this.meta.title, this.meta.rule);
+    } else if (this.phase === "countdown" || this.phase === "play") {
+      this.cl.draw(ctx, this, now, t);
+      const f = this.cl.st?.f ?? 0;
+      if (this.phase === "countdown" || f < 15) {
+        const n = Math.max(0, Math.ceil((this.goAt - now) / 1000));
+        if (n !== this.lastCount) { this.lastCount = n; sfx(n > 0 ? "count" : "go"); }
+        if (now - this.goAt < 700) R.countdown(ctx, n);
+      }
+      this.cl.sendInput(this, now);
+    } else if (this.phase === "end") {
+      if (now - this.endAt < 1200) {
+        this.cl.draw(ctx, this, now, t);
+        R.text(ctx, W / 2, 120, this.cl.endText, R.GOLD, { scale: 3, center: true, shadow: R.INK });
+      } else R.drawResult(ctx, this.result, this.slots, this.seat, t, this.meta.title);
+    } else if (this.phase === "lost") {
+      R.rect(ctx, 0, 0, W - 1, H - 1, R.BG);
+      R.text(ctx, W / 2, 140, "CONNECTION LOST", "#ff6a6a", { center: true });
+      $("#over").hidden = false;
+    }
+    this.raf = requestAnimationFrame((tt) => this.frame(tt));
+  }
+
+  close() {
+    this.closed = true;
+    cancelAnimationFrame(this.raf);
+    try { this.ws?.close(); } catch { /* egal */ }
+  }
+}
+
+// SUMO ICE im Browser: letzter Server-Stand, hochgerechnet; eigener Puck vorhergesagt
+class SumoClient {
+  constructor() { this.snaps = []; this.fx = { splashes: [] }; this.endText = "SPLASH!"; this.st = null; }
+
+  decode(m) {
+    return {
+      f: m.f, r: m.r / 10, s: m.s,
+      p: m.p.map(([x, y, alive, fall, heavy, dashing, dx, dy, cd, vx, vy]) => ({ x: x / 10, y: y / 10, alive: !!alive, fall, heavy: !!heavy, dashing: !!dashing, dx: dx / 100, dy: dy / 100, cd, vx: vx || 0, vy: vy || 0 })),
+    };
+  }
+
+  onSnap(match, st, m) {
+    const seat = match.seat;
+    for (const [type, who] of m.e) {
+      if (type === "out") { const p = st.p[who]; this.fx.splashes.push({ f: st.f, x: p.x, y: p.y }); sfx(who === seat ? "lose" : "splash"); if (who === seat) navigator.vibrate?.(200); }
+      if (type === "hit") sfx("hit");
+      if (type === "dash" && who === seat) sfx("dash");
+      if (type === "power") sfx("power");
+    }
+    st.at = performance.now();
+    const mine = st.p[seat];
+    if (mine) { const btn = $("#dash"); btn.classList.toggle("ready", mine.alive && mine.cd === 0); btn.classList.toggle("cooling", !mine.alive || mine.cd > 0); }
+    this.snaps.push(st);
+    if (this.snaps.length > 30) this.snaps.shift();
+    this.st = st;
+  }
+
+  draw(ctx, match, now, t) {
+    const st = this.view(match, now);
+    if (st) R.drawGame(ctx, st, match.slots, match.seat, t, this.fx, match.phase === "end" ? null : match.input);
+  }
+
   // Zustand zum Zeichnen: letzter Server-Stand, mit Geschwindigkeit hochgerechnet (kein Puffer).
   // Der eigene Puck wird zusaetzlich mit der eigenen Eingabe vorhergesagt, damit er sofort reagiert.
-  view(now) {
+  view(match, now) {
     const S = this.snaps;
     if (!S.length) return null;
     const last = S[S.length - 1];
@@ -213,8 +290,8 @@ class Match {
     const p = last.p.map((pb, i) => {
       if (!pb.alive) { this.shown[i] = null; return pb; }
       let vx = pb.vx, vy = pb.vy, lead = el;
-      if (i === this.seat && this.phase === "play") {
-        const inp = this.input, m = Math.hypot(inp.x, inp.y);
+      if (i === match.seat && match.phase === "play") {
+        const inp = match.input, m = Math.hypot(inp.x, inp.y);
         const tvx = m > 0.08 ? inp.x * 115 : 0, tvy = m > 0.08 ? inp.y * 115 : 0;
         vx += (tvx - vx) * 0.35; vy += (tvy - vy) * 0.35;
         lead += 0.05;
@@ -229,62 +306,19 @@ class Match {
     return { ...last, p };
   }
 
-  frame(now) {
-    if (this.closed) return;
-    document.body.dataset.phase = this.phase;
-    const t = (now - this.t0) / 1000;
-    if (this.phase === "connect" || this.phase === "retry") {
-      R.drawLobby(ctx, this.slots, -1, this.left, t);
-    } else if (this.phase === "lobby") {
-      R.drawLobby(ctx, this.slots, this.seat, this.left, t);
-    } else if (this.phase === "countdown" || this.phase === "play") {
-      const st = this.view(now);
-      if (st) R.drawGame(ctx, st, this.slots, this.seat, t, this.fx, this.input);
-      if (this.phase === "countdown" || (st && st.f < 15)) {
-        const n = Math.max(0, Math.ceil((this.goAt - now) / 1000));
-        if (n !== this.lastCount) { this.lastCount = n; sfx(n > 0 ? "count" : "go"); }
-        if (now - this.goAt < 700) R.countdown(ctx, n);
-      }
-      this.sendInput(now);
-    } else if (this.phase === "end") {
-      if (now - this.endAt < 1200) {
-        const st = this.view(now);
-        if (st) R.drawGame(ctx, st, this.slots, this.seat, t, this.fx);
-        R.text(ctx, W / 2, 120, "SPLASH!", R.GOLD, { scale: 3, center: true, shadow: R.INK });
-      } else R.drawResult(ctx, this.result, this.slots, this.seat, t);
-    } else if (this.phase === "lost") {
-      R.rect(ctx, 0, 0, W - 1, H - 1, R.BG);
-      R.text(ctx, W / 2, 140, "CONNECTION LOST", "#ff6a6a", { center: true });
-      $("#over").hidden = false;
-    }
-    this.raf = requestAnimationFrame((tt) => this.frame(tt));
-  }
-
-  sendInput(now) {
-    if (this.phase !== "play" || !this.ws || this.ws.readyState !== 1) return;
-    const i = this.input;
+  sendInput(match, now) {
+    if (match.phase !== "play" || !match.ws || match.ws.readyState !== 1) return;
+    const i = match.input;
     const changed = Math.abs(i.x - i.lx) > 0.05 || Math.abs(i.y - i.ly) > 0.05;
     if (Math.hypot(i.x, i.y) > 0.3) { i.aim = [i.x, i.y]; i.aimAt = now; }
     if (i.dash || (changed && now - i.sent > 33) || now - i.sent > 250) {
       const msg = { t: "in", x: +i.x.toFixed(2), y: +i.y.toFixed(2), d: i.dash ? 1 : 0 };
       if (i.dash && i.aim && now - i.aimAt < 600) { msg.ax = +i.aim[0].toFixed(2); msg.ay = +i.aim[1].toFixed(2); }
-      this.ws.send(JSON.stringify(msg));
+      match.ws.send(JSON.stringify(msg));
       i.dash = false; i.sent = now; i.lx = i.x; i.ly = i.y;
     }
   }
 
-  close() {
-    this.closed = true;
-    cancelAnimationFrame(this.raf);
-    try { this.ws?.close(); } catch { /* egal */ }
-  }
-}
-
-function decode(m) {
-  return {
-    f: m.f, r: m.r / 10, s: m.s,
-    p: m.p.map(([x, y, alive, fall, heavy, dashing, dx, dy, cd, vx, vy]) => ({ x: x / 10, y: y / 10, alive: !!alive, fall, heavy: !!heavy, dashing: !!dashing, dx: dx / 100, dy: dy / 100, cd, vx: vx || 0, vy: vy || 0 })),
-  };
 }
 
 // ---------------------------------------------------------------- Steuerung
@@ -346,6 +380,10 @@ function keyInput() {
 }
 window.addEventListener("keydown", (e) => {
   if (document.body.dataset.screen !== "play") return;
+  if (game?.kind === "blockstack") {   // Tetris-typisch: oben drehen, Leertaste fallen lassen
+    const one = { ArrowUp: "cw", KeyW: "cw", KeyX: "cw", KeyZ: "ccw", Space: "h" }[e.code];
+    if (one) { if (!e.repeat) game.input.acts.push(one); e.preventDefault(); return; }
+  }
   if (e.code === "Space") { if (game) game.input.dash = true; e.preventDefault(); return; }
   if (KEYMAP[e.code]) { keys.add(e.code); keyInput(); e.preventDefault(); }
 });

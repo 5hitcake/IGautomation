@@ -85,6 +85,11 @@ export class SumoGame {
     }
   }
 
+  // Nachricht vom Browser (Server): {x, y, d, ax, ay}
+  input(i, m) { this.setInput(i, Number(m.x) || 0, Number(m.y) || 0, !!m.d, Number(m.ax), Number(m.ay)); }
+
+  stats() { return this.pucks.map((p) => `${p.hits} HITS`); }
+
   step() {
     if (this.over) return;
     this.events = [];
