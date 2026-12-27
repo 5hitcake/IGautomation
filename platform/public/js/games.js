@@ -16,7 +16,7 @@ export const GAMES = {
       + "Tap the arrows to turn – slide your thumb for quick zigzags · <b>BOOST</b> for a short burst · ◆ = free boost",
   },
   coinmaze: {
-    title: "COIN MAZE", rule: "MOST COINS IN 1:00 WINS", button: "SPRINT", skill: [0.15, 0.6],
+    title: "COIN MAZE", rule: "MOST COINS IN 1:00 WINS", button: "SPRINT", skill: [0.1, 0.5],
     help: "Grab the most coins in 1:00. Slimes cost you a quarter of your coins – ◆ crystals let you catch them (+5).<br>"
       + "Tap an arrow to choose your next turn · <b>SPRINT</b> for a short burst",
   },

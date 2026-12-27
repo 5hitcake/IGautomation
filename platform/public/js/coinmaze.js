@@ -10,9 +10,10 @@ export const MAX_SECONDS = 60;
 const STARTS = [[1, MR - 2], [MC - 2, 1], [1, 1], [MC - 2, MR - 2]];
 export const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];   // hoch, rechts, runter, links (wie Steuerkreuz)
 const CAVE = [MC >> 1, MR >> 1];
-const P_SPEED = 6.4, SPRINT_X = 1.45, SPRINT_LEN = Math.round(1.2 * FPS), SPRINT_CD = Math.round(6 * FPS);
+const P_SPEED = 5.6, SPRINT_X = 1.45, SPRINT_LEN = Math.round(1.2 * FPS), SPRINT_CD = Math.round(6 * FPS);
 const POWER_LEN = Math.round(4.5 * FPS), STUN_LEN = Math.round(1.6 * FPS);
 const key = (x, y) => y * MC + x;
+const GRACE = Math.round(0.22 * FPS);   // so spaet darf ein Tipp noch kommen und trotzdem an der gesehenen Abzweigung abbiegen
 
 export function makeMaze(R) {
   // symmetrisches Labyrinth mit Schleifen, true = Wand
@@ -94,7 +95,7 @@ export class MazeGame {
     this.gems = spots.map(([x, y]) => ({ x, y, back: 0 }));
     for (const g of this.gems) this.coins[key(g.x, g.y)] = 0;
     this.pl = STARTS.map(([x, y], i) => Object.assign(new Mover(x, y, P_SPEED), {
-      i, score: 0, power: 0, stun: 0, safe: 0, want: -1, sprint: 0, cd: 2 * FPS, sprintReq: false, caught: 0,
+      i, score: 0, power: 0, stun: 0, safe: 0, trail: [], want: -1, sprint: 0, cd: 2 * FPS, sprintReq: false, caught: 0,
     }));
     this.mon = [0, 1, 2].map((m) => Object.assign(new Mover(CAVE[0], CAVE[1], 4.4), {
       release: [Math.round(1.5 * FPS), 5 * FPS, 10 * FPS][m], scared: 0, home: 0,
@@ -118,9 +119,29 @@ export class MazeGame {
       if (p.moving() && d === (p.d + 2) % 4) {
         [p.x, p.nx] = [p.nx, p.x]; [p.y, p.ny] = [p.ny, p.y];
         p.prog = 1 - p.prog; p.d = d;
-      }
+      } else if (p.moving() && d !== p.d && !p.stun) this.lateTurn(p, d);
     }
     if (m.b) p.sprintReq = true;
+  }
+
+  // Ausgleich fuer die Netz-Verzoegerung: kam der Tipp kurz nachdem man an einer passenden Abzweigung
+  // vorbei ist, wird an dieser Abzweigung abgebogen (die zurueckgelegte Strecke laeuft man in der neuen
+  // Richtung weiter). So zaehlt, was der Spieler auf dem Bildschirm gesehen hat.
+  lateTurn(p, d) {
+    const [dx, dy] = DIRS[d];
+    if (this.open(p.nx + dx, p.ny + dy)) return;   // naechste Abzweigung passt ohnehin -> normal merken
+    let done = p.prog;
+    for (let k = p.trail.length - 1; k >= 0; k--) {
+      const c = p.trail[k];
+      if (this.f - c.f > GRACE) break;
+      if (this.open(c.x + dx, c.y + dy)) {
+        if (done >= 1) return;
+        p.x = c.x; p.y = c.y; p.nx = c.x + dx; p.ny = c.y + dy; p.prog = done; p.d = d;
+        p.trail.length = k;
+        return;
+      }
+      done += 1;
+    }
   }
 
   step() {
@@ -131,7 +152,7 @@ export class MazeGame {
       if (f - fe > 10 * FPS) { this.coins[k] = R.random() < 0.08 ? 3 : 1; this.eatenAt.delete(k); this.coinsDirty = true; }
     }
     for (const g of this.gems) if (g.back && f >= g.back) g.back = 0;
-    for (const m of this.mon) m.speed = (4.4 + t * 0.03) * (m.scared ? 0.55 : 1);
+    for (const m of this.mon) m.speed = (3.9 + t * 0.03) * (m.scared ? 0.55 : 1);
 
     for (const p of this.pl) {
       p.safe = Math.max(0, p.safe - 1);
@@ -180,7 +201,7 @@ export class MazeGame {
           p.score -= lost; p.caught++;
           this.events.push(["caught", p.i, lost, p.px * 10 | 0, p.py * 10 | 0]);
           p.stun = STUN_LEN; p.safe = STUN_LEN + FPS;
-          p.reset(...STARTS[p.i]); p.want = -1;
+          p.reset(...STARTS[p.i]); p.want = -1; p.trail = [];
         }
         break;
       }
@@ -206,6 +227,8 @@ export class MazeGame {
   }
 
   arrive(p) {
+    p.trail.push({ x: p.x, y: p.y, f: this.f });
+    if (p.trail.length > 4) p.trail.shift();
     const k = key(p.x, p.y);
     if (this.coins[k]) {
       p.score += this.coins[k];

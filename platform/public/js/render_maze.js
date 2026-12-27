@@ -62,6 +62,13 @@ export function drawMaze(ctx, st, slots, seat, t, fx) {
       rect(ctx, ox - 1, oy - 1, ox, oy, WHITE);
       rect(ctx, ox + (ex > 0 ? 0 : -1) * (ex ? 1 : 0), oy, ox + (ex > 0 ? 0 : -1) * (ex ? 1 : 0), oy, INK);
     }
+    if (i === seat && fx.want >= 0 && fx.want !== p.d) {   // naechste Kurve: Pfeil vor der eigenen Figur
+      const [ax, ay] = DIRS[fx.want], bx = cx + ax * 9, by = cy + ay * 9;
+      for (let k = 0; k < 3; k++) {
+        const w = 2 - k, tx = bx + ax * k, ty = by + ay * k;
+        if (ax) rect(ctx, tx, ty - w, tx, ty + w, GOLD); else rect(ctx, tx - w, ty, tx + w, ty, GOLD);
+      }
+    }
     text(ctx, cx, cy - 14, i === seat ? "YOU" : String(i + 1), i === seat ? GOLD : col, { center: true, shadow: INK });
   });
   for (const pop of fx.pops) {
