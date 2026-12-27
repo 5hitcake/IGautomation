@@ -4239,6 +4239,56 @@
       },
       "source": "https://en.wikipedia.org/wiki/Bell_Witch",
       "generated": "2026-12-26"
+    },
+    {
+      "id": "beelitz_heilstaetten",
+      "hook": {
+        "text": "Ein Krankenhauskomplex mit 60 Gebäuden, einst ein Ort der Heilung, heute ein Ort des Grauens.",
+        "image": "abandoned hospital complex in Beelitz, Germany, 1900s architecture, overgrown with vegetation"
+      },
+      "scenes": [
+        {
+          "text": "1898 begann der Bau der Beelitz-Heilstätten, einst ein *Lungenheilstätten*-Komplex.",
+          "image": "construction site of Beelitz-Heilstätten, 1898, workers in suits, horses and carriages",
+          "ref": true
+        },
+        {
+          "text": "Während des Ersten Weltkriegs diente das Krankenhaus als Lazarett, sogar *Adolf Hitler* war hier.",
+          "image": "World War I hospital scene, nurses and doctors in uniforms, wounded soldiers"
+        },
+        {
+          "text": "Nach dem Krieg wurde das Gelände von der Roten Armee übernommen und als Militärhospital genutzt.",
+          "image": "Soviet soldiers in front of the hospital, 1945, red flags and banners"
+        },
+        {
+          "text": "Heute ist das Gelände verfallen und ein Ort für *Vandalismus* und *Materialdiebstahl*.",
+          "image": "abandoned hospital building, broken windows, graffiti on the walls"
+        },
+        {
+          "text": "Trotzdem gibt es Pläne, das Gelände zu sanieren und wieder zu nutzen, als *Klinik* und *Wohngebiet*.",
+          "image": "architects and investors discussing plans, blueprints and models of the hospital complex"
+        },
+        {
+          "text": "Aber auch als Kulisse für *Filmproduktionen*, wie Der Pianist und A Cure for Wellness, dient das Gelände.",
+          "image": "film crew on set, cameras and lights, actors in costumes, Beelitz-Heilstätten in the background"
+        }
+      ],
+      "question": "Soll das Gelände saniert werden?",
+      "tags": [
+        "#BeelitzHeilstaetten",
+        "#Krankenhauskomplex"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/DE-BB_12-0-69-017_Beelitz-Heilstaetten_COA.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "DE-BB_12-0-69-017_Beelitz-Heilstaetten_COA.png",
+        "author": "Ismet Salahor",
+        "license": "Public domain",
+        "description": "Coat of Arms of Beelitz-Heilstätten, part of Beelitz",
+        "page": "https://commons.wikimedia.org/wiki/File:DE-BB_12-0-69-017_Beelitz-Heilstaetten_COA.png"
+      },
+      "source": "https://de.wikipedia.org/wiki/Beelitz-Heilst%C3%A4tten",
+      "generated": "2026-12-27"
     }
   ]
 }
