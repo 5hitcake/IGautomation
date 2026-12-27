@@ -15,6 +15,11 @@ export const GAMES = {
     help: "Your snake leaves a wall of light. Don't crash into any wall – last one moving wins.<br>"
       + "Tap the arrows to turn – slide your thumb for quick zigzags · <b>BOOST</b> for a short burst · ◆ = free boost",
   },
+  coinmaze: {
+    title: "COIN MAZE", rule: "MOST COINS IN 1:00 WINS", button: "SPRINT", skill: [0.15, 0.6],
+    help: "Grab the most coins in 1:00. Slimes cost you a quarter of your coins – ◆ crystals let you catch them (+5).<br>"
+      + "Tap an arrow to choose your next turn · <b>SPRINT</b> for a short burst",
+  },
 };
 export function botSkill(game, rand = Math.random) {
   const [lo, hi] = (GAMES[game] || GAMES.sumoice).skill;
