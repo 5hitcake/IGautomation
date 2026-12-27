@@ -166,9 +166,9 @@ NOT allowed: politicians, people known for crimes, victims, people in the news b
 illness or scandal, minors, private persons, events, lists, countries, abstract topics, and
 characters that only exist as flat 2D cartoons, anime or comic drawings (string art needs real
 depth, light and shadow - flat drawings turn into unrecognisable blobs).
-Prefer subjects with ONE instantly recognisable graphic feature that survives in black thread
-(a mask, helmet, hat, famous silhouette, striking face paint or markings). Skip ordinary faces without
-such a feature: in thread they look like any face (Tyson Fury, Thor 12.12.: 3-4/10).
+For real people a real photo is used as the template, so well-known faces are fine. For characters,
+animals and landmarks prefer ONE instantly recognisable graphic feature that survives in black thread
+(a mask, helmet, hat, famous silhouette, striking face paint or markings).
 For each pick give a short English visual description of the subject's typical look (hair, beard,
 glasses, costume...) without inventing details you are unsure about. For characters ALWAYS describe
 the photorealistic live-action / 3D movie version (e.g. Sonic as in the live-action Sonic movies with
@@ -178,7 +178,7 @@ Answer ONLY with JSON: {{"picks": [{{"title": "...", "kind": "person|character|a
 
 
 def trending_motifs(avoid):
-    titles = []
+    titles, lang_of = [], {}
     day = datetime.now(timezone.utc) - timedelta(days=1)
     for lang in ("en", "de"):
         url = (f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/{lang}.wikipedia/all-access/"
@@ -192,7 +192,10 @@ def trending_motifs(avoid):
             continue
         skip = re.compile(
             r"^(Spezial|Special|Wikipedia|Datei|File|Hauptseite|Main_Page|Portal|Liste|List_of)", re.I)
-        titles += [a["article"].replace("_", " ") for a in arts[:60] if not skip.match(a["article"])]
+        new = [a["article"].replace("_", " ") for a in arts[:60] if not skip.match(a["article"])]
+        titles += new
+        for t in new:
+            lang_of.setdefault(t, lang)
     if not titles:
         return []
     try:
@@ -212,8 +215,11 @@ def trending_motifs(avoid):
         # Name MUSS in die Bildbeschreibung: vorher ging nur das Aussehen an die Bild-KI ->
         # am 6.12. ein beliebiger glatzkoepfiger Mann unter dem Titel "Dwayne Johnson"
         subject = p["subject_en"] if kind in ("animal", "building") else f"{title}, {p['subject_en']}"
-        out.append({"id": mid, "kind": kind, "trend": True, "title": title,
-                    "subject": subject, "tags": [re.sub(r"\W+", "", p["title"].lower())]})
+        motif = {"id": mid, "kind": kind, "trend": True, "title": title,
+                 "subject": subject, "tags": [re.sub(r"\W+", "", p["title"].lower())]}
+        if kind == "trending":  # echte Person: Wikipedia-Foto als Vorlage (Bild-KI trifft Gesichter nicht)
+            motif.update(wiki=p["title"], wiki_lang=lang_of.get(p["title"], "en"))
+        out.append(motif)
     return out
 
 
@@ -536,7 +542,7 @@ def emphasize_eyes(template):
     return out, weight
 
 
-def caption_for(m, spec):
+def caption_for(m, spec, credit=""):
     n_nails, n_threads = len(spec["nails"]), len(spec["segs"])
     hook = rng_choice([
         f"{m['title']} – made from nails and a single thread 🧵",
@@ -559,6 +565,7 @@ def caption_for(m, spec):
     return (f"{hook}\n\n{n_nails} nails · {n_threads} lines of thread · calculated line by line.\n\n"
             f"Who or what should I make next? Tell me in the comments 👇\n\n"
             + (f"{support}\n\n" if support else "")
+            + (f"{credit}\n\n" if credit else "")
             + " ".join(list(dict.fromkeys(tags))[:5]))
 
 
@@ -572,6 +579,40 @@ def rng_choice(xs):
 TEMPLATE_TRIES = 3  # neue Vorlagen je Motiv, wenn der Qualitaetscheck durchfaellt
 
 
+PHOTO_BLUR = 3.5  # Weichzeichnen echter Fotos (Pixel bei 1024er Vorlage)
+
+
+def photo_spec(m, rng, workdir):
+    """Reale Person: freies Wikipedia-Foto -> freigestellt, Augen betont (wie bei Selfies) ->
+    Faeden. -> (template, foto_info, spec, shape) oder None."""
+    import selfie_art
+    import wiki_photo
+
+    photo = os.path.join(workdir, f"foto_{m['id']}.jpg")
+    info = wiki_photo.fetch(m["wiki"], photo, m.get("wiki_lang", "en"))
+    if not info:
+        return None
+    template = os.path.join(workdir, f"vorlage_{m['id']}.png")
+    try:
+        if not selfie_art.prepare(photo, template, profile_ok=True):
+            print(f"Foto {m['title']}: kein Gesicht gefunden")
+            return None
+        # Pressefotos zeigen jede Falte/Pore - im Faden wird das zu Rauschen (Test 27.12. Stallone,
+        # Eastwood): weichzeichnen, damit Augen, Brauen, Nase, Mund als klare Flaechen bleiben
+        import cv2
+        g = np.asarray(Image.open(template).convert("L"))
+        Image.fromarray(cv2.GaussianBlur(g, (0, 0), PHOTO_BLUR)).save(template)
+    except Exception as e:  # noqa: BLE001
+        print(f"Foto {m['title']} nicht verwendbar: {e}")
+        return None
+    weight = np.load(os.path.splitext(template)[0] + "_gewicht.npy")
+    score = np.load(os.path.splitext(template)[0] + "_bewertung.npy")
+    shape = "circle" if rng.random() < 0.75 else "square"
+    spec = sa.style_portrait(template, shape=shape, center=(0.5, 0.5), scale=1.0, preset="selfie",
+                             bg_penalty=0.08, weight=weight, score_weight=score)
+    return template, info, spec, shape
+
+
 class QualityError(RuntimeError):
     """Motiv ist auch nach neuen Vorlagen nicht erkennbar -> anderes Motiv nehmen."""
 
@@ -582,6 +623,20 @@ def quality_checked_spec(m, rng, workdir, notify=None):
     import selfie_art
     import string_quality as sq
 
+    if m.get("wiki"):
+        photo = photo_spec(m, rng, workdir)
+        if photo:
+            template, info, spec, shape = photo
+            board = os.path.join(workdir, f"check_{m['id']}.png")
+            selfie_art.board_png(spec, "panel_white", shape, board)
+            q = sq.check(m["title"], m["kind"], board)
+            print(f"Qualitaetscheck {m['title']} (Foto): {q}")
+            if q["ok"] is None or q["ok"]:
+                q["photo"] = info
+                return template, "wikimedia", spec, shape, q
+            raise QualityError(f"{m['title']} (Foto): {q['score']:.1f}/10 – {q['problem'] or q['seen']}")
+        if m.get("trend"):  # ohne echtes Foto wird die Person nicht getroffen -> anderes Motiv
+            raise QualityError(f"{m['title']}: kein frei lizenziertes Foto")
     best = None
     for n in range(TEMPLATE_TRIES):
         template = os.path.join(workdir, f"vorlage_{m['id']}.png")
@@ -617,7 +672,8 @@ def produce(m, rng, workdir, notify=None):
     post = {
         "type": "reel", "file": os.path.basename(video), "branch": MEDIA_BRANCH,
         "thumb_offset": int((info["seconds"] - 2.0) * 1000),  # Titelbild = fertiges Bild
-        "caption": caption_for(m, spec), "motif": m["id"], "kind": m["kind"], "title": m["title"],
+        "caption": caption_for(m, spec, ((quality or {}).get("photo") or {}).get("credit", "")),
+        "motif": m["id"], "kind": m["kind"], "title": m["title"],
         "template_source": source, "nails": len(spec["nails"]), "threads": len(spec["segs"]),
         "quality": quality,
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),

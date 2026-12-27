@@ -192,11 +192,33 @@ def check_text(tips):
     return "📋 Foto-Check: das Ergebnis kann schwächer werden:\n" + "\n".join(f"• {t}" for t in tips)
 
 
-def prepare(photo_path, out_path):
+def find_profile(img):
+    """Gesicht im Halbprofil (Haar-Profil-Detektor, beide Blickrichtungen) - Ersatz fuer find_face."""
+    import cv2
+
+    g = np.asarray(img.convert("L"))
+    scale = min(1.0, 800 / max(g.shape))
+    small = cv2.equalizeHist(cv2.resize(g, None, fx=scale, fy=scale) if scale < 1 else g)
+    det = cv2.CascadeClassifier(os.path.join(cv2.data.haarcascades, "haarcascade_profileface.xml"))
+    best = None
+    for flip in (False, True):
+        src = cv2.flip(small, 1) if flip else small
+        for x, y, w, h in det.detectMultiScale(src, scaleFactor=1.1, minNeighbors=5, minSize=(60, 60)):
+            if flip:
+                x = src.shape[1] - x - w
+            if best is None or w * h > best[2] * best[3]:
+                best = (x, y, w, h)
+    return None if best is None else tuple(v / scale for v in best)
+
+
+def prepare(photo_path, out_path, profile_ok=False):
+    """profile_ok: auch Halbprofile suchen (Pressefotos realer Personen; Selfies bleiben frontal)."""
     import cv2
 
     img = ImageOps.exif_transpose(Image.open(photo_path)).convert("RGB")
     face = find_face(img)
+    if face is None and profile_ok:
+        face = find_profile(img)
     tips, metrics = check_photo(img, face)
     with open(os.path.join(os.path.dirname(out_path), "check.json"), "w") as f:
         json.dump({"tips": tips, "metrics": metrics, "text": check_text(tips)}, f, ensure_ascii=False)
