@@ -154,5 +154,15 @@
     "octJump": true
    }
   }
+ },
+ "files": {
+  "lobby": "/music/lobby.mp3",
+  "sumoice": "/music/sumoice.mp3",
+  "blockstack": "/music/blockstack.mp3",
+  "snakes": "/music/snakes.mp3",
+  "coinmaze": "/music/coinmaze.mp3",
+  "quadpong": "/music/quadpong.mp3",
+  "bombgrid": "/music/bombgrid.mp3",
+  "lavaclimb": "/music/lavaclimb.mp3"
  }
 }

@@ -82,6 +82,7 @@ class Player:
 class BombGrid:
     NO = 5
     NAME = "BOMB GRID"
+    SONG = "bombgrid"   # platform/public/music/bombgrid.mp3 (gleiche Musik wie online)
     RULE = "LAST ONE STANDING WINS"
     MUSIC = {"bpm": 144,
              "bass": ["G2", None, "G2", "A#2", "C3", None, "C3", "D3", "D#3", None, "D3", "C3", "A#2", None, "A2", "F#2"],

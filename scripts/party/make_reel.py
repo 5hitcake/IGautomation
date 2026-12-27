@@ -45,6 +45,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--winner", type=int, choices=[1, 2, 3, 4])
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--episode", type=int, help="Folgennummer fuers Titelbild")
     args = ap.parse_args()
     name = args.game
     if not name:
@@ -59,9 +60,12 @@ def main():
     print(f"{game.NAME}: Sieger ausgelost -> {CHARACTERS[winner]['name']}")
     res = find_result(game, winner, seed0, log=False)
     n, total = build_reel(game, res, args.out)
+    from cover import save_cover
+    cover = save_cover(game, res, os.path.splitext(args.out)[0] + "_cover.jpg", args.episode)
     info = {"game": name, "title": game.NAME, "winner": CHARACTERS[res.winner]["name"],
             "ranking": [CHARACTERS[p]["name"] for p in res.ranking], "stats": res.stats,
-            "seed": res.meta["seed"], "game_s": round(res.seconds, 1), "reel_s": round(total, 1)}
+            "seed": res.meta["seed"], "game_s": round(res.seconds, 1), "reel_s": round(total, 1),
+            "cover": os.path.basename(cover)}
     print(json.dumps(info))
     with open(os.path.splitext(args.out)[0] + ".json", "w", encoding="utf-8") as fh:
         json.dump(info, fh, indent=2)

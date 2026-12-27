@@ -101,6 +101,25 @@ def _add(buf, t, sig):
         buf[i:j] += sig[: j - i]
 
 
+def render_file(name, seconds, fade=1.2):
+    """KI-Song aus platform/public/music/<name>.mp3 (falls vorhanden), auf `seconds` gekuerzt/geloopt."""
+    path = os.path.join(ROOT, "platform", "public", "music", f"{name}.mp3")
+    if not os.path.exists(path):
+        return None
+    import subprocess
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype=np.int16).astype(np.float64) / 32768.0
+    n = int(seconds * SR)
+    if len(x) < n:
+        x = np.tile(x, n // max(1, len(x)) + 1)
+    out = x[:n] * 0.5
+    nf = min(len(out), int(fade * SR))
+    if nf:
+        out[-nf:] *= np.linspace(1, 0, nf)
+    return out
+
+
 def render(name, seconds, fade=1.2):
     """Song `name` als Mono-Signal (float, Lautstaerke wie im Browser) fuer `seconds` Sekunden."""
     data = songs()

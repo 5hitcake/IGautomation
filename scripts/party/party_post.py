@@ -77,11 +77,13 @@ def caption_for(name, episode):
     )
 
 
-def render(name, out_mp4):
+def render(name, out_mp4, episode=None):
     """Rendert das Reel (Sieger fair ausgelost) und gibt die Info aus make_reel zurueck."""
     for attempt in range(3):  # bei einem Fehler mit neuem Startwert erneut versuchen
         cmd = [sys.executable, os.path.join(HERE, "make_reel.py"), "--game", name, "--out", out_mp4,
                "--seed", str(random.SystemRandom().randrange(1, 10 ** 6))]
+        if episode:
+            cmd += ["--episode", str(episode)]
         try:
             subprocess.run(cmd, check=True)
             break
@@ -126,6 +128,14 @@ class Telegram:
                             chat_id=self.chat_id, caption=caption[:1024], supports_streaming="true",
                             width="1080", height="1920", reply_markup=json.dumps(kb))
         return msg["message_id"]
+
+    def send_photo(self, path, caption=""):
+        try:
+            with open(path, "rb") as fh:
+                self.call("sendPhoto", files={"photo": (os.path.basename(path), fh, "image/jpeg")},
+                          chat_id=self.chat_id, caption=caption[:1024])
+        except Exception as e:  # Vorschau des Titelbilds ist nur Beiwerk
+            print(f"Titelbild-Vorschau fehlgeschlagen: {e}")
 
     def set_status(self, message_id, caption):
         try:
@@ -271,7 +281,7 @@ def main():
     for attempt in range(MAX_REROLLS + 1):
         fname = f"reel_{stamp}_{name}_{attempt}.mp4"
         path = os.path.join(OUT_DIR, fname)
-        info = render(name, path)
+        info = render(name, path, episode)
         if not tg:
             chosen = (fname, info)
             break
@@ -279,6 +289,8 @@ def main():
                     else datetime.now(timezone.utc) + timedelta(minutes=args.wait_minutes))
         token = secrets.token_hex(4)
         text = preview_text(info, episode, deadline, attempt, args.post_time)
+        if info.get("cover"):
+            tg.send_photo(os.path.join(OUT_DIR, info["cover"]), "🖼 Titelbild")
         msg_id = tg.send_video(path, text, token)
         decision = tg.wait(token, deadline)
         base = text.split("\n\n")[0]
@@ -305,10 +317,11 @@ def main():
     with open(os.path.join(OUT_DIR, "next_story.json"), "w", encoding="utf-8") as fh:
         json.dump({"type": "story", "file": story, "branch": MEDIA_BRANCH}, fh, indent=2)
     save_queue({"type": "reel", "file": fname, "branch": MEDIA_BRANCH, "thumb_offset": THUMB_MS,
+                "cover": info.get("cover"),
                 "caption": caption_for(name, episode), "status": "queued", "date": today_berlin(),
                 "episode": episode, "game": name, "winner": info["winner"], "ranking": info["ranking"],
                 "seed": info["seed"], "story": story})
-    write_output(queued="true", file=fname, story=story)
+    write_output(queued="true", file=fname, story=story, cover=info.get("cover", ""))
 
 
 if __name__ == "__main__":

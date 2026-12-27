@@ -43,6 +43,6 @@ jobs:
         with:
           name: arcade-audio
           path: |
-            assets/party/music/
+            platform/public/music/
             assets/party/voices/*.wav
           retention-days: 14

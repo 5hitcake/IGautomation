@@ -113,6 +113,7 @@ class Mover:
 class CoinMaze:
     NO = 3
     NAME = "COIN MAZE"
+    SONG = "coinmaze"   # platform/public/music/coinmaze.mp3 (gleiche Musik wie online)
     RULE = "MOST COINS WINS - AVOID SLIMES"
     MUSIC = {"bpm": 132,
              "bass": ["C3", None, "G2", None, "A#2", None, "F2", None, "G#2", None, "D#2", None, "G2", "G2", "B2", "D3"],

@@ -2,7 +2,7 @@
 """Musik und Figuren-Stimmen fuer ARCADE RIVALS ueber pollinations.ai erzeugen.
 
 Laeuft im Workflow party_audio.yml (Secret POLLI_TOKEN, im Skript als POLLINATIONS_API_KEY). Ergebnisse:
-  assets/party/music/<name>.mp3          Instrumental-Songs (ElevenLabs Music), fuer Online-Spiel und Reels
+  platform/public/music/<name>.mp3       Instrumental-Songs (ElevenLabs Music), fuer Online-Spiel und Reels
   assets/party/voices/<figur>_<wort>.wav Ausrufe der Figuren (Qwen-TTS mit Stimmprobe + Emotions-Anweisung)
 
 python scripts/party/gen_audio_pollinations.py --music [--only lobby,sumoice] --voices [--chars rex,lumi]
@@ -21,7 +21,7 @@ from gen_voices import LINES, slug  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
 API = "https://gen.pollinations.ai/v1/audio/speech"
-MUSIC_DIR = os.path.join(ROOT, "assets", "party", "music")
+MUSIC_DIR = os.path.join(ROOT, "platform", "public", "music")   # Online-Spiel und Reels lesen von hier
 VOICE_DIR = os.path.join(ROOT, "assets", "party", "voices")
 REF_URL = "https://raw.githubusercontent.com/5hitcake/IGautomation/main/assets/party/voices/ref/{key}.wav"
 

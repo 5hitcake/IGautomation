@@ -41,6 +41,7 @@ DEAD = 9
 class LightSnakes:
     NO = 2
     NAME = "LIGHT SNAKES"
+    SONG = "snakes"   # platform/public/music/snakes.mp3 (gleiche Musik wie online)
     RULE = "DON'T HIT ANY WALL"
     MUSIC = {"bpm": 140,
              "bass": ["E2", "E2", "E3", "E2", "D2", "D2", "D3", "D2", "C2", "C2", "C3", "C2", "D2", "D2", "B2", "D3"],

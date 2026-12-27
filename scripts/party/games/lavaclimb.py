@@ -94,6 +94,7 @@ class Jumper:
 class LavaClimb:
     NO = 7
     NAME = "LAVA CLIMB"
+    SONG = "lavaclimb"   # platform/public/music/lavaclimb.mp3 (gleiche Musik wie online)
     RULE = "CLIMB FAST - THE LAVA RISES"
     MUSIC = {"bpm": 160,
              "bass": ["A2", "A2", "C3", "A2", "D3", "A2", "C3", "B2", "A2", "A2", "C3", "A2", "E3", "D3", "C3", "B2"],

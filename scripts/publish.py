@@ -133,7 +133,10 @@ def create_media_container(ig_account_id, access_token, post, dry_run):
     if post["type"] == "reel":
         params["media_type"] = "REELS"
         params["video_url"] = asset_url
-        if post.get("thumb_offset") is not None:
+        if post.get("cover"):   # eigenes Titelbild (liegt neben dem Video)
+            params["cover_url"] = public_asset_url(post["cover"], dry_run=dry_run,
+                                                   branch=post.get("branch", "main"))
+        elif post.get("thumb_offset") is not None:
             params["thumb_offset"] = str(post["thumb_offset"])
     elif post["type"] == "story":
         # Stories haben keine Caption. Unterstuetzt sowohl Bild- als auch

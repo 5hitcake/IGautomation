@@ -85,6 +85,7 @@ def evaluate(board):
 class BlockStack:
     NO = 1
     NAME = "BLOCK STACK"
+    SONG = "blockstack"   # platform/public/music/blockstack.mp3 (gleiche Musik wie online)
     RULE = "CLEAR LINES - SEND TRASH"
     MUSIC = {"bpm": 156,
              "bass": ["D2", "D3", "D2", "D3", "A#1", "A#2", "A#1", "A#2", "C2", "C3", "C2", "C3", "A1", "A2", "C#2", "E2"],
