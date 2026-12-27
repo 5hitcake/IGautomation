@@ -8,6 +8,7 @@ import { StackClient } from "./client_stack.js";
 import { SnakeClient } from "./client_snakes.js";
 import { MazeClient } from "./client_maze.js";
 import { PongClient } from "./client_pong.js";
+import { BombClient } from "./client_bomb.js";
 
 const $ = (s) => document.querySelector(s);
 const screens = ["setup", "home", "play", "board"];
@@ -167,7 +168,7 @@ class Match {
   constructor(kind) {
     this.kind = kind;
     this.meta = GAMES[kind];
-    this.cl = kind === "blockstack" ? new StackClient() : kind === "snakes" ? new SnakeClient() : kind === "coinmaze" ? new MazeClient() : kind === "quadpong" ? new PongClient() : new SumoClient();
+    this.cl = kind === "blockstack" ? new StackClient() : kind === "snakes" ? new SnakeClient() : kind === "coinmaze" ? new MazeClient() : kind === "quadpong" ? new PongClient() : kind === "bombgrid" ? new BombClient() : new SumoClient();
     this.phase = "connect";
     this.slots = [null, null, null, null];
     this.seat = -1;
@@ -337,7 +338,8 @@ function joyShow(x, y) {
 }
 // Steuerkreuz: Richtung = wo der Daumen relativ zur Kreuzmitte liegt (die ganze linke Haelfte zaehlt).
 // Jeder Wechsel der Richtung ist sofort eine Kurve; Gleiten von Taste zu Taste geht ohne Absetzen.
-const TURN_GAMES = new Set(["snakes", "coinmaze"]);   // jeder Tipp = eine Kurve
+const TURN_GAMES = new Set(["snakes", "coinmaze", "bombgrid"]);   // jeder Tipp = eine Kurve
+const WALK_GAMES = new Set(["bombgrid"]);            // halten = laufen, loslassen = stehen bleiben (-1)
 const HOLD_GAMES = new Set(["blockstack"]);
 const X_ONLY_GAMES = new Set(["quadpong"]);         // Joystick nur links/rechts (stufenlos: wenig kippen = langsam)           // gehaltene Richtung wirkt wie ein Stick (mit Wiederholung)
 const DPAD_GAMES = new Set([...TURN_GAMES, ...HOLD_GAMES]);
@@ -363,7 +365,7 @@ function dpadPress(d) {
     if (d >= 0) navigator.vibrate?.(8);
     return;
   }
-  if (d < 0) return;
+  if (d < 0 && !(game && WALK_GAMES.has(game.kind))) return;
   stick.dir = d;
   dpadShow(d);
   if (game) game.input.turns.push(d);
@@ -400,6 +402,7 @@ pad.addEventListener("pointermove", (e) => {
 });
 const release = (e) => {
   if (e.pointerId !== stick.id) return;
+  if (game && WALK_GAMES.has(game.kind) && stick.dir >= 0) game.input.turns.push(-1);
   stick.id = null; stick.dir = -1;
   joyShow(0, 0); dpadShow(-1);
   if (game) { game.input.x = 0; game.input.y = 0; }
@@ -417,6 +420,7 @@ for (const ev of ["pointerup", "pointercancel", "pointerleave"]) dashBtn.addEven
 
 // Tastatur: Pfeile/WASD + Leertaste
 const keys = new Set();
+const heldDirs = new Set();
 const KEYMAP = { ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0], ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1] };
 function keyInput() {
   if (!game) return;
@@ -434,11 +438,12 @@ window.addEventListener("keydown", (e) => {
   }
   if (game && TURN_GAMES.has(game.kind)) {   // Pfeile/WASD = abbiegen (jeder Tastendruck eine Kurve)
     const d = { ArrowUp: 0, KeyW: 0, ArrowRight: 1, KeyD: 1, ArrowDown: 2, KeyS: 2, ArrowLeft: 3, KeyA: 3 }[e.code];
-    if (d !== undefined) { if (!e.repeat) game.input.turns.push(d); e.preventDefault(); return; }
+    if (d !== undefined) { if (!e.repeat) game.input.turns.push(d); heldDirs.add(e.code); e.preventDefault(); return; }
   }
   if (e.code === "Space") { if (game) game.input.dash = true; e.preventDefault(); return; }
   if (KEYMAP[e.code]) { keys.add(e.code); keyInput(); e.preventDefault(); }
 });
-window.addEventListener("keyup", (e) => { if (keys.delete(e.code)) keyInput(); });
+window.addEventListener("keyup", (e) => {
+  if (heldDirs.delete(e.code) && game && WALK_GAMES.has(game.kind) && !heldDirs.size) game.input.turns.push(-1); if (keys.delete(e.code)) keyInput(); });
 
 goHome();
