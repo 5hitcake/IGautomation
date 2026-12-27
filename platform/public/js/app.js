@@ -170,7 +170,7 @@ class Match {
     this.slots = [null, null, null, null];
     this.seat = -1;
     this.left = 30;
-    this.input = { x: 0, y: 0, dash: false, acts: [], sent: 0, lx: 9, ly: 9 };
+    this.input = { x: 0, y: 0, dash: false, acts: [], turns: [], sent: 0, lx: 9, ly: 9 };
     this.closed = false;
     this.t0 = performance.now();
     this.connect();
@@ -333,13 +333,34 @@ function joyShow(x, y) {
   // Hebel kippt um den Drehpunkt im Sockel: seitlich drehen, vor/zurueck verkuerzen
   $("#joyLever").style.transform = `translateY(${y * 7}px) rotate(${x * 20}deg) scaleY(${1 - Math.abs(y) * 0.14})`;
 }
+// Steuerkreuz: Richtung = wo der Daumen relativ zur Kreuzmitte liegt (die ganze linke Haelfte zaehlt).
+// Jeder Wechsel der Richtung ist sofort eine Kurve; Gleiten von Taste zu Taste geht ohne Absetzen.
+const DPAD_GAMES = new Set(["snakes"]);
+const dpadKeys = [...document.querySelectorAll("#dpad .cross i")];
+const DPAD_CLS = ["u", "r", "d", "l"];
+function dpadDir(e) {
+  const r = $("#dpad .cross").getBoundingClientRect();
+  const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+  if (Math.hypot(dx, dy) < r.width * 0.12) return -1;   // Mitte: nichts
+  return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0);
+}
+function dpadShow(d) { dpadKeys.forEach((k) => k.classList.toggle("on", k.classList.contains(DPAD_CLS[d]))); }
+function dpadPress(d) {
+  if (d < 0 || d === stick.dir) return;
+  stick.dir = d;
+  dpadShow(d);
+  if (game) game.input.turns.push(d);
+  navigator.vibrate?.(8);
+}
 pad.addEventListener("pointerdown", (e) => {
   if (e.target.closest("#dash, #btn-mute2")) return;
-  stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY;
+  stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.dir = -1;
   pad.setPointerCapture(e.pointerId);
+  if (game && DPAD_GAMES.has(game.kind)) dpadPress(dpadDir(e));
 });
 pad.addEventListener("pointermove", (e) => {
   if (e.pointerId !== stick.id || !game) return;
+  if (DPAD_GAMES.has(game.kind)) { dpadPress(dpadDir(e)); return; }
   let dx = e.clientX - stick.ox, dy = e.clientY - stick.oy;
   const d = Math.hypot(dx, dy);
   if (d > MAX) {   // Ursprung nachziehen
@@ -353,8 +374,8 @@ pad.addEventListener("pointermove", (e) => {
 });
 const release = (e) => {
   if (e.pointerId !== stick.id) return;
-  stick.id = null;
-  joyShow(0, 0);
+  stick.id = null; stick.dir = -1;
+  joyShow(0, 0); dpadShow(-1);
   if (game) { game.input.x = 0; game.input.y = 0; }
 };
 pad.addEventListener("pointerup", release);
@@ -384,6 +405,10 @@ window.addEventListener("keydown", (e) => {
   if (game?.kind === "blockstack") {   // Tetris-typisch: oben drehen, Leertaste fallen lassen
     const one = { ArrowUp: "cw", KeyW: "cw", KeyX: "cw", KeyZ: "ccw", Space: "h" }[e.code];
     if (one) { if (!e.repeat) game.input.acts.push(one); e.preventDefault(); return; }
+  }
+  if (game?.kind === "snakes") {   // Pfeile/WASD = abbiegen (jeder Tastendruck eine Kurve)
+    const d = { ArrowUp: 0, KeyW: 0, ArrowRight: 1, KeyD: 1, ArrowDown: 2, KeyS: 2, ArrowLeft: 3, KeyA: 3 }[e.code];
+    if (d !== undefined) { if (!e.repeat) game.input.turns.push(d); e.preventDefault(); return; }
   }
   if (e.code === "Space") { if (game) game.input.dash = true; e.preventDefault(); return; }
   if (KEYMAP[e.code]) { keys.add(e.code); keyInput(); e.preventDefault(); }

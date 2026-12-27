@@ -13,7 +13,7 @@ export const GAMES = {
   snakes: {
     title: "LIGHT SNAKES", rule: "LAST SNAKE MOVING WINS", button: "BOOST", skill: [0, 0.4],
     help: "Your snake leaves a wall of light. Don't crash into any wall – last one moving wins.<br>"
-      + "Push the stick where you want to go · <b>BOOST</b> for a short burst · ◆ = free boost",
+      + "Tap the arrows to turn – slide your thumb for quick zigzags · <b>BOOST</b> for a short burst · ◆ = free boost",
   },
 };
 export function botSkill(game, rand = Math.random) {
