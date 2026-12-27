@@ -25,6 +25,11 @@ export const GAMES = {
     help: "Defend your wall – you're always at the bottom. 3 misses and you're out, last one standing wins.<br>"
       + "Stick ← → moves your paddle (tilt a little = slow) · <b>SMASH</b> makes your next hit extra fast",
   },
+  bombgrid: {
+    title: "BOMB GRID", rule: "LAST ONE STANDING WINS", button: "BOMB", skill: [0.2, 0.7],
+    help: "Drop bombs, blast crates, grab power-ups – last one standing wins. From 0:45 the arena closes in.<br>"
+      + "Hold an arrow to walk · <b>BOMB</b> drops a bomb · don't stand in the blast!",
+  },
 };
 export function botSkill(game, rand = Math.random) {
   const [lo, hi] = (GAMES[game] || GAMES.sumoice).skill;
