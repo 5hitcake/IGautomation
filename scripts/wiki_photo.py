@@ -64,7 +64,7 @@ def license_ok(short, nonfree_flag=""):
     return bool(FREE.match(short)) and not NONFREE.search(short)
 
 
-def commons_info(name, width=1200):
+def commons_info(name, width=1280):  # Standardgroesse (Wikimedia: nur gelistete Thumbnail-Breiten)
     """Commons-Metadaten -> {url, artist, license, page} oder None (nicht auf Commons / unfrei)."""
     data = _get("https://commons.wikimedia.org/w/api.php", action="query", format="json",
                 titles=f"File:{name}", prop="imageinfo", iiprop="url|extmetadata",
