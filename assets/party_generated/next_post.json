@@ -1,20 +1,21 @@
 {
   "type": "reel",
-  "file": "reel_20261226_1123_sumoice_0.mp4",
+  "file": "reel_20261227_1123_lavaclimb_0.mp4",
   "branch": "party-media",
   "thumb_offset": 3700,
-  "caption": "🎮 GAME 6 · Sumo Ice  |  Episode #1\n\nWho wins this round? Comment 1, 2, 3 or 4 before the game starts 👇\n\n1 LUMI 💗   2 NYX 💜   3 TAY 💙   4 REX ❤️\n\nRule: Push them into the water\n\nA new game every day. Tomorrow: Lava Climb – follow so you don't miss it 🕹️\n\nOriginal characters. Every player gets the same skills, the winner is drawn at random and the game decides the rest.\n\n.\n.\n#pixelart #arcade #minigames #retrogaming #8bit #pixelgame #gaming #whowins #arcadegames #indiegame",
-  "status": "posted",
-  "date": "2026-12-26",
-  "episode": 1,
-  "game": "sumoice",
-  "winner": "LUMI",
+  "cover": "reel_20261227_1123_lavaclimb_0_cover.jpg",
+  "caption": "🎮 GAME 7 · Lava Climb  |  Episode #2\n\nWho wins this round? Comment 1, 2, 3 or 4 before the game starts 👇\n\n1 LUMI 💗   2 NYX 💜   3 TAY 💙   4 REX ❤️\n\nRule: Climb fast – the lava rises\n\nA new game every day. Tomorrow: Block Stack – follow so you don't miss it 🕹️\n\nOriginal characters. Every player gets the same skills, the winner is drawn at random and the game decides the rest.\n\n.\n.\n#pixelart #arcade #minigames #retrogaming #8bit #pixelgame #gaming #whowins #arcadegames #indiegame",
+  "status": "queued",
+  "date": "2026-12-27",
+  "episode": 2,
+  "game": "lavaclimb",
+  "winner": "REX",
   "ranking": [
+    "REX",
     "LUMI",
-    "TAY",
     "NYX",
-    "REX"
+    "TAY"
   ],
-  "seed": 638205,
-  "story": "story_20261226_1123_sumoice_0.mp4"
+  "seed": 884032,
+  "story": "story_20261227_1123_lavaclimb_0.mp4"
 }
