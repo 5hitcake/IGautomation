@@ -63,3 +63,29 @@ test("Schwierigkeit: ein durchschnittlicher Mensch hat faire Chancen", () => {
   assert.ok(r.win >= 0.1, "zu schwer: " + r.win);
   assert.ok(r.win <= 0.6, "zu leicht: " + r.win);
 });
+
+test("Netz-Ausgleich: Tipp kurz nach der Abzweigung biegt trotzdem dort ab", () => {
+  const g = new MazeGame(5, [null, null, null, null]);
+  for (const m of g.mon) m.release = 1e9;
+  const p = g.pl[0];
+  g.input(0, { d: 0 });
+  for (let k = 0; k < 40; k++) g.step();   // laeuft hoch bis (1,15)
+  g.input(0, { d: 1 });
+  while (p.x < 4) g.step();               // nach rechts durch den Gang
+  // jetzt eine Abzweigung nach oben/unten suchen, an der man gerade vorbei ist
+  let found = false;
+  for (let k = 0; k < 120 && !found; k++) {
+    g.step();
+    const last = p.trail[p.trail.length - 1];
+    for (const d of [0, 2]) {
+      const [dx, dy] = [0, d === 0 ? -1 : 1];
+      if (last && last.f === g.f - 1 && g.open(last.x + dx, last.y + dy) && !g.open(p.nx + dx, p.ny + dy)) {
+        g.step(); g.step();               // Tipp kommt 2 Frames zu spaet
+        g.input(0, { d });
+        assert.equal(p.x, last.x); assert.equal(p.ny, last.y + dy);
+        found = true; break;
+      }
+    }
+  }
+  assert.ok(found, "Testsituation gefunden");
+});
