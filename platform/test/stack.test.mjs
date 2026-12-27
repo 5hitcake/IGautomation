@@ -81,3 +81,26 @@ test("Rangfolge nach Reihen, Ausgeschiedene behalten ihre Reihen", () => {
   g.finish();
   assert.deepEqual(g.ranking, [2, 1, 0, 3]);
 });
+
+test("nie unsichtbare Bloecke: ueber dem sichtbaren Feld liegt bei Lebenden nichts", async () => {
+  const { HIDDEN } = await import("../public/js/blockstack.js");
+  for (let seed = 1; seed <= 40; seed++) {
+    const g = new BlockGame(seed, [0, 1, 2, 3].map(() => ({ skill: 0.3 })));
+    while (!g.over) {
+      g.step();
+      for (const p of g.pl) {
+        if (!p.alive) continue;
+        for (let k = 0; k < HIDDEN * COLS; k++) assert.equal(p.board[k], 0, `Seed ${seed}: Block im unsichtbaren Bereich`);
+      }
+    }
+  }
+});
+
+test("Muell schiebt einen hohen Stapel ueber den Rand -> raus mit Grund", async () => {
+  const { HIDDEN } = await import("../public/js/blockstack.js");
+  const g = new BlockGame(4, [null, null, null, null]);
+  const p = g.pl[0];
+  p.board[HIDDEN * COLS + 9] = 8;   // Block in der obersten sichtbaren Reihe
+  assert.equal(g.addGarbage(p, 1), false);
+  assert.ok(!p.alive && g.events.some((e) => e[0] === "out" && e[2] === "trash"));
+});

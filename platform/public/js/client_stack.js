@@ -1,6 +1,6 @@
 // BLOCK STACK im Browser: eigener Stein wird sofort vorhergesagt (Eingaben werden lokal angewendet
 // und erst verworfen, wenn der Server sie bestaetigt hat), Joystick -> Aktionen mit Wiederholung.
-import { COLS, ROWS, act, landY, decodeBoard } from "./blockstack.js";
+import { COLS, ROWS, FPS, MAX_SECONDS, act, landY, decodeBoard } from "./blockstack.js";
 import { drawStack } from "./render_stack.js";
 import { sfx } from "./sound.js";
 
@@ -18,6 +18,7 @@ export class StackClient {
     this.das = { dir: 0, next: 0 };
     this.hardArmed = true;
     this.fx = { clears: [], pops: [], shake: 0 };
+    this.outWhy = {};
     this.st = null;
     this.endText = "KO!";
   }
@@ -41,13 +42,14 @@ export class StackClient {
       }
       if (type === "garb" && a === seat) { this.fx.shake = st.f; sfx("garb"); }
       if (type === "lock" && a === seat) sfx("lock");
-      if (type === "out") { sfx(a === seat ? "lose" : "splash"); if (a === seat) navigator.vibrate?.(200); }
+      if (type === "out") { this.outWhy[a] = b; sfx(a === seat ? "lose" : "splash"); if (a === seat) navigator.vibrate?.(200); }
     }
     this.fx.clears = this.fx.clears.filter((c) => st.f - c.f < 10);
     this.fx.pops = this.fx.pops.filter((c) => st.f - c.f < 45);
     const btn = document.querySelector("#dash");
     if (btn && mine) { btn.classList.toggle("ready", false); btn.classList.toggle("cooling", !mine.alive); }
     this.st = st;
+    this.endText = st.f >= MAX_SECONDS * FPS - 1 ? "TIME!" : "KO!";
   }
 
   // eigener Stein = Server-Stand + noch unbestaetigte Eingaben
@@ -65,6 +67,7 @@ export class StackClient {
 
   draw(ctx, match, now, t) {
     if (!this.st) return;
+    this.fx.outWhy = this.outWhy;
     drawStack(ctx, this.st, match.slots, match.seat, t, this.fx, match.phase === "play" || match.phase === "countdown" ? this.myPiece(match.seat) : null);
   }
 
