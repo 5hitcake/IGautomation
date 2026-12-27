@@ -1,7 +1,7 @@
 // BLOCK STACK – gemeinsame Spiellogik (Server rechnet, Browser zeichnet und sagt den eigenen Stein voraus).
 // Jeder hat seinen eigenen Schacht. Wer 2+ Reihen auf einmal abraeumt, schickt den anderen Muell.
-// Wer oben anstoesst, ist raus und behaelt seine Reihen. Nach 2 Minuten (oder wenn nur noch einer
-// uebrig ist) gewinnt, wer die meisten Reihen hat; bei Gleichstand, wer laenger dabei war.
+// Wer oben anstoesst, ist raus und behaelt seine Reihen. Nach 2 Minuten (oder wenn alle raus sind)
+// gewinnt, wer die meisten Reihen hat; bei Gleichstand, wer laenger dabei war.
 // Alle bekommen dieselbe Steinfolge (fair).
 import { rng } from "./sumo.js";
 
@@ -193,11 +193,8 @@ export class BlockGame {
       }
     }
     this.f++;
-    // Ende: Zeit um, alle raus, oder der letzte Uebrige hat schon die meisten Reihen.
-    // (Wer als Letzter uebrig ist, aber hinten liegt, darf bis zum Schluss aufholen.)
-    const alive = this.pl.filter((p) => p.alive);
-    const best = Math.max(0, ...this.pl.filter((p) => !p.alive).map((p) => p.lines));
-    if (!alive.length || this.f >= MAX_SECONDS * FPS || (alive.length === 1 && alive[0].lines > best)) this.finish();
+    // Ende: immer erst nach Ablauf der Zeit (wer noch drin ist, sammelt weiter Reihen), oder wenn alle raus sind
+    if (this.f >= MAX_SECONDS * FPS || !this.pl.some((p) => p.alive)) this.finish();
   }
 
   lock(p, hard) {

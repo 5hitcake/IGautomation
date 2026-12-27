@@ -105,7 +105,7 @@ test("Muell schiebt einen hohen Stapel ueber den Rand -> raus mit Grund", async 
   assert.ok(!p.alive && g.events.some((e) => e[0] === "out" && e[2] === "trash"));
 });
 
-test("Letzter Uebriger, der hinten liegt, spielt weiter bis Zeit um oder Fuehrung", () => {
+test("Letzter Uebriger spielt immer bis die Zeit um ist, auch in Fuehrung", () => {
   const g = new BlockGame(11, [null, null, null, null]);
   g.pl[1].lines = 15;
   for (const i of [1, 2, 3]) g.out(g.pl[i]);
@@ -113,6 +113,9 @@ test("Letzter Uebriger, der hinten liegt, spielt weiter bis Zeit um oder Fuehrun
   g.step();
   assert.equal(g.over, false, "darf noch aufholen");
   g.pl[0].lines = 16;
+  g.step();
+  assert.equal(g.over, false, "auch in Fuehrung bis zum Schluss");
+  g.f = MAX_SECONDS * FPS;
   g.step();
   assert.equal(g.over, true);
   assert.equal(g.ranking[0], 0);

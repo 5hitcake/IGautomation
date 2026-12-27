@@ -50,7 +50,7 @@ export class StackClient {
     if (btn && mine) { btn.classList.toggle("ready", false); btn.classList.toggle("cooling", !mine.alive); }
     this.st = st;
     const alive = st.p.filter((p) => p.alive).length;
-    this.endText = st.f >= MAX_SECONDS * FPS - 1 ? "TIME!" : alive ? "FINISH!" : "KO!";
+    this.endText = st.f >= MAX_SECONDS * FPS - 1 || alive ? "TIME!" : "KO!";
   }
 
   // eigener Stein = Server-Stand + noch unbestaetigte Eingaben
