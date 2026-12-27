@@ -53,11 +53,11 @@ export function drawSnakes(ctx, st, slots, seat, t, fx) {
 
   // eigener Hinweis
   if (me && !me.alive) {
-    rect(ctx, GX0 + 30, GY0 + 100, x1 - 30, GY0 + 140, INK);
+    rect(ctx, GX0 + 8, GY0 + 100, x1 - 8, GY0 + 140, INK);
     text(ctx, W / 2, GY0 + 106, "CRASHED", "#ff6a6a", { scale: 2, center: true });
     text(ctx, W / 2, GY0 + 125, fx.crashBy ? `CUT OFF BY ${fx.crashBy.slice(0, 8)}` : "HIT A WALL", GREY, { center: true });
   } else if (me && st.f < 75) {
-    text(ctx, W / 2, y1 - 14, "STEER WITH THE STICK", WHITE, { center: true, shadow: INK });
+    text(ctx, W / 2, y1 - 14, "TAP ARROWS TO TURN", WHITE, { center: true, shadow: INK });
   }
   const sec = Math.max(0, MAX_SECONDS - Math.floor(st.f / FPS));
   topBar(ctx, "LIGHT SNAKES", `SPEED ${Math.floor(speedAt(st.f / FPS) * 10) / 10}`.replace(/\.\d$/, "") + `  ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`);

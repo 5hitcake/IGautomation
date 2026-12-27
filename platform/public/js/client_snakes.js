@@ -45,15 +45,9 @@ export class SnakeClient {
   sendInput(match, now) {
     if (match.phase !== "play" || !match.ws || match.ws.readyState !== 1) return;
     const inp = match.input;
-    let d = -1;
-    if (Math.hypot(inp.x, inp.y) > 0.45) d = Math.abs(inp.x) > Math.abs(inp.y) ? (inp.x > 0 ? 1 : 3) : (inp.y > 0 ? 2 : 0);
-    const msg = {};
-    if (d >= 0 && d !== this.lastDir) msg.d = d;
-    if (inp.dash) { inp.dash = false; msg.b = 1; }
-    if (d < 0) this.lastDir = -1;
-    if (msg.d === undefined && !msg.b) return;
-    if (msg.d !== undefined) this.lastDir = d;
-    match.ws.send(JSON.stringify({ t: "in", ...msg }));
+    // jede Kurve sofort und einzeln schicken (der Server reiht sie ein: eine pro Feld)
+    for (const d of inp.turns.splice(0)) match.ws.send(JSON.stringify({ t: "in", d }));
+    if (inp.dash) { inp.dash = false; match.ws.send(JSON.stringify({ t: "in", b: 1 })); }
     this.sent = now;
   }
 }
