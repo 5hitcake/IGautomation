@@ -88,6 +88,13 @@ const SFX = {
   lose: () => [392, 330, 262].forEach((f, k) => tone(f, 0.18, { delay: k * 0.16, type: "triangle", vol: 0.12 })),
   win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, k) => tone(f, 0.14, { delay: k * 0.11 })),
   end: () => [392, 523, 659].forEach((f, k) => tone(f, 0.14, { delay: k * 0.11 })),
+  move: () => tone(220, 0.03, { type: "square", vol: 0.03 }),
+  rot: () => tone(520, 0.04, { type: "square", vol: 0.035 }),
+  lock: () => tone(110, 0.06, { type: "triangle", vol: 0.1 }),
+  drop: () => tone(330, 0.09, { slide: -260, type: "triangle", vol: 0.11 }),
+  clear: () => [660, 880].forEach((f, k) => tone(f, 0.07, { delay: k * 0.05 })),
+  send: () => tone(400, 0.15, { slide: 700, type: "sawtooth", vol: 0.05 }),
+  garb: () => tone(160, 0.2, { slide: -80, type: "sawtooth", vol: 0.07 }),
 };
 export function sfx(name) { try { SFX[name]?.(); } catch { /* kein Audio */ } }
 

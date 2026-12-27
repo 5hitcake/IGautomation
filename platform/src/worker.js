@@ -1,4 +1,4 @@
-// ARCADE RIVALS – Online-Plattform (Prototyp mit SUMO ICE)
+// ARCADE RIVALS – Online-Plattform (SUMO ICE, BLOCK STACK, ...)
 //
 // Worker:      /api/profile, /api/leaderboard, /api/match, /ws/<raum>
 // Matchmaker:  ein Durable Object, verteilt Spieler auf den gerade offenen Raum
@@ -6,9 +6,13 @@
 // Store:       ein Durable Object mit SQLite: Profile und Ergebnisse (Ranglisten)
 import { DurableObject } from "cloudflare:workers";
 import { SumoGame, FPS } from "../public/js/sumo.js";
+import { BlockGame } from "../public/js/blockstack.js";
+import { botSkill } from "../public/js/games.js";
 import { checkName, botName, COLORS, FACES } from "./names.js";
 
 const POINTS = [10, 5, 2, 0];
+const ENGINES = { sumoice: SumoGame, blockstack: BlockGame };
+const gameKey = (g) => (g && ENGINES[g] ? g : "sumoice");
 const COUNTDOWN_S = 3;
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
@@ -61,13 +65,13 @@ export default {
     if (path === "/api/leaderboard") return leaderboard(request, env);
     if (path === "/api/match") {
       const mm = env.MATCHMAKER.get(env.MATCHMAKER.idFromName("global"));
-      return mm.fetch("https://mm/next");
+      return mm.fetch(`https://mm/next?g=${gameKey(url.searchParams.get("g"))}`);
     }
     const m = path.match(/^\/ws\/([a-z0-9-]{8,40})$/);
     if (m) {
       if (request.headers.get("upgrade") !== "websocket") return new Response("WebSocket erwartet", { status: 426 });
       const room = env.ROOM.get(env.ROOM.idFromName(m[1]));
-      return room.fetch(request);
+      return room.fetch(request);   // Spiel steht in ?g=
     }
     return env.ASSETS.fetch(request);
   },
@@ -77,22 +81,20 @@ export default {
 export class Matchmaker extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
-    this.room = null;
-    this.created = 0;
-    this.count = 0;
+    this.open = {};   // Spiel -> { room, created, count }
   }
 
-  async fetch() {
+  async fetch(request) {
+    const g = gameKey(new URL(request.url).searchParams.get("g"));
     const lobbyMs = Number(this.env.LOBBY_SECONDS || 30) * 1000;
     const now = Date.now();
+    let o = this.open[g];
     // Neuer Raum, wenn der offene voll ist oder sein Countdown fast abgelaufen
-    if (!this.room || this.count >= 4 || now - this.created > lobbyMs - 4000) {
-      this.room = crypto.randomUUID();
-      this.created = now;
-      this.count = 0;
+    if (!o || o.count >= 4 || now - o.created > lobbyMs - 4000) {
+      o = this.open[g] = { room: crypto.randomUUID(), created: now, count: 0 };
     }
-    this.count++;
-    return json({ room: this.room });
+    o.count++;
+    return json({ room: o.room, game: g });
   }
 }
 
@@ -107,9 +109,11 @@ export class Room extends DurableObject {
     this.game = null;
     this.matchId = crypto.randomUUID();
     this.seed = Math.floor(Math.random() * 2 ** 31);
+    this.kind = null;
   }
 
   async fetch(request) {
+    if (!this.kind) this.kind = gameKey(new URL(request.url).searchParams.get("g"));
     const [client, server] = Object.values(new WebSocketPair());
     server.accept();
     const conn = { ws: server, slot: -1, budget: 90, last: Date.now() };
@@ -154,12 +158,12 @@ export class Room extends DurableObject {
         this.lobbyEnds = Date.now() + Number(this.env.LOBBY_SECONDS || 30) * 1000;
         this.timer = setInterval(() => this.lobbyTick(), 250);
       }
-      this.send(conn.ws, { t: "seat", seat });
+      this.send(conn.ws, { t: "seat", seat, game: this.kind });
       this.lobbyTick();
       return;
     }
-    if (msg.t === "in" && conn.slot >= 0 && this.game && this.phase === "play") {
-      this.game.setInput(conn.slot, Number(msg.x) || 0, Number(msg.y) || 0, !!msg.d, Number(msg.ax), Number(msg.ay));
+    if (msg.t === "in" && conn.slot >= 0 && this.game && this.phase === "play" && !this.slots[conn.slot].bot) {
+      this.game.input(conn.slot, msg);
     }
   }
 
@@ -174,7 +178,7 @@ export class Room extends DurableObject {
     } else {
       s.ws = null;
       s.left = true;
-      if (this.game && !s.bot) this.game.bots[conn.slot] = { skill: 0.5 };  // Bot uebernimmt
+      if (this.game && !s.bot) this.game.bots[conn.slot] = { skill: botSkill(this.kind) };  // Bot uebernimmt
       if (this.slots.every((x) => !x || !x.ws)) this.shutdown();
     }
   }
@@ -184,7 +188,7 @@ export class Room extends DurableObject {
     const humans = this.slots.filter(Boolean).length;
     const left = Math.max(0, this.lobbyEnds - Date.now());
     if (humans === 4 || left === 0) return this.start();
-    this.broadcast({ t: "lobby", slots: this.publicSlots(), left: Math.ceil(left / 1000) });
+    this.broadcast({ t: "lobby", slots: this.publicSlots(), left: Math.ceil(left / 1000), game: this.kind });
   }
 
   start() {
@@ -199,12 +203,12 @@ export class Room extends DurableObject {
       let color = Math.floor(rand() * COLORS.length);
       for (let k = 0; k < COLORS.length && usedColors.includes(color); k++) color = (color + 1) % COLORS.length;
       usedColors.push(color);
-      this.slots[i] = { id: null, name, color, face: Math.floor(rand() * FACES), bot: true, skill: 0.35 + rand() * 0.5, ws: null };
+      this.slots[i] = { id: null, name, color, face: Math.floor(rand() * FACES), bot: true, skill: botSkill(this.kind, rand), ws: null };
     }
-    this.game = new SumoGame(this.seed, this.slots.map((s) => (s.bot ? { skill: s.skill } : null)));
+    this.game = new ENGINES[this.kind](this.seed, this.slots.map((s) => (s.bot ? { skill: s.skill } : null)));
     this.phase = "countdown";
     this.goAt = Date.now() + COUNTDOWN_S * 1000;
-    this.broadcast({ t: "start", slots: this.publicSlots(), go: COUNTDOWN_S });
+    this.broadcast({ t: "start", slots: this.publicSlots(), go: COUNTDOWN_S, game: this.kind });
     this.broadcast({ t: "s", ...this.game.snapshot() });
     this.timer = setInterval(() => this.tick(), 1000 / FPS);
   }
@@ -233,14 +237,14 @@ export class Room extends DurableObject {
     const mult = humans >= 2 ? 2 : 1;
     const points = [0, 0, 0, 0];
     g.ranking.forEach((seat, place) => { if (!this.slots[seat].bot) points[seat] = POINTS[place] * mult; });
-    const hits = g.pucks.map((p) => p.hits);
-    this.broadcast({ t: "end", ranking: g.ranking, points, hits, slots: this.publicSlots(), mult, seconds: Math.round(g.f / FPS) });
+    const stats = g.stats();
+    this.broadcast({ t: "end", ranking: g.ranking, points, stats, slots: this.publicSlots(), mult, seconds: Math.round(g.f / FPS), game: this.kind });
     const rows = [];
     g.ranking.forEach((seat, place) => {
       const s = this.slots[seat];
       if (!s.bot) rows.push({ player: s.id, place: place + 1, points: points[seat], humans });
     });
-    if (rows.length) await store(this.env).addResults(this.matchId, rows);
+    if (rows.length) await store(this.env).addResults(this.matchId, rows, this.kind);
     setTimeout(() => this.shutdown(), 5000);
   }
 
@@ -269,6 +273,9 @@ export class Store extends DurableObject {
       CREATE INDEX IF NOT EXISTS results_day ON results(day);
       CREATE INDEX IF NOT EXISTS results_week ON results(week);
       CREATE INDEX IF NOT EXISTS results_player ON results(player_id);`);
+    if (!this.sql.exec("PRAGMA table_info(results)").toArray().some((c) => c.name === "game")) {
+      this.sql.exec("ALTER TABLE results ADD COLUMN game TEXT");   // welches Spiel (fuer die Tagesliste)
+    }
     // Testprofile aus dem Live-Test (Namen QATEST*/QAPROBE* sind fuer Spieler gesperrt) entfernen
     this.sql.exec(`DELETE FROM results WHERE player_id IN (SELECT id FROM players WHERE name LIKE 'QATEST%' OR name LIKE 'QAPROBE%');
       DELETE FROM players WHERE name LIKE 'QATEST%' OR name LIKE 'QAPROBE%';`);
@@ -302,12 +309,12 @@ export class Store extends DurableObject {
     return { status: 200, data: { id, token, name: check.name, color, face, public_ok: publicOk } };
   }
 
-  addResults(matchId, rows) {
+  addResults(matchId, rows, game = "sumoice") {
     const { day, week } = berlinPeriods();
     const now = Date.now();
     for (const r of rows) {
-      this.sql.exec("INSERT INTO results (match_id, player_id, place, points, humans, day, week, played_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-        matchId, r.player, r.place, r.points, r.humans, day, week, now);
+      this.sql.exec("INSERT INTO results (match_id, player_id, place, points, humans, day, week, played_at, game) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        matchId, r.player, r.place, r.points, r.humans, day, week, now, game);
     }
   }
 

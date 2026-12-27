@@ -236,10 +236,10 @@ export function drawGame(ctx, st, slots, seat, t, fx, aim = null) {
   strip(ctx, slots, seat, st.p.map((p) => (!p.alive ? "OUT" : p.cd === 0 ? "DASH" : "...")));
 }
 
-export function drawLobby(ctx, slots, seat, left, t) {
+export function drawLobby(ctx, slots, seat, left, t, title = "SUMO ICE", rule = "PUSH THEM INTO THE WATER") {
   rect(ctx, 0, 0, W - 1, H - 1, BG);
   stars(ctx, t);
-  topBar(ctx, "SUMO ICE", "LOBBY");
+  topBar(ctx, title, "LOBBY");
   text(ctx, W / 2, 34, "FINDING RIVALS", WHITE, { center: true, shadow: INK });
   const dots = ".".repeat(1 + (Math.floor(t * 2) % 3));
   text(ctx, W / 2, 46, dots, GREY, { center: true });
@@ -259,7 +259,7 @@ export function drawLobby(ctx, slots, seat, left, t) {
   }
   text(ctx, W / 2, 262, "EMPTY SEATS GET BOTS", GREY, { center: true });
   text(ctx, W / 2, 274, `WHEN THE TIMER HITS 0`, GREY, { center: true });
-  text(ctx, W / 2, 296, "PUSH THEM INTO THE WATER", "#96c8ff", { center: true });
+  text(ctx, W / 2, 296, rule, "#96c8ff", { center: true });
 }
 
 export function countdown(ctx, n) {
@@ -267,10 +267,10 @@ export function countdown(ctx, n) {
   text(ctx, W / 2, 110, label, n > 0 ? WHITE : GOLD, { scale: n > 0 ? 6 : 4, center: true, shadow: INK });
 }
 
-export function drawResult(ctx, res, slots, seat, t) {
+export function drawResult(ctx, res, slots, seat, t, title = "SUMO ICE") {
   rect(ctx, 0, 0, W - 1, H - 1, BG);
   stars(ctx, t);
-  topBar(ctx, "SUMO ICE", "RESULT");
+  topBar(ctx, title, "RESULT");
   const win = res.ranking[0];
   const youWon = win === seat;
   text(ctx, W / 2, 28, youWon ? "YOU WIN!" : "WINNER", GOLD, { scale: 2, center: true, shadow: INK });
@@ -285,7 +285,7 @@ export function drawResult(ctx, res, slots, seat, t) {
     text(ctx, 20, y + 7, String(place + 1), medals[place], { scale: 2 });
     puck(ctx, 44, y + 12, s.color, s.face, [0, 1], { r: 7 });
     text(ctx, 56, y + 5, s.name, WHITE);
-    text(ctx, 56, y + 15, (s.bot ? "~ BOT  " : "") + `${res.hits[i]} HITS`, GREY);
+    text(ctx, 56, y + 15, (s.bot ? "~ BOT  " : "") + (res.stats ? res.stats[i] : `${res.hits[i]} HITS`), GREY);
     if (!s.bot) text(ctx, 162 - textWidth(`+${res.points[i]}`), y + 9, `+${res.points[i]}`, res.points[i] ? "#7cf29a" : GREY);
   });
   if (res.mult > 1) text(ctx, W / 2, 230, "X2 POINTS: REAL RIVALS!", GOLD, { center: true });
