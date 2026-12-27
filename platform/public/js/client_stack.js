@@ -24,7 +24,7 @@ export class StackClient {
 
   decode(m) {
     for (const [i, s] of Object.entries(m.b || {})) this.boards[i] = decodeBoard(s);
-    const p = m.p.map(([alive, type, rot, x, y, lines, pending, ack, next, n]) => ({ alive: !!alive, type, rot, x, y, lines, pending, ack, next, n }));
+    const p = m.p.map(([alive, type, rot, x, y, lines, pending, ack, next, n, score]) => ({ alive: !!alive, type, rot, x, y, lines, pending, ack, next, n, score: score || 0 }));
     return { f: m.f, p, boards: this.boards };
   }
 
