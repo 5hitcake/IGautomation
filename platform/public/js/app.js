@@ -7,6 +7,7 @@ import { GAMES } from "./games.js";
 import { StackClient } from "./client_stack.js";
 import { SnakeClient } from "./client_snakes.js";
 import { MazeClient } from "./client_maze.js";
+import { PongClient } from "./client_pong.js";
 
 const $ = (s) => document.querySelector(s);
 const screens = ["setup", "home", "play", "board"];
@@ -166,7 +167,7 @@ class Match {
   constructor(kind) {
     this.kind = kind;
     this.meta = GAMES[kind];
-    this.cl = kind === "blockstack" ? new StackClient() : kind === "snakes" ? new SnakeClient() : kind === "coinmaze" ? new MazeClient() : new SumoClient();
+    this.cl = kind === "blockstack" ? new StackClient() : kind === "snakes" ? new SnakeClient() : kind === "coinmaze" ? new MazeClient() : kind === "quadpong" ? new PongClient() : new SumoClient();
     this.phase = "connect";
     this.slots = [null, null, null, null];
     this.seat = -1;
@@ -337,7 +338,7 @@ function joyShow(x, y) {
 // Steuerkreuz: Richtung = wo der Daumen relativ zur Kreuzmitte liegt (die ganze linke Haelfte zaehlt).
 // Jeder Wechsel der Richtung ist sofort eine Kurve; Gleiten von Taste zu Taste geht ohne Absetzen.
 const TURN_GAMES = new Set(["snakes", "coinmaze"]);   // jeder Tipp = eine Kurve
-const HOLD_GAMES = new Set(["blockstack"]);           // gehaltene Richtung wirkt wie ein Stick (mit Wiederholung)
+const HOLD_GAMES = new Set(["blockstack", "quadpong"]);           // gehaltene Richtung wirkt wie ein Stick (mit Wiederholung)
 const DPAD_GAMES = new Set([...TURN_GAMES, ...HOLD_GAMES]);
 const dpadKeys = [...document.querySelectorAll("#dpad .cross i")];
 const DPAD_CLS = ["u", "r", "d", "l"];

@@ -9,11 +9,12 @@ import { SumoGame, FPS } from "../public/js/sumo.js";
 import { BlockGame } from "../public/js/blockstack.js";
 import { SnakeGame } from "../public/js/snakes.js";
 import { MazeGame } from "../public/js/coinmaze.js";
+import { PongGame } from "../public/js/quadpong.js";
 import { botSkill } from "../public/js/games.js";
 import { checkName, botName, COLORS, FACES } from "./names.js";
 
 const POINTS = [10, 5, 2, 0];
-const ENGINES = { sumoice: SumoGame, blockstack: BlockGame, snakes: SnakeGame, coinmaze: MazeGame };
+const ENGINES = { sumoice: SumoGame, blockstack: BlockGame, snakes: SnakeGame, coinmaze: MazeGame, quadpong: PongGame };
 const gameKey = (g) => (g && ENGINES[g] ? g : "sumoice");
 const COUNTDOWN_S = 3;
 const json = (data, status = 200) => new Response(JSON.stringify(data), {

@@ -20,6 +20,11 @@ export const GAMES = {
     help: "Grab the most coins in 1:00. Slimes cost you a quarter of your coins – ◆ crystals let you catch them (+5).<br>"
       + "Tap an arrow to choose your next turn · <b>SPRINT</b> for a short burst",
   },
+  quadpong: {
+    title: "QUAD PONG", rule: "3 MISSES AND YOU'RE OUT", button: "SMASH", skill: [0.25, 0.75],
+    help: "Defend your wall – you're always at the bottom. 3 misses and you're out, last one standing wins.<br>"
+      + "Hold ← → to move your paddle · <b>SMASH</b> makes your next hit extra fast",
+  },
 };
 export function botSkill(game, rand = Math.random) {
   const [lo, hi] = (GAMES[game] || GAMES.sumoice).skill;

@@ -52,8 +52,8 @@ body:not(.touch) #pad { display: none; }
 .joy-wrap .lever { top: 0; transform-origin: 47.5% 95%; transition: transform .06s linear; filter: drop-shadow(4px 10px 6px rgba(0,0,0,.45)); }
 /* Steuerkreuz (Spiele mit 4 Richtungen): Tippen = abbiegen, Daumen darf ueber die Tasten gleiten */
 #dpad { position: absolute; left: 6%; top: 50%; transform: translateY(-50%); width: min(38vw, 148px); pointer-events: none; text-align: center; display: none; }
-body[data-game=snakes] #dpad, body[data-game=coinmaze] #dpad, body[data-game=blockstack] #dpad { display: block; }
-body[data-game=snakes] #joy, body[data-game=coinmaze] #joy, body[data-game=blockstack] #joy { display: none; }
+body[data-game=snakes] #dpad, body[data-game=coinmaze] #dpad, body[data-game=blockstack] #dpad, body[data-game=quadpong] #dpad { display: block; }
+body[data-game=snakes] #joy, body[data-game=coinmaze] #joy, body[data-game=blockstack] #joy, body[data-game=quadpong] #joy { display: none; }
 #dpad .cross { position: relative; width: 100%; aspect-ratio: 1; perspective: 320px; }
 #dpad .cross img { width: 100%; display: block; transition: transform .05s linear, filter .05s; filter: drop-shadow(0 9px 7px rgba(0,0,0,.75)); }
 /* gedrueckt: das Kreuz kippt zur gedrueckten Seite (wie ein echtes Steuerkreuz), der Arm wird dunkler */
