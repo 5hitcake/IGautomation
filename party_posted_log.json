@@ -12,5 +12,19 @@
     ],
     "seed": 638205,
     "file": "reel_20261226_1123_sumoice_0.mp4"
+  },
+  {
+    "episode": 2,
+    "date": "2026-12-27",
+    "game": "lavaclimb",
+    "winner": "REX",
+    "ranking": [
+      "REX",
+      "LUMI",
+      "NYX",
+      "TAY"
+    ],
+    "seed": 884032,
+    "file": "reel_20261227_1123_lavaclimb_0.mp4"
   }
 ]
