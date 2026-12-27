@@ -31,6 +31,7 @@ const LOCK_FRAMES = 15, LOCK_RESETS = 12;
 const SOFT_SPEED = 20;                             // Reihen pro Sekunde beim schnellen Fallen
 export const PRESS_START = 30;                     // ab hier bekommt jeder regelmaessig Muell
 const GARBAGE_DELAY = 2 * FPS;                     // Angriffs-Muell kommt spaetestens nach 2 s (auch ohne Landen)
+const GARBAGE_CHUNK = 2, CHUNK_GAP = 12;           // in Portionen von 2 Reihen, sichtbar nacheinander
 
 export function gravityAt(t) { return Math.min(14, 1.5 + t * 0.04); }   // Reihen pro Sekunde
 export function spawnPiece(type) { return { type, rot: 0, x: NAMES[type] === "O" ? 4 : 3, y: 1, fy: 0, lock: 0, resets: 0 }; }
@@ -160,10 +161,10 @@ export class BlockGame {
     }
     for (const p of this.pl) {
       if (p.alive && p.pending > 0 && this.f >= p.due) {   // Angriff kommt an, auch wenn der Stein noch faellt
-        const g = Math.min(p.pending, 6);
+        const g = Math.min(p.pending, GARBAGE_CHUNK);
         p.pending -= g;
         this.addGarbage(p, g);
-        p.due = this.f + GARBAGE_DELAY;
+        p.due = this.f + (p.pending ? CHUNK_GAP : GARBAGE_DELAY);
       }
       if (!p.alive) continue;
       if (this.bots[p.i]) this.botStep(p);
@@ -198,13 +199,16 @@ export class BlockGame {
 
   lock(p, hard) {
     const pc = p.pc;
+    let above = false;
     for (const [cx, cy] of CELLS[pc.type][pc.rot]) {
       const yy = pc.y + cy;
+      if (yy < HIDDEN) above = true;
       if (yy >= 0) p.board[yy * COLS + pc.x + cx] = pc.type + 1;
     }
     p.pc = null;
     p.dirty = true;
     const full = clearRows(p.board);
+    if (above && !full.length) { this.out(p, "top"); return; }   // Stein ragt oben aus dem Feld
     if (full.length) {
       const n = full.length;
       p.lines += n;
@@ -225,9 +229,9 @@ export class BlockGame {
         }
       }
     } else if (p.pending > 0) {
-      const g = Math.min(p.pending, 6);
+      const g = Math.min(p.pending, GARBAGE_CHUNK);
       p.pending -= g;
-      p.due = this.f + GARBAGE_DELAY;
+      p.due = this.f + (p.pending ? CHUNK_GAP : GARBAGE_DELAY);
       if (!this.addGarbage(p, g)) return;
     } else {
       this.events.push([hard ? "drop" : "lock", p.i]);
@@ -237,8 +241,9 @@ export class BlockGame {
 
   // g Muellreihen (mit einem Loch) von unten einschieben; false, wenn der Spieler dadurch raus ist
   addGarbage(p, g) {
+    // raus, wenn dadurch Bloecke ueber den sichtbaren Rand geschoben wuerden (nie unsichtbare Bloecke)
     let overflow = false;
-    for (let k = 0; k < g * COLS; k++) if (p.board[k]) { overflow = true; break; }
+    for (let k = 0; k < (HIDDEN + g) * COLS; k++) if (p.board[k]) { overflow = true; break; }
     p.board.copyWithin(0, g * COLS);
     const hole = this.r.int(0, COLS - 1);
     for (let y = ROWS - g; y < ROWS; y++) for (let x = 0; x < COLS; x++) p.board[y * COLS + x] = x === hole ? 0 : GARBAGE;
@@ -250,26 +255,27 @@ export class BlockGame {
       if (lift > g) overflow = true;
       else p.pc.y -= lift;
     }
-    if (overflow) { this.out(p); return false; }
+    if (overflow) { this.out(p, "trash"); return false; }
     return true;
   }
 
   spawn(p) {
     const type = this.pieceAt(p.idx++);
     const pc = spawnPiece(type);
-    if (!fits(p.board, type, 0, pc.x, pc.y)) { this.out(p); return; }
+    if (!fits(p.board, type, 0, pc.x, pc.y)) { this.out(p, "top"); return; }
     p.pc = pc;
     p.n++;
     p.plan = null;
   }
 
-  out(p) {
+  out(p, why = "top") {
+    p.why = why;
     p.alive = false;
     p.pc = null;
     p.dirty = true;
     p.outAt = this.f;
     this.outOrder.push(p.i);
-    this.events.push(["out", p.i]);
+    this.events.push(["out", p.i, why]);
   }
 
   // Rangfolge: Punkte; bei Gleichstand wer laenger dabei war

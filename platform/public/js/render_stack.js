@@ -95,9 +95,12 @@ export function drawStack(ctx, st, slots, seat, t, fx, mine) {
     rect(ctx, 2, Y0 + VIS * C - h, 4, Y0 + VIS * C - 1, col);
   }
   if (!me.alive) {
-    rect(ctx, x0, Y0 + 86, x0 + COLS * C - 1, Y0 + 112, INK);
-    text(ctx, x0 + COLS * C / 2, Y0 + 90, "OUT", "#ff6a6a", { scale: 2, center: true });
-    text(ctx, x0 + COLS * C / 2, Y0 + 104, `YOUR LINES STAY: ${me.lines}`, GREY, { center: true });
+    const why = fx.outWhy?.[seat] === "trash" ? "TRASH PUSHED" : "NO ROOM AT";
+    rect(ctx, x0, Y0 + 78, x0 + COLS * C - 1, Y0 + 130, INK);
+    text(ctx, x0 + COLS * C / 2, Y0 + 82, "OUT", "#ff6a6a", { scale: 2, center: true });
+    text(ctx, x0 + COLS * C / 2, Y0 + 98, why, GREY, { center: true });
+    text(ctx, x0 + COLS * C / 2, Y0 + 107, fx.outWhy?.[seat] === "trash" ? "YOU OVER THE TOP" : "THE TOP", GREY, { center: true });
+    text(ctx, x0 + COLS * C / 2, Y0 + 119, `${me.lines} LINES COUNT`, GOLD, { center: true });
   }
 
   // rechts: NEXT
