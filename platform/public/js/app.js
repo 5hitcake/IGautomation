@@ -344,7 +344,10 @@ function dpadDir(e) {
   if (Math.hypot(dx, dy) < r.width * 0.12) return -1;   // Mitte: nichts
   return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0);
 }
-function dpadShow(d) { dpadKeys.forEach((k) => k.classList.toggle("on", k.classList.contains(DPAD_CLS[d]))); }
+function dpadShow(d) {
+  dpadKeys.forEach((k) => k.classList.toggle("on", k.classList.contains(DPAD_CLS[d])));
+  $("#dpad .cross").dataset.d = DPAD_CLS[d] || "";
+}
 function dpadPress(d) {
   if (d < 0 || d === stick.dir) return;
   stick.dir = d;

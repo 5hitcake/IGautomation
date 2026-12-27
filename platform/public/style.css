@@ -51,18 +51,21 @@ body:not(.touch) #pad { display: none; }
 .joy-wrap .base { top: 63.4%; filter: drop-shadow(0 8px 6px rgba(0,0,0,.7)); }
 .joy-wrap .lever { top: 0; transform-origin: 47.5% 95%; transition: transform .06s linear; filter: drop-shadow(4px 10px 6px rgba(0,0,0,.45)); }
 /* Steuerkreuz (Spiele mit 4 Richtungen): Tippen = abbiegen, Daumen darf ueber die Tasten gleiten */
-#dpad { position: absolute; left: 6%; top: 50%; transform: translateY(-50%); width: min(34vw, 132px); pointer-events: none; text-align: center; display: none; }
+#dpad { position: absolute; left: 6%; top: 50%; transform: translateY(-50%); width: min(38vw, 148px); pointer-events: none; text-align: center; display: none; }
 body[data-game=snakes] #dpad { display: block; }
 body[data-game=snakes] #joy { display: none; }
-#dpad .cross { position: relative; width: 100%; aspect-ratio: 1; filter: drop-shadow(0 8px 6px rgba(0,0,0,.7)); }
-#dpad .cross i, #dpad .cross b { position: absolute; width: 34%; height: 34%; display: flex; align-items: center; justify-content: center;
-  font-style: normal; font-size: min(5vw, 20px); color: #cfc6ee; background: linear-gradient(#3a3450, #221e32); border: 2px solid #05030a; box-sizing: border-box; }
-#dpad .cross b { left: 33%; top: 33%; border-radius: 50%; background: radial-gradient(#2a2540, #15121f); }
-#dpad .u { left: 33%; top: 0; border-radius: 8px 8px 0 0; }
-#dpad .d { left: 33%; bottom: 0; border-radius: 0 0 8px 8px; }
-#dpad .l { left: 0; top: 33%; border-radius: 8px 0 0 8px; }
-#dpad .r { right: 0; top: 33%; border-radius: 0 8px 8px 0; }
-#dpad .cross i.on { background: linear-gradient(#ffd640, #c99a10); color: #1a1030; transform: translateY(2px); }
+#dpad .cross { position: relative; width: 100%; aspect-ratio: 1; perspective: 320px; }
+#dpad .cross img { width: 100%; display: block; transition: transform .05s linear, filter .05s; filter: drop-shadow(0 9px 7px rgba(0,0,0,.75)); }
+/* gedrueckt: das Kreuz kippt zur gedrueckten Seite (wie ein echtes Steuerkreuz), der Arm wird dunkler */
+#dpad .cross[data-d=u] img { transform: rotateX(12deg); filter: drop-shadow(0 7px 5px rgba(0,0,0,.75)); }
+#dpad .cross[data-d=d] img { transform: rotateX(-12deg); filter: drop-shadow(0 7px 5px rgba(0,0,0,.75)); }
+#dpad .cross[data-d=l] img { transform: rotateY(-12deg); filter: drop-shadow(0 7px 5px rgba(0,0,0,.75)); }
+#dpad .cross[data-d=r] img { transform: rotateY(12deg); filter: drop-shadow(0 7px 5px rgba(0,0,0,.75)); }
+#dpad .cross i { position: absolute; width: 26%; height: 30%; opacity: 0; transition: opacity .05s; border-radius: 30%;
+  background: radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0)); pointer-events: none; }
+#dpad .u { left: 37%; top: 10%; } #dpad .d { left: 37%; bottom: 10%; }
+#dpad .l { left: 8%; top: 37%; width: 30%; height: 26%; } #dpad .r { right: 8%; top: 37%; width: 30%; height: 26%; }
+#dpad .cross i.on { opacity: 1; }
 #dashwrap { position: absolute; right: 8%; top: 50%; transform: translateY(-50%); width: min(32vw, 124px); text-align: center; }
 #dash { width: 100%; padding: 0; border: none; background: none; border-radius: 50%; touch-action: none; }
 #dash:active { transform: none; }
