@@ -336,7 +336,9 @@ function joyShow(x, y) {
 }
 // Steuerkreuz: Richtung = wo der Daumen relativ zur Kreuzmitte liegt (die ganze linke Haelfte zaehlt).
 // Jeder Wechsel der Richtung ist sofort eine Kurve; Gleiten von Taste zu Taste geht ohne Absetzen.
-const DPAD_GAMES = new Set(["snakes", "coinmaze"]);
+const TURN_GAMES = new Set(["snakes", "coinmaze"]);   // jeder Tipp = eine Kurve
+const HOLD_GAMES = new Set(["blockstack"]);           // gehaltene Richtung wirkt wie ein Stick (mit Wiederholung)
+const DPAD_GAMES = new Set([...TURN_GAMES, ...HOLD_GAMES]);
 const dpadKeys = [...document.querySelectorAll("#dpad .cross i")];
 const DPAD_CLS = ["u", "r", "d", "l"];
 function dpadDir(e) {
@@ -350,7 +352,16 @@ function dpadShow(d) {
   $("#dpad .cross").dataset.d = DPAD_CLS[d] || "";
 }
 function dpadPress(d) {
-  if (d < 0 || d === stick.dir) return;
+  if (d === stick.dir) return;
+  if (game && HOLD_GAMES.has(game.kind)) {   // Block Stack: ← → schieben (halten = wiederholen), ↓ schneller, ↑ fallen lassen
+    stick.dir = d;
+    dpadShow(d);
+    game.input.x = d === 1 ? 1 : d === 3 ? -1 : 0;
+    game.input.y = d === 2 ? 1 : d === 0 ? -1 : 0;
+    if (d >= 0) navigator.vibrate?.(8);
+    return;
+  }
+  if (d < 0) return;
   stick.dir = d;
   dpadShow(d);
   if (game) game.input.turns.push(d);
@@ -410,7 +421,7 @@ window.addEventListener("keydown", (e) => {
     const one = { ArrowUp: "cw", KeyW: "cw", KeyX: "cw", KeyZ: "ccw", Space: "h" }[e.code];
     if (one) { if (!e.repeat) game.input.acts.push(one); e.preventDefault(); return; }
   }
-  if (game && DPAD_GAMES.has(game.kind)) {   // Pfeile/WASD = abbiegen (jeder Tastendruck eine Kurve)
+  if (game && TURN_GAMES.has(game.kind)) {   // Pfeile/WASD = abbiegen (jeder Tastendruck eine Kurve)
     const d = { ArrowUp: 0, KeyW: 0, ArrowRight: 1, KeyD: 1, ArrowDown: 2, KeyS: 2, ArrowLeft: 3, KeyA: 3 }[e.code];
     if (d !== undefined) { if (!e.repeat) game.input.turns.push(d); e.preventDefault(); return; }
   }

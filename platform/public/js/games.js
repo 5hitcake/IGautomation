@@ -8,7 +8,7 @@ export const GAMES = {
     title: "BLOCK STACK", rule: "MOST LINES IN 2:00 WINS", button: "TURN", skill: [0.1, 0.55],
     help: "Your own board – most lines after 2:00 wins. Clear 2+ lines at once to send trash to your rivals. "
       + "Top out and you're out (your lines count).<br>"
-      + "Stick ← → move · ↓ faster · flick ↑ drop · <b>TURN</b> rotates<br><small>Keys: ← → ↓ · ↑ turn · space drop</small>",
+      + "Pad ← → move (hold to slide) · ↓ faster · ↑ drop · <b>TURN</b> rotates<br><small>Keys: ← → ↓ · ↑ turn · space drop</small>",
   },
   snakes: {
     title: "LIGHT SNAKES", rule: "LAST SNAKE MOVING WINS", button: "BOOST", skill: [0, 0.4],
