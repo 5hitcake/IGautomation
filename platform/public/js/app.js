@@ -23,6 +23,9 @@ const store = {
   set(p) { localStorage.setItem("ar_profile", JSON.stringify(p)); },
 };
 let me = store.get();
+// Linkshaender-Einstellung (nur auf diesem Geraet): Knopf links, Joystick/Kreuz rechts
+const applyLefty = () => document.body.classList.toggle("lefty", localStorage.getItem("ar_lefty") === "1");
+applyLefty();
 let draft = { color: me?.color ?? Math.floor(Math.random() * COLORS.length), face: me?.face ?? 0 };
 
 function preview(canvas, color, face, scale = 4) {
@@ -36,6 +39,7 @@ function preview(canvas, color, face, scale = 4) {
 function buildSetup() {
   $("#name").value = me?.name || "";
   $("#public_ok").checked = !!me?.public_ok;
+  $("#lefty").checked = localStorage.getItem("ar_lefty") === "1";
   const sw = $("#colors");
   sw.innerHTML = "";
   COLORS.forEach((c, i) => {
@@ -71,6 +75,7 @@ $("#setup-form").onsubmit = async (e) => {
   const data = await r.json();
   if (!r.ok) { $("#setup-error").textContent = data.error || "Something went wrong"; return; }
   me = data; store.set(me);
+  localStorage.setItem("ar_lefty", $("#lefty").checked ? "1" : "0"); applyLefty();
   goHome();
 };
 $("#name").oninput = (e) => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 12); };
