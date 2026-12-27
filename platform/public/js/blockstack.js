@@ -1,11 +1,13 @@
 // BLOCK STACK – gemeinsame Spiellogik (Server rechnet, Browser zeichnet und sagt den eigenen Stein voraus).
-// Jeder hat seinen eigenen Schacht. Wer 2+ Reihen auf einmal abraeumt, schickt den anderen Muell.
-// Wer oben anstoesst, ist raus. Alle bekommen dieselbe Steinfolge (fair).
+// Jeder hat seinen eigenen Schacht. Reihen bringen Punkte (mehrere auf einmal mehr), wer 2+ Reihen
+// auf einmal abraeumt, schickt den anderen Muell. Wer oben anstoesst, ist raus und behaelt seine Punkte.
+// Nach 2 Minuten (oder wenn nur noch einer uebrig ist) gewinnt die hoechste Punktzahl.
+// Alle bekommen dieselbe Steinfolge (fair).
 import { rng } from "./sumo.js";
 
 export const FPS = 30;
 export const COLS = 10, ROWS = 22, HIDDEN = 2;     // oberste 2 Reihen unsichtbar (Spawn)
-export const MAX_SECONDS = 240;
+export const MAX_SECONDS = 120;
 export const GARBAGE = 8;
 export const NAMES = ["I", "O", "T", "S", "Z", "L", "J"];
 const BASE = {
@@ -23,12 +25,14 @@ export const CELLS = NAMES.map((n) => {
 });
 const KICKS = [[0, 0], [-1, 0], [1, 0], [0, -1], [-2, 0], [2, 0], [-1, -1], [1, -1]];
 export const ATTACK = [0, 0, 1, 2, 4];             // Reihen auf einmal -> Muell fuer einen Gegner
+export const SCORE = [0, 1, 3, 5, 8];              // Reihen auf einmal -> Punkte
 export const ACTIONS = ["l", "r", "cw", "ccw", "h"];
 const LOCK_FRAMES = 15, LOCK_RESETS = 12;
 const SOFT_SPEED = 20;                             // Reihen pro Sekunde beim schnellen Fallen
-export const PRESS_START = 40;                     // ab hier bekommt jeder regelmaessig Muell
+export const PRESS_START = 30;                     // ab hier bekommt jeder regelmaessig Muell
+const GARBAGE_DELAY = 2 * FPS;                     // Angriffs-Muell kommt spaetestens nach 2 s (auch ohne Landen)
 
-export function gravityAt(t) { return Math.min(14, 1.0 + t * 0.035); }   // Reihen pro Sekunde
+export function gravityAt(t) { return Math.min(14, 1.5 + t * 0.04); }   // Reihen pro Sekunde
 export function spawnPiece(type) { return { type, rot: 0, x: NAMES[type] === "O" ? 4 : 3, y: 1, fy: 0, lock: 0, resets: 0 }; }
 
 export function fits(board, type, rot, x, y) {
@@ -117,8 +121,8 @@ export class BlockGame {
     this.outOrder = [];
     this.pressAt = PRESS_START * FPS;
     this.pl = [0, 1, 2, 3].map((i) => ({
-      i, board: new Uint8Array(COLS * ROWS), pc: null, idx: 0, alive: true, lines: 0, sent: 0, pending: 0,
-      soft: false, queue: [], ack: 0, qIn: 0, dirty: true, n: 0, plan: null, wait: 0, tries: 0,
+      i, board: new Uint8Array(COLS * ROWS), pc: null, idx: 0, alive: true, lines: 0, score: 0, outAt: 0, sent: 0, pending: 0,
+      soft: false, queue: [], ack: 0, qIn: 0, dirty: true, n: 0, plan: null, wait: 0, tries: 0, due: 0,
     }));
     for (const p of this.pl) this.spawn(p);
   }
@@ -149,12 +153,18 @@ export class BlockGame {
     if (this.over) return;
     this.events = [];
     const t = this.t, g = gravityAt(t) / FPS;
-    if (this.f >= this.pressAt) {   // Druck: alle bekommen eine Muellreihe
-      for (const p of this.pl) if (p.alive) p.pending++;
+    if (this.f >= this.pressAt) {   // Druck: bei allen waechst sofort eine Muellreihe von unten (Troedeln hilft nicht)
+      for (const p of this.pl) if (p.alive) this.addGarbage(p, 1);
       this.events.push(["press"]);
-      this.pressAt += Math.round(Math.max(5, 12 - (t - PRESS_START) / 12) * FPS);
+      this.pressAt += Math.round(Math.max(4, 10 - (t - PRESS_START) / 12) * FPS);
     }
     for (const p of this.pl) {
+      if (p.alive && p.pending > 0 && this.f >= p.due) {   // Angriff kommt an, auch wenn der Stein noch faellt
+        const g = Math.min(p.pending, 6);
+        p.pending -= g;
+        this.addGarbage(p, g);
+        p.due = this.f + GARBAGE_DELAY;
+      }
       if (!p.alive) continue;
       if (this.bots[p.i]) this.botStep(p);
       let hard = false;
@@ -198,6 +208,7 @@ export class BlockGame {
     if (full.length) {
       const n = full.length;
       p.lines += n;
+      p.score += SCORE[Math.min(4, n)];
       this.events.push(["clear", p.i, n, full.join(",")]);
       let atk = ATTACK[Math.min(4, n)];
       const cancel = Math.min(atk, p.pending);
@@ -207,6 +218,7 @@ export class BlockGame {
         const targets = this.pl.filter((q) => q.alive && q !== p);
         if (targets.length) {
           const tgt = targets[Math.floor(this.r.random() * targets.length)];
+          if (!tgt.pending) tgt.due = this.f + GARBAGE_DELAY;
           tgt.pending += atk;
           p.sent += atk;
           this.events.push(["atk", p.i, tgt.i, atk]);
@@ -215,17 +227,31 @@ export class BlockGame {
     } else if (p.pending > 0) {
       const g = Math.min(p.pending, 6);
       p.pending -= g;
-      let overflow = false;
-      for (let k = 0; k < g * COLS; k++) if (p.board[k]) { overflow = true; break; }
-      p.board.copyWithin(0, g * COLS);
-      const hole = this.r.int(0, COLS - 1);
-      for (let y = ROWS - g; y < ROWS; y++) for (let x = 0; x < COLS; x++) p.board[y * COLS + x] = x === hole ? 0 : GARBAGE;
-      this.events.push(["garb", p.i, g]);
-      if (overflow) { this.out(p); return; }
+      p.due = this.f + GARBAGE_DELAY;
+      if (!this.addGarbage(p, g)) return;
     } else {
       this.events.push([hard ? "drop" : "lock", p.i]);
     }
     this.spawn(p);
+  }
+
+  // g Muellreihen (mit einem Loch) von unten einschieben; false, wenn der Spieler dadurch raus ist
+  addGarbage(p, g) {
+    let overflow = false;
+    for (let k = 0; k < g * COLS; k++) if (p.board[k]) { overflow = true; break; }
+    p.board.copyWithin(0, g * COLS);
+    const hole = this.r.int(0, COLS - 1);
+    for (let y = ROWS - g; y < ROWS; y++) for (let x = 0; x < COLS; x++) p.board[y * COLS + x] = x === hole ? 0 : GARBAGE;
+    p.dirty = true;
+    this.events.push(["garb", p.i, g]);
+    if (p.pc) {   // fallender Stein wird mit angehoben
+      let lift = 0;
+      while (lift <= g && !fits(p.board, p.pc.type, p.pc.rot, p.pc.x, p.pc.y - lift)) lift++;
+      if (lift > g) overflow = true;
+      else p.pc.y -= lift;
+    }
+    if (overflow) { this.out(p); return false; }
+    return true;
   }
 
   spawn(p) {
@@ -241,17 +267,15 @@ export class BlockGame {
     p.alive = false;
     p.pc = null;
     p.dirty = true;
+    p.outAt = this.f;
     this.outOrder.push(p.i);
     this.events.push(["out", p.i]);
   }
 
+  // Rangfolge: Punkte; bei Gleichstand wer laenger dabei war
   finish() {
-    const alive = this.pl.filter((p) => p.alive)
-      .sort((a, b) => Math.max(...heights(a.board)) - Math.max(...heights(b.board)) || b.lines - a.lines)
-      .map((p) => p.i);
-    const order = [...this.outOrder, ...alive.slice(1).reverse()];
-    const winner = alive.length ? alive[0] : order.pop();
-    this.ranking = [winner, ...order.reverse()];
+    const life = (p) => (p.alive ? 1e9 : p.outAt);
+    this.ranking = [...this.pl].sort((a, b) => b.score - a.score || life(b) - life(a) || b.lines - a.lines).map((p) => p.i);
     this.over = true;
   }
 
@@ -305,7 +329,7 @@ export class BlockGame {
     return opts[0];
   }
 
-  stats() { return this.pl.map((p) => `${p.lines} LINES`); }
+  stats() { return this.pl.map((p) => `${p.score} PTS  ${p.lines} LN`); }
 
   // Kompakter Zustand: Bretter nur, wenn sie sich geaendert haben
   snapshot() {
@@ -314,7 +338,7 @@ export class BlockGame {
     return {
       f: this.f,
       p: this.pl.map((p) => [p.alive ? 1 : 0, p.pc ? p.pc.type : -1, p.pc ? p.pc.rot : 0, p.pc ? p.pc.x : 0, p.pc ? p.pc.y : 0,
-        p.lines, p.pending, p.ack, this.pieceAt(p.idx), p.n]),
+        p.lines, p.pending, p.ack, this.pieceAt(p.idx), p.n, p.score]),
       b,
       e: this.events,
     };

@@ -13,7 +13,7 @@ test("vier Bots spielen Block Stack zu Ende, faire Laengen", () => {
   secs.sort((a, b) => a - b);
   console.log("Block Stack Dauer median", secs[30].toFixed(0), "min", secs[0].toFixed(0), "max", secs[59].toFixed(0));
   assert.ok(secs[59] <= MAX_SECONDS + 0.1);
-  assert.ok(secs[30] > 40 && secs[30] < 150, "Runden sollen etwa 1-2 Minuten dauern");
+  assert.ok(secs[30] > 40 && secs[30] <= MAX_SECONDS, "Runden sollen etwa 1-2 Minuten dauern");
 });
 
 test("Aktionen: schieben, drehen, fallen lassen, Wand", () => {
@@ -61,4 +61,23 @@ test("Schwierigkeit: ein durchschnittlicher Mensch hat faire Chancen", async () 
   console.log("Mensch vs Bots:", s);
   assert.ok(s.win >= 0.18, `zu schwer: ${s.win}`);
   assert.ok(s.last <= 0.4, `zu oft Letzter: ${s.last}`);
+});
+
+test("Troedeln lohnt sich nicht: wer Steine nur langsam fallen laesst, gewinnt (fast) nie", () => {
+  let wins = 0;
+  for (let seed = 1; seed <= 80; seed++) {
+    const g = new BlockGame(seed, [null, { skill: 0.3 }, { skill: 0.4 }, { skill: 0.5 }]);
+    while (!g.over) g.step();   // Mensch tut nichts: Steine fallen nur durch die Schwerkraft
+    if (g.ranking[0] === 0) wins++;
+  }
+  console.log("Troedler-Siege", wins, "von 80");
+  assert.ok(wins <= 4, `Troedeln gewinnt zu oft: ${wins}`);
+});
+
+test("Rangfolge nach Punkten, Ausgeschiedene behalten ihre Punkte", () => {
+  const g = new BlockGame(9, [null, null, null, null]);
+  g.pl[0].score = 5; g.pl[1].score = 9; g.pl[2].score = 9; g.pl[3].score = 0;
+  g.out(g.pl[1]);
+  g.finish();
+  assert.deepEqual(g.ranking, [2, 1, 0, 3]);
 });
