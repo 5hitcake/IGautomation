@@ -212,6 +212,7 @@ def _run_all_quality_fail(tmp_path, monkeypatch, target):
     monkeypatch.setattr(sp, "telegram", lambda: None)
     monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [])
     monkeypatch.setattr(sp, "special_for", lambda *a, **k: None)  # unabhaengig vom heutigen Datum
+    monkeypatch.setattr(sp, "QUALITY_TIME_RESERVE", timedelta(days=-2))  # unabhaengig von der Uhrzeit
     monkeypatch.setattr(sp, "READY", str(tmp_path / "ready.json"))  # echtes ready.json nicht anfassen
     out = tmp_path / "out.txt"
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
