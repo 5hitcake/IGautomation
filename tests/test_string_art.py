@@ -1,11 +1,11 @@
 """Fadenbild-Reels: Motivwahl, Texte, Zeitgeber-Termine und Workflow passen zusammen."""
-import pytest
 import json
 import os
 import random
 import re
 from datetime import datetime, timedelta, timezone
 
+import pytest
 import string_post as sp
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))

@@ -40,7 +40,8 @@ def _get(url, **params):
 
 def lead_image_name(title, lang="en"):
     """Dateiname des Hauptbilds eines Wikipedia-Artikels (oder None)."""
-    url = f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/{urllib.parse.quote(title.replace(' ', '_'))}"
+    page = urllib.parse.quote(title.replace(" ", "_"))
+    url = f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/{page}"
     data = _get(url).json()
     src = (data.get("originalimage") or data.get("thumbnail") or {}).get("source", "").split("?", 1)[0]
     if not src:
