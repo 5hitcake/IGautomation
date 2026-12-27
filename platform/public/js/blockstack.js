@@ -1,7 +1,7 @@
 // BLOCK STACK – gemeinsame Spiellogik (Server rechnet, Browser zeichnet und sagt den eigenen Stein voraus).
-// Jeder hat seinen eigenen Schacht. Reihen bringen Punkte (mehrere auf einmal mehr), wer 2+ Reihen
-// auf einmal abraeumt, schickt den anderen Muell. Wer oben anstoesst, ist raus und behaelt seine Punkte.
-// Nach 2 Minuten (oder wenn nur noch einer uebrig ist) gewinnt die hoechste Punktzahl.
+// Jeder hat seinen eigenen Schacht. Wer 2+ Reihen auf einmal abraeumt, schickt den anderen Muell.
+// Wer oben anstoesst, ist raus und behaelt seine Reihen. Nach 2 Minuten (oder wenn nur noch einer
+// uebrig ist) gewinnt, wer die meisten Reihen hat; bei Gleichstand, wer laenger dabei war.
 // Alle bekommen dieselbe Steinfolge (fair).
 import { rng } from "./sumo.js";
 
@@ -25,7 +25,7 @@ export const CELLS = NAMES.map((n) => {
 });
 const KICKS = [[0, 0], [-1, 0], [1, 0], [0, -1], [-2, 0], [2, 0], [-1, -1], [1, -1]];
 export const ATTACK = [0, 0, 1, 2, 4];             // Reihen auf einmal -> Muell fuer einen Gegner
-export const SCORE = [0, 1, 3, 5, 8];              // Reihen auf einmal -> Punkte
+export const SCORE = [0, 1, 2, 3, 4];              // Wertung = abgeraeumte Reihen
 export const ACTIONS = ["l", "r", "cw", "ccw", "h"];
 const LOCK_FRAMES = 15, LOCK_RESETS = 12;
 const SOFT_SPEED = 20;                             // Reihen pro Sekunde beim schnellen Fallen
@@ -329,7 +329,7 @@ export class BlockGame {
     return opts[0];
   }
 
-  stats() { return this.pl.map((p) => `${p.score} PTS  ${p.lines} LN`); }
+  stats() { return this.pl.map((p) => `${p.lines} LINES`); }
 
   // Kompakter Zustand: Bretter nur, wenn sie sich geaendert haben
   snapshot() {

@@ -74,9 +74,9 @@ test("Troedeln lohnt sich nicht: wer Steine nur langsam fallen laesst, gewinnt (
   assert.ok(wins <= 4, `Troedeln gewinnt zu oft: ${wins}`);
 });
 
-test("Rangfolge nach Punkten, Ausgeschiedene behalten ihre Punkte", () => {
+test("Rangfolge nach Reihen, Ausgeschiedene behalten ihre Reihen", () => {
   const g = new BlockGame(9, [null, null, null, null]);
-  g.pl[0].score = 5; g.pl[1].score = 9; g.pl[2].score = 9; g.pl[3].score = 0;
+  for (const [i, n] of [[0, 5], [1, 9], [2, 9], [3, 0]]) { g.pl[i].score = n; g.pl[i].lines = n; }
   g.out(g.pl[1]);
   g.finish();
   assert.deepEqual(g.ranking, [2, 1, 0, 3]);
