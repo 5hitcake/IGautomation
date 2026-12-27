@@ -367,6 +367,12 @@
    "kind": "illusion",
    "date": "2026-12-26T20:53:37+00:00",
    "title": "Hexagon Twist"
+  },
+  {
+   "id": "trend_frida_kahlo",
+   "kind": "trending",
+   "date": "2026-12-27T09:54:00+00:00",
+   "title": "Frida Kahlo"
   }
  ],
  "skipped": [
@@ -476,6 +482,11 @@
   {
    "id": "trend_carmel_by_the_sea_california",
    "date": "2026-12-24T15:53:26+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_james_bond",
+   "date": "2026-12-27T09:54:00+00:00",
    "reason": "quality"
   }
  ]
