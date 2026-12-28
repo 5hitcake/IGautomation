@@ -82,9 +82,19 @@ body.lefty #joy { left: auto; right: 9%; }
 body.lefty #dpad { left: auto; right: 6%; }
 body.lefty #dashwrap { right: auto; left: 8%; }
 body.lefty #btn-mute2 { right: auto; left: 8px; }
-/* Freunde einladen: nur in der Lobby, oben mittig im Bedienfeld */
-#btn-invite { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); z-index: 3; padding: 6px 12px; font-size: 13px;
+/* Freunde einladen: nur in der Lobby, rechts oben im Bild (Position setzt fit() in app.js) */
+#btn-invite { position: absolute; right: 8px; top: 40px; z-index: 3; padding: 4px 7px; font-size: 11px; line-height: 1.2; display: flex; gap: 5px; align-items: center;
   background: rgba(10,6,20,.88); border-color: #ffd640; color: #ffd640; letter-spacing: 1px; white-space: nowrap; }
+#btn-invite svg, #btn-share svg { fill: currentColor; stroke: currentColor; vertical-align: -3px; }
+#sharebox { position: fixed; inset: 0; z-index: 20; background: rgba(5,3,10,.7); display: flex; align-items: flex-end; justify-content: center; }
+#sharebox[hidden] { display: none; }
+#sharebox .sheet { width: min(420px, 100%); background: #16122c; border-top: 3px solid #ffd640; border-radius: 14px 14px 0 0;
+  padding: 16px 16px max(16px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+#sharebox .sheet-title { margin: 0 0 4px; text-align: center; color: #ffd640; font-weight: bold; letter-spacing: 1px; }
+#sharebox a.big { display: block; text-align: center; text-decoration: none; padding: 14px; border-radius: 10px; font-weight: bold; font-size: 17px; }
+#sharebox .share-sms { background: #3a3060; color: #fff; }
+#sharebox .share-wa { background: #25d366; color: #06301a; }
+#sharebox .share-tg { background: #2aabee; color: #04263a; }
 body:not([data-phase=lobby]) #btn-invite { display: none; }
 .daily-head { margin: 4px 0 8px; color: #ffd640; font-weight: bold; letter-spacing: 2px; font-size: 15px; text-align: center; }
 #toast { position: fixed; left: 50%; top: 40%; transform: translateX(-50%); z-index: 9; margin: 0; padding: 10px 16px; max-width: 86vw;
