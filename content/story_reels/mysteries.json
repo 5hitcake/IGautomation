@@ -4498,6 +4498,47 @@
       },
       "source": "https://en.wikipedia.org/wiki/Bloop",
       "generated": "2026-12-28"
+    },
+    {
+      "id": "lost_cosmonauts",
+      "hook": {
+        "text": "Sowjetische Raumfahrt: Wie viele Kosmonauten starben im All?",
+        "image": "vintage Soviet space suit on display at a museum, dim lighting"
+      },
+      "scenes": [
+        {
+          "text": "Die Sowjetunion verheimlichte angeblich die Tode von Kosmonauten im All.",
+          "image": "Soviet space control room in the 1960s, serious faces"
+        },
+        {
+          "text": "Die Theorie der verlorenen Kosmonauten besagt, dass die Sowjetunion vor Gagarins Flug Menschen ins All schickte.",
+          "image": "vintage illustration of a Soviet rocket launching, smoke and flames"
+        },
+        {
+          "text": "Es gibt Berichte über gescheiterte suborbitale Flüge und Vostok-Missionen, die als Sputnik-Starts umklassifiziert wurden.",
+          "image": "crashed Soviet rocket in the desert, sunny day"
+        },
+        {
+          "text": "Einige Quellen sprechen von bis zu 12 toten Kosmonauten, die von der Sowjetregierung vertuscht wurden.",
+          "image": "Soviet officials in a meeting, secretive atmosphere"
+        },
+        {
+          "text": "Amerikanische Journalisten und Historiker haben jedoch keine Beweise für diese Theorien gefunden.",
+          "image": "American journalist researching in a library, stacks of books"
+        },
+        {
+          "text": "Die Wahrheit über die verlorenen Kosmonauten bleibt ein Rätsel, das vielleicht nie gelöst wird.",
+          "image": "space suit in a museum, with a question mark in the background, mysterious lighting"
+        }
+      ],
+      "question": "Vertuschung oder Theorie?",
+      "tags": [
+        "#LostCosmonauts",
+        "#SowjetischeRaumfahrt",
+        "#Verschwoerungstheorie"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Lost_Cosmonauts",
+      "generated": "2026-12-28"
     }
   ]
 }
