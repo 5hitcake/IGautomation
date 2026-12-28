@@ -172,6 +172,13 @@ function fit() {
   const s = Math.min(window.innerWidth / W, (window.innerHeight - panel) / H);
   const k = !TOUCH && s >= 2 ? Math.floor(s) : s;
   canvas.style.width = `${Math.floor(W * k)}px`; canvas.style.height = `${Math.floor(H * k)}px`;
+  // Einladen-Knopf rechts oben im Bild, neben dem Countdown (nicht ueber dem Bedienfeld)
+  const inv = $("#btn-invite");
+  if (inv) {
+    const left = (window.innerWidth - Math.floor(W * k)) / 2;
+    inv.style.right = `${Math.max(4, left + 2 * k)}px`;
+    inv.style.top = `${Math.round(56 * k)}px`;
+  }
 }
 window.addEventListener("resize", fit);
 fit();
@@ -201,13 +208,29 @@ function toast(msg) {
   t.textContent = msg; t.hidden = false;
   clearTimeout(toast.timer); toast.timer = setTimeout(() => { t.hidden = true; }, 2600);
 }
-async function shareLink(url, text) {
-  if (navigator.share) {
-    try { await navigator.share({ title: "ARCADE RIVALS", text, url }); return; } catch (e) { if (e.name === "AbortError") return; }
-  }
-  try { await navigator.clipboard.writeText(`${text} ${url}`); toast("Link copied – paste it in WhatsApp & co."); }
-  catch { prompt("Copy this link:", url); }
+// Eigenes Teilen-Menue: WhatsApp/Telegram/SMS oeffnen direkt die App (klappt auch im Instagram-Browser,
+// wo das Teilen-Menue des Handys fehlt); "More apps" nutzt das System-Menue, wenn vorhanden.
+function shareLink(url, text, title = "Share ARCADE RIVALS") {
+  const msg = `${text} ${url}`;
+  $("#share-title").textContent = title;
+  $("#share-wa").href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  $("#share-tg").href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+  $("#share-sms").href = `sms:?&body=${encodeURIComponent(msg)}`;
+  $("#share-more").hidden = !navigator.share;
+  $("#share-copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(msg); toast("Link copied!"); }
+    catch { prompt("Copy this link:", url); }
+    $("#sharebox").hidden = true;
+  };
+  $("#share-more").onclick = async () => {
+    try { await navigator.share({ title: "ARCADE RIVALS", text, url }); } catch { /* abgebrochen */ }
+    $("#sharebox").hidden = true;
+  };
+  $("#sharebox").hidden = false;
 }
+$("#share-close").onclick = () => { $("#sharebox").hidden = true; };
+$("#sharebox").onclick = (e) => { if (e.target.id === "sharebox") $("#sharebox").hidden = true; };
+for (const id of ["share-wa", "share-tg", "share-sms"]) $(`#${id}`).addEventListener("click", () => setTimeout(() => { $("#sharebox").hidden = true; }, 300));
 $("#btn-share").onclick = () => shareLink(location.origin + "/", "Play ARCADE RIVALS with me – free online mini games!");
 $("#btn-invite").onclick = () => {
   if (!party) {   // neue Party fuer dieses Spiel: eigener Raum, Freunde kommen ueber den Link dazu
@@ -215,7 +238,7 @@ $("#btn-invite").onclick = () => {
     play(lastKind);
   }
   const url = `${location.origin}/?party=${party}&g=${lastKind}`;
-  shareLink(url, `Join my ${GAMES[lastKind].title} party on ARCADE RIVALS!`);
+  shareLink(url, `Join my ${GAMES[lastKind].title} party on ARCADE RIVALS!`, "Invite friends to your party");
 };
 $("#btn-again").onclick = () => play();
 $("#btn-menu").onclick = () => { party = ""; if (game) game.close(); game = null; stopMusic(); document.body.dataset.phase = ""; goHome(); };
