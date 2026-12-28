@@ -241,6 +241,18 @@ $("#btn-invite").onclick = () => {
   shareLink(url, `Join my ${GAMES[lastKind].title} party on ARCADE RIVALS!`, "Invite friends to your party");
 };
 $("#btn-again").onclick = () => play();
+// Nach dem Spiel: Freund herausfordern (Platz + Spiel im Text, Link direkt zum selben Spiel)
+$("#btn-challenge").onclick = () => {
+  const m = game && game.result;
+  const title = GAMES[lastKind].title;
+  const place = m ? m.ranking.indexOf(game.seat) : -1;
+  const rank = ["1st", "2nd", "3rd", "4th"][place] || "";
+  const text = rank === "1st" ? `I just won ${title} on ARCADE RIVALS 🏆 Can you beat me?`
+    : rank === "4th" ? `${title} on ARCADE RIVALS got me this time 😅 Can you do better? 🎮`
+      : rank ? `I got ${rank} place in ${title} on ARCADE RIVALS – bet you can't do better! 🎮`
+      : `Play ${title} with me on ARCADE RIVALS! 🎮`;
+  shareLink(`${location.origin}/?g=${lastKind}`, text, "Challenge a friend");
+};
 $("#btn-menu").onclick = () => { party = ""; if (game) game.close(); game = null; stopMusic(); document.body.dataset.phase = ""; goHome(); };
 
 class Match {

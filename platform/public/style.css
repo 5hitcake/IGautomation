@@ -102,3 +102,4 @@ body:not([data-phase=lobby]) #btn-invite { display: none; }
 #btn-mute2 { position: absolute; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); padding: 4px 8px; font-size: 16px; background: rgba(0,0,0,.5); border-color: #4a3a7a; }
 #over { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); width: min(300px, 80vw); text-align: center; z-index: 2; }
 #over button:not(.big) { width: 100%; }
+#over #btn-challenge { margin: 8px 0; background: #25d366; color: #06301a; border-color: #06301a; font-weight: bold; }

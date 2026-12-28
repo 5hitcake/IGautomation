@@ -70,6 +70,8 @@ def caption_for(name, episode):
         "Who wins this round? Comment 1, 2, 3 or 4 before the game starts 👇\n\n"
         f"{players}\n\n"
         f"Rule: {game.RULE.capitalize().replace(' - ', ' – ')}\n\n"
+        f"🕹️ Think you can beat {random.choice(['Lumi', 'Nyx', 'Tay', 'Rex'])}? "
+        f"Play {game.NAME.title()} online today – free, no signup, link in bio 🔗\n\n"
         f"A new game every day. Tomorrow: {nxt.NAME.title()} – follow so you don't miss it 🕹️\n\n"
         "Original characters. Every player gets the same skills, the winner is drawn at random "
         "and the game decides the rest.\n\n"

@@ -1,0 +1,29 @@
+name: Arcade Rivals Tageszahlen
+
+# Abends um 23:52 deutscher Zeit (Cloudflare-Zeitgeber): Telegram-Nachricht mit den echten Spielern
+# des Tages auf der Online-Plattform. Manuell jederzeit startbar.
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Tag JJJJ-MM-TT (leer = heute)"
+        required: false
+        default: ""
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          args=""
+          [ -n "${{ github.event.inputs.day }}" ] && args="--day ${{ github.event.inputs.day }}"
+          python scripts/party/daily_stats.py $args
