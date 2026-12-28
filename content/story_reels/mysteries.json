@@ -4449,6 +4449,55 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Shag_Harbour_UFO_incident",
       "generated": "2026-12-27"
+    },
+    {
+      "id": "bloop",
+      "hook": {
+        "text": "Ein mysterioes Unterwassersignal wurde 1997 entdeckt.",
+        "image": "a spectrogram of the mysterious sound Bloop, dark blue background, ref: true"
+      },
+      "scenes": [
+        {
+          "text": "Das Signal wurde von der NOAA in der Südpazifik-Region detektiert.",
+          "image": "remote point in the South Pacific Ocean, west of the southern tip of South America, cloudy sky"
+        },
+        {
+          "text": "Es war so laut, dass es auf mehreren Sensoren über 5.000 km Entfernung zu hören war.",
+          "image": "autonomous hydrophone array in the equatorial Pacific Ocean, sunny day"
+        },
+        {
+          "text": "Die Quelle des Signals wurde auf ein *Eisbeben* zurückgeführt.",
+          "image": "iceberg in the South Pacific Ocean, stormy weather"
+        },
+        {
+          "text": "Eisbeben entstehen durch das *Brechen von Eis* und können tieffrequente Schallwellen erzeugen.",
+          "image": "ice calving in Antarctica, sunny day"
+        },
+        {
+          "text": "Das Signal könnte auch durch das *Reiben von Eisflächen* entstanden sein.",
+          "image": "ice floes rubbing together in the South Pacific Ocean, cloudy sky"
+        },
+        {
+          "text": "Die genaue Ursache des Signals ist jedoch immer noch *unbekannt*.",
+          "image": "dark blue ocean, mysterious atmosphere, ref: true"
+        }
+      ],
+      "question": "Eisbeben oder Tier?",
+      "tags": [
+        "#bloop",
+        "#unterwassersignal",
+        "#noaa"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Bloop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Bloop.jpg",
+        "author": "National Oceanic and Atmospheric Administration",
+        "license": "Public domain",
+        "description": "A spectrogram of the mysterious sound Bloop.",
+        "page": "https://commons.wikimedia.org/wiki/File:Bloop.jpg"
+      },
+      "source": "https://en.wikipedia.org/wiki/Bloop",
+      "generated": "2026-12-28"
     }
   ]
 }
