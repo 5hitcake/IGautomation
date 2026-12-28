@@ -110,7 +110,7 @@ function renderGames() {
   const next = document.createElement("p");
   next.className = "fine";
   next.innerHTML = "Coming up: " + [1, 2, 3].map((k) => `${WEEKDAYS[(wd + k) % 7]} ${GAMES[DAILY_PLAN[(wd + k) % 7]].title}`).join(" · ")
-    + "<br>New game every day at midnight (German time) – today's top 10 go on our Instagram story.";
+    + "<br>New game every day at midnight (German time).";
   gl.append(next);
 }
 async function loadConfig() {
