@@ -164,3 +164,13 @@ def test_arcade_daily_slot_reachable_by_cron_and_workflow_inputs():
         wf = f.read()
     mode = re.search(r'mode: "([^"]+)", day: ""', js).group(1)
     assert f"- \"{mode}\"" in wf and "day:" in wf
+
+
+def test_arcade_stats_slot_reachable_by_cron():
+    """Tageszahlen 23:52 deutscher Zeit = 22:52 UTC (Winter) bzw. 21:52 UTC (Sommer)."""
+    minutes, hours = _story_cron().split()[:2]
+    hh, mm = re.search(r'ARCADE_STATS_SLOT = "(\d\d):(\d\d)"', _worker_js()).groups()
+    assert mm in minutes.split(",")
+    for offset in (1, 2):
+        assert str((int(hh) - offset) % 24) in hours.split(",")
+    assert os.path.exists(os.path.join(ROOT, ".github", "workflows", "arcade_stats.yml"))

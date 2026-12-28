@@ -363,7 +363,11 @@ export class Store extends DurableObject {
     const top = this.sql.exec(`SELECT p.name, p.color, p.face, SUM(r.points) AS points, SUM(r.place = 1) AS wins, COUNT(*) AS games
       FROM results r JOIN players p ON p.id = r.player_id WHERE r.day = ? AND p.public_ok = 1
       GROUP BY p.id ORDER BY points DESC, wins DESC, games ASC, MIN(r.played_at) ASC LIMIT 10`, day).toArray();
-    return { players, top };
+    const rounds = this.first("SELECT COUNT(DISTINCT match_id) AS n FROM results WHERE day = ?", day)?.n ?? 0;
+    const together = this.first("SELECT COUNT(DISTINCT match_id) AS n FROM results WHERE day = ? AND humans > 1", day)?.n ?? 0;
+    const fresh = this.first(`SELECT COUNT(*) AS n FROM (SELECT player_id, MIN(day) AS d FROM results GROUP BY player_id)
+      WHERE d = ?`, day)?.n ?? 0;
+    return { players, rounds, together, fresh, top };
   }
 
   leaderboard(period, publicOnly, me) {

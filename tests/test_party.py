@@ -41,6 +41,7 @@ def test_caption_and_week():
     cap = pp.caption_for("blockstack", 7)
     assert "Episode #7" in cap and "Tomorrow: Light Snakes" in cap
     assert "3 TAY" in cap and "SOL" not in cap
+    assert "Play Block Stack online today" in cap and "link in bio" in cap
     assert len(cap) < 2200
     assert pp.caption_for("lavaclimb", 1).count("Tomorrow: Block Stack") == 1
 

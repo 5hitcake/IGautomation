@@ -334,10 +334,15 @@ def result_frame(t, res, game):
         draw_text(img, (x + 64, y + 7), res.stats[p], (200, 200, 230))
         draw_text(img, (x + W - 26, y + 7), f"+{pts[r]}", GOLD if r == 0 else WHITE)
     if t > 2.2:
+        # Aufruf: erst selbst gegen die vier spielen (Link in Bio), dann folgen
         blink = int(t * 2) % 2 == 0
-        draw_text(img, (W // 2, 304), "WHO WINS NEXT?", WHITE, center=True)
-        draw_text(img, (W // 2, 313), "FOLLOW FOR GAME " + str(game.NO % 7 + 1), GOLD if blink else WHITE,
-                  center=True)
+        if t < 4.6:
+            draw_text(img, (W // 2, 304), "BEAT THEM ONLINE - FREE!", WHITE, center=True)
+            draw_text(img, (W // 2, 313), "PLAY NOW: LINK IN BIO", GOLD if blink else WHITE, center=True)
+        else:
+            draw_text(img, (W // 2, 304), "WHO WINS NEXT?", WHITE, center=True)
+            draw_text(img, (W // 2, 313), "FOLLOW FOR GAME " + str(game.NO % 7 + 1), GOLD if blink else WHITE,
+                      center=True)
     # Konfetti
     rng = random.Random(7)
     for k in range(70):
