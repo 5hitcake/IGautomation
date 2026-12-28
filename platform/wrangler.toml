@@ -13,7 +13,7 @@ run_worker_first = ["/api/*", "/ws/*"]
 LOBBY_SECONDS = "30"
 # Spiel des Tages: "on" = nur das Spiel des Tages spielbar (Wechsel 00:00 deutscher Zeit) und
 # Mitternachts-Story mit der Tages-Top-10 (ab genug echten Spielern). "off" = alle Spiele frei.
-DAILY_MODE = "off"
+DAILY_MODE = "on"
 
 [[durable_objects.bindings]]
 name = "MATCHMAKER"
