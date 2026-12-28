@@ -267,6 +267,8 @@ class Reel:
         platz = PLATZ if n > 2 else [(300, 1130), (780, 1130)]
         if n == 3:
             platz = [(300, 930), (780, 930), (540, 1330)]
+        elif n == 5:
+            platz = [(270, 900), (810, 900), (270, 1390), (810, 1390), MITTE]
         sammeln = weich((t - (self.t1 - .30)) / .30)
         schlaege = []
         for i, (_, sp, _, _) in enumerate(self.zut):
