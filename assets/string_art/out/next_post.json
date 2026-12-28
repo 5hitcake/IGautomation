@@ -1,22 +1,15 @@
 {
   "type": "reel",
-  "file": "reel_trend_michael_jackson_20261228_0954.mp4",
+  "file": "reel_wormhole_20261228_2053.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Michael Jackson – made from nails and a single thread 🧵\n\n360 nails · 5245 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #michaeljackson #satisfying #oddlysatisfying",
-  "motif": "trend_michael_jackson",
-  "kind": "trending",
-  "title": "Michael Jackson",
-  "template_source": "pollinations:flux",
-  "nails": 360,
-  "threads": 5245,
-  "quality": {
-    "seen": "black thread portrait of a man with side-parted hair and closed lips",
-    "score": 6.3,
-    "match": 5.2,
-    "problem": "The face is recognizable but the string lines blur facial details; eyes aren’t distinct enough (mostly dark masses) so the portrait lacks crisp definition. The ",
-    "ok": true,
-    "by": "pollinations"
-  },
-  "created_at": "2026-12-28T09:56:48+00:00"
+  "caption": "1200 straight lines. Not a single curve. 🌀\n\n240 nails · 1200 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #illusion #opticalillusion #satisfying",
+  "motif": "wormhole",
+  "kind": "illusion",
+  "title": "Wormhole",
+  "template_source": null,
+  "nails": 240,
+  "threads": 1200,
+  "quality": null,
+  "created_at": "2026-12-28T20:55:10+00:00"
 }
