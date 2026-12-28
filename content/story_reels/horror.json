@@ -4380,6 +4380,55 @@
       },
       "source": "https://de.wikipedia.org/wiki/Poveglia",
       "generated": "2026-12-28"
+    },
+    {
+      "id": "aokigahara",
+      "hook": {
+        "text": "Ein Wald, in dem viele Menschen Selbstmord begehen.",
+        "image": "dense forest with tall trees and fog, 1990s Japan"
+      },
+      "scenes": [
+        {
+          "text": "Der Aokigahara ist ein dichter Wald in Japan, bekannt für seine einzigartige Flora und Fauna.",
+          "image": "forest floor with moss and ferns, 1990s Japan",
+          "ref": true
+        },
+        {
+          "text": "Der Wald ist Teil des Fuji-Hakone-Izu-Nationalparks und steht unter besonderem Natur- und Denkmalschutz.",
+          "image": "map of the national park, 1990s Japan"
+        },
+        {
+          "text": "Trotz seines Naturschutzes ist der Aokigahara auch ein Ort, an dem viele Menschen Selbstmord begehen.",
+          "image": "police tape in the forest, 1990s Japan"
+        },
+        {
+          "text": "Die Gründe dafür sind unklar, aber es wird vermutet, dass zwei Romane eines japanischen Schriftstellers dazu beigetragen haben.",
+          "image": "book covers of the two novels, 1950s and 1960s Japan"
+        },
+        {
+          "text": "Einige glauben, dass der Wald verflucht ist und die Geister von Opfern der Vergangenheit noch heute dort hausen.",
+          "image": "abandoned and eerie forest path, 1990s Japan"
+        },
+        {
+          "text": "Die lokale Behörde bemüht sich, weitere Selbsttötungen zu verhindern und den Wald zu schützen.",
+          "image": "signs and warnings in the forest, 1990s Japan"
+        }
+      ],
+      "question": "Ist der Aokigahara verflucht?",
+      "tags": [
+        "#Aokigahara",
+        "#Selbstmordwald"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Lake_Sai_and_Aokigahara_from_Koyodai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Lake_Sai_and_Aokigahara_from_Koyodai.jpg",
+        "author": "Alpsdake",
+        "license": "CC BY-SA 3.0",
+        "description": "Saiko Lake and Aokigahara from Koyodai",
+        "page": "https://commons.wikimedia.org/wiki/File:Lake_Sai_and_Aokigahara_from_Koyodai.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Aokigahara",
+      "generated": "2026-12-28"
     }
   ]
 }
