@@ -336,6 +336,7 @@ class SumoClient {
 // hinauszieht. So zeigt die Richtung immer dorthin, wohin der Daumen gerade schiebt.
 const stick = { id: null, ox: 0, oy: 0 };
 const pad = $("#pad");
+const dashBtn = $("#dash");
 const MAX = 36;
 function joyShow(x, y) {
   // Hebel kippt um den Drehpunkt im Sockel: seitlich drehen, vor/zurueck verkuerzen
@@ -370,14 +371,26 @@ function dpadPress(d) {
     if (d >= 0) navigator.vibrate?.(8);
     return;
   }
-  if (d < 0 && !(game && WALK_GAMES.has(game.kind))) return;
+  if (d < 0) return;   // Mitte des Kreuzes: Richtung bleibt (erst Loslassen stoppt)
   stick.dir = d;
   dpadShow(d);
   if (game) game.input.turns.push(d);
   navigator.vibrate?.(8);
 }
+// Die ganze Knopf-Haelfte des Bedienfelds zaehlt als Knopf (auch knapp daneben getippt).
+function onButtonSide(e) {
+  const r = pad.getBoundingClientRect(), mid = r.left + r.width / 2;
+  return document.body.classList.contains("lefty") ? e.clientX < mid : e.clientX > mid;
+}
+function pressButton() {
+  dashBtn.classList.add("down");
+  setTimeout(() => dashBtn.classList.remove("down"), 120);
+  if (game) game.input.dash = true;
+  navigator.vibrate?.(20);
+}
 pad.addEventListener("pointerdown", (e) => {
   if (e.target.closest("#dash, #btn-mute2")) return;
+  if (onButtonSide(e)) { e.preventDefault(); pressButton(); return; }
   stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.dir = -1;
   pad.setPointerCapture(e.pointerId);
   if (game && DPAD_GAMES.has(game.kind)) dpadPress(dpadDir(e));
@@ -414,7 +427,6 @@ const release = (e) => {
 };
 pad.addEventListener("pointerup", release);
 pad.addEventListener("pointercancel", release);
-const dashBtn = $("#dash");
 dashBtn.addEventListener("pointerdown", (e) => {
   e.preventDefault(); e.stopPropagation();
   dashBtn.classList.add("down");

@@ -53,3 +53,21 @@ test("Schwierigkeit: ein schwaecherer Spieler hat faire Chancen", () => {
   console.log("Bomb Mensch vs Bots:", JSON.stringify(r));
   assert.ok(r.win >= 0.1 && r.win <= 0.6, String(r.win));
 });
+
+test("Frueh gedrueckte Kurve: laeuft geradeaus weiter und biegt an der naechsten Oeffnung ab; Bomben-Druck wird kurz gemerkt", () => {
+  const g = new BombGame(4, [null, null, null, null]);
+  const p = g.pl[0];   // Start (1,17): nach oben laufen, rechts ist bei (1,16) eine Saeule (2,16)
+  g.grid[15][1] = 0; g.grid[16][1] = 0; g.grid[15][2] = 0;
+  g.input(0, { d: 0 });
+  for (let k = 0; k < 3; k++) g.step();
+  g.input(0, { d: 1 });   // rechts halten, waehrend (2,16) eine Saeule ist
+  for (let k = 0; k < 40 && p.x === 1; k++) g.step();
+  assert.equal(p.y, 15, "erst bei (1,15) abgebogen");
+  assert.ok(p.x === 2 || p.nx === 2);
+  const g2 = new BombGame(4, [null, null, null, null]);
+  g2.input(0, { b: 1 }); g2.step();
+  g2.input(0, { b: 1 }); g2.step();   // zweite Bombe: keine frei -> gemerkt, verfaellt
+  assert.equal(g2.bombs.length, 1);
+  for (let k = 0; k < 15; k++) g2.step();
+  assert.equal(g2.pl[0].bombReq, 0);
+});

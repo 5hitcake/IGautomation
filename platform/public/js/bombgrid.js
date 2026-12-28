@@ -11,7 +11,8 @@ export const FUSE = Math.round(2.4 * FPS), FLAME = Math.round(0.5 * FPS);
 export const SUDDEN = 45, MAX_SECONDS = 100;
 export const EMPTY = 0, PILLAR = 1, CRATE = 2, CLOSED = 3;
 export const ITEMS = ["bomb", "fire", "speed"];
-const GRACE = Math.round(0.22 * FPS);   // spaete Tipps (Netz-Verzoegerung) biegen noch an der gesehenen Ecke ab
+const GRACE = Math.round(0.3 * FPS);
+const BOMB_BUFFER = Math.round(0.35 * FPS);   // spaete Tipps (Netz-Verzoegerung) biegen noch an der gesehenen Ecke ab
 
 function spiral() {
   const order = [];
@@ -56,7 +57,7 @@ export class BombGame {
     this.closedK = 0;
     this.pl = STARTS.map(([x, y], i) => ({
       i, x, y, nx: x, ny: y, prog: 0, speed: 3.8, bombs: 1, fire: 2, alive: true, think: 0, d: 2,
-      want: -1, bombReq: false, trail: [], outAt: 0, kills: 0,
+      want: -1, bombReq: 0, trail: [], outAt: 0, kills: 0,
     }));
     this.gridDirty = true;
   }
@@ -83,7 +84,7 @@ export class BombGame {
         } else if (moving && d !== p.d) this.lateTurn(p, d);
       }
     }
-    if (m.b) p.bombReq = true;
+    if (m.b) p.bombReq = this.f + BOMB_BUFFER;   // Druck bleibt kurz gemerkt (z. B. wenn gerade keine Bombe frei ist)
   }
 
   lateTurn(p, d) {
@@ -170,7 +171,7 @@ export class BombGame {
     for (const p of this.pl) {
       if (!p.alive) continue;
       const bot = this.bots[p.i];
-      if (!bot && p.bombReq) { p.bombReq = false; this.placeBomb(p); }
+      if (!bot && p.bombReq) { if (this.placeBomb(p) || f >= p.bombReq) p.bombReq = 0; }
       if (p.prog === 0 && p.nx === p.x && p.ny === p.y) this.atCell(p, danger);
       if (p.nx !== p.x || p.ny !== p.y) {
         if (!this.walkable(p.nx, p.ny) && p.prog < 0.5) { p.nx = p.x; p.ny = p.y; p.prog = 0; }
@@ -207,12 +208,16 @@ export class BombGame {
       this.decide(p, danger);
       return;
     }
-    for (const d of [p.want]) {
-      if (d < 0) break;
-      const nx = p.x + DIRS[d][0], ny = p.y + DIRS[d][1];
-      p.d = d;
-      if (this.walkable(nx, ny)) { p.nx = nx; p.ny = ny; }
-    }
+    // Mensch: gehaltene Richtung nehmen; ist dort Wand, aber geradeaus frei, laeuft man weiter
+    // und biegt an der naechsten Oeffnung ab (frueh druecken klappt also immer).
+    const d = p.want;
+    if (d < 0) return;
+    const wasMoving = p.trail.length && p.trail[p.trail.length - 1].f === this.f;
+    const nx = p.x + DIRS[d][0], ny = p.y + DIRS[d][1];
+    if (this.walkable(nx, ny)) { p.d = d; p.nx = nx; p.ny = ny; return; }
+    const sx = p.x + DIRS[p.d][0], sy = p.y + DIRS[p.d][1];
+    if (wasMoving && d !== (p.d + 2) % 4 && this.walkable(sx, sy)) { p.nx = sx; p.ny = sy; return; }
+    if (!wasMoving) p.d = d;
   }
 
   danger(bombs) {
