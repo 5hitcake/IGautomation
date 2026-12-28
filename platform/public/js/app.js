@@ -76,6 +76,7 @@ $("#setup-form").onsubmit = async (e) => {
   const data = await r.json();
   if (!r.ok) { $("#setup-error").textContent = data.error || "Something went wrong"; return; }
   me = data; store.set(me);
+  if (pendingParty) { const p = pendingParty; pendingParty = null; party = p.code; localStorage.setItem("ar_lefty", $("#lefty").checked ? "1" : "0"); applyLefty(); play(p.game); return; }
   localStorage.setItem("ar_lefty", $("#lefty").checked ? "1" : "0"); applyLefty();
   goHome();
 };
@@ -154,6 +155,7 @@ fit();
 let game = null;
 
 let lastKind = "sumoice";
+let party = "";   // private Party (aus Einladungslink oder selbst erstellt); leer = offener Raum
 function play(kind = lastKind) {
   lastKind = kind;
   show("play");
@@ -165,14 +167,38 @@ function play(kind = lastKind) {
   $("#dash").ariaLabel = label;
   document.body.dataset.game = kind;
   if (game) game.close();
-  game = new Match(kind);
+  game = new Match(kind, party);
 }
+
+// ---------------------------------------------------------------- Teilen / Freunde einladen
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => { t.hidden = true; }, 2600);
+}
+async function shareLink(url, text) {
+  if (navigator.share) {
+    try { await navigator.share({ title: "ARCADE RIVALS", text, url }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(`${text} ${url}`); toast("Link copied – paste it in WhatsApp & co."); }
+  catch { prompt("Copy this link:", url); }
+}
+$("#btn-share").onclick = () => shareLink(location.origin + "/", "Play ARCADE RIVALS with me – free online mini games!");
+$("#btn-invite").onclick = () => {
+  if (!party) {   // neue Party fuer dieses Spiel: eigener Raum, Freunde kommen ueber den Link dazu
+    party = Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => "abcdefghjkmnpqrstuvwxyz23456789"[b % 31]).join("");
+    play(lastKind);
+  }
+  const url = `${location.origin}/?party=${party}&g=${lastKind}`;
+  shareLink(url, `Join my ${GAMES[lastKind].title} party on ARCADE RIVALS!`);
+};
 $("#btn-again").onclick = () => play();
-$("#btn-menu").onclick = () => { if (game) game.close(); game = null; stopMusic(); document.body.dataset.phase = ""; goHome(); };
+$("#btn-menu").onclick = () => { party = ""; if (game) game.close(); game = null; stopMusic(); document.body.dataset.phase = ""; goHome(); };
 
 class Match {
-  constructor(kind) {
+  constructor(kind, party = "") {
     this.kind = kind;
+    this.party = party;
     this.meta = GAMES[kind];
     this.cl = kind === "blockstack" ? new StackClient() : kind === "snakes" ? new SnakeClient() : kind === "coinmaze" ? new MazeClient() : kind === "quadpong" ? new PongClient() : kind === "bombgrid" ? new BombClient() : kind === "lavaclimb" ? new LavaClient() : new SumoClient();
     this.phase = "connect";
@@ -189,10 +215,10 @@ class Match {
   }
 
   async connect(attempt = 0) {
-    const r = await fetch(`/api/match?g=${this.kind}`);
+    const r = await fetch(`/api/match?g=${this.kind}${this.party ? `&party=${this.party}` : ""}`);
     const { room } = await r.json();
     const proto = location.protocol === "https:" ? "wss" : "ws";
-    const ws = new WebSocket(`${proto}://${location.host}/ws/${room}?g=${this.kind}`);
+    const ws = new WebSocket(`${proto}://${location.host}/ws/${room}?g=${this.kind}${this.party ? `&party=${this.party}` : ""}`);
     this.ws = ws;
     ws.onopen = () => ws.send(JSON.stringify({ t: "hello", id: me.id, token: me.token }));
     ws.onmessage = (ev) => this.onMessage(JSON.parse(ev.data), attempt);
@@ -263,7 +289,7 @@ class Match {
       R.drawLobby(ctx, this.slots, -1, this.left, t, this.meta.title, this.meta.rule);
     } else if (this.phase === "lobby") {
       this.warmTick(now);
-      R.drawLobby(ctx, this.slots, this.seat, this.left, t, this.meta.title, this.meta.rule, this.warm);
+      R.drawLobby(ctx, this.slots, this.seat, this.left, t, this.meta.title, this.meta.rule, this.warm, this.party);
     } else if (this.phase === "countdown" || this.phase === "play") {
       this.cl.draw(ctx, this, now, t);
       const f = this.cl.st?.f ?? 0;
@@ -426,7 +452,7 @@ function pressButton() {
   navigator.vibrate?.(20);
 }
 pad.addEventListener("pointerdown", (e) => {
-  if (e.target.closest("#dash, #btn-mute2")) return;
+  if (e.target.closest("#dash, #btn-mute2, #btn-invite")) return;
   if (onButtonSide(e)) { e.preventDefault(); pressButton(); return; }
   stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.dir = -1;
   if (game) game.warm.ang = null;
@@ -505,4 +531,14 @@ window.addEventListener("keydown", (e) => {
 window.addEventListener("keyup", (e) => {
   if (heldDirs.delete(e.code) && game && WALK_GAMES.has(game.kind) && !heldDirs.size) game.input.turns.push(-1); if (keys.delete(e.code)) keyInput(); });
 
-goHome();
+// Einladungslink (?party=abcde&g=spiel): direkt in die Party, ggf. nach dem Profil-Anlegen
+let pendingParty = null;
+{
+  const q = new URLSearchParams(location.search);
+  const code = q.get("party") || "", g = q.get("g") || "";
+  if (/^[a-z0-9]{5}$/.test(code) && GAMES[g]) pendingParty = { code, game: g };
+  if (q.has("party")) history.replaceState(null, "", "/");
+}
+if (pendingParty && me) { party = pendingParty.code; const g = pendingParty.game; pendingParty = null; play(g); }
+else goHome();
+

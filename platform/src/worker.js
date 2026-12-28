@@ -62,6 +62,10 @@ async function leaderboard(request, env) {
   return json(data);
 }
 
+// Private Party: 5 Zeichen, Kleinbuchstaben/Ziffern (aus dem Einladungslink)
+function partyCode(v) { return /^[a-z0-9]{5}$/.test(v || "") ? v : ""; }
+const lobbySeconds = (env, party) => (party ? Number(env.PARTY_SECONDS || 60) : Number(env.LOBBY_SECONDS || 30));
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -70,7 +74,8 @@ export default {
     if (path === "/api/leaderboard") return leaderboard(request, env);
     if (path === "/api/match") {
       const mm = env.MATCHMAKER.get(env.MATCHMAKER.idFromName("global"));
-      return mm.fetch(`https://mm/next?g=${gameKey(url.searchParams.get("g"))}`);
+      const party = partyCode(url.searchParams.get("party"));
+      return mm.fetch(`https://mm/next?g=${gameKey(url.searchParams.get("g"))}${party ? `&party=${party}` : ""}`);
     }
     const m = path.match(/^\/ws\/([a-z0-9-]{8,40})$/);
     if (m) {
@@ -90,16 +95,19 @@ export class Matchmaker extends DurableObject {
   }
 
   async fetch(request) {
-    const g = gameKey(new URL(request.url).searchParams.get("g"));
-    const lobbyMs = Number(this.env.LOBBY_SECONDS || 30) * 1000;
+    const q = new URL(request.url).searchParams;
+    const g = gameKey(q.get("g")), party = partyCode(q.get("party"));
+    const key = party ? `${g}|${party}` : g;   // Partys haben eigene Raeume, alle anderen landen gemeinsam im offenen Raum
+    const lobbyMs = lobbySeconds(this.env, party) * 1000;
     const now = Date.now();
-    let o = this.open[g];
+    for (const [k, v] of Object.entries(this.open)) if (now - v.created > 600000) delete this.open[k];
+    let o = this.open[key];
     // Neuer Raum, wenn der offene voll ist oder sein Countdown fast abgelaufen
     if (!o || o.count >= 4 || now - o.created > lobbyMs - 4000) {
-      o = this.open[g] = { room: crypto.randomUUID(), created: now, count: 0 };
+      o = this.open[key] = { room: crypto.randomUUID(), created: now, count: 0 };
     }
     o.count++;
-    return json({ room: o.room, game: g });
+    return json({ room: o.room, game: g, party });
   }
 }
 
@@ -118,7 +126,11 @@ export class Room extends DurableObject {
   }
 
   async fetch(request) {
-    if (!this.kind) this.kind = gameKey(new URL(request.url).searchParams.get("g"));
+    if (!this.kind) {
+      const q = new URL(request.url).searchParams;
+      this.kind = gameKey(q.get("g"));
+      this.party = partyCode(q.get("party"));
+    }
     const [client, server] = Object.values(new WebSocketPair());
     server.accept();
     const conn = { ws: server, slot: -1, budget: 90, last: Date.now() };
@@ -160,7 +172,7 @@ export class Room extends DurableObject {
       conn.slot = seat;
       this.slots[seat] = { id: me.id, name: me.name, color: me.color, face: me.face, bot: false, ws: conn.ws };
       if (!this.lobbyEnds) {
-        this.lobbyEnds = Date.now() + Number(this.env.LOBBY_SECONDS || 30) * 1000;
+        this.lobbyEnds = Date.now() + lobbySeconds(this.env, this.party) * 1000;
         this.timer = setInterval(() => this.lobbyTick(), 250);
       }
       this.send(conn.ws, { t: "seat", seat, game: this.kind });
@@ -198,7 +210,7 @@ export class Room extends DurableObject {
     const humans = this.slots.filter(Boolean).length;
     const left = Math.max(0, this.lobbyEnds - Date.now());
     if (humans === 4 || left === 0) return this.start();
-    this.broadcast({ t: "lobby", slots: this.publicSlots(), left: Math.ceil(left / 1000), game: this.kind });
+    this.broadcast({ t: "lobby", slots: this.publicSlots(), left: Math.ceil(left / 1000), game: this.kind, party: this.party || "" });
   }
 
   start() {
