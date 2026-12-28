@@ -26,5 +26,19 @@
     ],
     "seed": 884032,
     "file": "reel_20261227_1123_lavaclimb_0.mp4"
+  },
+  {
+    "episode": 3,
+    "date": "2026-12-28",
+    "game": "blockstack",
+    "winner": "NYX",
+    "ranking": [
+      "NYX",
+      "LUMI",
+      "TAY",
+      "REX"
+    ],
+    "seed": 589801,
+    "file": "reel_20261228_1123_blockstack_0.mp4"
   }
 ]
