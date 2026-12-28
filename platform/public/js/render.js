@@ -236,11 +236,11 @@ export function drawGame(ctx, st, slots, seat, t, fx, aim = null) {
   strip(ctx, slots, seat, st.p.map((p) => (!p.alive ? "OUT" : p.cd === 0 ? "DASH" : "...")));
 }
 
-export function drawLobby(ctx, slots, seat, left, t, title = "SUMO ICE", rule = "PUSH THEM INTO THE WATER", warm = null) {
+export function drawLobby(ctx, slots, seat, left, t, title = "SUMO ICE", rule = "PUSH THEM INTO THE WATER", warm = null, party = "") {
   rect(ctx, 0, 0, W - 1, H - 1, BG);
   stars(ctx, t);
-  topBar(ctx, title, "LOBBY");
-  text(ctx, W / 2, 34, "FINDING RIVALS", WHITE, { center: true, shadow: INK });
+  topBar(ctx, title, party ? `PARTY ${party}` : "LOBBY");
+  text(ctx, W / 2, 34, party ? "WAITING FOR FRIENDS" : "FINDING RIVALS", WHITE, { center: true, shadow: INK });
   const dots = ".".repeat(1 + (Math.floor(t * 2) % 3));
   text(ctx, W / 2, 46, dots, GREY, { center: true });
   text(ctx, W / 2, 62, String(left), GOLD, { scale: 4, center: true, shadow: INK });
