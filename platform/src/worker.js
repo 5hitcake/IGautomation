@@ -12,7 +12,7 @@ import { MazeGame } from "../public/js/coinmaze.js";
 import { PongGame } from "../public/js/quadpong.js";
 import { BombGame } from "../public/js/bombgrid.js";
 import { LavaGame } from "../public/js/lavaclimb.js";
-import { botSkill } from "../public/js/games.js";
+import { botSkill, dailyGame, DAILY_PLAN, GAMES } from "../public/js/games.js";
 import { checkName, botName, COLORS, FACES } from "./names.js";
 
 const POINTS = [10, 5, 2, 0];
@@ -64,6 +64,14 @@ async function leaderboard(request, env) {
 
 // Private Party: 5 Zeichen, Kleinbuchstaben/Ziffern (aus dem Einladungslink)
 function partyCode(v) { return /^[a-z0-9]{5}$/.test(v || "") ? v : ""; }
+const dailyOn = (env) => env.DAILY_MODE === "on";
+// naechste Mitternacht deutscher Zeit (ms)
+function nextBerlinMidnight(now = Date.now()) {
+  const wall = (ms) => Date.parse(new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date(ms)).replace(" ", "T") + "Z");
+  const off = wall(now) - now;
+  const d = new Date(wall(now)); d.setUTCHours(24, 0, 0, 0);
+  return d.getTime() - off;
+}
 const lobbySeconds = (env, party) => (party ? Number(env.PARTY_SECONDS || 60) : Number(env.LOBBY_SECONDS || 30));
 
 export default {
@@ -72,10 +80,20 @@ export default {
     const path = url.pathname;
     if (path === "/api/profile" && request.method === "POST") return profile(request, env);
     if (path === "/api/leaderboard") return leaderboard(request, env);
+    if (path === "/api/config") {
+      return json({ daily: dailyOn(env), game: dailyGame(), plan: DAILY_PLAN, nextChange: nextBerlinMidnight() });
+    }
+    if (path === "/api/daily") {   // Tages-Top-10 (nur Spieler, die der Veroeffentlichung zugestimmt haben) fuer die Mitternachts-Story
+      const day = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get("day") || "") ? url.searchParams.get("day") : berlinPeriods().day;
+      const data = await store(env).daily(day);
+      const game = DAILY_PLAN[new Date(day + "T12:00:00Z").getUTCDay()];
+      return json({ day, daily: dailyOn(env), game, title: GAMES[game].title, ...data });
+    }
     if (path === "/api/match") {
       const mm = env.MATCHMAKER.get(env.MATCHMAKER.idFromName("global"));
       const party = partyCode(url.searchParams.get("party"));
-      return mm.fetch(`https://mm/next?g=${gameKey(url.searchParams.get("g"))}${party ? `&party=${party}` : ""}`);
+      const g = dailyOn(env) ? dailyGame() : gameKey(url.searchParams.get("g"));   // Spiel des Tages: nur dieses Spiel
+      return mm.fetch(`https://mm/next?g=${g}${party ? `&party=${party}` : ""}`);
     }
     const m = path.match(/^\/ws\/([a-z0-9-]{8,40})$/);
     if (m) {
@@ -338,6 +356,14 @@ export class Store extends DurableObject {
       this.sql.exec("INSERT INTO results (match_id, player_id, place, points, humans, day, week, played_at, game) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
         matchId, r.player, r.place, r.points, r.humans, day, week, now, game);
     }
+  }
+
+  daily(day) {
+    const players = this.first("SELECT COUNT(DISTINCT player_id) AS n FROM results WHERE day = ?", day)?.n ?? 0;
+    const top = this.sql.exec(`SELECT p.name, p.color, p.face, SUM(r.points) AS points, SUM(r.place = 1) AS wins, COUNT(*) AS games
+      FROM results r JOIN players p ON p.id = r.player_id WHERE r.day = ? AND p.public_ok = 1
+      GROUP BY p.id ORDER BY points DESC, wins DESC, games ASC, MIN(r.played_at) ASC LIMIT 10`, day).toArray();
+    return { players, top };
   }
 
   leaderboard(period, publicOnly, me) {

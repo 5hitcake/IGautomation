@@ -86,6 +86,7 @@ body.lefty #btn-mute2 { right: auto; left: 8px; }
 #btn-invite { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); z-index: 3; padding: 6px 12px; font-size: 13px;
   background: rgba(10,6,20,.88); border-color: #ffd640; color: #ffd640; letter-spacing: 1px; white-space: nowrap; }
 body:not([data-phase=lobby]) #btn-invite { display: none; }
+.daily-head { margin: 4px 0 8px; color: #ffd640; font-weight: bold; letter-spacing: 2px; font-size: 15px; text-align: center; }
 #toast { position: fixed; left: 50%; top: 40%; transform: translateX(-50%); z-index: 9; margin: 0; padding: 10px 16px; max-width: 86vw;
   background: #180f22; border: 2px solid #ffd640; border-radius: 8px; color: #fff; font-size: 14px; text-align: center; }
 #btn-mute2 { position: absolute; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); padding: 4px 8px; font-size: 16px; background: rgba(0,0,0,.5); border-color: #4a3a7a; }
