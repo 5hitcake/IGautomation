@@ -180,6 +180,8 @@ class Match {
     this.left = 30;
     this.input = { x: 0, y: 0, dash: false, acts: [], turns: [], sent: 0, lx: 9, ly: 9 };
     this.closed = false;
+    // Lobby-Minispiel: Stick/Kreuz im Kreis drehen (+5 pro Runde) und Knopf hämmern (+1)
+    this.warm = { score: 0, best: Number(localStorage.getItem("ar_warm_best") || 0), heat: 0, dir: null, ang: null, acc: 0, sent: 0, sentAt: 0 };
     this.t0 = performance.now();
     this.connect();
     this.raf = requestAnimationFrame((t) => this.frame(t));
@@ -219,6 +221,39 @@ class Match {
     }
   }
 
+  warmAdd(n) {
+    const w = this.warm;
+    w.score += n; w.heat = Math.min(1.2, w.heat + n * 0.06);
+    if (w.score > w.best) { w.best = w.score; localStorage.setItem("ar_warm_best", String(w.best)); }
+  }
+
+  warmSpin(dx, dy) {   // Winkel des Daumens; volle Umdrehung (egal welche Richtung) = Punkte
+    const w = this.warm;
+    if (Math.hypot(dx, dy) < 10) return;
+    const a = Math.atan2(dy, dx);
+    w.dir = [dx / Math.hypot(dx, dy), dy / Math.hypot(dx, dy)];
+    if (w.ang !== null) {
+      let d = a - w.ang;
+      if (d > Math.PI) d -= 2 * Math.PI;
+      if (d < -Math.PI) d += 2 * Math.PI;
+      if (Math.sign(d) !== Math.sign(w.acc) && Math.abs(w.acc) < 1) w.acc = 0;
+      w.acc += d;
+      if (Math.abs(w.acc) >= 2 * Math.PI) { w.acc -= Math.sign(w.acc) * 2 * Math.PI; this.warmAdd(5); sfx("rot"); navigator.vibrate?.(12); }
+    }
+    w.ang = a;
+  }
+
+  warmTick(now) {
+    const w = this.warm, dt = Math.min(0.05, (now - (w.last || now)) / 1000);
+    w.last = now;
+    w.heat = Math.max(0, w.heat - dt * 0.15);
+    if (this.input.dash) { this.input.dash = false; this.warmAdd(1); sfx("move"); }
+    if (w.score !== w.sent && now - w.sentAt > 500 && this.ws?.readyState === 1) {
+      w.sent = w.score; w.sentAt = now;
+      this.ws.send(JSON.stringify({ t: "warm", n: w.score }));
+    }
+  }
+
   frame(now) {
     if (this.closed) return;
     document.body.dataset.phase = this.phase;
@@ -226,7 +261,8 @@ class Match {
     if (this.phase === "connect" || this.phase === "retry") {
       R.drawLobby(ctx, this.slots, -1, this.left, t, this.meta.title, this.meta.rule);
     } else if (this.phase === "lobby") {
-      R.drawLobby(ctx, this.slots, this.seat, this.left, t, this.meta.title, this.meta.rule);
+      this.warmTick(now);
+      R.drawLobby(ctx, this.slots, this.seat, this.left, t, this.meta.title, this.meta.rule, this.warm);
     } else if (this.phase === "countdown" || this.phase === "play") {
       this.cl.draw(ctx, this, now, t);
       const f = this.cl.st?.f ?? 0;
@@ -392,11 +428,16 @@ pad.addEventListener("pointerdown", (e) => {
   if (e.target.closest("#dash, #btn-mute2")) return;
   if (onButtonSide(e)) { e.preventDefault(); pressButton(); return; }
   stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.dir = -1;
+  if (game) game.warm.ang = null;
   pad.setPointerCapture(e.pointerId);
   if (game && DPAD_GAMES.has(game.kind)) dpadPress(dpadDir(e));
 });
 pad.addEventListener("pointermove", (e) => {
   if (e.pointerId !== stick.id || !game) return;
+  if (game.phase === "lobby") {
+    const r = (DPAD_GAMES.has(game.kind) ? $("#dpad .cross") : $("#joy")).getBoundingClientRect();
+    game.warmSpin(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+  }
   if (DPAD_GAMES.has(game.kind)) { dpadPress(dpadDir(e)); return; }
   if (X_ONLY_GAMES.has(game.kind)) {   // nur die Seitwaerts-Bewegung zaehlt; Ursprung wandert seitlich mit
     let dx = e.clientX - stick.ox;

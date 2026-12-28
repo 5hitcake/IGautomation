@@ -137,7 +137,7 @@ export class Room extends DurableObject {
   }
 
   publicSlots() {
-    return this.slots.map((s) => s && { name: s.name, color: s.color, face: s.face, bot: s.bot, left: !!s.left });
+    return this.slots.map((s) => s && { name: s.name, color: s.color, face: s.face, bot: s.bot, left: !!s.left, w: s.warm || 0 });
   }
 
   async onMessage(conn, data) {
@@ -164,6 +164,11 @@ export class Room extends DurableObject {
       }
       this.send(conn.ws, { t: "seat", seat, game: this.kind });
       this.lobbyTick();
+      return;
+    }
+    if (msg.t === "warm" && conn.slot >= 0 && this.phase === "lobby") {   // Lobby-Minispiel: Punkte fuer alle sichtbar
+      const n = Math.floor(Number(msg.n));
+      if (Number.isFinite(n) && this.slots[conn.slot]) this.slots[conn.slot].warm = Math.max(0, Math.min(99999, n));
       return;
     }
     if (msg.t === "in" && conn.slot >= 0 && this.game && this.phase === "play" && !this.slots[conn.slot].bot) {
