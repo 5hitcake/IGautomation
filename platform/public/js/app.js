@@ -9,6 +9,7 @@ import { SnakeClient } from "./client_snakes.js";
 import { MazeClient } from "./client_maze.js";
 import { PongClient } from "./client_pong.js";
 import { BombClient } from "./client_bomb.js";
+import { LavaClient } from "./client_lava.js";
 
 const $ = (s) => document.querySelector(s);
 const screens = ["setup", "home", "play", "board"];
@@ -173,7 +174,7 @@ class Match {
   constructor(kind) {
     this.kind = kind;
     this.meta = GAMES[kind];
-    this.cl = kind === "blockstack" ? new StackClient() : kind === "snakes" ? new SnakeClient() : kind === "coinmaze" ? new MazeClient() : kind === "quadpong" ? new PongClient() : kind === "bombgrid" ? new BombClient() : new SumoClient();
+    this.cl = kind === "blockstack" ? new StackClient() : kind === "snakes" ? new SnakeClient() : kind === "coinmaze" ? new MazeClient() : kind === "quadpong" ? new PongClient() : kind === "bombgrid" ? new BombClient() : kind === "lavaclimb" ? new LavaClient() : new SumoClient();
     this.phase = "connect";
     this.slots = [null, null, null, null];
     this.seat = -1;
@@ -383,7 +384,7 @@ function joyShow(x, y) {
 const TURN_GAMES = new Set(["snakes", "coinmaze", "bombgrid"]);   // jeder Tipp = eine Kurve
 const WALK_GAMES = new Set(["bombgrid"]);            // halten = laufen, loslassen = stehen bleiben (-1)
 const HOLD_GAMES = new Set(["blockstack"]);
-const X_ONLY_GAMES = new Set(["quadpong"]);         // Joystick nur links/rechts (stufenlos: wenig kippen = langsam)           // gehaltene Richtung wirkt wie ein Stick (mit Wiederholung)
+const X_ONLY_GAMES = new Set(["quadpong", "lavaclimb"]);         // Joystick nur links/rechts (stufenlos: wenig kippen = langsam)           // gehaltene Richtung wirkt wie ein Stick (mit Wiederholung)
 const DPAD_GAMES = new Set([...TURN_GAMES, ...HOLD_GAMES]);
 const dpadKeys = [...document.querySelectorAll("#dpad .cross i")];
 const DPAD_CLS = ["u", "r", "d", "l"];
