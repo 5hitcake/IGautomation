@@ -161,6 +161,20 @@ jobs:
           PY
           python scripts/tiktok_story_publish.py --post-file assets/party_generated/next_post.json
 
+      # Beschreibung zum Kopieren: Entwuerfe aus der Schnittstelle kommen in der TikTok-App teils ohne Text an.
+      - name: TikTok-Beschreibung per Telegram schicken
+        if: steps.tiktok.outcome == 'success' && steps.tiktok.outputs.skipped != 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          api="https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage"
+          cap=$(python -c "import json;print(json.load(open('assets/party_generated/next_post.json'))['tiktok_caption'])")
+          curl -sf --data-urlencode chat_id="$TELEGRAM_CHAT_ID" \
+            --data-urlencode text="🎵 TikTok-Entwurf ARCADE RIVALS ist in der App. Nächste Nachricht gedrückt halten → Kopieren → als Beschreibung einfügen → Posten" "$api" > /dev/null
+          curl -sf --data-urlencode chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="$cap" "$api" > /dev/null
+
       - name: Log committen
         if: steps.publish.outcome == 'success'
         run: |
