@@ -71,7 +71,8 @@ function refreshSetup() {
 $("#setup-form").onsubmit = async (e) => {
   e.preventDefault();
   $("#setup-error").textContent = "";
-  const body = { id: me?.id, token: me?.token, name: $("#name").value, color: draft.color, face: draft.face, public_ok: $("#public_ok").checked };
+  const body = { id: me?.id, token: me?.token, name: $("#name").value, color: draft.color, face: draft.face, public_ok: $("#public_ok").checked,
+    source: localStorage.getItem("ar_src") || "" };
   const r = await fetch("/api/profile", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const data = await r.json();
   if (!r.ok) { $("#setup-error").textContent = data.error || "Something went wrong"; return; }
@@ -590,6 +591,24 @@ window.addEventListener("keydown", (e) => {
 });
 window.addEventListener("keyup", (e) => {
   if (heldDirs.delete(e.code) && game && WALK_GAMES.has(game.kind) && !heldDirs.size) game.input.turns.push(-1); if (keys.delete(e.code)) keyInput(); });
+
+// Herkunft beim allerersten Besuch merken (nur fuer die Tageszahlen, wird mit dem Profil gespeichert)
+function detectSource() {
+  const q = new URLSearchParams(location.search), ua = navigator.userAgent;
+  let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch { /* leer */ }
+  if (q.get("src") === "itch" || /itch\.(io|zone)$/.test(ref)) return "itch";
+  if (q.has("party")) return "party";
+  if (q.has("g")) return "challenge";
+  if (/Instagram/.test(ua) || /instagram\.com$/.test(ref)) return "instagram";
+  if (/musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua) || /tiktok\.com$/.test(ref)) return "tiktok";
+  if (/Reddit/i.test(ua) || /(reddit\.com|redd\.it)$/.test(ref)) return "reddit";
+  if (/FBAN|FBAV|FB_IAB/.test(ua) || /facebook\.com$/.test(ref)) return "facebook";
+  if (/WhatsApp/i.test(ua)) return "whatsapp";
+  if (/(^|\.)(google|bing|duckduckgo|yahoo|ecosia)\./.test(ref)) return "search";
+  if (ref && ref !== location.hostname) return ref.replace(/^www\./, "").slice(0, 40).toLowerCase();
+  return "direct";
+}
+if (!localStorage.getItem("ar_src")) localStorage.setItem("ar_src", detectSource());
 
 // Einladungslink (?party=abcde&g=spiel): direkt in die Party, ggf. nach dem Profil-Anlegen
 let pendingParty = null;

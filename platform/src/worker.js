@@ -313,6 +313,9 @@ export class Store extends DurableObject {
       CREATE INDEX IF NOT EXISTS results_day ON results(day);
       CREATE INDEX IF NOT EXISTS results_week ON results(week);
       CREATE INDEX IF NOT EXISTS results_player ON results(player_id);`);
+    if (!this.sql.exec("PRAGMA table_info(players)").toArray().some((c) => c.name === "source")) {
+      this.sql.exec("ALTER TABLE players ADD COLUMN source TEXT");   // Herkunft beim ersten Besuch (Tageszahlen)
+    }
     if (!this.sql.exec("PRAGMA table_info(results)").toArray().some((c) => c.name === "game")) {
       this.sql.exec("ALTER TABLE results ADD COLUMN game TEXT");   // welches Spiel (fuer die Tagesliste)
     }
@@ -344,8 +347,9 @@ export class Store extends DurableObject {
       return { status: 200, data: { id: me.id, token: body.token, name: check.name, color, face, public_ok: publicOk } };
     }
     const id = crypto.randomUUID(), token = randomToken();
-    this.sql.exec("INSERT INTO players (id, name, token_hash, color, face, public_ok, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-      id, check.name, await sha256(token), color, face, publicOk, Date.now());
+    const source = /^[a-z0-9.-]{1,40}$/.test(String(body.source || "")) ? String(body.source) : null;
+    this.sql.exec("INSERT INTO players (id, name, token_hash, color, face, public_ok, created_at, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      id, check.name, await sha256(token), color, face, publicOk, Date.now(), source);
     return { status: 200, data: { id, token, name: check.name, color, face, public_ok: publicOk } };
   }
 
@@ -367,7 +371,11 @@ export class Store extends DurableObject {
     const together = this.first("SELECT COUNT(DISTINCT match_id) AS n FROM results WHERE day = ? AND humans > 1", day)?.n ?? 0;
     const fresh = this.first(`SELECT COUNT(*) AS n FROM (SELECT player_id, MIN(day) AS d FROM results GROUP BY player_id)
       WHERE d = ?`, day)?.n ?? 0;
-    return { players, rounds, together, fresh, top };
+    // Herkunft der neuen Spieler (erster Besuch: Instagram, TikTok, Reddit, itch.io, Freunde ...)
+    const sources = Object.fromEntries(this.sql.exec(`SELECT COALESCE(p.source, 'unknown') AS s, COUNT(*) AS n
+      FROM (SELECT player_id, MIN(day) AS d FROM results GROUP BY player_id) f JOIN players p ON p.id = f.player_id
+      WHERE f.d = ? GROUP BY s ORDER BY n DESC`, day).toArray().map((r) => [r.s, r.n]));
+    return { players, rounds, together, fresh, sources, top };
   }
 
   leaderboard(period, publicOnly, me) {
