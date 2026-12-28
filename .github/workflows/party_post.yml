@@ -133,6 +133,34 @@ jobs:
           IG_ACCOUNT_ID: ${{ secrets.PTNE_ACCOUNT_TOKEN }}
         run: python scripts/publish.py --post-file assets/party_generated/next_story.json
 
+      # TikTok: dasselbe Reel als Entwurf in die TikTok-App (du tippst dort auf Posten).
+      - name: Zusaetzlich auf TikTok hochladen
+        id: tiktok
+        if: steps.publish.outcome == 'success'
+        continue-on-error: true
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.ARCADE_TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_MODE: inbox
+        run: |
+          if [ -z "$TIKTOK_CLIENT_KEY" ] || [ -z "$TIKTOK_REFRESH_TOKEN" ]; then
+            echo "Kein TikTok-Zugang (ARCADE_TIKTOK_REFRESH_TOKEN) hinterlegt - uebersprungen."; echo "skipped=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          f=$(python -c "import json;print(json.load(open('assets/party_generated/next_post.json'))['file'])")
+          [ -f "assets/party_generated/$f" ] || curl -sfL -o "assets/party_generated/$f" \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/party-media/$f"
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, "scripts/party")
+          import party_post as pp
+          path = "assets/party_generated/next_post.json"
+          post = json.load(open(path, encoding="utf-8"))
+          post.setdefault("tiktok_caption", pp.tiktok_caption_for(post["game"], post.get("episode", 1)))
+          json.dump(post, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          PY
+          python scripts/tiktok_story_publish.py --post-file assets/party_generated/next_post.json
+
       - name: Log committen
         if: steps.publish.outcome == 'success'
         run: |
@@ -153,6 +181,8 @@ jobs:
           if [ "${{ steps.publish.outcome }}" = "success" ]; then
             msg="🎮 Arcade-Rivals-Reel ist online"
             if [ "${{ steps.story.outcome }}" = "success" ]; then msg="$msg, Story auch 📲"; else msg="$msg - ⚠️ Story fehlgeschlagen: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; fi
+            if [ "${{ steps.tiktok.outcome }}" = "success" ] && [ "${{ steps.tiktok.outputs.skipped }}" != "true" ]; then msg="$msg. TikTok-Entwurf liegt in der App bereit – dort auf Posten tippen 🎵"; fi
+            if [ "${{ steps.tiktok.outcome }}" = "failure" ]; then msg="$msg. ⚠️ TikTok-Upload fehlgeschlagen"; fi
           elif [ "${{ steps.publish.outcome }}" = "failure" ] || [ "${{ steps.review.outcome }}" = "failure" ]; then
             msg="⚠️ Arcade Rivals: Fehler - Details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           elif [ "${{ steps.mode.outputs.kind }}" = "post" ] && [ "${{ steps.gate.outputs.queued }}" != "true" ]; then
