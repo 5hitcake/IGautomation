@@ -76,7 +76,7 @@ body[data-game=snakes] #joy, body[data-game=coinmaze] #joy, body[data-game=block
 @keyframes ready { 50% { filter: brightness(1.12) drop-shadow(0 0 14px rgba(255, 214, 64, .95)) drop-shadow(0 8px 6px rgba(0,0,0,.6)); } }
 .label { display: inline-block; margin-top: 6px; padding: 2px 10px; font-size: 12px; font-weight: bold; letter-spacing: 2px;
   color: #fff; background: rgba(5,3,8,.85); border: 1px solid #6a5a9a; border-radius: 4px; }
-body:not([data-screen=play]) #dashwrap, body:not([data-phase=play]):not([data-phase=countdown]) #dashwrap { visibility: hidden; }
+body:not([data-screen=play]) #dashwrap, body:not([data-phase=play]):not([data-phase=countdown]):not([data-phase=lobby]) #dashwrap { visibility: hidden; }
 /* Linkshaender: Seiten tauschen */
 body.lefty #joy { left: auto; right: 9%; }
 body.lefty #dpad { left: auto; right: 6%; }
