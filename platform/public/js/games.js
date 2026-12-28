@@ -30,6 +30,11 @@ export const GAMES = {
     help: "Drop bombs, blast crates, grab power-ups – last one standing wins. From 0:45 the arena closes in.<br>"
       + "Hold an arrow to walk · <b>BOMB</b> drops a bomb · don't stand in the blast!",
   },
+  lavaclimb: {
+    title: "LAVA CLIMB", rule: "CLIMB FAST - THE LAVA RISES", button: "JUMP", skill: [0.1, 0.55],
+    help: "Jump from ledge to ledge – the lava keeps rising. Cracked ledges break, springs launch you up.<br>"
+      + "Stick ← → to move (also in the air) · <b>JUMP</b> to jump",
+  },
 };
 export function botSkill(game, rand = Math.random) {
   const [lo, hi] = (GAMES[game] || GAMES.sumoice).skill;
