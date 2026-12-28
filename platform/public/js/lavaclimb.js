@@ -191,7 +191,8 @@ export class LavaGame {
       }
     }
     this.f++;
-    if (this.pl.filter((p) => p.alive).length <= 1 || this.f >= MAX_SECONDS * FPS) this.finish();
+    // Runde laeuft immer bis zum Ende (wichtig fuer die Bestenliste): Schluss erst, wenn alle raus sind oder die Zeit um ist
+    if (!this.pl.some((p) => p.alive) || this.f >= MAX_SECONDS * FPS) this.finish();
   }
 
   candidates(p, vy0) {

@@ -1,5 +1,5 @@
 // LAVA CLIMB zeichnen: Kamera folgt dem eigenen Spieler, Plattformen aus dem Seed, steigende Lava
-import { WALL_L, WALL_R, platX, FPS } from "./lavaclimb.js";
+import { WALL_L, platX, FPS, MAX_SECONDS } from "./lavaclimb.js";
 import { W, FIELD_Y0, FIELD_H } from "./sumo.js";
 import { rect, frame, text, topBar, strip, lighten, darken, hex, INK, GOLD, WHITE } from "./render.js";
 
@@ -95,6 +95,10 @@ export function drawLava(ctx, st, slots, seat, t, fx, world) {
     rect(ctx, 30, 100, W - 31, 140, INK); frame(ctx, 30, 100, W - 31, 140, "#ff6a6a");
     text(ctx, W / 2, 106, "BURNED!", "#ff6a6a", { scale: 2, center: true });
     text(ctx, W / 2, 126, `YOU CLIMBED ${me.h} M`, WHITE, { center: true });
+  } else if (me && st.p.filter((p) => p.alive).length === 1) {
+    const sec = Math.max(0, MAX_SECONDS - Math.floor(st.f / FPS));
+    text(ctx, W / 2, Y_TOP + 6, "LAST ONE LEFT!", GOLD, { center: true, shadow: INK });
+    text(ctx, W / 2, Y_TOP + 16, `CLIMB HIGHER  0:${String(sec).padStart(2, "0")}`, WHITE, { center: true, shadow: INK });
   } else if (me && sy(me.y) - sy(st.lava) > -40 && Math.floor(t * 4) % 2) {
     text(ctx, W / 2, Y_TOP + 20, "JUMP! LAVA!", "#ff6a3a", { center: true, shadow: INK });
   }

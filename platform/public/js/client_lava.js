@@ -32,7 +32,7 @@ export class LavaClient {
     fx.pops = fx.pops.filter((p) => st.f - p.f < 30);
     st.at = performance.now();
     this.prev = this.st; this.st = st;
-    this.endText = st.p.filter((p) => p.alive).length ? "WINNER!" : "KO!";
+    this.endText = st.p.some((p) => p.alive) ? "TIME!" : "KO!";
     // Vorhersage starten bzw. abgleichen
     const sp = st.p[seat];
     if (match.phase === "play" && sp && sp.alive && !this.dead) {
