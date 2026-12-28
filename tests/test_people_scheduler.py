@@ -150,3 +150,17 @@ def test_comment_replies_every_two_hours():
     assert "22" in minutes.split(",")
     assert {str(h) for h in range(0, 24, 2)} <= set(hours.split(","))
     assert 'COMMENTS_WORKFLOW = "ig_comment_replies.yml"' in _worker_js()
+
+
+def test_arcade_daily_slot_reachable_by_cron_and_workflow_inputs():
+    """Arcade-Top-10 00:22 deutscher Zeit = 23:22 UTC (Winter) bzw. 22:22 UTC (Sommer)."""
+    minutes, hours = _story_cron().split()[:2]
+    js = _worker_js()
+    hh, mm = re.search(r'ARCADE_DAILY_SLOT = "(\d\d):(\d\d)"', js).groups()
+    assert mm in minutes.split(",")
+    for offset in (1, 2):
+        assert str((int(hh) - offset) % 24) in hours.split(",")
+    with open(os.path.join(ROOT, ".github", "workflows", "arcade_daily.yml"), encoding="utf-8") as f:
+        wf = f.read()
+    mode = re.search(r'mode: "([^"]+)", day: ""', js).group(1)
+    assert f"- \"{mode}\"" in wf and "day:" in wf

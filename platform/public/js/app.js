@@ -3,7 +3,7 @@ import { W, H, FPS } from "./sumo.js";
 import { COLORS, FACES } from "./looks.js";
 import * as R from "./render.js";
 import { sfx, setMuted, isMuted, music, stopMusic } from "./sound.js";
-import { GAMES } from "./games.js";
+import { GAMES, DAILY_PLAN, WEEKDAYS, berlinWeekday } from "./games.js";
 import { StackClient } from "./client_stack.js";
 import { SnakeClient } from "./client_snakes.js";
 import { MazeClient } from "./client_maze.js";
@@ -89,16 +89,40 @@ function goHome() {
   show("home");
 }
 
-// Spiele-Auswahl (spaeter: automatisch das Spiel des Tages)
-const gl = $("#gamelist");
-for (const [key, g] of Object.entries(GAMES)) {
-  const b = document.createElement("button");
+// Spiele-Auswahl: alle Spiele, oder (Server-Schalter DAILY_MODE) nur das Spiel des Tages
+let config = { daily: false };
+function gameButton(key) {
+  const g = GAMES[key], b = document.createElement("button");
   b.className = "big"; b.textContent = `▶ Play ${g.title}`;
   b.onclick = () => play(key);
   const help = document.createElement("p");
   help.className = "rules"; help.innerHTML = g.help;
-  gl.append(b, help);
+  return [b, help];
 }
+function renderGames() {
+  const gl = $("#gamelist");
+  gl.innerHTML = "";
+  if (!config.daily) { for (const key of Object.keys(GAMES)) gl.append(...gameButton(key)); return; }
+  const head = document.createElement("p");
+  head.className = "daily-head"; head.textContent = "🎮 GAME OF THE DAY";
+  gl.append(head, ...gameButton(config.game));
+  const wd = DAILY_PLAN.indexOf(config.game) >= 0 ? berlinWeekday() : 0;
+  const next = document.createElement("p");
+  next.className = "fine";
+  next.innerHTML = "Coming up: " + [1, 2, 3].map((k) => `${WEEKDAYS[(wd + k) % 7]} ${GAMES[DAILY_PLAN[(wd + k) % 7]].title}`).join(" · ")
+    + "<br>New game every day at midnight (German time) – today's top 10 go on our Instagram story.";
+  gl.append(next);
+}
+async function loadConfig() {
+  try {
+    const r = await fetch("/api/config");
+    if (r.ok) config = await r.json();
+  } catch { /* offline: alle Spiele */ }
+  renderGames();
+  clearTimeout(loadConfig.timer);
+  if (config.daily && config.nextChange) loadConfig.timer = setTimeout(loadConfig, Math.max(5000, config.nextChange - Date.now() + 3000));
+}
+renderGames();
 $("#btn-board").onclick = () => board("day");
 $("#btn-edit").onclick = () => { draft = { color: me.color, face: me.face }; buildSetup(); show("setup"); };
 $("#btn-back").onclick = () => goHome();
@@ -157,6 +181,7 @@ let game = null;
 let lastKind = "sumoice";
 let party = "";   // private Party (aus Einladungslink oder selbst erstellt); leer = offener Raum
 function play(kind = lastKind) {
+  if (config.daily && GAMES[config.game]) kind = config.game;   // Spiel des Tages
   lastKind = kind;
   show("play");
   requestAnimationFrame(() => joyShow(0, 0));
@@ -539,6 +564,8 @@ let pendingParty = null;
   if (/^[a-z0-9]{5}$/.test(code) && GAMES[g]) pendingParty = { code, game: g };
   if (q.has("party")) history.replaceState(null, "", "/");
 }
-if (pendingParty && me) { party = pendingParty.code; const g = pendingParty.game; pendingParty = null; play(g); }
-else goHome();
+loadConfig().then(() => {
+  if (pendingParty && me) { party = pendingParty.code; const g = pendingParty.game; pendingParty = null; play(g); }
+  else goHome();
+});
 

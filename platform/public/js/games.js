@@ -36,6 +36,15 @@ export const GAMES = {
       + "Stick ← → to move (also in the air) · <b>JUMP</b> to jump",
   },
 };
+// Spiel des Tages (deutsche Zeit), Index = Wochentag (0 = Sonntag) – wie der Reel-Wochenplan
+export const DAILY_PLAN = ["lavaclimb", "blockstack", "snakes", "coinmaze", "quadpong", "bombgrid", "sumoice"];
+export const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+export function berlinWeekday(ms = Date.now()) {
+  const wd = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", weekday: "short" }).format(new Date(ms));
+  return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(wd);
+}
+export const dailyGame = (ms = Date.now()) => DAILY_PLAN[berlinWeekday(ms)];
+
 export function botSkill(game, rand = Math.random) {
   const [lo, hi] = (GAMES[game] || GAMES.sumoice).skill;
   return lo + rand() * (hi - lo);
