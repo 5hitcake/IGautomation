@@ -34,7 +34,8 @@
   "Matthäus 11,28",
   "2. Mose 14,14",
   "Nahum 1,7",
-  "1. Korinther 16,13-14"
+  "1. Korinther 16,13-14",
+  "Römer 12,2"
  ],
  "stories": [
   "Daniel 6",
@@ -406,6 +407,11 @@
    "time": "2026-12-27T16:24+01:00",
    "kind": "story",
    "id": "Lukas 22,54-62"
+  },
+  {
+   "time": "2026-12-28T06:55+01:00",
+   "kind": "verse",
+   "id": "Römer 12,2"
   }
  ]
 }
