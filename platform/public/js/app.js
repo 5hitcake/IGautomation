@@ -295,11 +295,19 @@ class Match {
       this.slots = m.slots; this.left = m.left;
       if (this.slots.filter(Boolean).length > before && before) sfx("join");
     }
-    if (m.t === "start") { music(this.kind); this.slots = m.slots; this.phase = "countdown"; this.goAt = performance.now() + m.go * 1000; this.lastCount = -1; }
+    if (m.t === "start") {
+      music(this.kind); this.slots = m.slots; this.phase = "countdown"; this.goAt = performance.now() + m.go * 1000; this.lastCount = -1;
+      // Warm-up-Eingaben (Drehen am Kreuz, Tippen) duerfen nicht ins Spiel rutschen
+      this.input.turns.length = 0; this.input.dash = false;
+      if (!HOLD_GAMES.has(this.kind) || stick.id === null) { this.input.x = 0; this.input.y = 0; }
+    }
     if (m.t === "s") {
       const st = this.cl.decode(m);
       this.cl.onSnap(this, st, m);
-      if (this.phase === "countdown" && st.f > 0) this.phase = "play";
+      if (this.phase === "countdown" && st.f > 0) {
+        this.phase = "play";
+        this.input.turns.splice(0, this.input.turns.length - 1);   // im Countdown nur die letzte Richtung zaehlt
+      }
     }
     if (m.t === "end") {
       this.result = m; this.slots = m.slots; this.phase = "end"; this.endAt = performance.now();
@@ -498,7 +506,7 @@ function dpadPress(d) {
   if (d < 0) return;   // Mitte des Kreuzes: Richtung bleibt (erst Loslassen stoppt)
   stick.dir = d;
   dpadShow(d);
-  if (game) game.input.turns.push(d);
+  if (game && game.phase !== "lobby") game.input.turns.push(d);   // in der Lobby dreht man nur fuers Warm-up
   navigator.vibrate?.(8);
 }
 // Die ganze Knopf-Haelfte des Bedienfelds zaehlt als Knopf (auch knapp daneben getippt).
@@ -549,7 +557,7 @@ pad.addEventListener("pointermove", (e) => {
 });
 const release = (e) => {
   if (e.pointerId !== stick.id) return;
-  if (game && WALK_GAMES.has(game.kind) && stick.dir >= 0) game.input.turns.push(-1);
+  if (game && WALK_GAMES.has(game.kind) && stick.dir >= 0 && game.phase !== "lobby") game.input.turns.push(-1);
   stick.id = null; stick.dir = -1;
   joyShow(0, 0); dpadShow(-1);
   if (game) { game.input.x = 0; game.input.y = 0; }
