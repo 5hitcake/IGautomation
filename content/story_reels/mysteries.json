@@ -4580,6 +4580,48 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Water_fuel_cell",
       "generated": "2026-12-29"
+    },
+    {
+      "id": "roswell_zwischenfall",
+      "hook": {
+        "text": "Ein Farmer fand 1947 seltsame Trümmer auf seinem Land.",
+        "image": "a ranch in the new mexico desert, 1940s, sunny day, a farmer in his 40s, cowboy hat, overalls"
+      },
+      "scenes": [
+        {
+          "text": "Die Trümmer waren graue Gummistreifen, Aluminiumfolie und Pappe.",
+          "image": "close-up of the debris, gray rubber strips, aluminum foil, paper, 1940s"
+        },
+        {
+          "text": "Die US-Armee erklärte, es sei ein abgestürzter Wetterballon.",
+          "image": "a us army officer in his 30s, 1940s, explaining to journalists, a weather balloon in the background"
+        },
+        {
+          "text": "Aber Zeugen berichteten von *außerirdischen* Leichen.",
+          "image": "a witness in his 50s, 1940s, describing the incident to a journalist, a serious expression"
+        },
+        {
+          "text": "Die US-Regierung vertusche den Vorfall, sagen *Ufologen*.",
+          "image": "a ufologist in his 40s, 1980s, researching in a library, books and papers around him"
+        },
+        {
+          "text": "1994 deckte die US Air Force auf, dass die Trümmer von einem *geheimen Projekt* stammten.",
+          "image": "a us air force officer in his 40s, 1990s, explaining the project mogul, a diagram in the background"
+        },
+        {
+          "text": "Aber viele Fragen bleiben offen – was wirklich passierte, bleibt ein Rätsel.",
+          "image": "a question mark in the desert, new mexico, sunny day, a person in the distance, looking up at the sky"
+        }
+      ],
+      "question": "UFO oder Wetterballon?",
+      "tags": [
+        "#roswell",
+        "#ufo",
+        "#verschwoerung"
+      ],
+      "kicker": "UNGELÖSTES RÄTSEL",
+      "source": "https://de.wikipedia.org/wiki/Roswell-Zwischenfall",
+      "generated": "2026-12-29"
     }
   ]
 }
