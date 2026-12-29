@@ -4539,6 +4539,47 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Lost_Cosmonauts",
       "generated": "2026-12-28"
+    },
+    {
+      "id": "wasser_brennstoffzelle",
+      "hook": {
+        "text": "Ein Auto, das mit *Wasser* statt Benzin fährt.",
+        "image": "a dune buggy driving on a desert road, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Stanley Allen Meyer, ein Erfinder, behauptete, eine solche Maschine gebaut zu haben.",
+          "image": "a man in his 50s, 1980s Ohio, wearing a suit"
+        },
+        {
+          "text": "Seine Wasser-Brennstoffzelle sollte Wasser in *Wasserstoff* und Sauerstoff spalten.",
+          "image": "a diagram of a water fuel cell, 1990s technology"
+        },
+        {
+          "text": "Das Gerät benötigte angeblich weniger Energie, als von der Wissenschaft vorhergesagt.",
+          "image": "a scientist looking at a whiteboard with complex equations, 1990s laboratory"
+        },
+        {
+          "text": "Meyers Behauptungen wurden jedoch 1996 von einem Gericht in Ohio als *Betrug* entlarvt.",
+          "image": "a courtroom in Ohio, 1990s, with a judge and lawyers"
+        },
+        {
+          "text": "Ein Experte fand heraus, dass Meyers Zelle nur konventionelle *Elektrolyse* verwendete.",
+          "image": "a man in a lab coat, 1990s, examining a water fuel cell"
+        },
+        {
+          "text": "Meyer starb plötzlich 1998, sein Tod bleibt jedoch bis heute *ungelöst*.",
+          "image": "a newspaper clipping with a headline about Meyer's death, 1998"
+        }
+      ],
+      "question": "Betrug oder Revolution?",
+      "tags": [
+        "#WasserBrennstoffzelle",
+        "#StanleyMeyer",
+        "#Betrug"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Water_fuel_cell",
+      "generated": "2026-12-29"
     }
   ]
 }

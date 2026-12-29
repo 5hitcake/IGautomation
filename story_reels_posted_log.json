@@ -599,7 +599,8 @@
       "stein_kugeln_costa_rica",
       "vela_zwischenfall",
       "westall_ufo",
-      "kecksburg_ufo"
+      "kecksburg_ufo",
+      "shag_harbour_ufo"
     ],
     "recent_music": [
       "theme.mp3"
@@ -804,7 +805,9 @@
       "en:Bloop",
       "Bloop",
       "en:Lost Cosmonauts",
-      "Verschollene Kosmonauten"
+      "Verschollene Kosmonauten",
+      "en:Stanley Meyer's water fuel cell",
+      "en:Water fuel cell"
     ],
     "skipped": [
       "griechisches_feuer",
