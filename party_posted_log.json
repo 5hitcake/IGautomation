@@ -40,5 +40,19 @@
     ],
     "seed": 589801,
     "file": "reel_20261228_1123_blockstack_0.mp4"
+  },
+  {
+    "episode": 4,
+    "date": "2026-12-29",
+    "game": "snakes",
+    "winner": "REX",
+    "ranking": [
+      "REX",
+      "LUMI",
+      "TAY",
+      "NYX"
+    ],
+    "seed": 608133,
+    "file": "reel_20261229_1123_snakes_0.mp4"
   }
 ]
