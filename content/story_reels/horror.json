@@ -4429,6 +4429,56 @@
       },
       "source": "https://de.wikipedia.org/wiki/Aokigahara",
       "generated": "2026-12-28"
+    },
+    {
+      "id": "katakomben_von_paris",
+      "hook": {
+        "text": "Unter Paris liegen 300 Kilometer Tunnel.",
+        "image": "underground tunnel system in 18th century Paris, dim light"
+      },
+      "scenes": [
+        {
+          "text": "Die Katakomben von Paris sind ein Beinhaus für sechs Millionen Tote.",
+          "image": "ossuary in 18th century Paris, stone walls, skulls and bones",
+          "ref": true
+        },
+        {
+          "text": "Die Tunnel entstanden durch Steinbrüche im 18. Jahrhundert.",
+          "image": "quarry workers in 18th century Paris, pickaxes and lanterns"
+        },
+        {
+          "text": "Die Katakomben wurden zu einem Museum ausgebaut und 1809 eröffnet.",
+          "image": "museum entrance in 19th century Paris, stone walls, visitors"
+        },
+        {
+          "text": "Heute sind nur zwei Kilometer zugänglich und können besichtigt werden.",
+          "image": "narrow tunnel in modern Paris, stone walls, visitors, dim light"
+        },
+        {
+          "text": "Eine Subkulturszene, die Cataphiles, erforscht die ungesicherten Stollen illegal.",
+          "image": "cataphiles in modern Paris, helmets and headlamps, exploring tunnels"
+        },
+        {
+          "text": "Die Polizei bekämpft illegale Konzerte und Partys in den Katakomben.",
+          "image": "police officers in modern Paris, helmets and flashlights, in tunnels"
+        }
+      ],
+      "question": "Würdest du die Katakomben besuchen?",
+      "tags": [
+        "#katakomben",
+        "#paris"
+      ],
+      "kicker": "Wahre Begebenheit",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Paris_Catacombs_Entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Paris_Catacombs_Entrance.jpg",
+        "author": "Campola",
+        "license": "CC BY 3.0",
+        "description": "Entrance of Paris Catacombs",
+        "page": "https://commons.wikimedia.org/wiki/File:Paris_Catacombs_Entrance.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Katakomben_von_Paris",
+      "generated": "2026-12-29"
     }
   ]
 }
