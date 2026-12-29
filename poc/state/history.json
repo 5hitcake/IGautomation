@@ -35,7 +35,8 @@
   "2. Mose 14,14",
   "Nahum 1,7",
   "1. Korinther 16,13-14",
-  "Römer 12,2"
+  "Römer 12,2",
+  "1. Johannes 4,18"
  ],
  "stories": [
   "Daniel 6",
@@ -418,6 +419,11 @@
    "time": "2026-12-28T16:25+01:00",
    "kind": "story",
    "id": "1. Mose 5,21-24"
+  },
+  {
+   "time": "2026-12-29T06:54+01:00",
+   "kind": "verse",
+   "id": "1. Johannes 4,18"
   }
  ]
 }
