@@ -403,6 +403,12 @@
    "kind": "trending",
    "date": "2026-12-29T09:53:03+00:00",
    "title": "Che Guevara"
+  },
+  {
+   "id": "darthvader",
+   "kind": "superhero",
+   "date": "2026-12-29T15:53:24+00:00",
+   "title": "Darth Vader"
   }
  ],
  "skipped": [
@@ -526,6 +532,16 @@
   {
    "id": "liberty",
    "date": "2026-12-27T15:53:22+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_xxx_return_of_xander_cage",
+   "date": "2026-12-29T15:53:24+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_beatrix_potter",
+   "date": "2026-12-29T15:53:24+00:00",
    "reason": "quality"
   }
  ]
