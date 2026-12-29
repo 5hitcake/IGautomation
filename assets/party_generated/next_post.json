@@ -1,22 +1,22 @@
 {
   "type": "reel",
-  "file": "reel_20261228_1123_blockstack_0.mp4",
+  "file": "reel_20261229_1123_snakes_0.mp4",
   "branch": "party-media",
   "thumb_offset": 3700,
-  "cover": "reel_20261228_1123_blockstack_0_cover.jpg",
-  "caption": "🎮 GAME 1 · Block Stack  |  Episode #3\n\nWho wins this round? Comment 1, 2, 3 or 4 before the game starts 👇\n\n1 LUMI 💗   2 NYX 💜   3 TAY 💙   4 REX ❤️\n\nRule: Clear lines – send trash\n\nA new game every day. Tomorrow: Light Snakes – follow so you don't miss it 🕹️\n\nOriginal characters. Every player gets the same skills, the winner is drawn at random and the game decides the rest.\n\n.\n.\n#pixelart #arcade #minigames #retrogaming #8bit #pixelgame #gaming #whowins #arcadegames #indiegame",
-  "status": "posted",
-  "date": "2026-12-28",
-  "episode": 3,
-  "game": "blockstack",
-  "winner": "NYX",
+  "cover": "reel_20261229_1123_snakes_0_cover.jpg",
+  "caption": "🎮 GAME 2 · Light Snakes  |  Episode #4\n\nWho wins this round? Comment 1, 2, 3 or 4 before the game starts 👇\n\n1 LUMI 💗   2 NYX 💜   3 TAY 💙   4 REX ❤️\n\nRule: Don't hit any wall\n\n🕹️ Think you can beat Rex? Play Light Snakes online today – free, no signup, link in bio 🔗\n\nA new game every day. Tomorrow: Coin Maze – follow so you don't miss it 🕹️\n\nOriginal characters. Every player gets the same skills, the winner is drawn at random and the game decides the rest.\n\n.\n.\n#pixelart #arcade #minigames #retrogaming #8bit #pixelgame #gaming #whowins #arcadegames #indiegame",
+  "tiktok_caption": "🎮 Light Snakes | Episode #4 – who wins? Comment 1, 2, 3 or 4 👇 1 LUMI 💗 2 NYX 💜 3 TAY 💙 4 REX ❤️\nPlay Light Snakes yourself – free online: tinyurl.com/Arcade-Rivals 🕹️\n#pixelart #arcade #minigames #retrogaming #indiegame #gaming #fyp",
+  "status": "queued",
+  "date": "2026-12-29",
+  "episode": 4,
+  "game": "snakes",
+  "winner": "REX",
   "ranking": [
-    "NYX",
+    "REX",
     "LUMI",
     "TAY",
-    "REX"
+    "NYX"
   ],
-  "seed": 589801,
-  "story": "story_20261228_1123_blockstack_0.mp4",
-  "tiktok_caption": "🎮 Block Stack | Episode #3 – who wins? Comment 1, 2, 3 or 4 👇 1 LUMI 💗 2 NYX 💜 3 TAY 💙 4 REX ❤️\nPlay Block Stack yourself – free online: tinyurl.com/Arcade-Rivals 🕹️\n#pixelart #arcade #minigames #retrogaming #indiegame #gaming #fyp"
+  "seed": 608133,
+  "story": "story_20261229_1123_snakes_0.mp4"
 }
