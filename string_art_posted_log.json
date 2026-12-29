@@ -397,6 +397,12 @@
    "kind": "illusion",
    "date": "2026-12-28T20:53:14+00:00",
    "title": "Wormhole"
+  },
+  {
+   "id": "trend_che_guevara",
+   "kind": "trending",
+   "date": "2026-12-29T09:53:03+00:00",
+   "title": "Che Guevara"
   }
  ],
  "skipped": [
