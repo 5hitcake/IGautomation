@@ -4479,6 +4479,56 @@
       },
       "source": "https://de.wikipedia.org/wiki/Katakomben_von_Paris",
       "generated": "2026-12-29"
+    },
+    {
+      "id": "mothman",
+      "hook": {
+        "text": "Ein Auto fährt durch die Nacht. Plötzlich erscheint ein *geflügelter Schatten*.",
+        "image": "a car driving on a road at night in 1960s West Virginia, with a dark figure in the background"
+      },
+      "scenes": [
+        {
+          "text": "1966: Zwei Ehepaare sehen in Point Pleasant ein *menschähnliches Wesen* mit Flügeln.",
+          "image": "two couples in a car, looking at a large, winged creature in the distance, 1960s West Virginia, night",
+          "ref": true
+        },
+        {
+          "text": "Die Gestalt hat *leuchtend rote Augen* und ist etwa 7 Fuß groß.",
+          "image": "a large, winged creature with glowing red eyes, standing on a hill, 1960s West Virginia, night"
+        },
+        {
+          "text": "Die Ehepaare fliehen und melden den Vorfall dem Sheriff.",
+          "image": "a sheriff's car at night, with two couples talking to the sheriff, 1960s West Virginia"
+        },
+        {
+          "text": "Weitere Sichtungen folgen. Der Mothman wird zu einem *Vorboten von Unglück*.",
+          "image": "a newspaper headline about the Mothman, with a picture of a bridge in the background, 1960s West Virginia"
+        },
+        {
+          "text": "13 Monate später: Die Silver Bridge in Point Pleasant *stürzt ein*.",
+          "image": "a bridge collapsing at night, with cars falling into the water, 1960s West Virginia"
+        },
+        {
+          "text": "46 Menschen sterben. Der Mothman wird zum *Symbol von Tragödie*.",
+          "image": "a memorial for the victims of the bridge collapse, with a picture of the Mothman in the background, 1960s West Virginia"
+        }
+      ],
+      "question": "War der Mothman ein Omen?",
+      "tags": [
+        "#Mothman",
+        "#PointPleasant"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Mothman_Artist%27s_Impression.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Mothman_Artist's_Impression.png",
+        "author": "Tim Bertelink",
+        "license": "CC BY-SA 4.0",
+        "description": "Artist's impression of the mothman",
+        "page": "https://commons.wikimedia.org/wiki/File:Mothman_Artist%27s_Impression.png"
+      },
+      "source": "https://de.wikipedia.org/wiki/Mothman",
+      "generated": "2026-12-29"
     }
   ]
 }
