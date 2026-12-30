@@ -4577,6 +4577,57 @@
       },
       "source": "https://de.wikipedia.org/wiki/Carroll_A._Deering",
       "generated": "2026-12-30"
+    },
+    {
+      "id": "courrieres",
+      "hook": {
+        "text": "Ein Bergwerk explodierte. 1.099 Tote.",
+        "image": "mining disaster scene in 1900s France, dark and dusty"
+      },
+      "scenes": [
+        {
+          "text": "Am 10. März 1906 kam es in Courrières zu einer *Kohlenstaubexplosion*.",
+          "image": "mining town in northern France, 1900s, foggy morning",
+          "ref": true
+        },
+        {
+          "text": "1.800 Bergleute arbeiteten unter Tage, als die Explosion die Grube erschütterte.",
+          "image": "miners working underground, 1900s, dim light"
+        },
+        {
+          "text": "Die genaue Ursache der Explosion blieb *ungeklärt*.",
+          "image": "investigators examining the damaged mine, 1900s, serious faces"
+        },
+        {
+          "text": "Eine deutsche Rettungsmannschaft kam aus dem Ruhrgebiet, um zu helfen.",
+          "image": "German rescue team arriving at the mine, 1900s, determined looks"
+        },
+        {
+          "text": "Sie bargen Tote und suchten nach Überlebenden in den Gasschwaden.",
+          "image": "rescue team searching for survivors, 1900s, hazardous conditions",
+          "ref": true
+        },
+        {
+          "text": "13 Überlebende wurden 20 Tage nach der Explosion gerettet.",
+          "image": "rescued miners being taken to safety, 1900s, relieved faces"
+        }
+      ],
+      "question": "Könnten sie gerettet werden?",
+      "tags": [
+        "#GrubenunglückVonCourrières",
+        "#Bergwerkskatastrophe"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Sallaumines_-_Apr%C3%A8s_la_Catastrophe_du_10_mars_1906.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Sallaumines_-_Après_la_Catastrophe_du_10_mars_1906.jpg",
+        "author": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "description": "Compagnie des mines de Courrières, France.",
+        "page": "https://commons.wikimedia.org/wiki/File:Sallaumines_-_Apr%C3%A8s_la_Catastrophe_du_10_mars_1906.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Grubenungl%C3%BCck_von_Courri%C3%A8res",
+      "generated": "2026-12-30"
     }
   ]
 }
