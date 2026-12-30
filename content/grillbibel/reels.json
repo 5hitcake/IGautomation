@@ -180,6 +180,17 @@
     [
      "ribeye"
     ]
+   ],
+   [
+    "garen",
+    "Indirekt fertiggaren",
+    [
+     "ribeye"
+    ],
+    {
+     "fertig": true,
+     "von": 30
+    }
    ]
   ]
  },
@@ -350,6 +361,17 @@
     [
      "nackensteak"
     ]
+   ],
+   [
+    "garen",
+    "Indirekt fertiggaren",
+    [
+     "nackensteak"
+    ],
+    {
+     "fertig": true,
+     "von": 30
+    }
    ]
   ]
  },
@@ -397,7 +419,8 @@
      "bacon",
      "kartoffeln",
      "schweinenacken",
-     "paprika"
+     "paprika",
+     "zwiebel"
     ]
    ]
   ]
@@ -529,6 +552,13 @@
   ],
   "vorgang": [
    [
+    "wuerzen",
+    "Würzen",
+    [
+     "haehnchenkeulen"
+    ]
+   ],
+   [
     "wenden",
     "Angrillen",
     [
@@ -616,6 +646,17 @@
     [
      "putenbrust"
     ]
+   ],
+   [
+    "garen",
+    "Indirekt fertiggaren",
+    [
+     "putenbrust"
+    ],
+    {
+     "fertig": true,
+     "von": 30
+    }
    ]
   ]
  },
@@ -767,7 +808,9 @@
      "garnelen",
      "limette",
      "chili",
-     "rosmarin"
+     "rosmarin",
+     "knoblauch",
+     "kraeuter"
     ]
    ],
    [
@@ -826,7 +869,8 @@
      "garnelen",
      "tomaten",
      "chili",
-     "knoblauch"
+     "knoblauch",
+     "zwiebel_rot"
     ]
    ],
    [
@@ -835,7 +879,8 @@
     [
      "tomaten",
      "chili",
-     "knoblauch"
+     "knoblauch",
+     "zwiebel_rot"
     ],
     {
      "ganz": "garnelen"
@@ -937,6 +982,17 @@
     [
      "lammkarree"
     ]
+   ],
+   [
+    "garen",
+    "Indirekt fertiggaren",
+    [
+     "lammkarree"
+    ],
+    {
+     "fertig": true,
+     "von": 30
+    }
    ]
   ]
  },
@@ -971,10 +1027,14 @@
   ],
   "vorgang": [
    [
-    "schneiden",
+    "mengen",
     "Gemüsebett",
     [
-     "moehren"
+     "kartoffeln",
+     "moehren",
+     "paprika",
+     "zwiebel",
+     "knoblauch"
     ]
    ],
    [
@@ -1360,7 +1420,9 @@
     [
      "mais",
      "paprika",
-     "kaese"
+     "kaese",
+     "knoblauch",
+     "kraeuter"
     ],
     {
      "dressing": [
@@ -1803,7 +1865,8 @@
     [
      "brot_gar",
      "burrata",
-     "tomaten"
+     "tomaten",
+     "kraeuter"
     ],
     {
      "teile": 18,
@@ -2025,6 +2088,11 @@
     "zwiebel",
     "1 Zwiebel",
     "gehackt"
+   ],
+   [
+    "knoblauch",
+    "1 Knoblauchzehe",
+    "gehackt"
    ]
   ],
   "vorgang": [
@@ -2033,33 +2101,99 @@
     "Bacon anbraten",
     [
      "bacon"
-    ]
+    ],
+    {
+     "sek": 1.5
+    }
+   ],
+   [
+    "abtropfen",
+    "Bacon abtropfen lassen",
+    [
+     "bacon"
+    ],
+    {
+     "zeit": "Kommt später zurück in die Sauce"
+    }
    ],
    [
     "pfanne",
-    "Zwiebel andünsten",
+    "Zwiebel & Knoblauch",
     [
-     "zwiebel"
-    ]
-   ],
-   [
-    "einkochen",
-    "Einkochen",
-    [
-     "ketchup",
-     "bourbon",
-     "bbqsauce"
+     "zwiebel",
+     "knoblauch"
     ],
     {
+     "groesse": 54,
+     "teile": 40,
+     "zeit": "im Bratfett andünsten",
+     "sek": 1.5
+    }
+   ],
+   [
+    "pfanne",
+    "Mit Bourbon ablöschen",
+    [],
+    {
+     "drin": true,
+     "giessen": "bourbon",
+     "zeit": "kurz einreduzieren"
+    }
+   ],
+   [
+    "ruehren",
+    "Ketchup & Würze",
+    [
+     "ketchup",
+     "essig",
+     "melasse",
+     "senf"
+    ],
+    {
+     "basis": [
+      150,
+      88,
+      32
+     ],
      "farbe": [
-      108,
-      32,
+      150,
+      34,
       16
      ],
      "pfanne": true,
      "drin": [
       "zwiebel"
-     ]
+     ],
+     "nacheinander": true,
+     "zeit": "Essig · Melasse · Senf · Chili",
+     "sek": 3,
+     "stuecke": [
+      "chili"
+     ],
+     "stueck_gr": 24
+    }
+   ],
+   [
+    "einkochen",
+    "Einkochen",
+    [],
+    {
+     "basis": [
+      150,
+      34,
+      16
+     ],
+     "farbe": [
+      96,
+      28,
+      14
+     ],
+     "pfanne": true,
+     "drin": [
+      "zwiebel"
+     ],
+     "uhr": true,
+     "zeit": "1,5–2 Std"
     }
    ],
    [
@@ -2068,14 +2202,14 @@
     [],
     {
      "farbe": [
-      108,
-      32,
-      16
+      96,
+      28,
+      14
      ],
      "basis": [
-      108,
-      32,
-      16
+      96,
+      28,
+      14
      ],
      "pfanne": true,
      "drin": [
@@ -2084,7 +2218,8 @@
      "stuecke": [
       "bacon"
      ],
-     "stuecke_gar": true
+     "stuecke_gar": true,
+     "stueck_gr": 92
     }
    ]
   ]
@@ -2318,21 +2453,57 @@
   "vorgang": [
    [
     "pfanne",
-    "Andünsten",
+    "Zwiebel & Knoblauch",
     [
      "zwiebel",
      "knoblauch"
-    ]
+    ],
+    {
+     "groesse": 54,
+     "teile": 40,
+     "zeit": "andünsten"
+    }
+   ],
+   [
+    "ruehren",
+    "Passata & Würze",
+    [
+     "tomatensauce",
+     "tomatenmark",
+     "senf",
+     "essig",
+     "bourbon"
+    ],
+    {
+     "basis": [
+      92,
+      58,
+      30
+     ],
+     "farbe": [
+      166,
+      44,
+      24
+     ],
+     "pfanne": true,
+     "drin": [
+      "zwiebel"
+     ],
+     "nacheinander": true,
+     "zeit": "Zucker · Tomatenmark · Senf · Essig · Cognac",
+     "sek": 3
+    }
    ],
    [
     "einkochen",
     "Einkochen",
-    [
-     "tomatensauce",
-     "bourbon",
-     "senf"
-    ],
+    [],
     {
+     "basis": [
+      166,
+      44,
+      24
+     ],
      "farbe": [
       142,
       36,
@@ -2796,7 +2967,8 @@
     [
      "kartoffeln",
      "bohnen",
-     "bacon"
+     "bacon",
+     "zwiebel_rot"
     ],
     {
      "gar": true,
@@ -2874,7 +3046,9 @@
      "kartoffeln",
      "hack",
      "cheddar",
-     "gewuerzgurken"
+     "gewuerzgurken",
+     "tomaten",
+     "zwiebel"
     ],
     {
      "gar": true,
@@ -2953,7 +3127,9 @@
      "kidneybohnen",
      "avocado",
      "mais",
-     "tomaten"
+     "tomaten",
+     "paprika",
+     "zwiebel_rot"
     ],
     {
      "gar": true,
@@ -3003,20 +3179,63 @@
   "vorgang": [
    [
     "pfanne",
-    "Andünsten",
+    "Zwiebel andünsten",
     [
      "zwiebel"
-    ]
+    ],
+    {
+     "groesse": 54,
+     "teile": 40
+    }
+   ],
+   [
+    "pfanne",
+    "Mit Bier ablöschen",
+    [],
+    {
+     "drin": true,
+     "giessen": "bier",
+     "zeit": "dazu Cola"
+    }
+   ],
+   [
+    "ruehren",
+    "Ketchup & Honig",
+    [
+     "ketchup",
+     "honig",
+     "tomatenmark"
+    ],
+    {
+     "basis": [
+      70,
+      34,
+      16
+     ],
+     "farbe": [
+      140,
+      40,
+      20
+     ],
+     "pfanne": true,
+     "drin": [
+      "zwiebel"
+     ],
+     "nacheinander": true,
+     "zeit": "+ Tomatenmark und Gewürze",
+     "sek": 2.5
+    }
    ],
    [
     "einkochen",
     "Einkochen",
-    [
-     "ketchup",
-     "bier",
-     "honig"
-    ],
+    [],
     {
+     "basis": [
+      140,
+      40,
+      20
+     ],
      "farbe": [
       100,
       30,
@@ -3046,10 +3265,10 @@
       14
      ],
      "pfanne": true,
-     "stuecke": [],
      "drin": [
       "zwiebel"
-     ]
+     ],
+     "zeit": "+ ein Spritzer Tabasco"
     }
    ]
   ]
@@ -3085,6 +3304,14 @@
   ],
   "vorgang": [
    [
+    "pfanne",
+    "Speck & Zwiebeln",
+    [
+     "bacon",
+     "zwiebel"
+    ]
+   ],
+   [
     "schneiden",
     "Schneiden",
     [
@@ -3114,7 +3341,9 @@
      "kartoffeln",
      "fleischwurst",
      "gewuerzgurken",
-     "ei_gekocht"
+     "ei_gekocht",
+     "bacon",
+     "zwiebel"
     ],
     {
      "dressing": [
@@ -3122,7 +3351,10 @@
       236,
       198
      ],
-     "sosse_drin": true
+     "sosse_drin": true,
+     "gar": [
+      "bacon"
+     ]
     }
    ]
   ]
@@ -3178,7 +3410,8 @@
     [
      "nudeln",
      "paprika",
-     "mais"
+     "mais",
+     "kraeuter"
     ],
     {
      "dressing": [
@@ -3991,7 +4224,9 @@
     [
      "schweinenacken",
      "zwiebel",
-     "tomaten"
+     "tomaten",
+     "knoblauch",
+     "rosmarin"
     ],
     {
      "zeit": "24 Std"
