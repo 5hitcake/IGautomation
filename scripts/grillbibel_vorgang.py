@@ -338,7 +338,7 @@ class Ruehren:
     """Schuessel von oben: Cremiges wird mit Loeffel oder Schneebesen zu einer Farbe verruehrt."""
 
     def __init__(self, k, zutaten, farbe=None, mit="g_loeffel", stuecke=(), topf=False, pfanne=False, basis=None,
-                 drin=(), stuecke_gar=False, nacheinander=False):
+                 drin=(), stuecke_gar=False, nacheinander=False, stueck_gr=52):
         """basis: Farbe aus dem vorigen Schritt, zutaten kommen dann nur noch dazu. drin: Gegartes, das schon drin liegt.
         pfanne: in derselben Pfanne weiter, in der gerade angebraten wurde.
         nacheinander: die Zutaten kommen eine nach der anderen dazu, danach wird verruehrt."""
@@ -379,7 +379,7 @@ class Ruehren:
         self.rand = np.clip(1.0 - .30 * np.clip((rr - .80) / .2, 0, 1), 0, 1)[..., None]
         self.werkzeug = k.geraet(mit, 900)
         self.neu = bool(basis)  # Stuecke fallen erst hinein
-        self.teile = k.streuung(list(stuecke), 22, r * .8, 52) if stuecke else []
+        self.teile = k.streuung(list(stuecke), 22, r * .8, stueck_gr) if stuecke else []
         if stuecke_gar:
             self.teile = [[t[5], *t[1:]] for t in self.teile]
         self.fest_ab = len(self.teile)
@@ -387,6 +387,10 @@ class Ruehren:
         if drin and pfanne and k.pfannen_teile:  # genau so weiter, wie es im vorigen Schritt lag
             self.teile += [[t[1], t[2], t[3], t[4], t[5], t[1]] for t in k.pfannen_teile]
             self.start = k.drehung
+            c, si = math.cos(-self.start), math.sin(-self.start)
+            for t in self.teile[:self.fest_ab]:  # Neues liegt auch im naechsten Schritt noch da
+                k.pfannen_teile = [*k.pfannen_teile, (t[0], t[0], t[1] * c - t[2] * si, t[1] * si + t[2] * c,
+                                                      t[3] - math.degrees(self.start), t[4])]
         elif drin:
             self.teile += [[t[5], *t[1:]] for t in k.streuung(list(drin), 20, r * .85, 62)]
         k.drehung = self.start + max(0, k.dauer - self.ab) * (3.4 * .3 if topf else 5.6 * .35)
@@ -442,7 +446,7 @@ class Mengen:
         fest = [z for z in zutaten if z not in PULVER and (z not in FARBEN or k.bild("s_" + z) is not None)] or list(zutaten)
         self.teile = k.streuung(fest, 78, self.r, 122)
         for t in self.teile:
-            if gar and fest[t[4]] in FLEISCH:
+            if fest[t[4]] in (FLEISCH if gar is True else gar or ()):
                 t[0] = t[5]
         self.werkzeug = k.geraet("g_loeffel", 900)
         self.dazu = [(k.stueck(z, 200)[0], i * 6.28 / 8 + .3, k.rng.uniform(-30, 30)) for i, z in enumerate((list(dazu) * 8)[:8])]
@@ -835,8 +839,7 @@ class Abtropfen:
         ox, oy = CX - 190, CY - 330
         kleb(fr, self.papier, ox, oy - 900 * (1 - z), 1, -6, schatten=26)
         takt = (d - .95) / len(self.teile)
-        for (_, gar, x, y, dr, _), (tx, ty, tw) in sorted(zip(self.teile, self.ziele), key=lambda t: -t[0][3]):
-            i = self.teile.index(next(t for t in self.teile if t[1] is gar))
+        for i, ((_, gar, x, y, dr, _), (tx, ty, tw)) in enumerate(zip(self.teile, self.ziele)):
             f = sanft((q - .38 - takt * i) / .3)
             kleb(fr, gar, (px + x * g) * (1 - f) + (ox + tx) * f,
                  (py + y * g) * (1 - f) + (oy + ty) * f - 170 * math.sin(math.pi * f), g * (1 - f) + .8 * f, dr + (tw - dr) * f,
@@ -937,7 +940,7 @@ class Pfanne:
         if ganz:
             self.teile = [t for t in self.teile if math.hypot(t[2], t[3]) > self.r * .60]
         if drin and k.pfannen_teile:
-            self.teile = k.pfannen_teile
+            self.teile = [(t[1], *t[1:]) for t in k.pfannen_teile]  # schon angebraten
         k.pfannen_teile, k.drehung = self.teile, 0
         self.glas = None
         if giessen:
@@ -999,10 +1002,10 @@ class Pfanne:
                 kleb(fr, sp, px + x, py + y - (1 - fall ** 2) * 700, 1, dr, schatten=6)
         if self.glas is not None:
             kipp = sanft((q - .1) / .4) * (1 - sanft((q - d + .55) / .35))
-            gx, gy = CX + 330, CY - 440 - 500 * (1 - weich(q / .3)) - 900 * sanft((q - d + .4) / .4)
+            gx, gy = CX + 350, CY - 330 - 600 * (1 - weich(q / .3)) - 900 * sanft((q - d + .4) / .4)
             if .45 < q < d - .5:
                 dick = int(26 * min(1, (q - .45) / .1, (d - .5 - q) / .1)) + 1
-                pts = [(int(gx - 185 - 95 * z), int(gy + 40 + 330 * z * z)) for z in np.linspace(0, 1, 14)]
+                pts = [(int(gx - 185 - 95 * z), int(gy + 40 + 250 * z * z)) for z in np.linspace(0, 1, 14)]
                 cv2.polylines(fr, [np.array(pts, np.int32)], False, self.strahl, dick, cv2.LINE_AA)
                 cv2.polylines(fr, [np.array(pts, np.int32) - (dick // 4, 0)], False,
                               tuple(min(255, c + 60) for c in self.strahl), max(1, dick // 5), cv2.LINE_AA)

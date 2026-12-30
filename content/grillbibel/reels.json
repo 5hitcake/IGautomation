@@ -188,7 +188,8 @@
      "ribeye"
     ],
     {
-     "fertig": true
+     "fertig": true,
+     "von": 30
     }
    ]
   ]
@@ -368,7 +369,8 @@
      "nackensteak"
     ],
     {
-     "fertig": true
+     "fertig": true,
+     "von": 30
     }
    ]
   ]
@@ -652,7 +654,8 @@
      "putenbrust"
     ],
     {
-     "fertig": true
+     "fertig": true,
+     "von": 30
     }
    ]
   ]
@@ -987,7 +990,8 @@
      "lammkarree"
     ],
     {
-     "fertig": true
+     "fertig": true,
+     "von": 30
     }
    ]
   ]
@@ -2120,8 +2124,8 @@
      "knoblauch"
     ],
     {
-     "groesse": 70,
-     "teile": 44,
+     "groesse": 54,
+     "teile": 40,
      "zeit": "im Bratfett andünsten",
      "sek": 1.5
     }
@@ -2162,7 +2166,11 @@
      ],
      "nacheinander": true,
      "zeit": "Essig · Melasse · Senf · Chili",
-     "sek": 3
+     "sek": 3,
+     "stuecke": [
+      "chili"
+     ],
+     "stueck_gr": 24
     }
    ],
    [
@@ -2210,7 +2218,8 @@
      "stuecke": [
       "bacon"
      ],
-     "stuecke_gar": true
+     "stuecke_gar": true,
+     "stueck_gr": 92
     }
    ]
   ]
@@ -2450,8 +2459,8 @@
      "knoblauch"
     ],
     {
-     "groesse": 70,
-     "teile": 44,
+     "groesse": 54,
+     "teile": 40,
      "zeit": "andünsten"
     }
    ],
@@ -3175,8 +3184,8 @@
      "zwiebel"
     ],
     {
-     "groesse": 70,
-     "teile": 44
+     "groesse": 54,
+     "teile": 40
     }
    ],
    [
@@ -3343,7 +3352,9 @@
       198
      ],
      "sosse_drin": true,
-     "gar": true
+     "gar": [
+      "bacon"
+     ]
     }
    ]
   ]
