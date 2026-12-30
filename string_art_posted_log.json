@@ -421,6 +421,12 @@
    "kind": "trending",
    "date": "2026-12-30T09:53:18+00:00",
    "title": "Draymond Green"
+  },
+  {
+   "id": "party_pug",
+   "kind": "animal",
+   "date": "2026-12-30T15:53:02+00:00",
+   "title": "Party Pug"
   }
  ],
  "skipped": [
