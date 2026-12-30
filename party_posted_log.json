@@ -54,5 +54,19 @@
     ],
     "seed": 608133,
     "file": "reel_20261229_1123_snakes_0.mp4"
+  },
+  {
+    "episode": 5,
+    "date": "2026-12-30",
+    "game": "coinmaze",
+    "winner": "NYX",
+    "ranking": [
+      "NYX",
+      "REX",
+      "LUMI",
+      "TAY"
+    ],
+    "seed": 733696,
+    "file": "reel_20261230_1123_coinmaze_0.mp4"
   }
 ]
