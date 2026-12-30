@@ -36,7 +36,8 @@
   "Nahum 1,7",
   "1. Korinther 16,13-14",
   "Römer 12,2",
-  "1. Johannes 4,18"
+  "1. Johannes 4,18",
+  "Matthäus 19,26"
  ],
  "stories": [
   "Daniel 6",
@@ -430,6 +431,11 @@
    "time": "2026-12-29T16:26+01:00",
    "kind": "story",
    "id": "Lukas 23,26-49"
+  },
+  {
+   "time": "2026-12-30T06:55+01:00",
+   "kind": "verse",
+   "id": "Matthäus 19,26"
   }
  ]
 }
