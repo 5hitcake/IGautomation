@@ -4664,6 +4664,56 @@
       "kicker": "Das steht in keinem Schulbuch",
       "source": "https://de.wikipedia.org/wiki/Area_51",
       "generated": "2026-12-30"
+    },
+    {
+      "id": "stonehenge",
+      "hook": {
+        "text": "Ein uralter Steinkreis in England birgt viele Geheimnisse.",
+        "image": "aerial view of Stonehenge, sunset"
+      },
+      "scenes": [
+        {
+          "text": "Stonehenge, ein Megalith-Bauwerk, entstand ab 3000 v. Chr.",
+          "image": "ancient people building Stonehenge, 3000 BC, England",
+          "ref": true
+        },
+        {
+          "text": "Die Anlage besteht aus *Megalithen* und einem ringförmigen Erdwall.",
+          "image": "close-up of the stones and earthwork, Stonehenge, England"
+        },
+        {
+          "text": "Der Zweck des Monuments ist noch *unbekannt*.",
+          "image": "mysterious Stonehenge at night, stars above"
+        },
+        {
+          "text": "Einige Forscher glauben, es sei ein *astronomisches Observatorium*.",
+          "image": "ancient people studying the stars, Stonehenge, England"
+        },
+        {
+          "text": "Andere sehen es als Stätte für *Begräbnisse* und religiöse Kulte.",
+          "image": "ancient people performing a ritual, Stonehenge, England"
+        },
+        {
+          "text": "Die Steine sind auf den *Sonnenaufgang* am Tag der Sommersonnenwende ausgerichtet.",
+          "image": "sun rising over Stonehenge, summer solstice, England"
+        }
+      ],
+      "question": "Rituelle Stätte oder astronomisches Observatorium?",
+      "tags": [
+        "#Stonehenge",
+        "#England",
+        "#Megalithen"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Stonehenge%2C_Salisbury_retouched.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Stonehenge,_Salisbury_retouched.jpg",
+        "author": "Operarius",
+        "license": "CC BY 3.0",
+        "description": "Retouched version of de:Bild:Stonehenge, Salisbury.JPG, which has the following description: ---- Beschreibung = Stonehenge im Juli 2008 Quelle = selbst fotografiert Urheber = Operarius Datum = 24.07.2008",
+        "page": "https://commons.wikimedia.org/wiki/File:Stonehenge,_Salisbury_retouched.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Stonehenge",
+      "generated": "2026-12-30"
     }
   ]
 }
