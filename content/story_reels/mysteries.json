@@ -4622,6 +4622,48 @@
       "kicker": "UNGELÖSTES RÄTSEL",
       "source": "https://de.wikipedia.org/wiki/Roswell-Zwischenfall",
       "generated": "2026-12-29"
+    },
+    {
+      "id": "area_51",
+      "hook": {
+        "text": "Die US Air Force testet geheime Flugzeuge in Area 51.",
+        "image": "aerial view of Area 51 in the Nevada desert, morning sun"
+      },
+      "scenes": [
+        {
+          "text": "Die Basis liegt in der Mojave-Wüste, 110 km nordwestlich von Las Vegas.",
+          "image": "vast desert landscape with mountains in the background, sunny day"
+        },
+        {
+          "text": "Die US Air Force entwickelt und testet hier neue Experimentalflugzeuge.",
+          "image": "aerial view of a runway with a experimental aircraft, desert landscape"
+        },
+        {
+          "text": "Das Sperrgebiet ist Gegenstand vieler Verschwörungstheorien, insbesondere über *außerirdische Lebensformen*.",
+          "image": "a mysterious, unmarked building in the desert, sunset"
+        },
+        {
+          "text": "Die Existenz des Sperrgebiets wurde jahrzehntelang geheim gehalten.",
+          "image": "aerial view of Area 51 with a 'restricted area' sign, desert landscape"
+        },
+        {
+          "text": "Die CIA bestätigte die Existenz von Area 51 erst 2013.",
+          "image": "a declassified CIA document with a redacted page, office setting"
+        },
+        {
+          "text": "Was wirklich in Area 51 getestet wird, bleibt ein *Geheimnis*.",
+          "image": "aerial view of Area 51 at night, with a full moon and a hint of secrecy"
+        }
+      ],
+      "question": "Geheime Flugzeuge oder etwas anderes?",
+      "tags": [
+        "#Area51",
+        "#Verschwoerungstheorien",
+        "#Geheimdienste"
+      ],
+      "kicker": "Das steht in keinem Schulbuch",
+      "source": "https://de.wikipedia.org/wiki/Area_51",
+      "generated": "2026-12-30"
     }
   ]
 }

@@ -607,7 +607,8 @@
       "westall_ufo",
       "kecksburg_ufo",
       "shag_harbour_ufo",
-      "bloop"
+      "bloop",
+      "lost_cosmonauts"
     ],
     "recent_music": [
       "theme.mp3"
@@ -816,7 +817,9 @@
       "en:Stanley Meyer's water fuel cell",
       "en:Water fuel cell",
       "Roswell-Zwischenfall",
-      "en:Roswell incident"
+      "en:Roswell incident",
+      "Area 51",
+      "en:Area 51"
     ],
     "skipped": [
       "griechisches_feuer",
