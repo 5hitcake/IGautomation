@@ -4529,6 +4529,54 @@
       },
       "source": "https://de.wikipedia.org/wiki/Mothman",
       "generated": "2026-12-29"
+    },
+    {
+      "id": "carroll_a_deering",
+      "hook": {
+        "text": "Ein Schiff liegt verlassen auf den Sandbänken vor Cape Hatteras.",
+        "image": "shipwreck on sandy beach at Cape Hatteras, stormy weather, 1920s USA, ref: true"
+      },
+      "scenes": [
+        {
+          "text": "Die Carroll A. Deering, ein Fünfmastgaffelschoner, war auf einer Fahrt von Barbados nach Newport News.",
+          "image": "sailing ship at sea, 1920s USA, stormy weather"
+        },
+        {
+          "text": "Am 29. Januar 1921 passierte das Schiff das Feuerschiff No. 80 bei Cape Lookout.",
+          "image": "lighthouse ship at sea, 1920s USA, stormy weather"
+        },
+        {
+          "text": "Ein Mann an Bord gab über Megafon bekannt, dass zwei Anker verloren gegangen seien.",
+          "image": "man on ship deck with megaphone, 1920s USA, stormy weather"
+        },
+        {
+          "text": "Das war der letzte Kontakt mit der Carroll A. Deering, deren Besatzung *nie wieder gesehen wurde*.",
+          "image": "empty ship deck, 1920s USA, stormy weather"
+        },
+        {
+          "text": "Am 31. Januar 1921 wurde das Wrack des Schiffes auf den Sandbänken vor Cape Hatteras entdeckt.",
+          "image": "shipwreck on sandy beach at Cape Hatteras, stormy weather, 1920s USA, ref: true"
+        },
+        {
+          "text": "Die Untersuchung ergab, dass das Schiff von seiner Besatzung *vollständig verlassen worden war*, ohne erkennbaren Grund.",
+          "image": "abandoned ship interior, 1920s USA, empty rooms"
+        }
+      ],
+      "question": "Was geschah mit der Besatzung?",
+      "tags": [
+        "#carrolladeering",
+        "#geisterschiff"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Deering2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Deering2.jpg",
+        "author": "unbekannt",
+        "license": "Public domain",
+        "description": "Carroll A. Deering as seen from the Cape Lookout lightship on January 28, 1921. (US Coast Guard) This image is a work of a United States Coast Guard employee, taken or made during the course of an employee's official duties. As a work of the U.S. federal government, the image is in the public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Deering2.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Carroll_A._Deering",
+      "generated": "2026-12-30"
     }
   ]
 }
