@@ -1,15 +1,22 @@
 {
   "type": "reel",
-  "file": "reel_donut_20261229_2053.mp4",
+  "file": "reel_trend_draymond_green_20261230_0954.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "1200 straight lines. Not a single curve. 🌀\n\n240 nails · 1200 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #illusion #opticalillusion #satisfying",
-  "motif": "donut",
-  "kind": "illusion",
-  "title": "Thread Donut",
-  "template_source": null,
-  "nails": 240,
-  "threads": 1200,
-  "quality": null,
-  "created_at": "2026-12-29T20:55:37+00:00"
+  "caption": "Hard to believe this is just thread. Draymond Green 🔨🧵\n\n360 nails · 5222 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #draymondgreen #satisfying #oddlysatisfying",
+  "motif": "trend_draymond_green",
+  "kind": "trending",
+  "title": "Draymond Green",
+  "template_source": "pollinations:flux",
+  "nails": 360,
+  "threads": 5222,
+  "quality": {
+    "seen": "black string-art human face close-up with prominent eyes and hat/hood shape",
+    "score": 8.1,
+    "match": 5.0,
+    "problem": "quality is solid but the facial details are slightly blurred/merged; match is only moderate because hair/face outline and key likeness cues for Draymond Green a",
+    "ok": true,
+    "by": "pollinations"
+  },
+  "created_at": "2026-12-30T09:56:20+00:00"
 }
