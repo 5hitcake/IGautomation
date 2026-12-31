@@ -13,7 +13,8 @@ export const PAD_SPEED = 165;
 export const HUMAN_PAD = 1.55;   // Menschen-Schlaeger schneller als Bots (Handy-Steuerung, Netz)
 const PAD_LO = CORNER + PAD_LEN / 2 - 2, PAD_HI = SIZE - CORNER - PAD_LEN / 2 + 2;
 export const SMASH_LEN = Math.round(1.2 * FPS), SMASH_CD = Math.round(4 * FPS);
-const HUMAN_GRACE = 4;   // Netz-Verzoegerung: der Server-Schlaeger eines Menschen ist ein paar Pixel breiter
+const HUMAN_GRACE = 6;
+const HUMAN_LATE = 9;    // Netz: beim Menschen darf der Ball etwas weiter hinter die Linie, bevor er als verpasst zaehlt   // Netz-Verzoegerung: der Server-Schlaeger eines Menschen ist ein paar Pixel breiter
 
 export const clampPad = (p) => Math.min(PAD_HI, Math.max(PAD_LO, p));
 
@@ -84,7 +85,7 @@ export class PongGame {
     for (let s = 0; s < SUB && !this.over; s++) {
       for (const p of this.pl) {
         if (!p.alive) continue;
-        const d = clampPad(p.target) - p.pad, max = PAD_SPEED * DT * (this.bots[p.i] ? 1 : HUMAN_PAD);
+        const d = clampPad(p.target) - p.pad, max = PAD_SPEED * DT * (this.bots[p.i] ? 1 : HUMAN_PAD * 2);   // Mensch: Server holt die gemeldete Position schnell ein
         p.pad += Math.max(-max, Math.min(max, d));
       }
       for (const b of [...this.balls]) {
@@ -101,7 +102,8 @@ export class PongGame {
 
   collide(b, R) {
     const x = b.x, y = b.y, r = BALL_R, s2 = Math.SQRT2;
-    for (const [cx, cy, nx, ny] of [[0, 0, 1, 1], [SIZE, 0, -1, 1], [0, SIZE, 1, -1], [SIZE, SIZE, -1, -1]]) {
+    const inside = x >= 0 && x <= SIZE && y >= 0 && y <= SIZE;   // hinter der Linie keine Eckwand mehr
+    for (const [cx, cy, nx, ny] of inside ? [[0, 0, 1, 1], [SIZE, 0, -1, 1], [0, SIZE, 1, -1], [SIZE, SIZE, -1, -1]] : []) {
       const dist = ((x - cx) * nx + (y - cy) * ny) / s2;
       if (dist < CORNER / s2 + r - 1) {
         const n = [nx / s2, ny / s2], dot = b.vx * n[0] + b.vy * n[1];
@@ -132,7 +134,8 @@ export class PongGame {
         this.events.push(["hit", side, b.smash ? 1 : 0]);
         return;
       }
-      const beyond = [y > SIZE + r, y < -r, x < -r, x > SIZE + r][side];
+      const late = r + (this.bots[side] ? 0 : HUMAN_LATE);
+      const beyond = [y > SIZE + late, y < -late, x < -late, x > SIZE + late][side];
       if (beyond) {
         this.balls.splice(this.balls.indexOf(b), 1);
         p.lives--; p.flash = 10;
