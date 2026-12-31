@@ -68,5 +68,19 @@
     ],
     "seed": 733696,
     "file": "reel_20261230_1123_coinmaze_0.mp4"
+  },
+  {
+    "episode": 6,
+    "date": "2026-12-31",
+    "game": "quadpong",
+    "winner": "NYX",
+    "ranking": [
+      "NYX",
+      "LUMI",
+      "REX",
+      "TAY"
+    ],
+    "seed": 418421,
+    "file": "reel_20261231_1123_quadpong_0.mp4"
   }
 ]
