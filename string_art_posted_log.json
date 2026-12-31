@@ -439,6 +439,12 @@
    "kind": "superhero",
    "date": "2026-12-31T15:53:03+00:00",
    "title": "Yoda"
+  },
+  {
+   "id": "sphere",
+   "kind": "illusion",
+   "date": "2026-12-31T20:53:06+00:00",
+   "title": "3D Sphere"
   }
  ],
  "skipped": [
