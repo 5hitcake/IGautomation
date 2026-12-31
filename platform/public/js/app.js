@@ -10,6 +10,8 @@ import { MazeClient } from "./client_maze.js";
 import { PongClient } from "./client_pong.js";
 import { BombClient } from "./client_bomb.js";
 import { LavaClient } from "./client_lava.js";
+import { SCREEN_SIGN } from "./render_pong.js";
+import { clampPad } from "./quadpong.js";
 
 const $ = (s) => document.querySelector(s);
 const screens = ["setup", "home", "play", "board"];
@@ -467,6 +469,7 @@ class SumoClient {
 // Der Daumen kann links irgendwo aufsetzen; der Ursprung wandert mit, wenn man ueber den Rand
 // hinauszieht. So zeigt die Richtung immer dorthin, wohin der Daumen gerade schiebt.
 const stick = { id: null, ox: 0, oy: 0 };
+const SLIDE_GAIN = 1.6;   // Quad Pong: Schlaegerweg = 1,6 x Daumenweg (ganze Bahn mit ca. 4 cm Daumenweg)
 const pad = $("#pad");
 const dashBtn = $("#dash");
 const MAX = 36;
@@ -524,6 +527,7 @@ pad.addEventListener("pointerdown", (e) => {
   if (e.target.closest("#dash, #btn-mute2, #btn-invite")) return;
   if (onButtonSide(e)) { e.preventDefault(); pressButton(); return; }
   stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.dir = -1; stick.lx = e.clientX; stick.rev = 0;
+  stick.pad0 = null;
   if (game) game.warm.ang = null;
   pad.setPointerCapture(e.pointerId);
   if (game && DPAD_GAMES.has(game.kind)) dpadPress(dpadDir(e));
@@ -535,6 +539,21 @@ pad.addEventListener("pointermove", (e) => {
     game.warmSpin(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
   }
   if (DPAD_GAMES.has(game.kind)) { dpadPress(dpadDir(e)); return; }
+  if (game.kind === "quadpong" && game.phase !== "lobby") {
+    // Schieberegler: der Schlaeger laeuft 1:1 mit dem Daumen (SLIDE_GAIN x die Strecke auf dem Bildschirm)
+    const my = game.cl.fx.myPad;
+    if (my == null) return;
+    if (stick.pad0 == null) { stick.pad0 = my; stick.ox = e.clientX; }
+    const k = canvas.getBoundingClientRect().width / W;   // Bildschirm-Pixel pro Spiel-Pixel
+    const raw = stick.pad0 + SCREEN_SIGN[game.seat] * (e.clientX - stick.ox) * SLIDE_GAIN / k;
+    const to = clampPad(raw);
+    if (to !== raw) { stick.pad0 = to; stick.ox = e.clientX; }   // am Rand: Gegenrichtung greift sofort
+    game.input.padTo = to;
+    const lean = Math.max(-1, Math.min(1, (e.clientX - (stick.lx ?? e.clientX)) / 4));
+    stick.lx = e.clientX;
+    joyShow(lean, 0);
+    return;
+  }
   if (X_ONLY_GAMES.has(game.kind)) {   // nur die Seitwaerts-Bewegung zaehlt; Ursprung wandert seitlich mit
     let dx = e.clientX - stick.ox;
     // Gegenbewegung bremst sofort: schon 3 px zurueck = Stopp (Ursprung springt unter den Daumen)
@@ -568,7 +587,8 @@ const release = (e) => {
   if (game && WALK_GAMES.has(game.kind) && stick.dir >= 0 && game.phase !== "lobby") game.input.turns.push(-1);
   stick.id = null; stick.dir = -1;
   joyShow(0, 0); dpadShow(-1);
-  if (game) { game.input.x = 0; game.input.y = 0; }
+  if (game) { game.input.x = 0; game.input.y = 0; game.input.padTo = null; }
+  stick.pad0 = null;
 };
 pad.addEventListener("pointerup", release);
 pad.addEventListener("pointercancel", release);
