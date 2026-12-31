@@ -433,6 +433,12 @@
    "kind": "illusion",
    "date": "2026-12-30T20:53:28+00:00",
    "title": "Hypno Spiral"
+  },
+  {
+   "id": "yoda",
+   "kind": "superhero",
+   "date": "2026-12-31T15:53:03+00:00",
+   "title": "Yoda"
   }
  ],
  "skipped": [
@@ -566,6 +572,16 @@
   {
    "id": "trend_beatrix_potter",
    "date": "2026-12-29T15:53:24+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_spider_man_brand_new_day",
+   "date": "2026-12-31T15:53:03+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "dalmatian",
+   "date": "2026-12-31T15:53:03+00:00",
    "reason": "quality"
   }
  ]

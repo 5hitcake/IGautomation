@@ -1,22 +1,23 @@
 {
   "type": "reel",
-  "file": "reel_party_pug_20261230_1553.mp4",
+  "file": "reel_yoda_20261231_1555.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Hard to believe this is just thread. Party Pug 🔨🧵\n\n🎆 New Year's Eve special\n\n360 nails · 5623 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#newyearseve #newyear #stringart #threadart #pug",
-  "motif": "party_pug",
-  "kind": "animal",
-  "title": "Party Pug",
+  "caption": "Yoda – made from nails and a single thread 🧵\n\n360 nails · 4908 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #yoda #starwars #satisfying",
+  "motif": "yoda",
+  "kind": "superhero",
+  "title": "Yoda",
   "template_source": "pollinations:flux",
   "nails": 360,
-  "threads": 5623,
+  "threads": 4908,
   "quality": {
-    "seen": "Round black string-art dog face with prominent dark muzzle and two small eye dots",
-    "score": 6.1,
-    "match": 5.2,
-    "problem": "Eyes are present but partially merged into the dark shading, and the overall pug-specific head/muzzle definition is only moderately clear",
+    "seen": "close-up face with deep-set eyes and wrinkled forehead, dark beard-like shading",
+    "score": 6.2,
+    "match": 5.3,
+    "problem": "Eyes are visible but somewhat blended into the dark mass; likeness to Yoda’s distinctive silhouette/ears and mask-like features is only partially suggested",
     "ok": true,
     "by": "pollinations"
   },
-  "created_at": "2026-12-30T15:55:32+00:00"
+  "created_at": "2026-12-31T15:58:12+00:00",
+  "teased": true
 }
