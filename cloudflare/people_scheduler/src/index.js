@@ -21,6 +21,21 @@ export const PARTY_REVIEW_UTC = "11:22";
 export const PARTY_POST_BERLIN = "18:22";
 export const PARTY_MODES = { review: "Freigabe (Post spaeter um 18:22)", post: "Warteschlange jetzt posten" };
 
+// ARCADE RIVALS Tages-Top-10 (arcade_daily.yml): 00:22 deutscher Zeit (= 23:22 UTC Winter / 22:22 UTC Sommer).
+// Der Workflow postet nur, wenn auf der Plattform der Spiel-des-Tages-Modus an ist und genug Spieler da waren.
+export const ARCADE_DAILY_WORKFLOW = "arcade_daily.yml";
+export const ARCADE_DAILY_SLOT = "00:22";
+export function arcadeDailyDue(scheduledTime) {
+  return new Date(scheduledTime).getTime() >= PARTY_START && berlinTime(scheduledTime).hhmm === ARCADE_DAILY_SLOT;
+}
+
+// ARCADE RIVALS Tageszahlen per Telegram (arcade_stats.yml): 23:52 deutscher Zeit.
+export const ARCADE_STATS_WORKFLOW = "arcade_stats.yml";
+export const ARCADE_STATS_SLOT = "23:52";
+export function arcadeStatsDue(scheduledTime) {
+  return new Date(scheduledTime).getTime() >= PARTY_START && berlinTime(scheduledTime).hhmm === ARCADE_STATS_SLOT;
+}
+
 export function partyMode(scheduledTime) {
   if (new Date(scheduledTime).getTime() < PARTY_START) return null;
   const d = new Date(scheduledTime);
@@ -35,7 +50,7 @@ export function partyMode(scheduledTime) {
 // nur zu den Zeiten in STORY_SLOTS (UTC) bzw. GRILLBIBEL_SLOTS (deutsche Zeit).
 // Stunden 8-19 decken die Grillbibel-Termine in Sommer- und Winterzeit ab,
 // Stunden 0,1,4,5,14,15 die Power-of-Christ-Termine (POC_SLOTS).
-export const STORY_CRON = "22,52 0,1,2,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,22 * * *";
+export const STORY_CRON = "22,52 0,1,2,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23 * * *";
 export const STORY_WORKFLOW = "story_reels.yml";
 // Dez. 2026 umgestellt (Auswertung data/insights): Grusel mittags kaum Aufrufe -> 16:37 DE.
 // Vorschau-Fenster (75 Min.) bleiben getrennt: Raetsel 12:52-14:07, Grusel 14:22-15:37,
@@ -265,6 +280,12 @@ export function jobsFor(cron, scheduledTime, times = null) {
     const party = partyMode(scheduledTime);
     if (party) {
       jobs.push({ label: `Arcade Rivals: ${party}`, inputs: { mode: party, game: "" }, workflow: PARTY_WORKFLOW });
+    }
+    if (arcadeStatsDue(scheduledTime)) {
+      jobs.push({ label: "Arcade Rivals Tageszahlen", inputs: { day: "" }, workflow: ARCADE_STATS_WORKFLOW });
+    }
+    if (arcadeDailyDue(scheduledTime)) {
+      jobs.push({ label: "Arcade Rivals Tages-Top-10", inputs: { mode: "Posten (wenn Modus an und genug Spieler)", day: "" }, workflow: ARCADE_DAILY_WORKFLOW });
     }
     if (mindsetDue(scheduledTime)) {
       jobs.push({ label: "Mindset-Zitat-Reel", inputs: { slot: "mindset" }, workflow: MINDSET_WORKFLOW });

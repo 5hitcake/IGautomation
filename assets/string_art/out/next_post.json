@@ -1,22 +1,22 @@
 {
   "type": "reel",
-  "file": "reel_trend_frida_kahlo_20261227_0955.mp4",
+  "file": "reel_yoda_20261231_1555.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Frida Kahlo – made from nails and a single thread 🧵\n\n360 nails · 5711 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #fridakahlo #satisfying #oddlysatisfying",
-  "motif": "trend_frida_kahlo",
-  "kind": "trending",
-  "title": "Frida Kahlo",
+  "caption": "Yoda – made from nails and a single thread 🧵\n\n360 nails · 4908 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #yoda #starwars #satisfying",
+  "motif": "yoda",
+  "kind": "superhero",
+  "title": "Yoda",
   "template_source": "pollinations:flux",
   "nails": 360,
-  "threads": 5711,
+  "threads": 4908,
   "quality": {
-    "seen": "Oval portrait with dark threaded hair and hat-like silhouette; face in the center with shadowed features and two dark eye shapes",
-    "score": 7.4,
-    "match": 6.0,
-    "problem": "quality: eye details are present but somewhat blended in the dark threading; match: resembles a woman portrait but specific Frida Kahlo cues (brow/eyes/hairstyl",
+    "seen": "close-up face with deep-set eyes and wrinkled forehead, dark beard-like shading",
+    "score": 6.2,
+    "match": 5.3,
+    "problem": "Eyes are visible but somewhat blended into the dark mass; likeness to Yoda’s distinctive silhouette/ears and mask-like features is only partially suggested",
     "ok": true,
     "by": "pollinations"
   },
-  "created_at": "2026-12-27T09:57:53+00:00"
+  "created_at": "2026-12-31T15:58:12+00:00"
 }

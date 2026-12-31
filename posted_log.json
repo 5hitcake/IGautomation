@@ -51,7 +51,11 @@
     80,
     57,
     83,
-    26
+    26,
+    21,
+    96,
+    72,
+    85
   ],
   "posted_reel_ids": [
     5,
@@ -80,11 +84,11 @@
   ],
   "recent_assets": {
     "mountains": [
-      "bg_14_snow_peak.png",
       "bg_02_mountain_climb.png",
       "reel_01_mountain_drone.mp4",
       "bg_13_cliff_sunset.png",
-      "reel_04_mountain_walk.mp4"
+      "reel_04_mountain_walk.mp4",
+      "bg_01_mountain_dawn.png"
     ],
     "galaxy": [
       "bg_09_starry_sky.png",
@@ -95,7 +99,8 @@
     ],
     "city": [
       "reel_03_city_timelapse.mp4",
-      "bg_03_city_night.png"
+      "bg_03_city_night.png",
+      "reel_07_rooftop.mp4"
     ],
     "nature": [
       "bg_08_forest.png",
@@ -105,6 +110,8 @@
       "reel_06_clouds_dawn.mp4"
     ],
     "beach": [
+      "bg_07_beach_run.png",
+      "bg_07_beach_run.png",
       "bg_07_beach_run.png"
     ],
     "ocean": [

@@ -74,7 +74,7 @@ def test_texte_vollstaendig_und_bilder_vorhanden():
     with open(os.path.join(ROOT, "content", "grillbibel", "zutaten.json"), encoding="utf-8") as f:
         prompts = json.load(f)
     for url, t in texte.items():
-        assert len(t["hook"]) == 3 and t["pointe"] and 2 <= len(t["zutaten"]) <= 4, url
+        assert len(t["hook"]) == 3 and t["pointe"] and 2 <= len(t["zutaten"]) <= 5, url
         for bild, gross, _ in t["zutaten"]:
             assert gd.bild_da(bild) or bild in prompts, (url, bild)
             assert gross
@@ -197,14 +197,14 @@ def test_vorgang_szenen_und_bilder_vorhanden():
     with open(gd.TEXTE, encoding="utf-8") as f:
         texte = json.load(f)
     for url, t in texte.items():
-        assert 2 <= len(t["vorgang"]) <= 4, url
+        assert 2 <= len(t["vorgang"]) <= 7, url
         for art, wort, zutaten, *rest in t["vorgang"]:
             opt = rest[0] if rest else {}
             erlaubt = inspect.signature(vg.SZENEN[art].__init__).parameters
             assert wort and set(opt) - vg.ANGABEN <= set(erlaubt), (url, art)
-            namen = zutaten + opt.get("stuecke", []) + (opt["drin"] if isinstance(opt.get("drin"), list) else []) + [opt[k] for k in ("zu", "ganz", "mit", "huelle", "papier") if k in opt]
+            namen = zutaten + opt.get("stuecke", []) + (opt["drin"] if isinstance(opt.get("drin"), list) else []) + [opt[k] for k in ("zu", "ganz", "mit", "huelle", "papier", "giessen") if k in opt]
             for name in namen:
-                assert gd.bild_da(name) or name in vg.FARBEN, (url, name)
+                assert gd.bild_da(name) or gd.bild_da("s_" + name) or name in vg.FARBEN, (url, name)
 
 
 def test_automatische_szenen_fuer_neue_rezepte():
@@ -279,3 +279,28 @@ def test_reel_zum_schon_geposteten_wischbeitrag_kommt_als_naechstes():
     alle = [rezept("a"), rezept("b"), rezept("c", "fisch"), rezept("d", "beilagen")]
     stand = log(("a", "2026-12-24"), beitraege=[("b", "2026-12-25")])
     assert wahl.naechstes_reel(alle, stand)["url"] == "b"
+
+
+def test_vorgestellte_zutaten_kommen_in_den_schritten_vor():
+    """Was in der Zutatenliste des Reels steht, muss danach auch zu sehen sein (Oel, Sossen und Gewuerze als Farbe)."""
+    import grillbibel_vorgang as vg
+    gleich = {"cheddar_jalapeno": "cheddar", "ei": "ei_gekocht"}
+    with open(gd.TEXTE, encoding="utf-8") as f:
+        texte = json.load(f)
+    for url, t in texte.items():
+        schritte = json.dumps(t["vorgang"], ensure_ascii=False)
+        for bild, name, _ in t["zutaten"]:
+            if bild in vg.PULVER or bild == "holz" or (bild in vg.FARBEN and bild not in ("zitrone", "limette", "orange", "ei")):
+                continue
+            assert f'"{bild}' in schritte or f'"{gleich.get(bild)}"' in schritte or \
+                (bild == "bacon" and "Bacon" in schritte), (url, name)
+
+
+def test_reel_mit_fuenf_zutaten():
+    import grillbibel_reel as gr
+    with open(gd.TEXTE, encoding="utf-8") as f:
+        texte = json.load(f)["lachs-vom-grill"]
+    assert len(texte["zutaten"]) == 5
+    reel = gr.Reel(rezept("lachs-vom-grill"), np.full((300, 300, 3), 120, np.uint8), texte)
+    for t in (3, 5, reel.t1 - .1, reel.t1 + 1, reel.t2 - .1):
+        assert reel.bild(t).shape == (1920, 1080, 3)

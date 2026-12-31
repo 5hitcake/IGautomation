@@ -4408,6 +4408,363 @@
       },
       "source": "https://en.wikipedia.org/wiki/Kecksburg_UFO_incident",
       "generated": "2026-12-27"
+    },
+    {
+      "id": "shag_harbour_ufo",
+      "hook": {
+        "text": "Ein riesiges, unbekanntes Objekt stürzt ins Meer.",
+        "image": "dark night sky with a large object crashing into the ocean, waves splashing, 1960s Nova Scotia"
+      },
+      "scenes": [
+        {
+          "text": "Am 4. Oktober 1967, gegen 23:20 Uhr, in Shag Harbour, Nova Scotia.",
+          "image": "small fishing village on the Atlantic coast, night, 1960s"
+        },
+        {
+          "text": "Mindestens elf Menschen sehen ein niedrig fliegendes, beleuchtetes Objekt.",
+          "image": "low-flying lit object heading towards the harbour, night, 1960s"
+        },
+        {
+          "text": "Ein *Pfeifton* ertönt, dann ein Zischen, und schließlich ein lauter Knall.",
+          "image": "people standing on the shore, looking out at the ocean, night, 1960s"
+        },
+        {
+          "text": "Die kanadische Militärpolizei und die Küstenwache starten eine Rettungsaktion.",
+          "image": "RCMP officers and Canadian Coast Guard personnel searching the waters, night, 1960s"
+        },
+        {
+          "text": "Trotz intensiver Suche finden sie keine Überlebenden, Leichen oder Trümmer.",
+          "image": "local fishing boats and a Canadian Coast Guard cutter searching the waters, night, 1960s"
+        },
+        {
+          "text": "Ein Unterwassersuchteam findet nach drei Tagen *keine Spur* des Objekts.",
+          "image": "Navy divers from Fleet Diving Unit Atlantic searching the seafloor, day, 1960s"
+        }
+      ],
+      "question": "UFO oder bekanntes Flugobjekt?",
+      "tags": [
+        "#UFO",
+        "#ShagHarbour",
+        "#Kanada"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Shag_Harbour_UFO_incident",
+      "generated": "2026-12-27"
+    },
+    {
+      "id": "bloop",
+      "hook": {
+        "text": "Ein mysterioes Unterwassersignal wurde 1997 entdeckt.",
+        "image": "a spectrogram of the mysterious sound Bloop, dark blue background, ref: true"
+      },
+      "scenes": [
+        {
+          "text": "Das Signal wurde von der NOAA in der Südpazifik-Region detektiert.",
+          "image": "remote point in the South Pacific Ocean, west of the southern tip of South America, cloudy sky"
+        },
+        {
+          "text": "Es war so laut, dass es auf mehreren Sensoren über 5.000 km Entfernung zu hören war.",
+          "image": "autonomous hydrophone array in the equatorial Pacific Ocean, sunny day"
+        },
+        {
+          "text": "Die Quelle des Signals wurde auf ein *Eisbeben* zurückgeführt.",
+          "image": "iceberg in the South Pacific Ocean, stormy weather"
+        },
+        {
+          "text": "Eisbeben entstehen durch das *Brechen von Eis* und können tieffrequente Schallwellen erzeugen.",
+          "image": "ice calving in Antarctica, sunny day"
+        },
+        {
+          "text": "Das Signal könnte auch durch das *Reiben von Eisflächen* entstanden sein.",
+          "image": "ice floes rubbing together in the South Pacific Ocean, cloudy sky"
+        },
+        {
+          "text": "Die genaue Ursache des Signals ist jedoch immer noch *unbekannt*.",
+          "image": "dark blue ocean, mysterious atmosphere, ref: true"
+        }
+      ],
+      "question": "Eisbeben oder Tier?",
+      "tags": [
+        "#bloop",
+        "#unterwassersignal",
+        "#noaa"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Bloop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Bloop.jpg",
+        "author": "National Oceanic and Atmospheric Administration",
+        "license": "Public domain",
+        "description": "A spectrogram of the mysterious sound Bloop.",
+        "page": "https://commons.wikimedia.org/wiki/File:Bloop.jpg"
+      },
+      "source": "https://en.wikipedia.org/wiki/Bloop",
+      "generated": "2026-12-28"
+    },
+    {
+      "id": "lost_cosmonauts",
+      "hook": {
+        "text": "Sowjetische Raumfahrt: Wie viele Kosmonauten starben im All?",
+        "image": "vintage Soviet space suit on display at a museum, dim lighting"
+      },
+      "scenes": [
+        {
+          "text": "Die Sowjetunion verheimlichte angeblich die Tode von Kosmonauten im All.",
+          "image": "Soviet space control room in the 1960s, serious faces"
+        },
+        {
+          "text": "Die Theorie der verlorenen Kosmonauten besagt, dass die Sowjetunion vor Gagarins Flug Menschen ins All schickte.",
+          "image": "vintage illustration of a Soviet rocket launching, smoke and flames"
+        },
+        {
+          "text": "Es gibt Berichte über gescheiterte suborbitale Flüge und Vostok-Missionen, die als Sputnik-Starts umklassifiziert wurden.",
+          "image": "crashed Soviet rocket in the desert, sunny day"
+        },
+        {
+          "text": "Einige Quellen sprechen von bis zu 12 toten Kosmonauten, die von der Sowjetregierung vertuscht wurden.",
+          "image": "Soviet officials in a meeting, secretive atmosphere"
+        },
+        {
+          "text": "Amerikanische Journalisten und Historiker haben jedoch keine Beweise für diese Theorien gefunden.",
+          "image": "American journalist researching in a library, stacks of books"
+        },
+        {
+          "text": "Die Wahrheit über die verlorenen Kosmonauten bleibt ein Rätsel, das vielleicht nie gelöst wird.",
+          "image": "space suit in a museum, with a question mark in the background, mysterious lighting"
+        }
+      ],
+      "question": "Vertuschung oder Theorie?",
+      "tags": [
+        "#LostCosmonauts",
+        "#SowjetischeRaumfahrt",
+        "#Verschwoerungstheorie"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Lost_Cosmonauts",
+      "generated": "2026-12-28"
+    },
+    {
+      "id": "wasser_brennstoffzelle",
+      "hook": {
+        "text": "Ein Auto, das mit *Wasser* statt Benzin fährt.",
+        "image": "a dune buggy driving on a desert road, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Stanley Allen Meyer, ein Erfinder, behauptete, eine solche Maschine gebaut zu haben.",
+          "image": "a man in his 50s, 1980s Ohio, wearing a suit"
+        },
+        {
+          "text": "Seine Wasser-Brennstoffzelle sollte Wasser in *Wasserstoff* und Sauerstoff spalten.",
+          "image": "a diagram of a water fuel cell, 1990s technology"
+        },
+        {
+          "text": "Das Gerät benötigte angeblich weniger Energie, als von der Wissenschaft vorhergesagt.",
+          "image": "a scientist looking at a whiteboard with complex equations, 1990s laboratory"
+        },
+        {
+          "text": "Meyers Behauptungen wurden jedoch 1996 von einem Gericht in Ohio als *Betrug* entlarvt.",
+          "image": "a courtroom in Ohio, 1990s, with a judge and lawyers"
+        },
+        {
+          "text": "Ein Experte fand heraus, dass Meyers Zelle nur konventionelle *Elektrolyse* verwendete.",
+          "image": "a man in a lab coat, 1990s, examining a water fuel cell"
+        },
+        {
+          "text": "Meyer starb plötzlich 1998, sein Tod bleibt jedoch bis heute *ungelöst*.",
+          "image": "a newspaper clipping with a headline about Meyer's death, 1998"
+        }
+      ],
+      "question": "Betrug oder Revolution?",
+      "tags": [
+        "#WasserBrennstoffzelle",
+        "#StanleyMeyer",
+        "#Betrug"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Water_fuel_cell",
+      "generated": "2026-12-29"
+    },
+    {
+      "id": "roswell_zwischenfall",
+      "hook": {
+        "text": "Ein Farmer fand 1947 seltsame Trümmer auf seinem Land.",
+        "image": "a ranch in the new mexico desert, 1940s, sunny day, a farmer in his 40s, cowboy hat, overalls"
+      },
+      "scenes": [
+        {
+          "text": "Die Trümmer waren graue Gummistreifen, Aluminiumfolie und Pappe.",
+          "image": "close-up of the debris, gray rubber strips, aluminum foil, paper, 1940s"
+        },
+        {
+          "text": "Die US-Armee erklärte, es sei ein abgestürzter Wetterballon.",
+          "image": "a us army officer in his 30s, 1940s, explaining to journalists, a weather balloon in the background"
+        },
+        {
+          "text": "Aber Zeugen berichteten von *außerirdischen* Leichen.",
+          "image": "a witness in his 50s, 1940s, describing the incident to a journalist, a serious expression"
+        },
+        {
+          "text": "Die US-Regierung vertusche den Vorfall, sagen *Ufologen*.",
+          "image": "a ufologist in his 40s, 1980s, researching in a library, books and papers around him"
+        },
+        {
+          "text": "1994 deckte die US Air Force auf, dass die Trümmer von einem *geheimen Projekt* stammten.",
+          "image": "a us air force officer in his 40s, 1990s, explaining the project mogul, a diagram in the background"
+        },
+        {
+          "text": "Aber viele Fragen bleiben offen – was wirklich passierte, bleibt ein Rätsel.",
+          "image": "a question mark in the desert, new mexico, sunny day, a person in the distance, looking up at the sky"
+        }
+      ],
+      "question": "UFO oder Wetterballon?",
+      "tags": [
+        "#roswell",
+        "#ufo",
+        "#verschwoerung"
+      ],
+      "kicker": "UNGELÖSTES RÄTSEL",
+      "source": "https://de.wikipedia.org/wiki/Roswell-Zwischenfall",
+      "generated": "2026-12-29"
+    },
+    {
+      "id": "area_51",
+      "hook": {
+        "text": "Die US Air Force testet geheime Flugzeuge in Area 51.",
+        "image": "aerial view of Area 51 in the Nevada desert, morning sun"
+      },
+      "scenes": [
+        {
+          "text": "Die Basis liegt in der Mojave-Wüste, 110 km nordwestlich von Las Vegas.",
+          "image": "vast desert landscape with mountains in the background, sunny day"
+        },
+        {
+          "text": "Die US Air Force entwickelt und testet hier neue Experimentalflugzeuge.",
+          "image": "aerial view of a runway with a experimental aircraft, desert landscape"
+        },
+        {
+          "text": "Das Sperrgebiet ist Gegenstand vieler Verschwörungstheorien, insbesondere über *außerirdische Lebensformen*.",
+          "image": "a mysterious, unmarked building in the desert, sunset"
+        },
+        {
+          "text": "Die Existenz des Sperrgebiets wurde jahrzehntelang geheim gehalten.",
+          "image": "aerial view of Area 51 with a 'restricted area' sign, desert landscape"
+        },
+        {
+          "text": "Die CIA bestätigte die Existenz von Area 51 erst 2013.",
+          "image": "a declassified CIA document with a redacted page, office setting"
+        },
+        {
+          "text": "Was wirklich in Area 51 getestet wird, bleibt ein *Geheimnis*.",
+          "image": "aerial view of Area 51 at night, with a full moon and a hint of secrecy"
+        }
+      ],
+      "question": "Geheime Flugzeuge oder etwas anderes?",
+      "tags": [
+        "#Area51",
+        "#Verschwoerungstheorien",
+        "#Geheimdienste"
+      ],
+      "kicker": "Das steht in keinem Schulbuch",
+      "source": "https://de.wikipedia.org/wiki/Area_51",
+      "generated": "2026-12-30"
+    },
+    {
+      "id": "stonehenge",
+      "hook": {
+        "text": "Ein uralter Steinkreis in England birgt viele Geheimnisse.",
+        "image": "aerial view of Stonehenge, sunset"
+      },
+      "scenes": [
+        {
+          "text": "Stonehenge, ein Megalith-Bauwerk, entstand ab 3000 v. Chr.",
+          "image": "ancient people building Stonehenge, 3000 BC, England",
+          "ref": true
+        },
+        {
+          "text": "Die Anlage besteht aus *Megalithen* und einem ringförmigen Erdwall.",
+          "image": "close-up of the stones and earthwork, Stonehenge, England"
+        },
+        {
+          "text": "Der Zweck des Monuments ist noch *unbekannt*.",
+          "image": "mysterious Stonehenge at night, stars above"
+        },
+        {
+          "text": "Einige Forscher glauben, es sei ein *astronomisches Observatorium*.",
+          "image": "ancient people studying the stars, Stonehenge, England"
+        },
+        {
+          "text": "Andere sehen es als Stätte für *Begräbnisse* und religiöse Kulte.",
+          "image": "ancient people performing a ritual, Stonehenge, England"
+        },
+        {
+          "text": "Die Steine sind auf den *Sonnenaufgang* am Tag der Sommersonnenwende ausgerichtet.",
+          "image": "sun rising over Stonehenge, summer solstice, England"
+        }
+      ],
+      "question": "Rituelle Stätte oder astronomisches Observatorium?",
+      "tags": [
+        "#Stonehenge",
+        "#England",
+        "#Megalithen"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Stonehenge%2C_Salisbury_retouched.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Stonehenge,_Salisbury_retouched.jpg",
+        "author": "Operarius",
+        "license": "CC BY 3.0",
+        "description": "Retouched version of de:Bild:Stonehenge, Salisbury.JPG, which has the following description: ---- Beschreibung = Stonehenge im Juli 2008 Quelle = selbst fotografiert Urheber = Operarius Datum = 24.07.2008",
+        "page": "https://commons.wikimedia.org/wiki/File:Stonehenge,_Salisbury_retouched.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Stonehenge",
+      "generated": "2026-12-30"
+    },
+    {
+      "id": "moai",
+      "hook": {
+        "text": "Auf der Osterinsel stehen *über 1000* kolossale Steinstatuen.",
+        "image": "giant moai statue on the Easter Island, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Die Moai sind Teil von Zeremonialanlagen, wie sie auch in anderen Teilen Polynesiens bekannt sind.",
+          "image": "ceremonial platform with moai statues, 18th century, tropical environment",
+          "ref": true
+        },
+        {
+          "text": "Jede Figur stellt einen berühmten Häuptling oder Ahnen dar, der als Bindeglied zwischen Diesseits und Jenseits fungierte.",
+          "image": "close-up of a moai statue with intricate details, sunny day"
+        },
+        {
+          "text": "Die Figuren sind *individuell* gestaltet, mit unterschiedlichen Händen und Lendenschurz-Knoten.",
+          "image": "moai statues with different hand positions and knots, aerial view"
+        },
+        {
+          "text": "Einige Statuen hatten ursprünglich *Pukao*, zylinderförmige Kopfaufsätze aus roter Gesteinsschlacke.",
+          "image": "moai statue with pukao, 18th century, sunny day"
+        },
+        {
+          "text": "Die Augen der Statuen wurden erst nach dem Aufrichten hinzugefügt, um sie *sehend* zu machen.",
+          "image": "moai statue with white coral eye, sunny day"
+        },
+        {
+          "text": "Die Moai dienten als *Überwachung* und *Kontrolle* über die Untertanen und dokumentierten den Anspruch der Ahnen auf das Stammesgebiet.",
+          "image": "moai statues on a ceremonial platform, overlooking the village, sunny day"
+        }
+      ],
+      "question": "Kultsymbol oder Grabmal?",
+      "tags": [
+        "#Moai",
+        "#Osterinsel",
+        "#Polynesien"
+      ],
+      "kicker": "Das steht in keinem Schulbuch",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Ahu_Tonga_Riki_sur_Rapa_Nui.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Ahu_Tonga_Riki_sur_Rapa_Nui.jpg",
+        "author": "Jean-Paul Corlin",
+        "license": "CC BY-SA 4.0",
+        "description": "Ahu Tonga Riki sur Rapa Nui",
+        "page": "https://commons.wikimedia.org/wiki/File:Ahu_Tonga_Riki_sur_Rapa_Nui.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Moai",
+      "generated": "2026-12-31"
     }
   ]
 }

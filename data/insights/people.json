@@ -2227,6 +2227,40 @@
     "ig_reels_avg_watch_time": 2480
    },
    "fetched_at": "2026-12-21T10:22:59.752439+00:00"
+  },
+  "17899385901434823": {
+   "id": "17899385901434823",
+   "timestamp": "2026-12-27T17:24:42+00:00",
+   "type": "REELS",
+   "caption": "🎮 GAME 7 · Lava Climb |  Episode #2",
+   "permalink": "https://www.instagram.com/reel/DhddO3px71T/",
+   "metrics": {
+    "views": 60,
+    "reach": 47,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 5454
+   },
+   "fetched_at": "2026-12-28T10:22:46.595809+00:00"
+  },
+  "18120050597168461": {
+   "id": "18120050597168461",
+   "timestamp": "2026-12-26T17:24:17+00:00",
+   "type": "REELS",
+   "caption": "🎮 GAME 6 · Sumo Ice |  Episode #1",
+   "permalink": "https://www.instagram.com/reel/Dha4YWUhW5n/",
+   "metrics": {
+    "views": 127,
+    "reach": 107,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "ig_reels_avg_watch_time": 9037
+   },
+   "fetched_at": "2026-12-28T10:22:46.595809+00:00"
   }
  },
  "followers": [
@@ -2245,6 +2279,10 @@
   {
    "date": "2026-12-21",
    "count": 11
+  },
+  {
+   "date": "2026-12-28",
+   "count": 12
   }
  ]
 }

@@ -70,10 +70,26 @@ def caption_for(name, episode):
         "Who wins this round? Comment 1, 2, 3 or 4 before the game starts 👇\n\n"
         f"{players}\n\n"
         f"Rule: {game.RULE.capitalize().replace(' - ', ' – ')}\n\n"
+        f"🕹️ Think you can beat {random.choice(['Lumi', 'Nyx', 'Tay', 'Rex'])}? "
+        f"Play {game.NAME.title()} online today – free, no signup, link in bio 🔗\n\n"
         f"A new game every day. Tomorrow: {nxt.NAME.title()} – follow so you don't miss it 🕹️\n\n"
         "Original characters. Every player gets the same skills, the winner is drawn at random "
         "and the game decides the rest.\n\n"
         f".\n.\n{TAGS}"
+    )
+
+
+TIKTOK_TAGS = "#pixelart #arcade #minigames #retrogaming #indiegame #gaming #fyp"
+
+
+def tiktok_caption_for(name, episode):
+    """TikTok: kurz, Link im Text ist dort nicht klickbar -> Kurzlink zum Abtippen."""
+    game = load(name)
+    return (
+        f"🎮 {game.NAME.title()} | Episode #{episode} – who wins? Comment 1, 2, 3 or 4 👇 "
+        "1 LUMI 💗 2 NYX 💜 3 TAY 💙 4 REX ❤️\n"
+        f"Play {game.NAME.title()} yourself – free online: tinyurl.com/Arcade-Rivals 🕹️\n"
+        f"{TIKTOK_TAGS}"
     )
 
 
@@ -318,7 +334,8 @@ def main():
         json.dump({"type": "story", "file": story, "branch": MEDIA_BRANCH}, fh, indent=2)
     save_queue({"type": "reel", "file": fname, "branch": MEDIA_BRANCH, "thumb_offset": THUMB_MS,
                 "cover": info.get("cover"),
-                "caption": caption_for(name, episode), "status": "queued", "date": today_berlin(),
+                "caption": caption_for(name, episode), "tiktok_caption": tiktok_caption_for(name, episode),
+                "status": "queued", "date": today_berlin(),
                 "episode": episode, "game": name, "winner": info["winner"], "ranking": info["ranking"],
                 "seed": info["seed"], "story": story})
     write_output(queued="true", file=fname, story=story, cover=info.get("cover", ""))

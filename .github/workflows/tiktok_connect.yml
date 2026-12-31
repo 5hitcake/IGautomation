@@ -1,0 +1,50 @@
+name: TikTok verbinden (vom Handy)
+
+# Neues TikTok-Konto ohne PC verbinden. Schritt 1 schickt den Anmeldelink per Telegram,
+# Schritt 2 nimmt die Adresse nach der Weiterleitung und speichert den Refresh-Token als Secret.
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "Schritt"
+        type: choice
+        default: "1 - Anmeldelink per Telegram"
+        options:
+          - "1 - Anmeldelink per Telegram"
+          - "2 - Adresse einfügen und speichern"
+      address:
+        description: "Nur Schritt 2: komplette Adresse nach der Weiterleitung (Copy auf der Seite)"
+        required: false
+        default: ""
+      secret:
+        description: "Für welches Konto?"
+        type: choice
+        default: ARCADE_TIKTOK_REFRESH_TOKEN
+        options:
+          - ARCADE_TIKTOK_REFRESH_TOKEN
+          - HORROR_TIKTOK_REFRESH_TOKEN
+          - MYSTERY_TIKTOK_REFRESH_TOKEN
+          - KAUFKRAFT_TIKTOK_REFRESH_TOKEN
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ secrets.SECRETS_WRITE_TOKEN }}
+          ADDRESS: ${{ github.event.inputs.address }}
+        run: |
+          case "${{ github.event.inputs.step }}" in
+            1*) python scripts/tiktok_connect.py --link ;;
+            *)  python scripts/tiktok_connect.py --address "$ADDRESS" --secret "${{ github.event.inputs.secret }}" ;;
+          esac

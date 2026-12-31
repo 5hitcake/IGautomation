@@ -23,6 +23,22 @@
   {
    "url": "chicken-wings",
    "datum": "2026-12-27"
+  },
+  {
+   "url": "beef-brisket",
+   "datum": "2026-12-28"
+  },
+  {
+   "url": "lachs-vom-grill",
+   "datum": "2026-12-29"
+  },
+  {
+   "url": "lammlachs",
+   "datum": "2026-12-30"
+  },
+  {
+   "url": "kentucky-bourbon-bacon-bbq-sauce",
+   "datum": "2026-12-31"
   }
  ],
  "beitraege": [
@@ -45,6 +61,26 @@
   {
    "url": "pulled-pork",
    "datum": "2026-12-26"
+  },
+  {
+   "url": "chicken-wings",
+   "datum": "2026-12-27"
+  },
+  {
+   "url": "beef-brisket",
+   "datum": "2026-12-28"
+  },
+  {
+   "url": "lachs-vom-grill",
+   "datum": "2026-12-29"
+  },
+  {
+   "url": "lammlachs",
+   "datum": "2026-12-30"
+  },
+  {
+   "url": "kentucky-bourbon-bacon-bbq-sauce",
+   "datum": "2026-12-31"
   }
  ]
 }

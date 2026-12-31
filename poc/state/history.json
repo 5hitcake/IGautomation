@@ -34,7 +34,11 @@
   "Matthäus 11,28",
   "2. Mose 14,14",
   "Nahum 1,7",
-  "1. Korinther 16,13-14"
+  "1. Korinther 16,13-14",
+  "Römer 12,2",
+  "1. Johannes 4,18",
+  "Matthäus 19,26",
+  "Psalm 86,5"
  ],
  "stories": [
   "Daniel 6",
@@ -68,9 +72,13 @@
   "Lukas 10,25-37",
   "Henoch 20",
   "1. Könige 17,7-24",
-  "Lukas 22,54-62"
+  "Lukas 22,54-62",
+  "1. Mose 5,21-24",
+  "Lukas 23,26-49",
+  "Henoch 6-7",
+  "1. Mose 41"
  ],
- "story_count": 32,
+ "story_count": 36,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -406,6 +414,46 @@
    "time": "2026-12-27T16:24+01:00",
    "kind": "story",
    "id": "Lukas 22,54-62"
+  },
+  {
+   "time": "2026-12-28T06:55+01:00",
+   "kind": "verse",
+   "id": "Römer 12,2"
+  },
+  {
+   "time": "2026-12-28T16:25+01:00",
+   "kind": "story",
+   "id": "1. Mose 5,21-24"
+  },
+  {
+   "time": "2026-12-29T06:54+01:00",
+   "kind": "verse",
+   "id": "1. Johannes 4,18"
+  },
+  {
+   "time": "2026-12-29T16:26+01:00",
+   "kind": "story",
+   "id": "Lukas 23,26-49"
+  },
+  {
+   "time": "2026-12-30T06:55+01:00",
+   "kind": "verse",
+   "id": "Matthäus 19,26"
+  },
+  {
+   "time": "2026-12-30T16:25+01:00",
+   "kind": "story",
+   "id": "Henoch 6-7"
+  },
+  {
+   "time": "2026-12-31T06:53+01:00",
+   "kind": "verse",
+   "id": "Psalm 86,5"
+  },
+  {
+   "time": "2026-12-31T16:25+01:00",
+   "kind": "story",
+   "id": "1. Mose 41"
   }
  ]
 }

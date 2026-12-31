@@ -52,8 +52,8 @@ body:not(.touch) #pad { display: none; }
 .joy-wrap .lever { top: 0; transform-origin: 47.5% 95%; transition: transform .06s linear; filter: drop-shadow(4px 10px 6px rgba(0,0,0,.45)); }
 /* Steuerkreuz (Spiele mit 4 Richtungen): Tippen = abbiegen, Daumen darf ueber die Tasten gleiten */
 #dpad { position: absolute; left: 6%; top: 50%; transform: translateY(-50%); width: min(38vw, 148px); pointer-events: none; text-align: center; display: none; }
-body[data-game=snakes] #dpad { display: block; }
-body[data-game=snakes] #joy { display: none; }
+body[data-game=snakes] #dpad, body[data-game=coinmaze] #dpad, body[data-game=blockstack] #dpad, body[data-game=bombgrid] #dpad { display: block; }
+body[data-game=snakes] #joy, body[data-game=coinmaze] #joy, body[data-game=blockstack] #joy, body[data-game=bombgrid] #joy { display: none; }
 #dpad .cross { position: relative; width: 100%; aspect-ratio: 1; perspective: 320px; }
 #dpad .cross img { width: 100%; display: block; transition: transform .05s linear, filter .05s; filter: drop-shadow(0 9px 7px rgba(0,0,0,.75)); }
 /* gedrueckt: das Kreuz kippt zur gedrueckten Seite (wie ein echtes Steuerkreuz), der Arm wird dunkler */
@@ -76,7 +76,30 @@ body[data-game=snakes] #joy { display: none; }
 @keyframes ready { 50% { filter: brightness(1.12) drop-shadow(0 0 14px rgba(255, 214, 64, .95)) drop-shadow(0 8px 6px rgba(0,0,0,.6)); } }
 .label { display: inline-block; margin-top: 6px; padding: 2px 10px; font-size: 12px; font-weight: bold; letter-spacing: 2px;
   color: #fff; background: rgba(5,3,8,.85); border: 1px solid #6a5a9a; border-radius: 4px; }
-body:not([data-screen=play]) #dashwrap, body:not([data-phase=play]):not([data-phase=countdown]) #dashwrap { visibility: hidden; }
+body:not([data-screen=play]) #dashwrap, body:not([data-phase=play]):not([data-phase=countdown]):not([data-phase=lobby]) #dashwrap { visibility: hidden; }
+/* Linkshaender: Seiten tauschen */
+body.lefty #joy { left: auto; right: 9%; }
+body.lefty #dpad { left: auto; right: 6%; }
+body.lefty #dashwrap { right: auto; left: 8%; }
+body.lefty #btn-mute2 { right: auto; left: 8px; }
+/* Freunde einladen: nur in der Lobby, rechts oben im Bild (Position setzt fit() in app.js) */
+#btn-invite { position: absolute; right: 8px; top: 40px; z-index: 3; padding: 4px 7px; font-size: 11px; line-height: 1.2; display: flex; gap: 5px; align-items: center;
+  background: rgba(10,6,20,.88); border-color: #ffd640; color: #ffd640; letter-spacing: 1px; white-space: nowrap; }
+#btn-invite svg, #btn-share svg { fill: currentColor; stroke: currentColor; vertical-align: -3px; }
+#sharebox { position: fixed; inset: 0; z-index: 20; background: rgba(5,3,10,.7); display: flex; align-items: flex-end; justify-content: center; }
+#sharebox[hidden] { display: none; }
+#sharebox .sheet { width: min(420px, 100%); background: #16122c; border-top: 3px solid #ffd640; border-radius: 14px 14px 0 0;
+  padding: 16px 16px max(16px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+#sharebox .sheet-title { margin: 0 0 4px; text-align: center; color: #ffd640; font-weight: bold; letter-spacing: 1px; }
+#sharebox a.big { display: block; text-align: center; text-decoration: none; padding: 14px; border-radius: 10px; font-weight: bold; font-size: 17px; }
+#sharebox .share-sms { background: #3a3060; color: #fff; }
+#sharebox .share-wa { background: #25d366; color: #06301a; }
+#sharebox .share-tg { background: #2aabee; color: #04263a; }
+body:not([data-phase=lobby]) #btn-invite { display: none; }
+.daily-head { margin: 4px 0 8px; color: #ffd640; font-weight: bold; letter-spacing: 2px; font-size: 15px; text-align: center; }
+#toast { position: fixed; left: 50%; top: 40%; transform: translateX(-50%); z-index: 9; margin: 0; padding: 10px 16px; max-width: 86vw;
+  background: #180f22; border: 2px solid #ffd640; border-radius: 8px; color: #fff; font-size: 14px; text-align: center; }
 #btn-mute2 { position: absolute; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); padding: 4px 8px; font-size: 16px; background: rgba(0,0,0,.5); border-color: #4a3a7a; }
 #over { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); width: min(300px, 80vw); text-align: center; z-index: 2; }
 #over button:not(.big) { width: 100%; }
+#over #btn-challenge { margin: 8px 0; background: #25d366; color: #06301a; border-color: #06301a; font-weight: bold; }

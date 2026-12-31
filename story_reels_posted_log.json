@@ -93,7 +93,15 @@
       "bhangarh_fort",
       "ss_baychimo",
       "arnold_paole",
-      "mv_joyita"
+      "mv_joyita",
+      "salem_hexenprozesse",
+      "bell_witch",
+      "beelitz_heilstaetten",
+      "eastern_state_penitentiary",
+      "poveglia",
+      "aokigahara",
+      "katakomben_von_paris",
+      "mothman"
     ],
     "recent_music": [
       "theme.mp3"
@@ -491,7 +499,23 @@
       "Hexenprozesse von Pendle",
       "en:Gef (mongoose)",
       "Spuk von Rosenheim",
-      "Beelitz-Heilstätten"
+      "Beelitz-Heilstätten",
+      "Eastern State Penitentiary",
+      "en:Eastern State Penitentiary",
+      "Poveglia",
+      "en:Poveglia",
+      "Aokigahara",
+      "en:Aokigahara",
+      "Katakomben von Paris",
+      "en:Catacombs of Paris",
+      "Mothman",
+      "en:Mothman",
+      "Carroll A. Deering",
+      "en:Carroll A. Deering",
+      "Grubenunglück von Courrières",
+      "en:Courrières mine disaster",
+      "Wilhelm Gustloff (Schiff)",
+      "en:MV Wilhelm Gustloff"
     ]
   },
   "mysteries": {
@@ -587,7 +611,15 @@
       "london_hammer",
       "saqqara_bird",
       "dendera_licht",
-      "stein_kugeln_costa_rica"
+      "stein_kugeln_costa_rica",
+      "vela_zwischenfall",
+      "westall_ufo",
+      "kecksburg_ufo",
+      "shag_harbour_ufo",
+      "bloop",
+      "lost_cosmonauts",
+      "wasser_brennstoffzelle",
+      "roswell_zwischenfall"
     ],
     "recent_music": [
       "theme.mp3"
@@ -787,7 +819,26 @@
       "en:Vela incident",
       "Vela-Zwischenfall",
       "en:Westall UFO",
-      "en:Kecksburg UFO incident"
+      "en:Kecksburg UFO incident",
+      "en:Shag Harbour UFO incident",
+      "en:Bloop",
+      "Bloop",
+      "en:Lost Cosmonauts",
+      "Verschollene Kosmonauten",
+      "en:Stanley Meyer's water fuel cell",
+      "en:Water fuel cell",
+      "Roswell-Zwischenfall",
+      "en:Roswell incident",
+      "Area 51",
+      "en:Area 51",
+      "Phoenix Lights",
+      "Stonehenge",
+      "en:Stonehenge",
+      "Externsteine",
+      "en:Externsteine",
+      "Teotihuacán",
+      "Moai",
+      "en:Moai"
     ],
     "skipped": [
       "griechisches_feuer",

@@ -8,11 +8,15 @@ import { DurableObject } from "cloudflare:workers";
 import { SumoGame, FPS } from "../public/js/sumo.js";
 import { BlockGame } from "../public/js/blockstack.js";
 import { SnakeGame } from "../public/js/snakes.js";
-import { botSkill } from "../public/js/games.js";
+import { MazeGame } from "../public/js/coinmaze.js";
+import { PongGame } from "../public/js/quadpong.js";
+import { BombGame } from "../public/js/bombgrid.js";
+import { LavaGame } from "../public/js/lavaclimb.js";
+import { botSkill, dailyGame, DAILY_PLAN, GAMES } from "../public/js/games.js";
 import { checkName, botName, COLORS, FACES } from "./names.js";
 
 const POINTS = [10, 5, 2, 0];
-const ENGINES = { sumoice: SumoGame, blockstack: BlockGame, snakes: SnakeGame };
+const ENGINES = { sumoice: SumoGame, blockstack: BlockGame, snakes: SnakeGame, coinmaze: MazeGame, quadpong: PongGame, bombgrid: BombGame, lavaclimb: LavaGame };
 const gameKey = (g) => (g && ENGINES[g] ? g : "sumoice");
 const COUNTDOWN_S = 3;
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -58,15 +62,38 @@ async function leaderboard(request, env) {
   return json(data);
 }
 
+// Private Party: 5 Zeichen, Kleinbuchstaben/Ziffern (aus dem Einladungslink)
+function partyCode(v) { return /^[a-z0-9]{5}$/.test(v || "") ? v : ""; }
+const dailyOn = (env) => env.DAILY_MODE === "on";
+// naechste Mitternacht deutscher Zeit (ms)
+function nextBerlinMidnight(now = Date.now()) {
+  const wall = (ms) => Date.parse(new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date(ms)).replace(" ", "T") + "Z");
+  const off = wall(now) - now;
+  const d = new Date(wall(now)); d.setUTCHours(24, 0, 0, 0);
+  return d.getTime() - off;
+}
+const lobbySeconds = (env, party) => (party ? Number(env.PARTY_SECONDS || 60) : Number(env.LOBBY_SECONDS || 30));
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
     if (path === "/api/profile" && request.method === "POST") return profile(request, env);
     if (path === "/api/leaderboard") return leaderboard(request, env);
+    if (path === "/api/config") {
+      return json({ daily: dailyOn(env), game: dailyGame(), plan: DAILY_PLAN, nextChange: nextBerlinMidnight() });
+    }
+    if (path === "/api/daily") {   // Tages-Top-10 (nur Spieler, die der Veroeffentlichung zugestimmt haben) fuer die Mitternachts-Story
+      const day = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get("day") || "") ? url.searchParams.get("day") : berlinPeriods().day;
+      const data = await store(env).daily(day);
+      const game = DAILY_PLAN[new Date(day + "T12:00:00Z").getUTCDay()];
+      return json({ day, daily: dailyOn(env), game, title: GAMES[game].title, ...data });
+    }
     if (path === "/api/match") {
       const mm = env.MATCHMAKER.get(env.MATCHMAKER.idFromName("global"));
-      return mm.fetch(`https://mm/next?g=${gameKey(url.searchParams.get("g"))}`);
+      const party = partyCode(url.searchParams.get("party"));
+      const g = dailyOn(env) ? dailyGame() : gameKey(url.searchParams.get("g"));   // Spiel des Tages: nur dieses Spiel
+      return mm.fetch(`https://mm/next?g=${g}${party ? `&party=${party}` : ""}`);
     }
     const m = path.match(/^\/ws\/([a-z0-9-]{8,40})$/);
     if (m) {
@@ -86,16 +113,19 @@ export class Matchmaker extends DurableObject {
   }
 
   async fetch(request) {
-    const g = gameKey(new URL(request.url).searchParams.get("g"));
-    const lobbyMs = Number(this.env.LOBBY_SECONDS || 30) * 1000;
+    const q = new URL(request.url).searchParams;
+    const g = gameKey(q.get("g")), party = partyCode(q.get("party"));
+    const key = party ? `${g}|${party}` : g;   // Partys haben eigene Raeume, alle anderen landen gemeinsam im offenen Raum
+    const lobbyMs = lobbySeconds(this.env, party) * 1000;
     const now = Date.now();
-    let o = this.open[g];
+    for (const [k, v] of Object.entries(this.open)) if (now - v.created > 600000) delete this.open[k];
+    let o = this.open[key];
     // Neuer Raum, wenn der offene voll ist oder sein Countdown fast abgelaufen
     if (!o || o.count >= 4 || now - o.created > lobbyMs - 4000) {
-      o = this.open[g] = { room: crypto.randomUUID(), created: now, count: 0 };
+      o = this.open[key] = { room: crypto.randomUUID(), created: now, count: 0 };
     }
     o.count++;
-    return json({ room: o.room, game: g });
+    return json({ room: o.room, game: g, party });
   }
 }
 
@@ -114,7 +144,11 @@ export class Room extends DurableObject {
   }
 
   async fetch(request) {
-    if (!this.kind) this.kind = gameKey(new URL(request.url).searchParams.get("g"));
+    if (!this.kind) {
+      const q = new URL(request.url).searchParams;
+      this.kind = gameKey(q.get("g"));
+      this.party = partyCode(q.get("party"));
+    }
     const [client, server] = Object.values(new WebSocketPair());
     server.accept();
     const conn = { ws: server, slot: -1, budget: 90, last: Date.now() };
@@ -134,7 +168,7 @@ export class Room extends DurableObject {
   }
 
   publicSlots() {
-    return this.slots.map((s) => s && { name: s.name, color: s.color, face: s.face, bot: s.bot, left: !!s.left });
+    return this.slots.map((s) => s && { name: s.name, color: s.color, face: s.face, bot: s.bot, left: !!s.left, w: s.warm || 0 });
   }
 
   async onMessage(conn, data) {
@@ -156,11 +190,16 @@ export class Room extends DurableObject {
       conn.slot = seat;
       this.slots[seat] = { id: me.id, name: me.name, color: me.color, face: me.face, bot: false, ws: conn.ws };
       if (!this.lobbyEnds) {
-        this.lobbyEnds = Date.now() + Number(this.env.LOBBY_SECONDS || 30) * 1000;
+        this.lobbyEnds = Date.now() + lobbySeconds(this.env, this.party) * 1000;
         this.timer = setInterval(() => this.lobbyTick(), 250);
       }
       this.send(conn.ws, { t: "seat", seat, game: this.kind });
       this.lobbyTick();
+      return;
+    }
+    if (msg.t === "warm" && conn.slot >= 0 && this.phase === "lobby") {   // Lobby-Minispiel: Punkte fuer alle sichtbar
+      const n = Math.floor(Number(msg.n));
+      if (Number.isFinite(n) && this.slots[conn.slot]) this.slots[conn.slot].warm = Math.max(0, Math.min(99999, n));
       return;
     }
     if (msg.t === "in" && conn.slot >= 0 && this.game && this.phase === "play" && !this.slots[conn.slot].bot) {
@@ -189,7 +228,7 @@ export class Room extends DurableObject {
     const humans = this.slots.filter(Boolean).length;
     const left = Math.max(0, this.lobbyEnds - Date.now());
     if (humans === 4 || left === 0) return this.start();
-    this.broadcast({ t: "lobby", slots: this.publicSlots(), left: Math.ceil(left / 1000), game: this.kind });
+    this.broadcast({ t: "lobby", slots: this.publicSlots(), left: Math.ceil(left / 1000), game: this.kind, party: this.party || "" });
   }
 
   start() {
@@ -274,6 +313,9 @@ export class Store extends DurableObject {
       CREATE INDEX IF NOT EXISTS results_day ON results(day);
       CREATE INDEX IF NOT EXISTS results_week ON results(week);
       CREATE INDEX IF NOT EXISTS results_player ON results(player_id);`);
+    if (!this.sql.exec("PRAGMA table_info(players)").toArray().some((c) => c.name === "source")) {
+      this.sql.exec("ALTER TABLE players ADD COLUMN source TEXT");   // Herkunft beim ersten Besuch (Tageszahlen)
+    }
     if (!this.sql.exec("PRAGMA table_info(results)").toArray().some((c) => c.name === "game")) {
       this.sql.exec("ALTER TABLE results ADD COLUMN game TEXT");   // welches Spiel (fuer die Tagesliste)
     }
@@ -305,8 +347,9 @@ export class Store extends DurableObject {
       return { status: 200, data: { id: me.id, token: body.token, name: check.name, color, face, public_ok: publicOk } };
     }
     const id = crypto.randomUUID(), token = randomToken();
-    this.sql.exec("INSERT INTO players (id, name, token_hash, color, face, public_ok, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-      id, check.name, await sha256(token), color, face, publicOk, Date.now());
+    const source = /^[a-z0-9.-]{1,40}$/.test(String(body.source || "")) ? String(body.source) : null;
+    this.sql.exec("INSERT INTO players (id, name, token_hash, color, face, public_ok, created_at, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      id, check.name, await sha256(token), color, face, publicOk, Date.now(), source);
     return { status: 200, data: { id, token, name: check.name, color, face, public_ok: publicOk } };
   }
 
@@ -317,6 +360,22 @@ export class Store extends DurableObject {
       this.sql.exec("INSERT INTO results (match_id, player_id, place, points, humans, day, week, played_at, game) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
         matchId, r.player, r.place, r.points, r.humans, day, week, now, game);
     }
+  }
+
+  daily(day) {
+    const players = this.first("SELECT COUNT(DISTINCT player_id) AS n FROM results WHERE day = ?", day)?.n ?? 0;
+    const top = this.sql.exec(`SELECT p.name, p.color, p.face, SUM(r.points) AS points, SUM(r.place = 1) AS wins, COUNT(*) AS games
+      FROM results r JOIN players p ON p.id = r.player_id WHERE r.day = ? AND p.public_ok = 1
+      GROUP BY p.id ORDER BY points DESC, wins DESC, games ASC, MIN(r.played_at) ASC LIMIT 10`, day).toArray();
+    const rounds = this.first("SELECT COUNT(DISTINCT match_id) AS n FROM results WHERE day = ?", day)?.n ?? 0;
+    const together = this.first("SELECT COUNT(DISTINCT match_id) AS n FROM results WHERE day = ? AND humans > 1", day)?.n ?? 0;
+    const fresh = this.first(`SELECT COUNT(*) AS n FROM (SELECT player_id, MIN(day) AS d FROM results GROUP BY player_id)
+      WHERE d = ?`, day)?.n ?? 0;
+    // Herkunft der neuen Spieler (erster Besuch: Instagram, TikTok, Reddit, itch.io, Freunde ...)
+    const sources = Object.fromEntries(this.sql.exec(`SELECT COALESCE(p.source, 'unknown') AS s, COUNT(*) AS n
+      FROM (SELECT player_id, MIN(day) AS d FROM results GROUP BY player_id) f JOIN players p ON p.id = f.player_id
+      WHERE f.d = ? GROUP BY s ORDER BY n DESC`, day).toArray().map((r) => [r.s, r.n]));
+    return { players, rounds, together, fresh, sources, top };
   }
 
   leaderboard(period, publicOnly, me) {

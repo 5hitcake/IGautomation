@@ -214,6 +214,9 @@ def _run_all_quality_fail(tmp_path, monkeypatch, target):
     monkeypatch.setattr(sp, "special_for", lambda *a, **k: None)  # unabhaengig vom heutigen Datum
     monkeypatch.setattr(sp, "QUALITY_TIME_RESERVE", timedelta(days=-2))  # unabhaengig von der Uhrzeit
     monkeypatch.setattr(sp, "READY", str(tmp_path / "ready.json"))  # echtes ready.json nicht anfassen
+    # unabhaengig von der Uhrzeit: kurz vor dem Termin (z. B. 17:00 UTC fuer 17:07) bricht main() sonst
+    # wegen "Keine Zeit mehr" vorzeitig ab
+    monkeypatch.setattr(sp, "QUALITY_TIME_RESERVE", sp.timedelta(days=-1))
     out = tmp_path / "out.txt"
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
 

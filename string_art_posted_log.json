@@ -373,6 +373,72 @@
    "kind": "trending",
    "date": "2026-12-27T09:54:00+00:00",
    "title": "Frida Kahlo"
+  },
+  {
+   "id": "gorilla",
+   "kind": "animal",
+   "date": "2026-12-27T15:53:22+00:00",
+   "title": "Gorilla"
+  },
+  {
+   "id": "iris",
+   "kind": "illusion",
+   "date": "2026-12-27T20:53:37+00:00",
+   "title": "Hypnotic Iris"
+  },
+  {
+   "id": "trend_michael_jackson",
+   "kind": "trending",
+   "date": "2026-12-28T09:53:23+00:00",
+   "title": "Michael Jackson"
+  },
+  {
+   "id": "wormhole",
+   "kind": "illusion",
+   "date": "2026-12-28T20:53:14+00:00",
+   "title": "Wormhole"
+  },
+  {
+   "id": "trend_che_guevara",
+   "kind": "trending",
+   "date": "2026-12-29T09:53:03+00:00",
+   "title": "Che Guevara"
+  },
+  {
+   "id": "darthvader",
+   "kind": "superhero",
+   "date": "2026-12-29T15:53:24+00:00",
+   "title": "Darth Vader"
+  },
+  {
+   "id": "donut",
+   "kind": "illusion",
+   "date": "2026-12-29T20:53:40+00:00",
+   "title": "Thread Donut"
+  },
+  {
+   "id": "trend_draymond_green",
+   "kind": "trending",
+   "date": "2026-12-30T09:53:18+00:00",
+   "title": "Draymond Green"
+  },
+  {
+   "id": "party_pug",
+   "kind": "animal",
+   "date": "2026-12-30T15:53:02+00:00",
+   "title": "Party Pug"
+  },
+  {
+   "id": "hypno",
+   "kind": "illusion",
+   "date": "2026-12-30T20:53:28+00:00",
+   "title": "Hypno Spiral"
+  },
+  {
+   "id": "yoda",
+   "kind": "superhero",
+   "date": "2026-12-31T15:53:03+00:00",
+   "title": "Yoda"
   }
  ],
  "skipped": [
@@ -487,6 +553,35 @@
   {
    "id": "trend_james_bond",
    "date": "2026-12-27T09:54:00+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_clint_eastwood",
+   "date": "2026-12-27T15:53:22+00:00"
+  },
+  {
+   "id": "liberty",
+   "date": "2026-12-27T15:53:22+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_xxx_return_of_xander_cage",
+   "date": "2026-12-29T15:53:24+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_beatrix_potter",
+   "date": "2026-12-29T15:53:24+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "trend_spider_man_brand_new_day",
+   "date": "2026-12-31T15:53:03+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "dalmatian",
+   "date": "2026-12-31T15:53:03+00:00",
    "reason": "quality"
   }
  ]

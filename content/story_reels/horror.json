@@ -4289,6 +4289,395 @@
       },
       "source": "https://de.wikipedia.org/wiki/Beelitz-Heilst%C3%A4tten",
       "generated": "2026-12-27"
+    },
+    {
+      "id": "eastern_state_penitentiary",
+      "hook": {
+        "text": "Ein Gefängnis wie ein mittelalterliches Schloss.",
+        "image": "aerial view of Eastern State Penitentiary in 19th century Philadelphia, resembling a medieval castle"
+      },
+      "scenes": [
+        {
+          "text": "1829 öffnete das Eastern State Penitentiary in Philadelphia.",
+          "image": "old photograph of the prison's entrance, 19th century Philadelphia, horse-drawn carriages"
+        },
+        {
+          "text": "Das Gefängnis war nach reformerischen Grundansätzen konstruiert.",
+          "image": "architectural drawing of the prison's radial design, 19th century"
+        },
+        {
+          "text": "Jede Zelle hatte einen abgetrennten Außenbereich für *Isolationshaft*.",
+          "image": "solitary confinement cell with a small outdoor area, 19th century prison architecture"
+        },
+        {
+          "text": "Berühmte Insassen waren Al Capone und Willie Sutton.",
+          "image": "reconstructed cell of Al Capone, 20th century prison interior"
+        },
+        {
+          "text": "Heute ist das Gefängnis ein Museum und *National Historic Landmark*.",
+          "image": "modern photograph of the prison's courtyard, tourists, 21st century Philadelphia"
+        },
+        {
+          "text": "Das Museum zeigt den Zustand von Zellen aus verschiedenen Phasen und eine Zelle wie in Guantánamo Bay.",
+          "image": "exhibition room with old prison cells and a replica of a Guantanamo Bay cell, museum visitors, 21st century"
+        }
+      ],
+      "question": "Würdest du es besuchen?",
+      "tags": [
+        "#EasternStatePenitentiary",
+        "#Geschichte"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "source": "https://de.wikipedia.org/wiki/Eastern_State_Penitentiary",
+      "generated": "2026-12-27"
+    },
+    {
+      "id": "poveglia",
+      "hook": {
+        "text": "Ein altes Krankenhaus auf einer verlassenen Insel.",
+        "image": "abandoned hospital on a small island in the venetian lagoon, 19th century, overgrown with vegetation"
+      },
+      "scenes": [
+        {
+          "text": "Poveglia, eine Insel in der Lagune von Venedig, hat eine *dunkle Geschichte*.",
+          "image": "aerial view of Poveglia island, 19th century, with a canal separating two parts, ref: true"
+        },
+        {
+          "text": "Im 18. Jahrhundert wurde hier ein *Lazzaretto* errichtet.",
+          "image": "provisional Lazzaretto building on Poveglia, 1793, with wooden houses and boats, ref: true"
+        },
+        {
+          "text": "Die Insel diente als Quarantäne-Station für *Pest*- und *Cholera*-Kranke.",
+          "image": "quarantine station on Poveglia, 19th century, with patients and doctors in historical clothing"
+        },
+        {
+          "text": "Heute ist die Insel *verlassen* und die Gebäude sind verfallen.",
+          "image": "abandoned buildings on Poveglia, 20th century, with overgrown gardens and a sense of decay"
+        },
+        {
+          "text": "Ein Verein kämpft für den Erhalt der Insel als *ökolgisches Refugium*.",
+          "image": "members of the Poveglia per tutti association, 21st century, in front of a restored building on the island"
+        },
+        {
+          "text": "Die Zukunft der Insel ist *unsicher*, trotz Bemühungen um ihre Erhaltung.",
+          "image": "aerial view of Poveglia island, 21st century, with a mix of restored and abandoned buildings, ref: true"
+        }
+      ],
+      "question": "Soll die Insel restauriert werden?",
+      "tags": [
+        "#Poveglia",
+        "#LaguneVenedig",
+        "#GeschichteItaliens"
+      ],
+      "kicker": "Wahre Begebenheit",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Poveglia_Closeup_of_Hospital.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Poveglia_Closeup_of_Hospital.jpg",
+        "author": "unbekannt",
+        "license": "CC BY-SA 3.0",
+        "description": "",
+        "page": "https://commons.wikimedia.org/wiki/File:Poveglia_Closeup_of_Hospital.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Poveglia",
+      "generated": "2026-12-28"
+    },
+    {
+      "id": "aokigahara",
+      "hook": {
+        "text": "Ein Wald, in dem viele Menschen Selbstmord begehen.",
+        "image": "dense forest with tall trees and fog, 1990s Japan"
+      },
+      "scenes": [
+        {
+          "text": "Der Aokigahara ist ein dichter Wald in Japan, bekannt für seine einzigartige Flora und Fauna.",
+          "image": "forest floor with moss and ferns, 1990s Japan",
+          "ref": true
+        },
+        {
+          "text": "Der Wald ist Teil des Fuji-Hakone-Izu-Nationalparks und steht unter besonderem Natur- und Denkmalschutz.",
+          "image": "map of the national park, 1990s Japan"
+        },
+        {
+          "text": "Trotz seines Naturschutzes ist der Aokigahara auch ein Ort, an dem viele Menschen Selbstmord begehen.",
+          "image": "police tape in the forest, 1990s Japan"
+        },
+        {
+          "text": "Die Gründe dafür sind unklar, aber es wird vermutet, dass zwei Romane eines japanischen Schriftstellers dazu beigetragen haben.",
+          "image": "book covers of the two novels, 1950s and 1960s Japan"
+        },
+        {
+          "text": "Einige glauben, dass der Wald verflucht ist und die Geister von Opfern der Vergangenheit noch heute dort hausen.",
+          "image": "abandoned and eerie forest path, 1990s Japan"
+        },
+        {
+          "text": "Die lokale Behörde bemüht sich, weitere Selbsttötungen zu verhindern und den Wald zu schützen.",
+          "image": "signs and warnings in the forest, 1990s Japan"
+        }
+      ],
+      "question": "Ist der Aokigahara verflucht?",
+      "tags": [
+        "#Aokigahara",
+        "#Selbstmordwald"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Lake_Sai_and_Aokigahara_from_Koyodai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Lake_Sai_and_Aokigahara_from_Koyodai.jpg",
+        "author": "Alpsdake",
+        "license": "CC BY-SA 3.0",
+        "description": "Saiko Lake and Aokigahara from Koyodai",
+        "page": "https://commons.wikimedia.org/wiki/File:Lake_Sai_and_Aokigahara_from_Koyodai.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Aokigahara",
+      "generated": "2026-12-28"
+    },
+    {
+      "id": "katakomben_von_paris",
+      "hook": {
+        "text": "Unter Paris liegen 300 Kilometer Tunnel.",
+        "image": "underground tunnel system in 18th century Paris, dim light"
+      },
+      "scenes": [
+        {
+          "text": "Die Katakomben von Paris sind ein Beinhaus für sechs Millionen Tote.",
+          "image": "ossuary in 18th century Paris, stone walls, skulls and bones",
+          "ref": true
+        },
+        {
+          "text": "Die Tunnel entstanden durch Steinbrüche im 18. Jahrhundert.",
+          "image": "quarry workers in 18th century Paris, pickaxes and lanterns"
+        },
+        {
+          "text": "Die Katakomben wurden zu einem Museum ausgebaut und 1809 eröffnet.",
+          "image": "museum entrance in 19th century Paris, stone walls, visitors"
+        },
+        {
+          "text": "Heute sind nur zwei Kilometer zugänglich und können besichtigt werden.",
+          "image": "narrow tunnel in modern Paris, stone walls, visitors, dim light"
+        },
+        {
+          "text": "Eine Subkulturszene, die Cataphiles, erforscht die ungesicherten Stollen illegal.",
+          "image": "cataphiles in modern Paris, helmets and headlamps, exploring tunnels"
+        },
+        {
+          "text": "Die Polizei bekämpft illegale Konzerte und Partys in den Katakomben.",
+          "image": "police officers in modern Paris, helmets and flashlights, in tunnels"
+        }
+      ],
+      "question": "Würdest du die Katakomben besuchen?",
+      "tags": [
+        "#katakomben",
+        "#paris"
+      ],
+      "kicker": "Wahre Begebenheit",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Paris_Catacombs_Entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Paris_Catacombs_Entrance.jpg",
+        "author": "Campola",
+        "license": "CC BY 3.0",
+        "description": "Entrance of Paris Catacombs",
+        "page": "https://commons.wikimedia.org/wiki/File:Paris_Catacombs_Entrance.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Katakomben_von_Paris",
+      "generated": "2026-12-29"
+    },
+    {
+      "id": "mothman",
+      "hook": {
+        "text": "Ein Auto fährt durch die Nacht. Plötzlich erscheint ein *geflügelter Schatten*.",
+        "image": "a car driving on a road at night in 1960s West Virginia, with a dark figure in the background"
+      },
+      "scenes": [
+        {
+          "text": "1966: Zwei Ehepaare sehen in Point Pleasant ein *menschähnliches Wesen* mit Flügeln.",
+          "image": "two couples in a car, looking at a large, winged creature in the distance, 1960s West Virginia, night",
+          "ref": true
+        },
+        {
+          "text": "Die Gestalt hat *leuchtend rote Augen* und ist etwa 7 Fuß groß.",
+          "image": "a large, winged creature with glowing red eyes, standing on a hill, 1960s West Virginia, night"
+        },
+        {
+          "text": "Die Ehepaare fliehen und melden den Vorfall dem Sheriff.",
+          "image": "a sheriff's car at night, with two couples talking to the sheriff, 1960s West Virginia"
+        },
+        {
+          "text": "Weitere Sichtungen folgen. Der Mothman wird zu einem *Vorboten von Unglück*.",
+          "image": "a newspaper headline about the Mothman, with a picture of a bridge in the background, 1960s West Virginia"
+        },
+        {
+          "text": "13 Monate später: Die Silver Bridge in Point Pleasant *stürzt ein*.",
+          "image": "a bridge collapsing at night, with cars falling into the water, 1960s West Virginia"
+        },
+        {
+          "text": "46 Menschen sterben. Der Mothman wird zum *Symbol von Tragödie*.",
+          "image": "a memorial for the victims of the bridge collapse, with a picture of the Mothman in the background, 1960s West Virginia"
+        }
+      ],
+      "question": "War der Mothman ein Omen?",
+      "tags": [
+        "#Mothman",
+        "#PointPleasant"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Mothman_Artist%27s_Impression.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Mothman_Artist's_Impression.png",
+        "author": "Tim Bertelink",
+        "license": "CC BY-SA 4.0",
+        "description": "Artist's impression of the mothman",
+        "page": "https://commons.wikimedia.org/wiki/File:Mothman_Artist%27s_Impression.png"
+      },
+      "source": "https://de.wikipedia.org/wiki/Mothman",
+      "generated": "2026-12-29"
+    },
+    {
+      "id": "carroll_a_deering",
+      "hook": {
+        "text": "Ein Schiff liegt verlassen auf den Sandbänken vor Cape Hatteras.",
+        "image": "shipwreck on sandy beach at Cape Hatteras, stormy weather, 1920s USA, ref: true"
+      },
+      "scenes": [
+        {
+          "text": "Die Carroll A. Deering, ein Fünfmastgaffelschoner, war auf einer Fahrt von Barbados nach Newport News.",
+          "image": "sailing ship at sea, 1920s USA, stormy weather"
+        },
+        {
+          "text": "Am 29. Januar 1921 passierte das Schiff das Feuerschiff No. 80 bei Cape Lookout.",
+          "image": "lighthouse ship at sea, 1920s USA, stormy weather"
+        },
+        {
+          "text": "Ein Mann an Bord gab über Megafon bekannt, dass zwei Anker verloren gegangen seien.",
+          "image": "man on ship deck with megaphone, 1920s USA, stormy weather"
+        },
+        {
+          "text": "Das war der letzte Kontakt mit der Carroll A. Deering, deren Besatzung *nie wieder gesehen wurde*.",
+          "image": "empty ship deck, 1920s USA, stormy weather"
+        },
+        {
+          "text": "Am 31. Januar 1921 wurde das Wrack des Schiffes auf den Sandbänken vor Cape Hatteras entdeckt.",
+          "image": "shipwreck on sandy beach at Cape Hatteras, stormy weather, 1920s USA, ref: true"
+        },
+        {
+          "text": "Die Untersuchung ergab, dass das Schiff von seiner Besatzung *vollständig verlassen worden war*, ohne erkennbaren Grund.",
+          "image": "abandoned ship interior, 1920s USA, empty rooms"
+        }
+      ],
+      "question": "Was geschah mit der Besatzung?",
+      "tags": [
+        "#carrolladeering",
+        "#geisterschiff"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Deering2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Deering2.jpg",
+        "author": "unbekannt",
+        "license": "Public domain",
+        "description": "Carroll A. Deering as seen from the Cape Lookout lightship on January 28, 1921. (US Coast Guard) This image is a work of a United States Coast Guard employee, taken or made during the course of an employee's official duties. As a work of the U.S. federal government, the image is in the public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Deering2.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Carroll_A._Deering",
+      "generated": "2026-12-30"
+    },
+    {
+      "id": "courrieres",
+      "hook": {
+        "text": "Ein Bergwerk explodierte. 1.099 Tote.",
+        "image": "mining disaster scene in 1900s France, dark and dusty"
+      },
+      "scenes": [
+        {
+          "text": "Am 10. März 1906 kam es in Courrières zu einer *Kohlenstaubexplosion*.",
+          "image": "mining town in northern France, 1900s, foggy morning",
+          "ref": true
+        },
+        {
+          "text": "1.800 Bergleute arbeiteten unter Tage, als die Explosion die Grube erschütterte.",
+          "image": "miners working underground, 1900s, dim light"
+        },
+        {
+          "text": "Die genaue Ursache der Explosion blieb *ungeklärt*.",
+          "image": "investigators examining the damaged mine, 1900s, serious faces"
+        },
+        {
+          "text": "Eine deutsche Rettungsmannschaft kam aus dem Ruhrgebiet, um zu helfen.",
+          "image": "German rescue team arriving at the mine, 1900s, determined looks"
+        },
+        {
+          "text": "Sie bargen Tote und suchten nach Überlebenden in den Gasschwaden.",
+          "image": "rescue team searching for survivors, 1900s, hazardous conditions",
+          "ref": true
+        },
+        {
+          "text": "13 Überlebende wurden 20 Tage nach der Explosion gerettet.",
+          "image": "rescued miners being taken to safety, 1900s, relieved faces"
+        }
+      ],
+      "question": "Könnten sie gerettet werden?",
+      "tags": [
+        "#GrubenunglückVonCourrières",
+        "#Bergwerkskatastrophe"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Sallaumines_-_Apr%C3%A8s_la_Catastrophe_du_10_mars_1906.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Sallaumines_-_Après_la_Catastrophe_du_10_mars_1906.jpg",
+        "author": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "description": "Compagnie des mines de Courrières, France.",
+        "page": "https://commons.wikimedia.org/wiki/File:Sallaumines_-_Apr%C3%A8s_la_Catastrophe_du_10_mars_1906.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Grubenungl%C3%BCck_von_Courri%C3%A8res",
+      "generated": "2026-12-30"
+    },
+    {
+      "id": "wilhelm_gustloff",
+      "hook": {
+        "text": "Ein Schiff mit 9000 Menschen an Bord sank in nur 55 Minuten.",
+        "image": "German ship in the Baltic Sea at night, 1940s, with lifeboats and people on deck"
+      },
+      "scenes": [
+        {
+          "text": "Die Wilhelm Gustloff war ein Kabinen-Fahrgastschiff der NS-Organisation Deutsche Arbeitsfront.",
+          "image": "1930s German cruise ship with Nazi flags, sunny day, people on deck",
+          "ref": true
+        },
+        {
+          "text": "Nach Kriegsbeginn wurde es als Lazarett- und Truppentransporter verwendet.",
+          "image": "German ship in a harbor, 1940s, with military equipment and soldiers on deck"
+        },
+        {
+          "text": "Am 30. Januar 1945 wurde es vor der Küste Pommerns von einem sowjetischen U-Boot torpediert.",
+          "image": "German ship in the Baltic Sea at night, 1940s, with explosion and fire"
+        },
+        {
+          "text": "Das Schiff sank in nur 55 Minuten, zwischen 4000 und 9000 Menschen starben.",
+          "image": "People in lifeboats on the Baltic Sea at night, 1940s, with a sinking ship in the background"
+        },
+        {
+          "text": "Die genaue Anzahl der Opfer ist bis heute nicht bekannt.",
+          "image": "German ship sinking in the Baltic Sea at night, 1940s, with people in the water"
+        },
+        {
+          "text": "Die Versenkung der Wilhelm Gustloff war eine der verlustreichsten Katastrophen der Seefahrt.",
+          "image": "Memorial for the victims of the Wilhelm Gustloff, 1940s, with a German ship in the background"
+        }
+      ],
+      "question": "War es ein Unfall oder ein Kriegsverbrechen?",
+      "tags": [
+        "#WilhelmGustloff",
+        "#Schiffskatastrophe"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Bundesarchiv_Bild_183-H27992%2C_Lazarettschiff_%22Wilhelm_Gustloff%22_in_Danzig.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Bundesarchiv_Bild_183-H27992,_Lazarettschiff_\"Wilhelm_Gustloff\"_in_Danzig.jpg",
+        "author": "Sönnke, Hans",
+        "license": "CC BY-SA 3.0 de",
+        "description": "For documentary purposes the German Federal Archive often retained the original image captions, which may be erroneous, biased, obsolete or politically extreme. Scherl Bilderdienst: II. Weltkrieg 1939 - 1945, Überfall auf Polen am 1. September 1939. Das KdF - Schiff \"Wilhelm Gustloff\" wird als Lazar",
+        "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H27992,_Lazarettschiff_%22Wilhelm_Gustloff%22_in_Danzig.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Wilhelm_Gustloff_(Schiff)",
+      "generated": "2026-12-31"
     }
   ]
 }

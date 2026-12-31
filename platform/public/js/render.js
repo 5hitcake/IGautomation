@@ -236,11 +236,11 @@ export function drawGame(ctx, st, slots, seat, t, fx, aim = null) {
   strip(ctx, slots, seat, st.p.map((p) => (!p.alive ? "OUT" : p.cd === 0 ? "DASH" : "...")));
 }
 
-export function drawLobby(ctx, slots, seat, left, t, title = "SUMO ICE", rule = "PUSH THEM INTO THE WATER") {
+export function drawLobby(ctx, slots, seat, left, t, title = "SUMO ICE", rule = "PUSH THEM INTO THE WATER", warm = null, party = "") {
   rect(ctx, 0, 0, W - 1, H - 1, BG);
   stars(ctx, t);
-  topBar(ctx, title, "LOBBY");
-  text(ctx, W / 2, 34, "FINDING RIVALS", WHITE, { center: true, shadow: INK });
+  topBar(ctx, title, party ? `PARTY ${party}` : "LOBBY");
+  text(ctx, W / 2, 34, party ? "WAITING FOR FRIENDS" : "FINDING RIVALS", WHITE, { center: true, shadow: INK });
   const dots = ".".repeat(1 + (Math.floor(t * 2) % 3));
   text(ctx, W / 2, 46, dots, GREY, { center: true });
   text(ctx, W / 2, 62, String(left), GOLD, { scale: 4, center: true, shadow: INK });
@@ -249,16 +249,28 @@ export function drawLobby(ctx, slots, seat, left, t, title = "SUMO ICE", rule = 
     rect(ctx, 14, y, 165, y + 28, i === seat ? "#2e2652" : "#211a3c");
     if (i === seat) frame(ctx, 14, y, 165, y + 28, GOLD);
     if (s) {
-      puck(ctx, 30, y + 14, s.color, s.face, [0, 1]);
+      const mine = i === seat && warm;
+      const sh = mine ? Math.round(Math.sin(t * 60) * Math.min(2, warm.heat * 2)) : 0;
+      puck(ctx, 30 + sh, y + 14, s.color, s.face, mine && warm.dir ? warm.dir : [0, 1]);
       text(ctx, 46, y + 7, s.name, WHITE);
+      const w = mine ? warm.score : s.w || 0;
+      if (w > 0) text(ctx, 160 - textWidth(String(w)), y + 7, String(w), mine ? GOLD : "#ffb070");
       text(ctx, 46, y + 17, i === seat ? "YOU" : s.bot ? "~ BOT" : "READY", i === seat ? GOLD : GREY);
     } else {
       ring(ctx, 22, y + 6, 38, y + 22, "#3a3060");
       text(ctx, 46, y + 11, "WAITING" + dots, "#5a5480");
     }
   }
-  text(ctx, W / 2, 262, "EMPTY SEATS GET BOTS", GREY, { center: true });
-  text(ctx, W / 2, 274, `WHEN THE TIMER HITS 0`, GREY, { center: true });
+  if (warm) {   // Lobby-Minispiel
+    const k = Math.min(1, warm.heat);
+    rect(ctx, 14, 250, 165, 257, INK);
+    rect(ctx, 15, 251, 15 + Math.round(149 * k), 256, k > 0.8 ? "#ff6a3a" : k > 0.4 ? GOLD : "#7cf29a");
+    text(ctx, W / 2, 262, warm.score ? `WARM-UP ${warm.score}  BEST ${warm.best}` : "SPIN THE STICK + TAP THE", warm.score ? WHITE : GREY, { center: true });
+    text(ctx, W / 2, 274, warm.score ? (warm.heat > 0.8 ? "ON FIRE!" : "KEEP SPINNING!") : "BUTTON TO WARM UP!", warm.heat > 0.8 ? "#ff6a3a" : GREY, { center: true });
+  } else {
+    text(ctx, W / 2, 262, "EMPTY SEATS GET BOTS", GREY, { center: true });
+    text(ctx, W / 2, 274, `WHEN THE TIMER HITS 0`, GREY, { center: true });
+  }
   text(ctx, W / 2, 296, rule, "#96c8ff", { center: true });
 }
 

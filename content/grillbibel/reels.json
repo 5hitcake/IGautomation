@@ -180,6 +180,17 @@
     [
      "ribeye"
     ]
+   ],
+   [
+    "garen",
+    "Indirekt fertiggaren",
+    [
+     "ribeye"
+    ],
+    {
+     "fertig": true,
+     "von": 30
+    }
    ]
   ]
  },
@@ -350,6 +361,17 @@
     [
      "nackensteak"
     ]
+   ],
+   [
+    "garen",
+    "Indirekt fertiggaren",
+    [
+     "nackensteak"
+    ],
+    {
+     "fertig": true,
+     "von": 30
+    }
    ]
   ]
  },
@@ -397,7 +419,8 @@
      "bacon",
      "kartoffeln",
      "schweinenacken",
-     "paprika"
+     "paprika",
+     "zwiebel"
     ]
    ]
   ]
@@ -529,6 +552,13 @@
   ],
   "vorgang": [
    [
+    "wuerzen",
+    "Würzen",
+    [
+     "haehnchenkeulen"
+    ]
+   ],
+   [
     "wenden",
     "Angrillen",
     [
@@ -616,6 +646,17 @@
     [
      "putenbrust"
     ]
+   ],
+   [
+    "garen",
+    "Indirekt fertiggaren",
+    [
+     "putenbrust"
+    ],
+    {
+     "fertig": true,
+     "von": 30
+    }
    ]
   ]
  },
@@ -638,6 +679,11 @@
     "vorgekocht"
    ],
    [
+    "brokkoli",
+    "Brokkoli",
+    "1 Handvoll pro Person"
+   ],
+   [
     "knoblauch",
     "Knoblauch",
     "für die Beilagen"
@@ -650,18 +696,78 @@
   ],
   "vorgang": [
    [
-    "pfanne",
-    "Kartoffeln braten",
+    "beilagen",
+    "Beilagen würzen",
     [
-     "kartoffeln"
-    ]
+     "kartoffeln",
+     "brokkoli"
+    ],
+    {
+     "dazu": [
+      "knoblauch"
+     ]
+    }
    ],
    [
-    "wenden",
+    "platte",
+    "Auf die Plancha",
+    [
+     "kartoffeln",
+     "brokkoli"
+    ],
+    {
+     "neu": [
+      "kartoffeln",
+      "brokkoli"
+     ],
+     "zeit": "ca. 20 Min",
+     "dazu": [
+      "knoblauch"
+     ],
+     "gar_bis": 0.75
+    }
+   ],
+   [
+    "platte",
     "Lachs grillen",
     [
+     "kartoffeln",
+     "brokkoli",
      "lachs"
-    ]
+    ],
+    {
+     "neu": [
+      "lachs"
+     ],
+     "haupt": "lachs",
+     "zeit": "5 Min Haut · 3 Min Fleisch",
+     "probe": true,
+     "dazu": [
+      "knoblauch"
+     ],
+     "gar_von": 0.75
+    }
+   ],
+   [
+    "platte",
+    "Mit Zitrone servieren",
+    [
+     "kartoffeln",
+     "brokkoli",
+     "lachs",
+     "zitrone"
+    ],
+    {
+     "neu": [
+      "zitrone"
+     ],
+     "haupt": "lachs",
+     "brett": true,
+     "dazu": [
+      "knoblauch"
+     ],
+     "gar_von": 1.0
+    }
    ]
   ]
  },
@@ -701,7 +807,10 @@
     [
      "garnelen",
      "limette",
-     "chili"
+     "chili",
+     "rosmarin",
+     "knoblauch",
+     "kraeuter"
     ]
    ],
    [
@@ -759,7 +868,9 @@
     [
      "garnelen",
      "tomaten",
-     "chili"
+     "chili",
+     "knoblauch",
+     "zwiebel_rot"
     ]
    ],
    [
@@ -767,7 +878,9 @@
     "Garen",
     [
      "tomaten",
-     "chili"
+     "chili",
+     "knoblauch",
+     "zwiebel_rot"
     ],
     {
      "ganz": "garnelen"
@@ -869,6 +982,17 @@
     [
      "lammkarree"
     ]
+   ],
+   [
+    "garen",
+    "Indirekt fertiggaren",
+    [
+     "lammkarree"
+    ],
+    {
+     "fertig": true,
+     "von": 30
+    }
    ]
   ]
  },
@@ -903,11 +1027,33 @@
   ],
   "vorgang": [
    [
-    "schneiden",
+    "mengen",
     "Gemüsebett",
     [
-     "moehren"
+     "kartoffeln",
+     "moehren",
+     "paprika",
+     "zwiebel",
+     "knoblauch"
     ]
+   ],
+   [
+    "ruehren",
+    "Marinade mixen",
+    [
+     "oel",
+     "orange"
+    ],
+    {
+     "farbe": [
+      196,
+      120,
+      30
+     ],
+     "stuecke": [
+      "rosmarin"
+     ]
+    }
    ],
    [
     "pinseln",
@@ -1203,23 +1349,36 @@
   ],
   "vorgang": [
    [
-    "wenden",
-    "Rösten",
-    [
-     "mais"
-    ]
-   ],
-   [
-    "pinseln",
-    "Mit Butter bestreichen",
+    "pfanne",
+    "In Butter rösten",
     [
      "mais"
     ],
     {
-     "farbe": [
-      250,
+     "sosse": [
+      246,
+      200,
+      84
+     ],
+     "zeit": "ca. 20 Min"
+    }
+   ],
+   [
+    "pfanne",
+    "Knoblauch & Ahornsirup",
+    [
+     "mais"
+    ],
+    {
+     "sosse": [
       196,
-      60
+      112,
+      30
+     ],
+     "drin": true,
+     "dazu": [
+      "knoblauch",
+      "kraeuter"
      ]
     }
    ]
@@ -1261,14 +1420,17 @@
     [
      "mais",
      "paprika",
-     "kaese"
+     "kaese",
+     "knoblauch",
+     "kraeuter"
     ],
     {
      "dressing": [
       248,
       246,
       238
-     ]
+     ],
+     "sosse_drin": true
     }
    ],
    [
@@ -1575,7 +1737,10 @@
       142,
       34
      ],
-     "pfanne": true
+     "pfanne": true,
+     "drin": [
+      "knoblauch"
+     ]
     }
    ],
    [
@@ -1589,6 +1754,9 @@
       206,
       124,
       30
+     ],
+     "unten": [
+      "knoblauch"
      ]
     }
    ]
@@ -1677,7 +1845,12 @@
     "Tomaten grillen",
     [
      "tomaten"
-    ]
+    ],
+    {
+     "dazu": [
+      "knoblauch"
+     ]
+    }
    ],
    [
     "wenden",
@@ -1692,7 +1865,8 @@
     [
      "brot_gar",
      "burrata",
-     "tomaten"
+     "tomaten",
+     "kraeuter"
     ],
     {
      "teile": 18,
@@ -1792,7 +1966,8 @@
      "teig",
      "maismehl",
      "ei",
-     "butter"
+     "butter",
+     "zitrone"
     ],
     {
      "farbe": [
@@ -1913,6 +2088,11 @@
     "zwiebel",
     "1 Zwiebel",
     "gehackt"
+   ],
+   [
+    "knoblauch",
+    "1 Knoblauchzehe",
+    "gehackt"
    ]
   ],
   "vorgang": [
@@ -1921,23 +2101,99 @@
     "Bacon anbraten",
     [
      "bacon"
-    ]
+    ],
+    {
+     "sek": 1.5
+    }
+   ],
+   [
+    "abtropfen",
+    "Bacon abtropfen lassen",
+    [
+     "bacon"
+    ],
+    {
+     "zeit": "Kommt später zurück in die Sauce"
+    }
+   ],
+   [
+    "pfanne",
+    "Zwiebel & Knoblauch",
+    [
+     "zwiebel",
+     "knoblauch"
+    ],
+    {
+     "groesse": 54,
+     "teile": 40,
+     "zeit": "im Bratfett andünsten",
+     "sek": 1.5
+    }
+   ],
+   [
+    "pfanne",
+    "Mit Bourbon ablöschen",
+    [],
+    {
+     "drin": true,
+     "giessen": "bourbon",
+     "zeit": "kurz einreduzieren"
+    }
+   ],
+   [
+    "ruehren",
+    "Ketchup & Würze",
+    [
+     "ketchup",
+     "essig",
+     "melasse",
+     "senf"
+    ],
+    {
+     "basis": [
+      150,
+      88,
+      32
+     ],
+     "farbe": [
+      150,
+      34,
+      16
+     ],
+     "pfanne": true,
+     "drin": [
+      "zwiebel"
+     ],
+     "nacheinander": true,
+     "zeit": "Essig · Melasse · Senf · Chili",
+     "sek": 3,
+     "stuecke": [
+      "chili"
+     ],
+     "stueck_gr": 24
+    }
    ],
    [
     "einkochen",
     "Einkochen",
-    [
-     "ketchup",
-     "bourbon",
-     "bbqsauce"
-    ],
+    [],
     {
-     "farbe": [
-      108,
-      32,
+     "basis": [
+      150,
+      34,
       16
      ],
-     "pfanne": true
+     "farbe": [
+      96,
+      28,
+      14
+     ],
+     "pfanne": true,
+     "drin": [
+      "zwiebel"
+     ],
+     "uhr": true,
+     "zeit": "1,5–2 Std"
     }
    ],
    [
@@ -1946,19 +2202,24 @@
     [],
     {
      "farbe": [
-      108,
-      32,
-      16
+      96,
+      28,
+      14
      ],
      "basis": [
-      108,
-      32,
-      16
+      96,
+      28,
+      14
      ],
      "pfanne": true,
      "drin": [
+      "zwiebel"
+     ],
+     "stuecke": [
       "bacon"
-     ]
+     ],
+     "stuecke_gar": true,
+     "stueck_gr": 92
     }
    ]
   ]
@@ -2076,7 +2337,7 @@
    ],
    [
     "mengen",
-    "Dressing unterheben",
+    "BBQ-Dressing unterheben",
     [
      "gurke",
      "zwiebel_rot",
@@ -2192,21 +2453,57 @@
   "vorgang": [
    [
     "pfanne",
-    "Andünsten",
+    "Zwiebel & Knoblauch",
     [
      "zwiebel",
      "knoblauch"
-    ]
+    ],
+    {
+     "groesse": 54,
+     "teile": 40,
+     "zeit": "andünsten"
+    }
+   ],
+   [
+    "ruehren",
+    "Passata & Würze",
+    [
+     "tomatensauce",
+     "tomatenmark",
+     "senf",
+     "essig",
+     "bourbon"
+    ],
+    {
+     "basis": [
+      92,
+      58,
+      30
+     ],
+     "farbe": [
+      166,
+      44,
+      24
+     ],
+     "pfanne": true,
+     "drin": [
+      "zwiebel"
+     ],
+     "nacheinander": true,
+     "zeit": "Zucker · Tomatenmark · Senf · Essig · Cognac",
+     "sek": 3
+    }
    ],
    [
     "einkochen",
     "Einkochen",
-    [
-     "tomatensauce",
-     "bourbon",
-     "senf"
-    ],
+    [],
     {
+     "basis": [
+      166,
+      44,
+      24
+     ],
      "farbe": [
       142,
       36,
@@ -2268,7 +2565,7 @@
    ],
    [
     "ruehren",
-    "Kräuter einrühren",
+    "Kräuter & Knoblauch",
     [],
     {
      "farbe": [
@@ -2278,7 +2575,8 @@
      ],
      "stuecke": [
       "rosmarin",
-      "kraeuter"
+      "kraeuter",
+      "knoblauch"
      ],
      "basis": [
       222,
@@ -2408,7 +2706,8 @@
       222
      ],
      "stuecke": [
-      "kraeuter"
+      "kraeuter",
+      "rosmarin"
      ],
      "basis": [
       248,
@@ -2668,7 +2967,8 @@
     [
      "kartoffeln",
      "bohnen",
-     "bacon"
+     "bacon",
+     "zwiebel_rot"
     ],
     {
      "gar": true,
@@ -2746,7 +3046,9 @@
      "kartoffeln",
      "hack",
      "cheddar",
-     "gewuerzgurken"
+     "gewuerzgurken",
+     "tomaten",
+     "zwiebel"
     ],
     {
      "gar": true,
@@ -2825,7 +3127,9 @@
      "kidneybohnen",
      "avocado",
      "mais",
-     "tomaten"
+     "tomaten",
+     "paprika",
+     "zwiebel_rot"
     ],
     {
      "gar": true,
@@ -2834,7 +3138,11 @@
       196,
       98
      ],
-     "sosse_drin": true
+     "sosse_drin": true,
+     "dazu": [
+      "tortillachips"
+     ],
+     "sek": 3
     }
    ]
   ]
@@ -2871,20 +3179,63 @@
   "vorgang": [
    [
     "pfanne",
-    "Andünsten",
+    "Zwiebel andünsten",
     [
      "zwiebel"
-    ]
+    ],
+    {
+     "groesse": 54,
+     "teile": 40
+    }
+   ],
+   [
+    "pfanne",
+    "Mit Bier ablöschen",
+    [],
+    {
+     "drin": true,
+     "giessen": "bier",
+     "zeit": "dazu Cola"
+    }
+   ],
+   [
+    "ruehren",
+    "Ketchup & Honig",
+    [
+     "ketchup",
+     "honig",
+     "tomatenmark"
+    ],
+    {
+     "basis": [
+      70,
+      34,
+      16
+     ],
+     "farbe": [
+      140,
+      40,
+      20
+     ],
+     "pfanne": true,
+     "drin": [
+      "zwiebel"
+     ],
+     "nacheinander": true,
+     "zeit": "+ Tomatenmark und Gewürze",
+     "sek": 2.5
+    }
    ],
    [
     "einkochen",
     "Einkochen",
-    [
-     "ketchup",
-     "bier",
-     "honig"
-    ],
+    [],
     {
+     "basis": [
+      140,
+      40,
+      20
+     ],
      "farbe": [
       100,
       30,
@@ -2894,6 +3245,30 @@
      "drin": [
       "zwiebel"
      ]
+    }
+   ],
+   [
+    "ruehren",
+    "Limettensaft einrühren",
+    [
+     "limette"
+    ],
+    {
+     "farbe": [
+      100,
+      30,
+      14
+     ],
+     "basis": [
+      100,
+      30,
+      14
+     ],
+     "pfanne": true,
+     "drin": [
+      "zwiebel"
+     ],
+     "zeit": "+ ein Spritzer Tabasco"
     }
    ]
   ]
@@ -2929,6 +3304,14 @@
   ],
   "vorgang": [
    [
+    "pfanne",
+    "Speck & Zwiebeln",
+    [
+     "bacon",
+     "zwiebel"
+    ]
+   ],
+   [
     "schneiden",
     "Schneiden",
     [
@@ -2957,7 +3340,10 @@
     [
      "kartoffeln",
      "fleischwurst",
-     "gewuerzgurken"
+     "gewuerzgurken",
+     "ei_gekocht",
+     "bacon",
+     "zwiebel"
     ],
     {
      "dressing": [
@@ -2965,7 +3351,10 @@
       236,
       198
      ],
-     "sosse_drin": true
+     "sosse_drin": true,
+     "gar": [
+      "bacon"
+     ]
     }
    ]
   ]
@@ -3021,7 +3410,8 @@
     [
      "nudeln",
      "paprika",
-     "mais"
+     "mais",
+     "kraeuter"
     ],
     {
      "dressing": [
@@ -3108,6 +3498,25 @@
   ],
   "vorgang": [
    [
+    "mengen",
+    "Füllung mischen",
+    [
+     "hack",
+     "cheddar",
+     "chili"
+    ]
+   ],
+   [
+    "formen",
+    "Nudeln füllen",
+    [
+     "cannelloni"
+    ],
+    {
+     "zu": "cannelloni_gefuellt"
+    }
+   ],
+   [
     "wickeln",
     "In Bacon wickeln",
     [
@@ -3173,6 +3582,17 @@
     [
      "hack"
     ]
+   ],
+   [
+    "belegen",
+    "Käse einarbeiten",
+    [
+     "hack",
+     "cheddar"
+    ],
+    {
+     "teile": 12
+    }
    ],
    [
     "formen",
@@ -3243,10 +3663,27 @@
     [
      "brie",
      "knoblauch",
-     "rosmarin"
+     "chili"
     ],
     {
      "hoch": 0.16
+    }
+   ],
+   [
+    "pinseln",
+    "Mit Honig beträufeln",
+    [
+     "brie"
+    ],
+    {
+     "farbe": [
+      236,
+      160,
+      40
+     ],
+     "gar": false,
+     "grill": false,
+     "mit": "g_loeffel"
     }
    ],
    [
@@ -3257,17 +3694,17 @@
     ]
    ],
    [
-    "pinseln",
-    "Mit Honig bestreichen",
+    "belegen",
+    "Mit Chips servieren",
     [
-     "brie"
+     "brie_gar",
+     "tortillachips"
     ],
     {
-     "farbe": [
-      236,
-      160,
-      40
-     ]
+     "teile": 9,
+     "groesse": 190,
+     "breit": 0.52,
+     "hoch": 0.5
     }
    ]
   ]
@@ -3402,6 +3839,18 @@
     [
      "hack"
     ]
+   ],
+   [
+    "belegen",
+    "Käse & Chili auflegen",
+    [
+     "hack",
+     "cheddar",
+     "chili"
+    ],
+    {
+     "teile": 18
+    }
    ],
    [
     "wickeln",
@@ -3547,6 +3996,20 @@
   ],
   "vorgang": [
    [
+    "mengen",
+    "Marinieren",
+    [
+     "kartoffeln"
+    ],
+    {
+     "dressing": [
+      176,
+      84,
+      40
+     ]
+    }
+   ],
+   [
     "spiess",
     "Aufspießen",
     [
@@ -3595,14 +4058,57 @@
   ],
   "vorgang": [
    [
+    "ruehren",
+    "Glasur anrühren",
+    [
+     "bbqsauce",
+     "ahornsirup"
+    ],
+    {
+     "farbe": [
+      126,
+      48,
+      16
+     ]
+    }
+   ],
+   [
+    "pinseln",
+    "Bacon glasieren",
+    [
+     "bacon"
+    ],
+    {
+     "farbe": [
+      126,
+      48,
+      16
+     ],
+     "gar": false,
+     "grill": false
+    }
+   ],
+   [
     "formen",
     "Aufwickeln",
     [
      "bacon"
     ],
     {
-     "zu": "fackel"
+     "zu": "fackel",
+     "glasur": [
+      126,
+      48,
+      16
+     ]
     }
+   ],
+   [
+    "wuerzen",
+    "Würzen",
+    [
+     "fackel"
+    ]
    ],
    [
     "garen",
@@ -3610,20 +4116,6 @@
     [
      "fackel"
     ]
-   ],
-   [
-    "pinseln",
-    "Glasieren",
-    [
-     "fackel"
-    ],
-    {
-     "farbe": [
-      150,
-      72,
-      18
-     ]
-    }
    ]
   ]
  },
@@ -3682,6 +4174,22 @@
     {
      "ganz": "pancake"
     }
+   ],
+   [
+    "pinseln",
+    "Mit Ahornsirup servieren",
+    [
+     "pancake"
+    ],
+    {
+     "farbe": [
+      150,
+      72,
+      18
+     ],
+     "grill": false,
+     "mit": "g_loeffel"
+    }
    ]
   ]
  },
@@ -3715,7 +4223,10 @@
     "Marinieren",
     [
      "schweinenacken",
-     "zwiebel"
+     "zwiebel",
+     "tomaten",
+     "knoblauch",
+     "rosmarin"
     ],
     {
      "zeit": "24 Std"
