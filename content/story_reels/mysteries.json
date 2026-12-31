@@ -4714,6 +4714,57 @@
       },
       "source": "https://de.wikipedia.org/wiki/Stonehenge",
       "generated": "2026-12-30"
+    },
+    {
+      "id": "moai",
+      "hook": {
+        "text": "Auf der Osterinsel stehen *über 1000* kolossale Steinstatuen.",
+        "image": "giant moai statue on the Easter Island, sunny day"
+      },
+      "scenes": [
+        {
+          "text": "Die Moai sind Teil von Zeremonialanlagen, wie sie auch in anderen Teilen Polynesiens bekannt sind.",
+          "image": "ceremonial platform with moai statues, 18th century, tropical environment",
+          "ref": true
+        },
+        {
+          "text": "Jede Figur stellt einen berühmten Häuptling oder Ahnen dar, der als Bindeglied zwischen Diesseits und Jenseits fungierte.",
+          "image": "close-up of a moai statue with intricate details, sunny day"
+        },
+        {
+          "text": "Die Figuren sind *individuell* gestaltet, mit unterschiedlichen Händen und Lendenschurz-Knoten.",
+          "image": "moai statues with different hand positions and knots, aerial view"
+        },
+        {
+          "text": "Einige Statuen hatten ursprünglich *Pukao*, zylinderförmige Kopfaufsätze aus roter Gesteinsschlacke.",
+          "image": "moai statue with pukao, 18th century, sunny day"
+        },
+        {
+          "text": "Die Augen der Statuen wurden erst nach dem Aufrichten hinzugefügt, um sie *sehend* zu machen.",
+          "image": "moai statue with white coral eye, sunny day"
+        },
+        {
+          "text": "Die Moai dienten als *Überwachung* und *Kontrolle* über die Untertanen und dokumentierten den Anspruch der Ahnen auf das Stammesgebiet.",
+          "image": "moai statues on a ceremonial platform, overlooking the village, sunny day"
+        }
+      ],
+      "question": "Kultsymbol oder Grabmal?",
+      "tags": [
+        "#Moai",
+        "#Osterinsel",
+        "#Polynesien"
+      ],
+      "kicker": "Das steht in keinem Schulbuch",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Ahu_Tonga_Riki_sur_Rapa_Nui.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Ahu_Tonga_Riki_sur_Rapa_Nui.jpg",
+        "author": "Jean-Paul Corlin",
+        "license": "CC BY-SA 4.0",
+        "description": "Ahu Tonga Riki sur Rapa Nui",
+        "page": "https://commons.wikimedia.org/wiki/File:Ahu_Tonga_Riki_sur_Rapa_Nui.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Moai",
+      "generated": "2026-12-31"
     }
   ]
 }
