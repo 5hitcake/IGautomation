@@ -509,3 +509,24 @@ def test_real_people_use_photo_and_credit(monkeypatch, tmp_path):
     cap = sp.caption_for(icons["einstein"], {"nails": [0] * 360, "segs": [0] * 4000},
                          credit="📷 Reference photo: Someone (public domain, Wikimedia Commons)")
     assert "Reference photo" in cap and cap.rstrip().split("\n")[-1].startswith("#")
+
+
+def test_catalog_exhausted_takes_least_recent_not_random(monkeypatch):
+    """31.12.: Katalog fuer abends aufgebraucht -> zufaelliges Motiv (Yoda zum 3. Mal). Jetzt das am
+    laengsten nicht gezeigte - und genug neue Motive im Katalog."""
+    monkeypatch.setattr(sp, "special_for", lambda *a, **k: None)
+    monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [])
+    cfg = _cfg()
+    persons = [m for m in cfg["motifs"] if m["kind"] in sp.RIDDLE_KINDS and not m.get("season")
+               and m["id"] not in cfg["start_queue"]]
+    assert len(persons) >= 80 and len({m["id"] for m in cfg["motifs"]}) == len(cfg["motifs"])
+    now = datetime.now(timezone.utc)
+    # alle Personen gepostet, "oldest" vor 90 Tagen, der Rest in den letzten Wochen
+    posts = [{"id": m["id"], "date": (now - timedelta(days=1 + i % 40)).isoformat()}
+             for i, m in enumerate(persons)]
+    posts[0]["date"] = (now - timedelta(days=90)).isoformat()
+    posts += [{"id": q, "date": now.isoformat()} for q in cfg["start_queue"]]
+    log = {"posts": posts, "skipped": []}
+    picks = {sp.pick_motif(cfg, log, random.Random(s), slot="evening")["id"] for s in range(20)}
+    assert persons[0]["id"] in picks and not picks & {p["id"] for p in posts[1:6]}
+    assert all(m["kind"] in sp.RIDDLE_KINDS for m in cfg["motifs"] if m["id"] in picks)

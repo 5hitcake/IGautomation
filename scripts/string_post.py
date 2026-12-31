@@ -362,7 +362,23 @@ def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=(), slot=None):
         kind = None
         if not weights:
             break
-    return rng.choice([m for m in motifs if m["kind"] != "illusion"])
+    return least_recent(motifs, log, rng, exclude, slot)
+
+
+def least_recent(motifs, log, rng, exclude=(), slot=None):
+    """Katalog aufgebraucht: das am laengsten nicht gezeigte Motiv statt eines zufaelligen
+    (vorher kamen so Yoda, Darth Vader und Gorilla nach wenigen Tagen/Wochen wieder, 31.12.)."""
+    last = {}
+    for e in log.get("posts", []):
+        last[e.get("id")] = max(last.get(e.get("id"), ""), e.get("date", ""))
+    blocked = set(exclude) | (recent_ids(log) - {e.get("id") for e in log.get("posts", [])})
+    kinds = RIDDLE_KINDS if slot == "evening" else None
+    cands = [m for m in motifs if m["kind"] != "illusion" and m["id"] not in blocked
+             and (kinds is None or m["kind"] in kinds)]
+    cands = cands or [m for m in motifs if m["kind"] != "illusion" and m["id"] not in exclude]
+    cands.sort(key=lambda m: last.get(m["id"], ""))
+    print("Katalog aufgebraucht - am laengsten nicht gezeigtes Motiv")
+    return rng.choice(cands[:3])
 
 
 # =========================================================================== Vorlage erzeugen
