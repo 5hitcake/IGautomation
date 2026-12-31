@@ -539,7 +539,8 @@ pad.addEventListener("pointermove", (e) => {
     let dx = e.clientX - stick.ox;
     if (Math.abs(dx) > MAX) { stick.ox = e.clientX - Math.sign(dx) * MAX; dx = Math.sign(dx) * MAX; }
     const m = Math.abs(dx) / MAX;
-    game.input.x = m < 0.1 ? 0 : Math.sign(dx) * (0.15 + 0.85 * (m - 0.1) / 0.9);
+    // schnell ansprechend: kleine Totzone, volles Tempo schon ab gut halber Auslenkung
+    game.input.x = m < 0.08 ? 0 : Math.sign(dx) * Math.min(1, 0.3 + 0.7 * (m - 0.08) / 0.5);
     game.input.y = 0;
     joyShow(game.input.x, 0);
     return;

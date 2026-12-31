@@ -10,6 +10,7 @@ export const SIZE = 172, CORNER = 16, PAD_LEN = 32, PAD_T = 4, LIVES = 3, BALL_R
 export const MAX_SECONDS = 90;
 const SUB = 4, DT = 1 / (FPS * SUB);
 export const PAD_SPEED = 165;
+export const HUMAN_PAD = 1.55;   // Menschen-Schlaeger schneller als Bots (Handy-Steuerung, Netz)
 const PAD_LO = CORNER + PAD_LEN / 2 - 2, PAD_HI = SIZE - CORNER - PAD_LEN / 2 + 2;
 export const SMASH_LEN = Math.round(1.2 * FPS), SMASH_CD = Math.round(4 * FPS);
 const HUMAN_GRACE = 4;   // Netz-Verzoegerung: der Server-Schlaeger eines Menschen ist ein paar Pixel breiter
@@ -83,7 +84,7 @@ export class PongGame {
     for (let s = 0; s < SUB && !this.over; s++) {
       for (const p of this.pl) {
         if (!p.alive) continue;
-        const d = clampPad(p.target) - p.pad, max = PAD_SPEED * DT * (this.bots[p.i] ? 1 : 1.25);
+        const d = clampPad(p.target) - p.pad, max = PAD_SPEED * DT * (this.bots[p.i] ? 1 : HUMAN_PAD);
         p.pad += Math.max(-max, Math.min(max, d));
       }
       for (const b of [...this.balls]) {
