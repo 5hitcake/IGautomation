@@ -4628,6 +4628,56 @@
       },
       "source": "https://de.wikipedia.org/wiki/Grubenungl%C3%BCck_von_Courri%C3%A8res",
       "generated": "2026-12-30"
+    },
+    {
+      "id": "wilhelm_gustloff",
+      "hook": {
+        "text": "Ein Schiff mit 9000 Menschen an Bord sank in nur 55 Minuten.",
+        "image": "German ship in the Baltic Sea at night, 1940s, with lifeboats and people on deck"
+      },
+      "scenes": [
+        {
+          "text": "Die Wilhelm Gustloff war ein Kabinen-Fahrgastschiff der NS-Organisation Deutsche Arbeitsfront.",
+          "image": "1930s German cruise ship with Nazi flags, sunny day, people on deck",
+          "ref": true
+        },
+        {
+          "text": "Nach Kriegsbeginn wurde es als Lazarett- und Truppentransporter verwendet.",
+          "image": "German ship in a harbor, 1940s, with military equipment and soldiers on deck"
+        },
+        {
+          "text": "Am 30. Januar 1945 wurde es vor der Küste Pommerns von einem sowjetischen U-Boot torpediert.",
+          "image": "German ship in the Baltic Sea at night, 1940s, with explosion and fire"
+        },
+        {
+          "text": "Das Schiff sank in nur 55 Minuten, zwischen 4000 und 9000 Menschen starben.",
+          "image": "People in lifeboats on the Baltic Sea at night, 1940s, with a sinking ship in the background"
+        },
+        {
+          "text": "Die genaue Anzahl der Opfer ist bis heute nicht bekannt.",
+          "image": "German ship sinking in the Baltic Sea at night, 1940s, with people in the water"
+        },
+        {
+          "text": "Die Versenkung der Wilhelm Gustloff war eine der verlustreichsten Katastrophen der Seefahrt.",
+          "image": "Memorial for the victims of the Wilhelm Gustloff, 1940s, with a German ship in the background"
+        }
+      ],
+      "question": "War es ein Unfall oder ein Kriegsverbrechen?",
+      "tags": [
+        "#WilhelmGustloff",
+        "#Schiffskatastrophe"
+      ],
+      "kicker": "WAHRE GESCHICHTE",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Bundesarchiv_Bild_183-H27992%2C_Lazarettschiff_%22Wilhelm_Gustloff%22_in_Danzig.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Bundesarchiv_Bild_183-H27992,_Lazarettschiff_\"Wilhelm_Gustloff\"_in_Danzig.jpg",
+        "author": "Sönnke, Hans",
+        "license": "CC BY-SA 3.0 de",
+        "description": "For documentary purposes the German Federal Archive often retained the original image captions, which may be erroneous, biased, obsolete or politically extreme. Scherl Bilderdienst: II. Weltkrieg 1939 - 1945, Überfall auf Polen am 1. September 1939. Das KdF - Schiff \"Wilhelm Gustloff\" wird als Lazar",
+        "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H27992,_Lazarettschiff_%22Wilhelm_Gustloff%22_in_Danzig.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Wilhelm_Gustloff_(Schiff)",
+      "generated": "2026-12-31"
     }
   ]
 }
