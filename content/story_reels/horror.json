@@ -4678,6 +4678,57 @@
       },
       "source": "https://de.wikipedia.org/wiki/Wilhelm_Gustloff_(Schiff)",
       "generated": "2026-12-31"
+    },
+    {
+      "id": "bannack_state_park",
+      "hook": {
+        "text": "Eine Geisterstadt in Montana, die einst Hauptstadt war.",
+        "image": "ghost town in Montana, USA, 19th century, sunny day, old buildings"
+      },
+      "scenes": [
+        {
+          "text": "Bannack wurde 1862 gegründet und nach dem Indianerstamm Bannock benannt.",
+          "image": "old map of Bannack, 19th century, wooden table, dim light",
+          "ref": true
+        },
+        {
+          "text": "1864 wurde die Stadt zur ersten Hauptstadt des Montana-Territoriums ernannt.",
+          "image": "old photograph of Bannack, 1860s, main street, people in old clothes"
+        },
+        {
+          "text": "Die Hauptstadt wurde 1865 nach Virginia City verlegt.",
+          "image": "old newspaper clipping, 1865, headline about Virginia City, dim light"
+        },
+        {
+          "text": "Heute ist Bannack ein State Park mit 40-60 historischen Gebäuden.",
+          "image": "Bannack State Park, Montana, USA, sunny day, old buildings, tourists in the background",
+          "ref": true
+        },
+        {
+          "text": "Der Park ist Heimat von über 30 Vogelarten und vielen Säugetieren.",
+          "image": "birdwatcher in Bannack State Park, binoculars, sunny day, trees in the background"
+        },
+        {
+          "text": "Ein interessantes Ziel für Natur- und Geschichtsinteressierte.",
+          "image": "visitor center in Bannack State Park, sunny day, old buildings, people walking around"
+        }
+      ],
+      "question": "Würdest du Bannack besuchen?",
+      "tags": [
+        "#BannackStatePark",
+        "#Geisterstadt"
+      ],
+      "kicker": "Wahre Begebenheit",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Bannack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Bannack.jpg",
+        "author": "Digital photo taken by Marc Averette User Averette on en.wikipedia",
+        "license": "Public domain",
+        "description": "Bannack, Montana, USA. A well preserved ghost town that is now a State Park.",
+        "page": "https://commons.wikimedia.org/wiki/File:Bannack.jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Bannack_State_Park",
+      "generated": "2026-12-31"
     }
   ]
 }
