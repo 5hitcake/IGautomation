@@ -60,10 +60,13 @@ export class PongClient {
     this.last = now;
     if (match.phase !== "play" || !match.ws || match.ws.readyState !== 1 || this.fx.myPad == null) return;
     const seat = match.seat, inp = match.input;
-    const dir = Math.max(-1, Math.min(1, inp.x));   // stufenlos: wenig kippen = langsam
-    this.fx.myPad = clampPad(this.fx.myPad + dir * SCREEN_SIGN[seat] * PAD_SPEED * HUMAN_PAD * dt);
+    if (inp.padTo != null) this.fx.myPad = clampPad(inp.padTo);   // Schieberegler: Daumen = Schlaeger
+    else {   // Tastatur: Pfeile bewegen mit festem Tempo
+      const dir = Math.max(-1, Math.min(1, inp.x));
+      this.fx.myPad = clampPad(this.fx.myPad + dir * SCREEN_SIGN[seat] * PAD_SPEED * HUMAN_PAD * dt);
+    }
     const msg = {};
-    if (this.fx.myPad !== this.sentPad && now - this.sentAt > 30) msg.p = Math.round(this.fx.myPad * 10) / 10;
+    if (this.fx.myPad !== this.sentPad && now - this.sentAt > 25) msg.p = Math.round(this.fx.myPad * 10) / 10;
     if (inp.dash) { inp.dash = false; msg.b = 1; }
     if (msg.p === undefined && !msg.b) return;
     if (msg.p !== undefined) { this.sentPad = this.fx.myPad; this.sentAt = now; }
