@@ -1,6 +1,6 @@
 // QUAD PONG im Browser: eigener Schlaeger wird sofort lokal bewegt (Steuerkreuz ← →) und die Position
 // an den Server geschickt; Baelle werden mit ihrer Geschwindigkeit fluessig weitergefuehrt.
-import { PAD_SPEED, clampPad } from "./quadpong.js";
+import { HUMAN_PAD, PAD_SPEED, clampPad } from "./quadpong.js";
 import { drawPong, SCREEN_SIGN } from "./render_pong.js";
 import { sfx } from "./sound.js";
 
@@ -61,7 +61,7 @@ export class PongClient {
     if (match.phase !== "play" || !match.ws || match.ws.readyState !== 1 || this.fx.myPad == null) return;
     const seat = match.seat, inp = match.input;
     const dir = Math.max(-1, Math.min(1, inp.x));   // stufenlos: wenig kippen = langsam
-    this.fx.myPad = clampPad(this.fx.myPad + dir * SCREEN_SIGN[seat] * PAD_SPEED * 1.25 * dt);
+    this.fx.myPad = clampPad(this.fx.myPad + dir * SCREEN_SIGN[seat] * PAD_SPEED * HUMAN_PAD * dt);
     const msg = {};
     if (this.fx.myPad !== this.sentPad && now - this.sentAt > 30) msg.p = Math.round(this.fx.myPad * 10) / 10;
     if (inp.dash) { inp.dash = false; msg.b = 1; }

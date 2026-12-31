@@ -523,7 +523,7 @@ function pressButton() {
 pad.addEventListener("pointerdown", (e) => {
   if (e.target.closest("#dash, #btn-mute2, #btn-invite")) return;
   if (onButtonSide(e)) { e.preventDefault(); pressButton(); return; }
-  stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.dir = -1;
+  stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.dir = -1; stick.lx = e.clientX; stick.rev = 0;
   if (game) game.warm.ang = null;
   pad.setPointerCapture(e.pointerId);
   if (game && DPAD_GAMES.has(game.kind)) dpadPress(dpadDir(e));
@@ -537,9 +537,17 @@ pad.addEventListener("pointermove", (e) => {
   if (DPAD_GAMES.has(game.kind)) { dpadPress(dpadDir(e)); return; }
   if (X_ONLY_GAMES.has(game.kind)) {   // nur die Seitwaerts-Bewegung zaehlt; Ursprung wandert seitlich mit
     let dx = e.clientX - stick.ox;
+    // Gegenbewegung bremst sofort: schon 3 px zurueck = Stopp (Ursprung springt unter den Daumen)
+    const step = e.clientX - (stick.lx ?? e.clientX);
+    stick.lx = e.clientX;
+    if (dx && step && Math.sign(step) !== Math.sign(dx)) {
+      stick.rev = (stick.rev || 0) + Math.abs(step);
+      if (stick.rev >= 3) { stick.ox = e.clientX; dx = 0; stick.rev = 0; }
+    } else if (step) stick.rev = 0;
     if (Math.abs(dx) > MAX) { stick.ox = e.clientX - Math.sign(dx) * MAX; dx = Math.sign(dx) * MAX; }
     const m = Math.abs(dx) / MAX;
-    game.input.x = m < 0.1 ? 0 : Math.sign(dx) * (0.15 + 0.85 * (m - 0.1) / 0.9);
+    // schnell ansprechend: kleine Totzone, volles Tempo schon ab gut halber Auslenkung
+    game.input.x = m < 0.08 ? 0 : Math.sign(dx) * Math.min(1, 0.3 + 0.7 * (m - 0.08) / 0.5);
     game.input.y = 0;
     joyShow(game.input.x, 0);
     return;
