@@ -4765,6 +4765,48 @@
       },
       "source": "https://de.wikipedia.org/wiki/Moai",
       "generated": "2026-12-31"
+    },
+    {
+      "id": "diskos_von_phaistos_zeichen_raetsel",
+      "hook": {
+        "text": "Im Museum wirkt der Diskos fertig. Nur sein Sinn bleibt totales Rätsel.",
+        "image": "ancient terracotta disk with spiral and circular stamp marks in a museum display case, dim warm lighting, no people"
+      },
+      "scenes": [
+        {
+          "text": "3. Juli 1908, Ausgrabungen in Phaistos auf Kreta. Der Diskos liegt im Vorratsraum 101.",
+          "image": "archaeological site at Phaistos, Crete, 1900s early excavations, stone rubble and ceramic fragments, dusk light, wide view"
+        },
+        {
+          "text": "Er wurde am Abend gefunden, Luigi Pernier war nicht vor Ort. Der Diskos lag schräg im Schutt.",
+          "image": "minoans palace storage room interior in 1908, angled terracotta disk silhouette among broken pottery shards, dust haze, torchlight"
+        },
+        {
+          "text": "Die Zeichen sind eingestempelte Menschen-, Tier- und Gerätemotive. 241 Eindrücke, in 61 Zeichengruppen gebündelt.",
+          "image": "close-up still life of a terracotta disk surface with stamped symbols, bronze age inspired motifs, shallow depth of field, museum-like lighting"
+        },
+        {
+          "text": "Doch fast alles ist umstritten: Zweck, Herkunft, Leserichtung. Sogar ob es *Schriftzeichen* sind.",
+          "image": "double-sided terracotta disk shown on a wooden stand, circular fields and spirals implied, overcast daylight, mysterious atmosphere, no text"
+        },
+        {
+          "text": "Verschwörung wäre leicht. Aber die Diskussion bleibt wissenschaftlich: Eine mögliche *Fälschung* wird teils behauptet.",
+          "image": "1900s workshop mood with sculpting tools and sealed clay molds, empty table, dramatic shadows, suspicious noir lighting, no people"
+        },
+        {
+          "text": "Thermolumineszenztests konnten nicht durchgeführt werden. Am Ende bleibt nur eine Frage: echte Bronzezeitbotschaft oder Kunstprojekt?",
+          "image": "archaeological museum hall in Iraklio, Greece, terracotta disk under glass spotlight, dark background, quiet suspenseful mood, no people"
+        }
+      ],
+      "question": "Echtes Schriftstück oder ausgeklügelte Fälschung?",
+      "tags": [
+        "#DiskosvonPhaistos",
+        "#Kreta",
+        "#Bronzezeit"
+      ],
+      "kicker": "Unglaublich, aber wahr",
+      "source": "https://de.wikipedia.org/wiki/Diskos_von_Phaistos",
+      "generated": "2026-12-31"
     }
   ]
 }
