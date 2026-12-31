@@ -1,22 +1,22 @@
 {
   "type": "reel",
-  "file": "reel_20261230_1123_coinmaze_0.mp4",
+  "file": "reel_20261231_1123_quadpong_0.mp4",
   "branch": "party-media",
   "thumb_offset": 3700,
-  "cover": "reel_20261230_1123_coinmaze_0_cover.jpg",
-  "caption": "🎮 GAME 3 · Coin Maze  |  Episode #5\n\nWho wins this round? Comment 1, 2, 3 or 4 before the game starts 👇\n\n1 LUMI 💗   2 NYX 💜   3 TAY 💙   4 REX ❤️\n\nRule: Most coins wins – avoid slimes\n\n🕹️ Think you can beat Nyx? Play Coin Maze online today – free, no signup, link in bio 🔗\n\nA new game every day. Tomorrow: Quad Pong – follow so you don't miss it 🕹️\n\nOriginal characters. Every player gets the same skills, the winner is drawn at random and the game decides the rest.\n\n.\n.\n#pixelart #arcade #minigames #retrogaming #8bit #pixelgame #gaming #whowins #arcadegames #indiegame",
-  "tiktok_caption": "🎮 Coin Maze | Episode #5 – who wins? Comment 1, 2, 3 or 4 👇 1 LUMI 💗 2 NYX 💜 3 TAY 💙 4 REX ❤️\nPlay Coin Maze yourself – free online: tinyurl.com/Arcade-Rivals 🕹️\n#pixelart #arcade #minigames #retrogaming #indiegame #gaming #fyp",
-  "status": "posted",
-  "date": "2026-12-30",
-  "episode": 5,
-  "game": "coinmaze",
+  "cover": "reel_20261231_1123_quadpong_0_cover.jpg",
+  "caption": "🎮 GAME 4 · Quad Pong  |  Episode #6\n\nWho wins this round? Comment 1, 2, 3 or 4 before the game starts 👇\n\n1 LUMI 💗   2 NYX 💜   3 TAY 💙   4 REX ❤️\n\nRule: 3 misses and you're out\n\n🕹️ Think you can beat Rex? Play Quad Pong online today – free, no signup, link in bio 🔗\n\nA new game every day. Tomorrow: Bomb Grid – follow so you don't miss it 🕹️\n\nOriginal characters. Every player gets the same skills, the winner is drawn at random and the game decides the rest.\n\n.\n.\n#pixelart #arcade #minigames #retrogaming #8bit #pixelgame #gaming #whowins #arcadegames #indiegame",
+  "tiktok_caption": "🎮 Quad Pong | Episode #6 – who wins? Comment 1, 2, 3 or 4 👇 1 LUMI 💗 2 NYX 💜 3 TAY 💙 4 REX ❤️\nPlay Quad Pong yourself – free online: tinyurl.com/Arcade-Rivals 🕹️\n#pixelart #arcade #minigames #retrogaming #indiegame #gaming #fyp",
+  "status": "queued",
+  "date": "2026-12-31",
+  "episode": 6,
+  "game": "quadpong",
   "winner": "NYX",
   "ranking": [
     "NYX",
-    "REX",
     "LUMI",
+    "REX",
     "TAY"
   ],
-  "seed": 733696,
-  "story": "story_20261230_1123_coinmaze_0.mp4"
+  "seed": 418421,
+  "story": "story_20261231_1123_quadpong_0.mp4"
 }
