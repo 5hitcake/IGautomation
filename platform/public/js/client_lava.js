@@ -1,7 +1,7 @@
 // LAVA CLIMB im Browser: Stick seitwaerts (stufenlos) = laufen/steuern, JUMP-Knopf = springen.
 // Die eigene Figur wird auf dem Handy vorausberechnet (gleiche Physik wie auf dem Server), damit Springen
 // und Laufen sofort passieren; das Handy meldet die Position, der Server prueft sie auf Plausibilitaet.
-import { makePlatforms, moveJumper, CRUMBLE_FRAMES, FPS } from "./lavaclimb.js";
+import { makePlatforms, moveJumper, AIR_SPEED, CRUMBLE_FRAMES, FPS } from "./lavaclimb.js";
 import { drawLava } from "./render_lava.js";
 import { sfx } from "./sound.js";
 
@@ -61,7 +61,15 @@ export class LavaClient {
     };
     const inp = match.input;
     if (inp.dash) { inp.dash = false; me.jumpReq = lf; if (match.ws?.readyState === 1) match.ws.send(JSON.stringify({ t: "in", j: 1 })); }
-    moveJumper(me, Math.max(-1, Math.min(1, inp.x)), w);
+    let ix = Math.max(-1, Math.min(1, inp.x));
+    if (inp.slide) {   // Schieberegler: noch offenen Daumenweg mit hoechstens Lauftempo abarbeiten
+      const step = AIR_SPEED / FPS;
+      ix = Math.max(-1, Math.min(1, inp.slide / step));
+      inp.slide -= ix * step;
+      if (Math.abs(inp.slide) < 0.05) inp.slide = 0;
+    }
+    this.ix = ix;   // fuer den Server-Ersatz ohne eigene Positionsmeldung
+    moveJumper(me, ix, w);
     me.squash = Math.max(0, me.squash - 1);
     this.lf++;
     if (match.ws?.readyState === 1) match.ws.send(JSON.stringify({ t: "in", s: [Math.round(me.x * 10), Math.round(me.y * 10), Math.round(me.vy), me.on ?? -1] }));
@@ -101,7 +109,7 @@ export class LavaClient {
       this.acc += dt;
       while (this.acc >= 1 / FPS) { this.acc -= 1 / FPS; this.tick(match); }
     } else if (inp.dash) { inp.dash = false; match.ws.send(JSON.stringify({ t: "in", j: 1 })); }
-    const x = Math.round(inp.x * 20) / 20;
+    const x = Math.round((this.me ? this.ix ?? 0 : inp.x) * 20) / 20;
     if (x !== this.lastX && now - this.sentAt > 30) { this.lastX = x; this.sentAt = now; match.ws.send(JSON.stringify({ t: "in", x })); }
   }
 }

@@ -300,7 +300,7 @@ class Match {
     if (m.t === "start") {
       music(this.kind); this.slots = m.slots; this.phase = "countdown"; this.goAt = performance.now() + m.go * 1000; this.lastCount = -1;
       // Warm-up-Eingaben (Drehen am Kreuz, Tippen) duerfen nicht ins Spiel rutschen
-      this.input.turns.length = 0; this.input.dash = false;
+      this.input.turns.length = 0; this.input.dash = false; this.input.slide = 0;
       if (!HOLD_GAMES.has(this.kind) || stick.id === null) { this.input.x = 0; this.input.y = 0; }
     }
     if (m.t === "s") {
@@ -552,6 +552,15 @@ pad.addEventListener("pointermove", (e) => {
     const lean = Math.max(-1, Math.min(1, (e.clientX - (stick.lx ?? e.clientX)) / 4));
     stick.lx = e.clientX;
     joyShow(lean, 0);
+    return;
+  }
+  if (game.kind === "lavaclimb" && game.phase !== "lobby") {
+    // Schieberegler: Daumenweg wird zu Laufweg (die Figur laeuft ihn so schnell sie kann ab)
+    const k = canvas.getBoundingClientRect().width / W;
+    const step = e.clientX - (stick.lx ?? e.clientX);
+    stick.lx = e.clientX;
+    game.input.slide = Math.max(-40, Math.min(40, (game.input.slide || 0) + step * SLIDE_GAIN / k));
+    joyShow(Math.max(-1, Math.min(1, step / 4)), 0);
     return;
   }
   if (X_ONLY_GAMES.has(game.kind)) {   // nur die Seitwaerts-Bewegung zaehlt; Ursprung wandert seitlich mit

@@ -33,7 +33,7 @@ export const GAMES = {
   lavaclimb: {
     title: "LAVA CLIMB", rule: "CLIMB FAST - THE LAVA RISES", button: "JUMP", skill: [0.1, 0.55],
     help: "Jump from ledge to ledge – the lava keeps rising. Cracked ledges break, springs launch you up.<br>"
-      + "Stick ← → to move (also in the air) · <b>JUMP</b> to jump",
+      + "Slide your thumb ← → and your climber runs along (also in the air) · <b>JUMP</b> to jump",
   },
 };
 // Spiel des Tages (deutsche Zeit), Index = Wochentag (0 = Sonntag) – wie der Reel-Wochenplan
