@@ -22,7 +22,7 @@ FARBEN = {"mayo": (247, 236, 200), "joghurt": (248, 246, 240), "frischkaese": (2
           "tomatensauce": (165, 38, 22), "bbqsauce": (98, 26, 14), "ajvar": (188, 58, 24), "senf": (214, 160, 40),
           "honig": (226, 150, 30), "ahornsirup": (150, 72, 18), "oel": (214, 188, 60), "saft": (232, 184, 96),
           "bourbon": (176, 96, 30), "bier": (70, 34, 16), "teig": (244, 224, 176), "ei": (240, 178, 50),
-          "butter": (248, 216, 112), "melasse": (46, 22, 14), "essig": (206, 160, 84), "tomatenmark": (150, 26, 14), "zitrone": (250, 226, 90), "limette": (190, 210, 90), "orange": (246, 160, 40)}
+          "butter": (248, 216, 112), "melasse": (46, 22, 14), "balsamico": (52, 26, 18), "essig": (206, 160, 84), "tomatenmark": (150, 26, 14), "zitrone": (250, 226, 90), "limette": (190, 210, 90), "orange": (246, 160, 40)}
 
 
 def weich(x):
@@ -338,10 +338,13 @@ class Ruehren:
     """Schuessel von oben: Cremiges wird mit Loeffel oder Schneebesen zu einer Farbe verruehrt."""
 
     def __init__(self, k, zutaten, farbe=None, mit="g_loeffel", stuecke=(), topf=False, pfanne=False, basis=None,
-                 drin=(), stuecke_gar=False, nacheinander=False, stueck_gr=52):
+                 drin=(), stuecke_gar=False, nacheinander=False, stueck_gr=52,
+                 tropft=None):
         """basis: Farbe aus dem vorigen Schritt, zutaten kommen dann nur noch dazu. drin: Gegartes, das schon drin liegt.
         pfanne: in derselben Pfanne weiter, in der gerade angebraten wurde.
-        nacheinander: die Zutaten kommen eine nach der anderen dazu, danach wird verruehrt."""
+        nacheinander: die Zutaten kommen eine nach der anderen dazu, danach wird verruehrt.
+        tropft: Fluessigkeit, die waehrend des Ruehrens troepfchenweise dazukommt."""
+        self.tropfen = tuple(int(c) for c in bgr(FARBEN[tropft])) if tropft else None
         self.k = k
         self.topf = topf or pfanne
         self.cy, self.dy = (CY - 70, 0) if pfanne else (CY, 0)
@@ -356,8 +359,10 @@ class Ruehren:
         grund = bgr(basis) if basis else k.farbe(zutaten[0])
         tex = np.ones((n, n, 3), np.float32) * grund
         y, x = np.mgrid[0:n, 0:n].astype(np.float32) - n / 2
-        uebrige = zutaten if basis else zutaten[1:] or zutaten[:1]
+        uebrige = zutaten if basis or nacheinander else zutaten[1:] or zutaten[:1]
         self.stufen = [tex] if nacheinander else None
+        leer = nacheinander and not basis  # Schuessel ist anfangs leer, nur die Kleckse liegen darin
+        self.belegt = [np.zeros((n, n), np.float32)] if leer else None
         for i, z in enumerate(uebrige * (2 if len(uebrige) < 3 and not nacheinander else 1)):
             w = i * 2.4 + 1
             px, py, rad = .46 * r * math.cos(w), .46 * r * math.sin(w), r * (.36 if z not in PULVER else .28)
@@ -367,6 +372,8 @@ class Ruehren:
             tex = tex * (1 - m) + k.farbe(z) * m
             if nacheinander:
                 self.stufen.append(tex)
+            if leer:
+                self.belegt.append(np.maximum(self.belegt[-1], m[..., 0]))
         licht = 1 + .10 * np.clip((rauschen(k.rng, n, n, 46) - .5) * 2, -1, 1)[..., None]
         self.tex = np.clip(tex * licht, 0, 255).astype(np.uint8)
         if nacheinander:
@@ -410,7 +417,13 @@ class Ruehren:
         t = kreisel(tex, 9 * p, winkel * .35)
         fertig = kreisel(self.fertig, 0, winkel * .55)
         t = mische(t, fertig, sanft((p - .30) / .55)).astype(np.float32) * self.rand
-        sp = np.dstack([t * self.maske[..., None], self.maske * 255]).astype(np.uint8)
+        maske = self.maske
+        if self.belegt and nach < .5:
+            nr = min(int(q / .3), len(self.belegt) - 1)
+            z = min(1, (q - .3 * nr) / .12) if nach == 0 else 1
+            frei = self.belegt[max(0, nr - 1)] * (1 - z) + self.belegt[nr] * z
+            maske = maske * (frei + (1 - frei) * sanft(nach / .5))
+        sp = np.dstack([t * maske[..., None], maske * 255]).astype(np.uint8)
         kleb(fr, sp, CX, self.cy)
         self.schwimmt(fr, q, winkel * .35)
         # Werkzeug: Kopf kreist in der Schuessel, der Stiel zeigt nach rechts oben
@@ -423,6 +436,16 @@ class Ruehren:
         rein = weich((q - self.ab + .3) / .3) if self.ab else 1  # Loeffel kommt erst zum Verruehren
         lg = self.werkzeug.shape[0] / 2 - 70
         kleb(fr, self.werkzeug, wx - s * lg + 700 * (1 - rein), wy - c * lg - 1100 * (1 - rein), 1, neig, schatten=30)
+        if self.tropfen and q < d - .35:  # einzelne Tropfen, jeder zieht beim Aufkommen einen Ring
+            tx, ty = CX - int(self.r * .42), self.cy - int(self.r * .30)
+            for i in range(5):
+                z = (q * 1.7 + i / 5) % 1
+                if z < .8:
+                    y = int(ty - 900 * (1 - (z / .8) ** 2))
+                    cv2.ellipse(fr, (tx, y), (10, 19), 0, 0, 360, self.tropfen, -1, cv2.LINE_AA)
+                    cv2.circle(fr, (tx - 3, y + 4), 3, (236, 246, 250), -1, cv2.LINE_AA)
+                else:
+                    cv2.ellipse(fr, (tx, ty), (int(14 + 190 * (z - .8)), int(10 + 130 * (z - .8))), 0, 0, 360, self.tropfen, 4, cv2.LINE_AA)
         return fr if not self.topf else k.feuer(fr, q, .8, .7)
 
     def schwimmt(self, fr, q, w0):
@@ -531,6 +554,77 @@ class Schneiden:
             x = x0 + kanten[i + 1] + abstand * (i + .5)
             kleb(fr, self.messer, x + 6, CY - 150 - 230 * hub, 1, 4 - 8 * hub, gx=.62, schatten=26)
         return fr
+
+
+class Halbieren:
+    """Das Messer teilt etwas laengs, die Haelften klappen auf und zeigen die Schnittflaeche."""
+
+    def __init__(self, k, zutaten, zu, groesse=800):
+        self.k = k
+        ganz, halb = k.geraet(zutaten[0], groesse), k.geraet(zu, groesse)
+        m, n = ganz.shape[1] // 2, halb.shape[1] // 2
+        self.ganz, self.halb = (ganz[:, :m], ganz[:, m:]), (halb[:, :n], halb[:, n:])
+        self.messer = k.geraet("g_messer", 980)
+
+    def bild(self, q, d):
+        fr = self.k.brett.copy()
+        schnitt = sanft((q - .2) / (d * .5 - .3))
+        auf = sanft((q - d * .5) / .5)
+        for i, r in enumerate((-1, 1)):
+            vorn = auf < .5  # erst die Aussenseite, nach dem Umklappen die Schnittflaeche
+            sp = (self.ganz if vorn else self.halb)[i]
+            kleb(fr, sp, CX + r * (sp.shape[1] / 2 * (1 - auf if vorn else 1) + 26 * auf + 4 * schnitt), CY, 1, r * 1.2 * schnitt * (1 - auf), gx=max(.05, abs(math.cos(math.pi * auf))),
+                 schatten=28)
+        weg = sanft((q - d * .5 + .05) / .25)
+        if weg < 1:
+            saege = 26 * math.sin(q * 22) * (0 < schnitt < 1)
+            kleb(fr, self.messer, CX + 700 * weg, CY - 880 + 620 * schnitt + saege - 500 * weg, 1, 0, gx=.62, schatten=26)
+        return fr
+
+
+class Betraeufeln:
+    """Ein Loeffel laesst Dressing, Honig oder Sirup in duennen Faeden darueberlaufen."""
+
+    def __init__(self, k, zutaten, farbe, gar=True, grill=False, groesse=820, bahnen=7):
+        self.k, self.grill, self.farbe = k, grill, bgr(farbe)
+        self.sp = k.gegart(zutaten[0], groesse, False) if gar else k.geraet(zutaten[0], groesse)
+        self.loeffel = k.geraet("g_loeffel", 760)
+        h, w = self.sp.shape[:2]
+        z = np.linspace(0, 1, 260)
+        welle = np.sin(z * bahnen * math.pi - math.pi / 2)
+        self.weg = np.stack([w * (.5 + .47 * welle), h * (.10 + .78 * z) + 9 * np.sin(z * 61)], 1)
+        self.dick = 11 + 5 * np.sin(z * 47) + 8 * np.abs(welle) ** 6
+        k.stand[zutaten[0] + ("_gar" if gar else "")] = self.lage(1.0)
+
+    def lage(self, p):
+        h, w = self.sp.shape[:2]
+        m, licht = np.zeros((h, w), np.uint8), np.zeros((h, w), np.uint8)
+        n = int(p * (len(self.weg) - 1))
+        for a, b, g in zip(self.weg[:n], self.weg[1:n + 1], self.dick):
+            pa, pb = tuple(int(c) for c in a), tuple(int(c) for c in b)
+            cv2.line(m, pa, pb, 255, int(g * 1.6), cv2.LINE_AA)
+            cv2.line(licht, (pa[0] - 3, pa[1] - 4), (pb[0] - 3, pb[1] - 4), 255, max(1, int(g * .35)), cv2.LINE_AA)
+        al = self.sp[..., 3:].astype(np.float32) / 255
+        m = cv2.GaussianBlur(m, (0, 0), 1.4)[..., None].astype(np.float32) / 255 * .93
+        licht = cv2.GaussianBlur(licht, (0, 0), 1.6)[..., None].astype(np.float32) / 255
+        f = self.sp[..., :3] * (1 - m) + np.clip(self.farbe + 74 * licht, 0, 255) * m * al
+        return np.dstack([np.clip(f, 0, 255), al * 255]).astype(np.uint8)
+
+    def bild(self, q, d):
+        k = self.k
+        p = min(1, max(0, (q - .25) / (d - .85)))
+        fr = kleb((k.grill if self.grill else k.brett).copy(), self.lage(p), CX, CY, 1, 0, schatten=34)
+        h, w = self.sp.shape[:2]
+        x, y = self.weg[int(p * (len(self.weg) - 1))]
+        x, y = CX - w / 2 + x, CY - h / 2 + y
+        weg = sanft((q - d + .6) / .3)
+        if 0 < p < 1:
+            cv2.line(fr, (int(x), int(y)), (int(x), int(y - 105)), tuple(int(c) for c in self.farbe), 13, cv2.LINE_AA)
+        if weg < 1:
+            neig, lg = -52, self.loeffel.shape[0] / 2 - 60
+            c, s = math.cos(math.radians(neig)), math.sin(math.radians(neig))
+            kleb(fr, self.loeffel, x - s * lg + 700 * weg, y - 120 - c * lg - 500 * weg - 700 * (1 - weich(q / .25)), 1, neig, schatten=26)
+        return k.feuer(fr, q, 1.0) if self.grill else fr
 
 
 class Spiess:
@@ -1310,7 +1404,8 @@ class Zupfen:
 SZENEN = {"puerieren": Puerieren, "ruehren": Ruehren, "mengen": Mengen, "schneiden": Schneiden, "spiess": Spiess,
           "spiess_grill": SpiessGrill, "wenden": Wenden, "garen": Garen, "pfanne": Pfanne, "topf": Topf,
           "einkochen": Einkochen, "wuerzen": Wuerzen, "pinseln": Pinseln, "wickeln": Wickeln, "zupfen": Zupfen,
-          "formen": Formen, "dampfgaren": Dampfgaren, "beilagen": Beilagen, "abtropfen": Abtropfen, "platte": Platte, "belegen": Belegen}
+          "formen": Formen, "dampfgaren": Dampfgaren, "beilagen": Beilagen, "abtropfen": Abtropfen, "halbieren": Halbieren,
+          "betraeufeln": Betraeufeln, "platte": Platte, "belegen": Belegen}
 
 # Angaben fuers Reel statt fuer die Szene: Dauer im Rezept, Laenge im Reel, Kerntemperatur/Garprobe hier zeigen, Starttemperatur
 ANGABEN = {"zeit", "sek", "probe", "von"}
