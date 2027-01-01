@@ -23,6 +23,7 @@ from partykit import (  # noqa: E402
     SimResult,
     darken,
     draw_text,
+    eyes,
     lighten,
 )
 
@@ -447,11 +448,7 @@ class BombGrid:
             d.ellipse([cx - 5, cy - 5 - bob, cx + 5, cy + 4 - bob], fill=c["color"])
             d.point((cx - 3, cy - 3 - bob), fill=lighten(c["color"], 0.6))
             ex, ey = dr
-            for s in (-1, 1):
-                ox = cx + ex * 2 + (s * 2 if ey or not ex else 0)
-                oy = cy - 1 - bob + ey * 1
-                d.rectangle([ox - 1, oy - 1, ox, oy + 1], fill=WHITE)
-                d.point((ox - (ex < 0), oy), fill=INK)
+            eyes(d, i, [(cx + ex * 2 + (s * 2 if ey or not ex else 0), cy - 1 - bob + ey) for s in (-1, 1)], ex)
             draw_text(img, (int(cx), int(cy) - 15 - bob), str(i + 1), c["color"], center=True, shadow=INK)
         for (f0, x, y, txt, col) in st["fx"]:
             k = f - f0

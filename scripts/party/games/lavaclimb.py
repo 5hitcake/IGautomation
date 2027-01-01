@@ -20,10 +20,10 @@ from partykit import (  # noqa: E402
     FPS,
     GOLD,
     INK,
-    WHITE,
     SimResult,
     darken,
     draw_text,
+    eyes,
     lighten,
 )
 
@@ -357,10 +357,7 @@ class LavaClimb:
             d.rectangle([x0, y0, int(x + w), int(yy) - 1], fill=c["color"])
             d.line([(x0, y0), (int(x + w), y0)], fill=lighten(c["color"], 0.5))
             ey = y0 + 3
-            d.rectangle([int(x) - 3, ey, int(x) - 2, ey + 1], fill=WHITE)
-            d.rectangle([int(x) + 1, ey, int(x) + 2, ey + 1], fill=WHITE)
-            d.point((int(x) - 2, ey + 1), fill=INK)
-            d.point((int(x) + 2, ey + 1), fill=INK)
+            eyes(d, i, [(int(x) - 2, ey + 1), (int(x) + 2, ey + 1)])
             draw_text(img, (int(x), y0 - 10), str(i + 1), c["color"], center=True, shadow=INK)
         # Lava
         ly = int(sy(st["lava"]))

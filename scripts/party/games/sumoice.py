@@ -20,10 +20,10 @@ from partykit import (  # noqa: E402
     FPS,
     GOLD,
     INK,
-    WHITE,
     SimResult,
     darken,
     draw_text,
+    eyes,
     lighten,
 )
 
@@ -353,11 +353,7 @@ class SumoIce:
             d.ellipse([x - PR + 1, y - PR, x + PR - 1, y + PR - 3], fill=col)
             d.ellipse([x - 4, y - 6, x - 1, y - 4], fill=lighten(col, 0.6))
             fx, fy = face
-            for s in (-1, 1):
-                ex = x + fx * 3 + (-fy) * s * 3
-                ey = y - 2 + fy * 2 + fx * s * 1
-                d.rectangle([ex - 1, ey - 1, ex, ey + 1], fill=WHITE)
-                d.point((ex - (fx < 0) * 1, ey), fill=INK)
+            eyes(d, i, [(x + fx * 3 + (-fy) * s * 3, y - 2 + fy * 2 + fx * s) for s in (-1, 1)], fx)
             draw_text(img, (int(x), int(y) - PR - 10), str(i + 1), c["color"], center=True, shadow=INK)
 
 

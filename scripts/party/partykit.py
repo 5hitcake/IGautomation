@@ -79,6 +79,35 @@ def lighten(c, k=0.4):
     return tuple(int(v + (255 - v) * k) for v in c)
 
 
+# Augen-Stil je Figur, wie online waehlbar: 0 klassisch, 1 Kulleraugen, 2 grimmig, 3 Sonnenbrille
+EYES = {"lumi": 1, "nyx": 0, "sol": 3, "rex": 2}
+
+
+def eyes(d, i, pts, fx=0):
+    """Zwei Augen im Stil der Figur i an den Punkten pts=[(x, y), (x, y)] (Blick nach links: fx < 0)."""
+    style = EYES[CHARACTERS[i]["key"]]
+    pts = [(int(round(x)), int(round(y))) for x, y in pts]
+    back = 1 if fx < 0 else 0
+    for s, (ex, ey) in zip((-1, 1), pts):
+        if style == 1:     # grosse Kulleraugen
+            d.rectangle([ex - 1, ey - 2, ex + 1, ey + 1], fill=WHITE)
+            d.rectangle([ex - back, ey - 1, ex - back, ey], fill=INK)
+        elif style == 2:   # grimmig: Braue schraeg nach innen
+            d.rectangle([ex - 1, ey - 1, ex, ey + 1], fill=WHITE)
+            d.point((ex - back, ey), fill=INK)
+            inner = ex + (1 if s < 0 else -1)
+            d.line([(ex - 1 if s < 0 else ex + 1, ey - 3), (inner, ey - 2)], fill=INK)
+        elif style == 3:   # Sonnenbrille
+            d.rectangle([ex - 2, ey - 1, ex + 1, ey + 1], fill=INK)
+            d.point((ex - 1, ey - 1), fill=(138, 132, 168))
+        else:              # klassisch
+            d.rectangle([ex - 1, ey - 1, ex, ey + 1], fill=WHITE)
+            d.point((ex - back, ey), fill=INK)
+    if style == 3:
+        (x0, y0), (x1, y1) = sorted(pts)
+        d.line([(x0, y0 - 1), (x1, y1 - 1)], fill=INK)
+
+
 def darken(c, k=0.5):
     return tuple(int(v * (1 - k)) for v in c)
 
