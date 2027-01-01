@@ -38,7 +38,8 @@
   "Römer 12,2",
   "1. Johannes 4,18",
   "Matthäus 19,26",
-  "Psalm 86,5"
+  "Psalm 86,5",
+  "1. Thessalonicher 5,16-18"
  ],
  "stories": [
   "Daniel 6",
@@ -454,6 +455,11 @@
    "time": "2026-12-31T16:25+01:00",
    "kind": "story",
    "id": "1. Mose 41"
+  },
+  {
+   "time": "2027-01-01T06:54+01:00",
+   "kind": "verse",
+   "id": "1. Thessalonicher 5,16-18"
   }
  ]
 }
