@@ -56,7 +56,8 @@
     96,
     72,
     85,
-    61
+    61,
+    91
   ],
   "posted_reel_ids": [
     5,
@@ -111,6 +112,7 @@
       "reel_06_clouds_dawn.mp4"
     ],
     "beach": [
+      "bg_07_beach_run.png",
       "bg_07_beach_run.png",
       "bg_07_beach_run.png",
       "bg_07_beach_run.png"
