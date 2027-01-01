@@ -25,6 +25,7 @@ from partykit import (  # noqa: E402
     SimResult,
     darken,
     draw_text,
+    eyes,
     lighten,
 )
 
@@ -382,11 +383,8 @@ class CoinMaze:
             d.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=col)
             d.point((cx - 2, cy - 2), fill=lighten(col, 0.6))
             ex, ey = dr if dr != (0, 0) else (0, 1)
-            for s in (-1, 1):
-                ox = cx + ex * 2 + (s * 2 if ey else 0)
-                oy = cy + ey * 2 + (s * 2 if ex else 0) - 1
-                d.rectangle([ox - 1, oy - 1, ox, oy], fill=WHITE)
-                d.point((ox + (ex > 0) - (ex < 0) * 0, oy), fill=INK)
+            eyes(d, i, [(cx + ex * 2 + (s * 2 if ey else 0), cy + ey * 2 + (s * 2 if ex else 0) - 1)
+                        for s in (-1, 1)], ex)
             draw_text(img, (int(cx), int(cy) - 13), str(i + 1), c["color"], center=True, shadow=INK)
         for (f0, px, py, txt, i) in st["pops"]:
             k = f - f0
