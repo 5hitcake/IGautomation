@@ -349,11 +349,39 @@
   ],
   "vorgang": [
    [
-    "wuerzen",
+    "ruehren",
+    "Marinade anrühren",
+    [
+     "oel",
+     "rub"
+    ],
+    {
+     "farbe": [
+      150,
+      46,
+      18
+     ],
+     "stuecke": [
+      "knoblauch"
+     ],
+     "zeit": "Paprika · Chili · Knoblauch · Thymian"
+    }
+   ],
+   [
+    "pinseln",
     "Marinieren",
     [
      "nackensteak"
-    ]
+    ],
+    {
+     "farbe": [
+      150,
+      46,
+      18
+     ],
+     "gar": false,
+     "grill": false
+    }
    ],
    [
     "wenden",
@@ -1234,14 +1262,24 @@
   "pointe": "3 Minuten reichen.",
   "zutaten": [
    [
-    "salatherz",
-    "Römersalatherz",
-    "Strunk dranlassen"
+    "salatherz_ganz",
+    "1 Römersalatherz",
+    "pro Person"
    ],
    [
     "senf",
-    "Dressing",
-    "mit Senf emulgiert"
+    "1 EL Senf",
+    "fürs Dressing"
+   ],
+   [
+    "honig",
+    "3 EL Honig",
+    "für die Süße"
+   ],
+   [
+    "balsamico",
+    "Balsamico",
+    "ein Schuss"
    ],
    [
     "oel",
@@ -1252,19 +1290,53 @@
   "vorgang": [
    [
     "ruehren",
-    "Dressing",
+    "Dressing ansetzen",
     [
-     "oel",
      "senf",
-     "joghurt"
+     "honig",
+     "balsamico"
     ],
     {
      "farbe": [
-      236,
-      208,
-      120
+      150,
+      84,
+      36
      ],
-     "mit": "g_schneebesen"
+     "mit": "g_schneebesen",
+     "nacheinander": true,
+     "zeit": "Senf · Honig · Balsamico",
+     "sek": 2.5
+    }
+   ],
+   [
+    "ruehren",
+    "Öl einrühren",
+    [],
+    {
+     "basis": [
+      150,
+      84,
+      36
+     ],
+     "farbe": [
+      186,
+      118,
+      54
+     ],
+     "mit": "g_schneebesen",
+     "tropft": "oel",
+     "zeit": "tröpfchenweise, bis es cremig ist"
+    }
+   ],
+   [
+    "halbieren",
+    "Längs halbieren",
+    [
+     "salatherz_ganz"
+    ],
+    {
+     "zu": "salatherz_halb",
+     "zeit": "Strunk dranlassen"
     }
    ],
    [
@@ -1272,7 +1344,24 @@
     "Angrillen",
     [
      "salatherz"
-    ]
+    ],
+    {
+     "zeit": "Schnittfläche nach unten"
+    }
+   ],
+   [
+    "betraeufeln",
+    "Mit Dressing beträufeln",
+    [
+     "salatherz"
+    ],
+    {
+     "farbe": [
+      186,
+      118,
+      54
+     ]
+    }
    ]
   ]
  },
@@ -1544,6 +1633,25 @@
     ]
    ],
    [
+    "ruehren",
+    "Marinade anrühren",
+    [
+     "balsamico",
+     "honig"
+    ],
+    {
+     "farbe": [
+      112,
+      56,
+      26
+     ],
+     "stuecke": [
+      "kraeuter"
+     ],
+     "zeit": "Balsamico · Sojasauce · Honig · Kräuter"
+    }
+   ],
+   [
     "mengen",
     "Marinieren",
     [
@@ -1551,7 +1659,15 @@
      "aubergine",
      "paprika",
      "zwiebel_rot"
-    ]
+    ],
+    {
+     "sosse_drin": true,
+     "dressing": [
+      112,
+      56,
+      26
+     ]
+    }
    ],
    [
     "pfanne",
@@ -1788,6 +1904,23 @@
   ],
   "vorgang": [
    [
+    "ruehren",
+    "Knoblauchöl ansetzen",
+    [
+     "oel"
+    ],
+    {
+     "farbe": [
+      226,
+      190,
+      70
+     ],
+     "stuecke": [
+      "knoblauch"
+     ]
+    }
+   ],
+   [
     "belegen",
     "Belegen",
     [
@@ -1840,6 +1973,23 @@
    ]
   ],
   "vorgang": [
+   [
+    "ruehren",
+    "Knoblauchöl ansetzen",
+    [
+     "oel"
+    ],
+    {
+     "farbe": [
+      226,
+      190,
+      70
+     ],
+     "stuecke": [
+      "knoblauch"
+     ]
+    }
+   ],
    [
     "pfanne",
     "Tomaten grillen",
@@ -1906,6 +2056,18 @@
     [
      "zucchini"
     ]
+   ],
+   [
+    "mengen",
+    "Feta marinieren",
+    [
+     "feta",
+     "zitrone",
+     "knoblauch"
+    ],
+    {
+     "zeit": "Oregano · Zitrone · Knoblauch · Öl"
+    }
    ],
    [
     "formen",
@@ -3670,7 +3832,7 @@
     }
    ],
    [
-    "pinseln",
+    "betraeufeln",
     "Mit Honig beträufeln",
     [
      "brie"
@@ -3681,9 +3843,7 @@
       160,
       40
      ],
-     "gar": false,
-     "grill": false,
-     "mit": "g_loeffel"
+     "gar": false
     }
    ],
    [
@@ -4176,7 +4336,7 @@
     }
    ],
    [
-    "pinseln",
+    "betraeufeln",
     "Mit Ahornsirup servieren",
     [
      "pancake"
@@ -4187,8 +4347,7 @@
       72,
       18
      ],
-     "grill": false,
-     "mit": "g_loeffel"
+     "gar": true
     }
    ]
   ]
@@ -4231,6 +4390,14 @@
     {
      "zeit": "24 Std"
     }
+   ],
+   [
+    "mengen",
+    "Zwiebelsalat ansetzen",
+    [
+     "zwiebel_rot",
+     "kraeuter"
+    ]
    ],
    [
     "spiess",
