@@ -5,6 +5,7 @@ import random
 import re
 from datetime import datetime, timedelta, timezone
 
+import pytest
 import string_post as sp
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
@@ -211,6 +212,7 @@ def _run_all_quality_fail(tmp_path, monkeypatch, target):
     monkeypatch.setattr(sp, "telegram", lambda: None)
     monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [])
     monkeypatch.setattr(sp, "special_for", lambda *a, **k: None)  # unabhaengig vom heutigen Datum
+    monkeypatch.setattr(sp, "QUALITY_TIME_RESERVE", timedelta(days=-2))  # unabhaengig von der Uhrzeit
     monkeypatch.setattr(sp, "READY", str(tmp_path / "ready.json"))  # echtes ready.json nicht anfassen
     # unabhaengig von der Uhrzeit: kurz vor dem Termin (z. B. 17:00 UTC fuer 17:07) bricht main() sonst
     # wegen "Keine Zeit mehr" vorzeitig ab
@@ -479,3 +481,52 @@ def test_riddles_only_for_people(monkeypatch, tmp_path):
         monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
         sq.cmd_teaser(str(tmp_path))
         assert not (tmp_path / "teaser_story.json").exists(), kind
+
+
+def test_wiki_photo_licenses_and_credit():
+    import wiki_photo as wp
+    for ok in ("Public domain", "CC0", "CC BY 2.0", "CC BY-SA 4.0", "CC BY-SA 3.0 de"):
+        assert wp.license_ok(ok), ok
+    for bad in ("Fair use", "CC BY-NC 4.0", "CC BY-ND 2.0", "CC BY-NC-SA 3.0", "", "All rights reserved"):
+        assert not wp.license_ok(bad), bad
+    assert not wp.license_ok("CC BY 2.0", nonfree_flag="true")
+    pd = wp.credit_line({"artist": "Studio X", "license": "Public domain"})
+    by = wp.credit_line({"artist": "Gage Skidmore", "license": "CC BY-SA 3.0"})
+    assert "public domain" in pd and "Gage Skidmore" in by and "CC BY-SA 3.0" in by and "adapted" in by
+    assert wp.clean("<a href='x'>Gage&nbsp;Skidmore</a>\n") == "Gage Skidmore"
+
+
+def test_real_people_use_photo_and_credit(monkeypatch, tmp_path):
+    """Stallone/Eastwood 25./26.12.: KI-Vorlage traf das Gesicht nicht -> echtes Foto, Credit in Caption."""
+    cfg = _cfg()
+    icons = {m["id"]: m for m in cfg["motifs"]}
+    assert icons["einstein"]["wiki"] == "Albert Einstein" and "wiki" not in icons["batman"]
+    trend = {"id": "trend_x", "kind": "trending", "trend": True, "title": "X", "subject": "X",
+             "wiki": "X"}
+    monkeypatch.setattr(sp, "photo_spec", lambda m, rng, w: None)
+    with pytest.raises(sp.QualityError):  # kein freies Foto -> nie eine KI-Fantasieperson
+        sp.quality_checked_spec(trend, random.Random(1), str(tmp_path))
+    cap = sp.caption_for(icons["einstein"], {"nails": [0] * 360, "segs": [0] * 4000},
+                         credit="📷 Reference photo: Someone (public domain, Wikimedia Commons)")
+    assert "Reference photo" in cap and cap.rstrip().split("\n")[-1].startswith("#")
+
+
+def test_catalog_exhausted_takes_least_recent_not_random(monkeypatch):
+    """31.12.: Katalog fuer abends aufgebraucht -> zufaelliges Motiv (Yoda zum 3. Mal). Jetzt das am
+    laengsten nicht gezeigte - und genug neue Motive im Katalog."""
+    monkeypatch.setattr(sp, "special_for", lambda *a, **k: None)
+    monkeypatch.setattr(sp, "trending_motifs", lambda avoid: [])
+    cfg = _cfg()
+    persons = [m for m in cfg["motifs"] if m["kind"] in sp.RIDDLE_KINDS and not m.get("season")
+               and m["id"] not in cfg["start_queue"]]
+    assert len(persons) >= 80 and len({m["id"] for m in cfg["motifs"]}) == len(cfg["motifs"])
+    now = datetime.now(timezone.utc)
+    # alle Personen gepostet, "oldest" vor 90 Tagen, der Rest in den letzten Wochen
+    posts = [{"id": m["id"], "date": (now - timedelta(days=1 + i % 40)).isoformat()}
+             for i, m in enumerate(persons)]
+    posts[0]["date"] = (now - timedelta(days=90)).isoformat()
+    posts += [{"id": q, "date": now.isoformat()} for q in cfg["start_queue"]]
+    log = {"posts": posts, "skipped": []}
+    picks = {sp.pick_motif(cfg, log, random.Random(s), slot="evening")["id"] for s in range(20)}
+    assert persons[0]["id"] in picks and not picks & {p["id"] for p in posts[1:6]}
+    assert all(m["kind"] in sp.RIDDLE_KINDS for m in cfg["motifs"] if m["id"] in picks)

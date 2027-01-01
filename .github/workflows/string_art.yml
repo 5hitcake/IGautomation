@@ -100,11 +100,19 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Freistell-Modell fuer echte Fotos (reale Personen, Wikipedia) - wie bei den Selfies
+      - name: Freistell-Modell aus dem Cache
+        if: steps.mode.outputs.run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.rembg
+          key: rembg-u2net-human-seg-v1
+
       - name: Install dependencies
         if: steps.mode.outputs.run == 'true' || steps.mode.outputs.riddle == 'true'
         run: |
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-          pip install -q requests Pillow numpy scipy "opencv-python-headless<5" shapely
+          pip install -q requests Pillow numpy scipy "opencv-python-headless<5" shapely "rembg[cpu]"
 
       # Vorgemerktes Reel (assets/string_art/queue/ready.json, z. B. eine gelungene Vorschau)
       - name: Vorgemerktes Reel suchen
