@@ -451,6 +451,12 @@
    "kind": "trending",
    "date": "2027-01-01T09:53:05+00:00",
    "title": "Freddie Mercury"
+  },
+  {
+   "id": "colosseum",
+   "kind": "building",
+   "date": "2027-01-01T15:53:27+00:00",
+   "title": "Colosseum"
   }
  ],
  "skipped": [
@@ -594,6 +600,16 @@
   {
    "id": "dalmatian",
    "date": "2026-12-31T15:53:03+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "thor",
+   "date": "2027-01-01T15:53:27+00:00",
+   "reason": "quality"
+  },
+  {
+   "id": "chaplin",
+   "date": "2027-01-01T15:53:27+00:00",
    "reason": "quality"
   }
  ]

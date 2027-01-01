@@ -1,22 +1,22 @@
 {
   "type": "reel",
-  "file": "reel_trend_freddie_mercury_20270101_0953.mp4",
+  "file": "reel_colosseum_20270101_1556.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Freddie Mercury – made from nails and a single thread 🧵\n\n360 nails · 6003 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #freddiemercury #satisfying #oddlysatisfying",
-  "motif": "trend_freddie_mercury",
-  "kind": "trending",
-  "title": "Freddie Mercury",
+  "caption": "Hard to believe this is just thread. Colosseum 🔨🧵\n\n360 nails · 4366 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #colosseum #rome #satisfying",
+  "motif": "colosseum",
+  "kind": "building",
+  "title": "Colosseum",
   "template_source": "pollinations:flux",
   "nails": 360,
-  "threads": 6003,
+  "threads": 4366,
   "quality": {
-    "seen": "Oval portrait of a man in dark string lines, long hair and a heavy moustache/beard shape",
-    "score": 7.2,
-    "match": 6.1,
-    "problem": "Eyes are present but somewhat blended; likeness to Freddie Mercury (distinct styling/mask-like features) is only moderately suggested",
+    "seen": "Oval string-art silhouette of a tall historic building with arched openings and a dark upper band",
+    "score": 6.5,
+    "match": 6.0,
+    "problem": "Quality is limited because the details are somewhat blended with no sharply defined eye-like features; match to the Colosseum is only partial, with the arches p",
     "ok": true,
     "by": "pollinations"
   },
-  "created_at": "2027-01-01T09:54:53+00:00"
+  "created_at": "2027-01-01T15:58:40+00:00"
 }

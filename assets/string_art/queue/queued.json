@@ -1,23 +1,22 @@
 {
   "type": "reel",
-  "file": "reel_yoda_20261231_1555.mp4",
+  "file": "reel_colosseum_20270101_1556.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Yoda – made from nails and a single thread 🧵\n\n360 nails · 4908 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #yoda #starwars #satisfying",
-  "motif": "yoda",
-  "kind": "superhero",
-  "title": "Yoda",
+  "caption": "Hard to believe this is just thread. Colosseum 🔨🧵\n\n360 nails · 4366 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #colosseum #rome #satisfying",
+  "motif": "colosseum",
+  "kind": "building",
+  "title": "Colosseum",
   "template_source": "pollinations:flux",
   "nails": 360,
-  "threads": 4908,
+  "threads": 4366,
   "quality": {
-    "seen": "close-up face with deep-set eyes and wrinkled forehead, dark beard-like shading",
-    "score": 6.2,
-    "match": 5.3,
-    "problem": "Eyes are visible but somewhat blended into the dark mass; likeness to Yoda’s distinctive silhouette/ears and mask-like features is only partially suggested",
+    "seen": "Oval string-art silhouette of a tall historic building with arched openings and a dark upper band",
+    "score": 6.5,
+    "match": 6.0,
+    "problem": "Quality is limited because the details are somewhat blended with no sharply defined eye-like features; match to the Colosseum is only partial, with the arches p",
     "ok": true,
     "by": "pollinations"
   },
-  "created_at": "2026-12-31T15:58:12+00:00",
-  "teased": true
+  "created_at": "2027-01-01T15:58:40+00:00"
 }
