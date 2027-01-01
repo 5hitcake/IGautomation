@@ -457,6 +457,12 @@
    "kind": "building",
    "date": "2027-01-01T15:53:27+00:00",
    "title": "Colosseum"
+  },
+  {
+   "id": "newyear_mandala",
+   "kind": "illusion",
+   "date": "2027-01-01T20:52:59+00:00",
+   "title": "New Year Mandala"
   }
  ],
  "skipped": [
