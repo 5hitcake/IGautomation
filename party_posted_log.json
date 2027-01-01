@@ -82,5 +82,19 @@
     ],
     "seed": 418421,
     "file": "reel_20261231_1123_quadpong_0.mp4"
+  },
+  {
+    "episode": 7,
+    "date": "2027-01-01",
+    "game": "bombgrid",
+    "winner": "NYX",
+    "ranking": [
+      "NYX",
+      "REX",
+      "TAY",
+      "LUMI"
+    ],
+    "seed": 159934,
+    "file": "reel_20270101_1122_bombgrid_0.mp4"
   }
 ]
