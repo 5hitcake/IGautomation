@@ -445,6 +445,12 @@
    "kind": "illusion",
    "date": "2026-12-31T20:53:06+00:00",
    "title": "3D Sphere"
+  },
+  {
+   "id": "trend_freddie_mercury",
+   "kind": "trending",
+   "date": "2027-01-01T09:53:05+00:00",
+   "title": "Freddie Mercury"
   }
  ],
  "skipped": [
