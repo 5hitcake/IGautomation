@@ -4807,6 +4807,56 @@
       "kicker": "Unglaublich, aber wahr",
       "source": "https://de.wikipedia.org/wiki/Diskos_von_Phaistos",
       "generated": "2026-12-31"
+    },
+    {
+      "id": "rongorongo",
+      "hook": {
+        "text": "Einzigartige Schrift auf der Osterinsel bleibt unentziffert.",
+        "image": "close-up of Rongorongo tablet, ancient wood, mysterious symbols"
+      },
+      "scenes": [
+        {
+          "text": "Die Osterinsel ist die einzige Insel in Ozeanien mit einer eigenen Schrift.",
+          "image": "map of Oceania with Easter Island highlighted, 18th century style"
+        },
+        {
+          "text": "Die Schrift *Rongorongo* diente nur einer religiösen und machtpolitischen Elite.",
+          "image": "a Rapanui priest in traditional clothing, holding a Rongorongo tablet, 18th century"
+        },
+        {
+          "text": "Die Schrifttafeln zeigen *menschliche Figuren* und *Tiere* in einer einzigartigen Zeichenfolge.",
+          "image": "Rongorongo tablet with various symbols, including human figures and animals, ref: true"
+        },
+        {
+          "text": "Die Zeichen sind *Ideogramme*, die einen ganzen Begriff darstellen, nicht Hieroglyphen.",
+          "image": "close-up of Rongorongo symbols, with a magnifying glass, 19th century style"
+        },
+        {
+          "text": "Die Schrift wurde auf hölzernen Tafeln niedergelegt, oft mit *magischer Bedeutung*.",
+          "image": "a Rapanui person holding a Rongorongo tablet, with a ceremonial background, 18th century"
+        },
+        {
+          "text": "Trotz vieler Versuche bleibt die Schrift *unentziffert*, ein Rätsel der Geschichte.",
+          "image": "a person trying to decipher a Rongorongo tablet, with a puzzled expression, modern style"
+        }
+      ],
+      "question": "Kann die Schrift jemals entziffert werden?",
+      "tags": [
+        "#Rongorongo",
+        "#Osterinsel",
+        "#Schrift"
+      ],
+      "kicker": "UNGELÖSTES RÄTSEL",
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Rongorongo_B-v_Aruku-Kurenga_%28color%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Rongorongo_B-v_Aruku-Kurenga_(color).jpg",
+        "author": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "description": "Verso of rongorongo Tablet B, Aruku Kurenga.",
+        "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_B-v_Aruku-Kurenga_(color).jpg"
+      },
+      "source": "https://de.wikipedia.org/wiki/Rongorongo",
+      "generated": "2027-01-01"
     }
   ]
 }
