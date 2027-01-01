@@ -4857,6 +4857,57 @@
       },
       "source": "https://de.wikipedia.org/wiki/Rongorongo",
       "generated": "2027-01-01"
+    },
+    {
+      "id": "linear_a",
+      "hook": {
+        "text": "Eine 4000 Jahre alte Schrift ist noch nicht entziffert.",
+        "image": "ancient Linear A cup with inscriptions, 18th century BC, Minoan civilization, Crete, warm light"
+      },
+      "scenes": [
+        {
+          "text": "Die Linearschrift A wurde auf Kreta von 1800 bis 1500 v. Chr. verwendet.",
+          "image": "Minoan palace on Crete, 18th century BC, sunny day"
+        },
+        {
+          "text": "Etwa 70 Silbenzeichen und 100 logographische Zeichen sind bekannt.",
+          "image": "Linear A inscriptions on a clay tablet, 18th century BC, Minoan civilization, Crete, dim light",
+          "ref": true
+        },
+        {
+          "text": "Die Schrift ist noch nicht vollständig entziffert, trotz Bemühungen.",
+          "image": "scholar studying Linear A inscriptions, 20th century, quiet library"
+        },
+        {
+          "text": "Einige Zeichen ähneln der mesopotamischen *Keilschrift*.",
+          "image": "comparison of Linear A and cuneiform scripts, ancient Mesopotamia, warm light"
+        },
+        {
+          "text": "Die Entzifferung könnte wirtschaftliche Verhältnisse der *minoischen* Epoche aufdecken.",
+          "image": "Minoan trade goods, 18th century BC, Crete, sunny day"
+        },
+        {
+          "text": "Trotz Bemühungen bleibt die Linearschrift A ein *Rätsel*.",
+          "image": "Linear A cup with inscriptions, 18th century BC, Minoan civilization, Crete, mysterious atmosphere",
+          "ref": true
+        }
+      ],
+      "question": "Kann die Schrift je entziffert werden?",
+      "tags": [
+        "#LinearschriftA",
+        "#minoischeKultur",
+        "#unentzifferteSchrift"
+      ],
+      "original": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Linear_A_cup.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "file": "Linear_A_cup.png",
+        "author": "Evans, Arthur, Sir (1851-1941)",
+        "license": "Public domain",
+        "description": "Linear A. Ink-witten inscriptions round the inner surface of cup (Third Middle Minoan)",
+        "page": "https://commons.wikimedia.org/wiki/File:Linear_A_cup.png"
+      },
+      "source": "https://de.wikipedia.org/wiki/Linearschrift_A",
+      "generated": "2027-01-01"
     }
   ]
 }
