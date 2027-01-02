@@ -118,6 +118,7 @@ class Kueche:
         self.dauer = 2.0  # Laenge der Szene, die gerade gebaut wird
         self.drehung = 0  # wie weit der Inhalt der Pfanne schon herumgeruehrt wurde
         self.pfannen_teile = None  # Stuecke der letzten Pfannenszene, damit sie im naechsten Schritt genau so liegen
+        self.ungewuerzt = {}  # Bild vor dem Wuerzen (dreht sich etwas, liegen die Kruemel einzeln darauf)
         self.krumen = {}  # Gewuerzfarben je Zutat fuer geschnittene Stuecke
         self.grill = reel.brett if reel.kalt else reel.grill  # ohne Grill: Topf und Pfanne stehen auf dem Holz
         k = cv2.resize(reel.roh_foto, (90, 90), interpolation=cv2.INTER_AREA)[32:58, 32:58].reshape(-1, 3)
@@ -1214,6 +1215,7 @@ class Wuerzen:
         self.x, self.y, self.gr, self.zeit, self.farbe = (a[nah] for a in (self.x, self.y, self.gr, self.zeit, self.farbe))
         self.trifft = self.sp[np.minimum(self.y.astype(int), h - 1), np.minimum(self.x.astype(int), w - 1), 3] > 200
 
+        k.ungewuerzt[zutaten[0]] = self.sp
         k.stand[zutaten[0]] = self.bestreut(1.0)
         k.krumen[zutaten[0]] = self.farbe
 
@@ -1285,6 +1287,126 @@ class Pinseln:
         lg = self.pinsel.shape[0] / 2 - 30
         kleb(fr, self.pinsel, CX - w / 2 + x * w - s * lg + weg * 600, CY - h / 2 + y * h - c * lg - weg * 600, 1, -a, schatten=26)
         return k.feuer(fr, q, 1.0) if self.grill else fr
+
+
+class Aufstecken:
+    """Der Drehspiess faehrt durch ein ganzes Stueck Fleisch, zwei Klammern halten es fest."""
+
+    def __init__(self, k, zutaten, groesse=800):
+        self.k = k
+        self.sp = k.geraet(zutaten[0], groesse)
+        self.y = CY + int(self.sp.shape[0] * .02)
+        self.links = CX - self.sp.shape[1] // 2
+
+    def stange(self, fr, x1, schatten=True):
+        y, r = self.y, 13
+        x1 = int(min(W, x1))
+        if x1 <= 0:
+            return
+        if schatten:
+            cv2.line(fr, (0, y + 40), (x1, y + 40), (14, 18, 26), 16, cv2.LINE_AA)
+        licht = np.cos((np.arange(-r, r + 1) + 4) / r * 1.45)[:, None, None]
+        fr[y - r:y + r + 1, :x1] = np.clip(np.array([150, 152, 156]) * (.25 + .85 * np.clip(licht, 0, 1)), 0, 255)
+        if x1 < W:
+            cv2.fillPoly(fr, [np.array([[x1, y - r], [x1 + 46, y], [x1, y + r]], np.int32)], (128, 130, 134), cv2.LINE_AA)
+
+    def klammer(self, fr, x, seite):
+        """Gabel mit zwei Zinken, die ins Fleisch greifen. seite: 1 = Zinken nach rechts."""
+        y = self.y
+        for dy in (-62, 62):
+            for dick, f in ((15, (70, 72, 78)), (8, (168, 170, 176))):
+                cv2.polylines(fr, [np.array([[x, y], [x, y + dy], [x + seite * 105, y + dy]], np.int32)], False, f, dick, cv2.LINE_AA)
+        cv2.rectangle(fr, (x - 24, y - 26), (x + 24, y + 26), (74, 76, 82), -1, cv2.LINE_AA)
+        cv2.rectangle(fr, (x - 24, y - 26), (x + 24, y - 12), (150, 152, 158), -1, cv2.LINE_AA)
+
+    def zusammen(self, fr, sp, x1=W, griff=1.0):
+        self.stange(fr, x1)
+        b = self.sp.shape[1]
+        if griff > 0:
+            self.klammer(fr, int(self.links - 42 - 420 * (1 - griff)), 1)
+            self.klammer(fr, int(self.links + b * .93 + 62 + 420 * (1 - griff)), -1)
+        return kleb(fr, sp, CX, CY, 1, 0, schatten=30)
+
+    def bild(self, q, d):
+        fr = self.k.brett.copy()
+        rein = sanft((q - .15) / (d * .5))
+        return self.zusammen(fr, self.sp, -60 + (W + 160) * rein, sanft((q - d * .58) / .4))
+
+
+class Drehspiess(Aufstecken):
+    """Das aufgesteckte Fleisch dreht sich ueber der Hitze und wird rundum goldbraun; Fett tropft herunter."""
+
+    def __init__(self, k, zutaten, groesse=800, runden=2.5):
+        super().__init__(k, zutaten, groesse)
+        self.runden = runden
+        h, w = self.sp.shape[:2]
+        blank = k.ungewuerzt.get(zutaten[0], self.sp)
+        blank = cv2.resize(blank, (w, h), interpolation=cv2.INTER_AREA)
+        al = self.sp[..., 3].astype(np.float32) / 255
+        f = blank[..., :3].astype(np.float32)
+        voll = (al > .9).astype(np.float32)[..., None]  # Farbe auch unter den Luecken, damit die Haut rundum reicht
+        fuell = cv2.GaussianBlur(f * voll, (0, 0), 26) / np.maximum(cv2.GaussianBlur(voll[..., 0], (0, 0), 26)[..., None], 1e-3)
+        f = f * voll + fuell * (1 - voll)
+        g = np.clip((f.mean(2, keepdims=True) / 255 - .22) / .62, 0, 1)
+        n = (rauschen(k.rng, h, w, 90) * .6 + rauschen(k.rng, h, w, 24) * .4)[..., None]
+        braun = np.array([6, 18, 66], np.float32) * (1 - g) + np.array([34, 98, 212], np.float32) * g
+        braun = braun * (.62 + .62 * n)
+        self.roh, self.braun = f, np.clip(braun, 0, 255)
+        self.al = al
+        unten, oben = np.full(w, h / 2, np.float32), np.full(w, h / 2 - 1, np.float32)
+        for x in range(w):
+            ys = np.nonzero(al[:, x] > .3)[0]
+            if len(ys):
+                oben[x], unten[x] = ys[0], ys[-1] + 1
+        oben, unten = (cv2.GaussianBlur(a[None], (0, 0), 9)[0] for a in (oben, unten))
+        self.mitte, self.halb = (oben + unten) / 2, np.maximum(8, (unten - oben) / 2)
+        y = np.arange(h, dtype=np.float32)[:, None]
+        v = np.clip((y - self.mitte) / self.halb, -1, 1)
+        self.winkel = np.arcsin(v)
+        self.licht = (.62 + .52 * np.cos(self.winkel + .55))[..., None]
+        self.xs = np.repeat(np.arange(w, dtype=np.float32)[None], h, 0)
+        r = k.rng
+        farben = k.krumen.get(zutaten[0])
+        self.krumen = [] if farben is None else [
+            (x, a, g, farben[i].astype(np.float32)) for x, a, g, i in
+            zip(r.uniform(4, w - 4, 2600), r.uniform(0, 2 * math.pi, 2600), r.uniform(2.2, 5, 2600), r.integers(0, len(farben), 2600))]
+        self.tropfen = [(k.rng.uniform(.18, .78), k.rng.uniform(0, 1)) for _ in range(7)]
+
+    def gedreht(self, phi, p):
+        f = self.roh * (1 - p) + self.braun * p
+        ys = (self.mitte + self.halb * .97 * np.sin(self.winkel + phi)).astype(np.float32)
+        f = cv2.remap(f, self.xs, ys, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        glanz = np.clip(np.cos(self.winkel + .75), 0, 1)[..., None] ** 14 * 46 * p
+        f = np.clip(f * self.licht + glanz, 0, 255) * self.al[..., None]
+        f = np.ascontiguousarray(f)
+        for x, a, g, farbe in self.krumen:  # Gewuerz laeuft mit der Haut mit und wird dunkler
+            c = math.cos(a - phi)
+            if c > .12:
+                i = int(x)
+                y = self.mitte[i] + self.halb[i] * .97 * math.sin(a - phi)
+                if self.al[min(len(self.al) - 1, max(0, int(y))), i] > .9:
+                    hell = (.45 + .55 * c) * (1 - .45 * p)
+                    cv2.ellipse(f, (int(x * 8), int(y * 8)), (int(g * 8), max(8, int(g * 8 * c))), 0, 0, 360,
+                                tuple(float(v * hell) for v in farbe), -1, cv2.LINE_AA, 3)
+        return np.dstack([f, self.al * 255]).astype(np.uint8)
+
+    def bild(self, q, d):
+        fr = self.k.grill.copy()
+        p = sanft(q / (d * .82))
+        phi = 2 * math.pi * self.runden * q / d
+        h, w = self.sp.shape[:2]
+        for x, ph in self.tropfen:
+            z = (q * .8 + ph) % 1
+            if p > .25 and z < .7:
+                i = int(x * w)
+                y = CY - h / 2 + self.mitte[i] + self.halb[i] + 620 * (z / .7) ** 2
+                cv2.ellipse(fr, (int(self.links + i), int(y)), (5, 10), 0, 0, 360, (70, 150, 214), -1, cv2.LINE_AA)
+        sp = self.gedreht(phi, p)
+        self.stange(fr, W, False)
+        self.klammer(fr, int(self.links - 42), 1)
+        self.klammer(fr, int(self.links + w * .93 + 62), -1)
+        kleb(fr, sp, CX, CY + 7 * math.sin(phi), 1, 0, gy=1 + .035 * math.sin(2 * phi), schatten=26)
+        return self.k.feuer(fr, q, 1.2)
 
 
 class Wickeln:
@@ -1405,11 +1527,12 @@ SZENEN = {"puerieren": Puerieren, "ruehren": Ruehren, "mengen": Mengen, "schneid
           "spiess_grill": SpiessGrill, "wenden": Wenden, "garen": Garen, "pfanne": Pfanne, "topf": Topf,
           "einkochen": Einkochen, "wuerzen": Wuerzen, "pinseln": Pinseln, "wickeln": Wickeln, "zupfen": Zupfen,
           "formen": Formen, "dampfgaren": Dampfgaren, "beilagen": Beilagen, "abtropfen": Abtropfen, "halbieren": Halbieren,
-          "betraeufeln": Betraeufeln, "platte": Platte, "belegen": Belegen}
+          "betraeufeln": Betraeufeln, "platte": Platte, "belegen": Belegen, "aufstecken": Aufstecken,
+          "drehspiess": Drehspiess}
 
 # Angaben fuers Reel statt fuer die Szene: Dauer im Rezept, Laenge im Reel, Kerntemperatur/Garprobe hier zeigen, Starttemperatur
 ANGABEN = {"zeit", "sek", "probe", "von"}
-HEISS = {"platte", "garen", "dampfgaren", "wenden", "spiess_grill", "pfanne", "topf"}
+HEISS = {"platte", "drehspiess", "garen", "dampfgaren", "wenden", "spiess_grill", "pfanne", "topf"}
 
 # Neue Rezepte ohne eigenen Eintrag: Szene nach der Ueberschrift des Schritts
 REGELN = [("pürier|mixen", "puerieren", "Pürieren"), ("wickel|einroll", "wickeln", "Einwickeln"),

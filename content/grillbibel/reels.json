@@ -534,18 +534,56 @@
   ],
   "vorgang": [
    [
-    "wuerzen",
-    "Würzen",
+    "pinseln",
+    "Mit Öl einstreichen",
     [
-     "haehnchen"
-    ]
+     "haehnchen",
+     "oel"
+    ],
+    {
+     "farbe": [
+      226,
+      186,
+      96
+     ],
+     "gar": false,
+     "grill": false,
+     "sek": 2.2
+    }
    ],
    [
-    "garen",
-    "Garen",
+    "wuerzen",
+    "Mit Rub würzen",
+    [
+     "haehnchen",
+     "rub"
+    ],
+    {
+     "zeit": "auch unter der Haut",
+     "sek": 2.2
+    }
+   ],
+   [
+    "aufstecken",
+    "Auf den Drehspieß",
     [
      "haehnchen"
-    ]
+    ],
+    {
+     "sek": 2.2
+    }
+   ],
+   [
+    "drehspiess",
+    "Grillen",
+    [
+     "haehnchen"
+    ],
+    {
+     "zeit": "45–75 Min bei 180–200 °C",
+     "probe": true,
+     "sek": 4.2
+    }
    ]
   ]
  },

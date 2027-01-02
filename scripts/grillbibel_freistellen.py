@@ -19,7 +19,7 @@ def main():
         al = a[..., 3].astype(np.float32) / 255
         a[..., 3] = np.clip((al - .3) / .6, 0, 1) * 255  # weisse Saeume abschneiden
         ys, xs = np.where(a[..., 3] > 40)
-        im = Image.fromarray(a).crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+        im = Image.fromarray(a).crop((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
         im.thumbnail((760, 760), Image.LANCZOS)
         im.save(os.path.join(FERTIG, f"{name}.webp"), quality=88)
         print(name, im.size)
