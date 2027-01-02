@@ -1,45 +1,53 @@
-"""Hoerproben fuer den Grillbibel-Trailer: Erzaehlerstimmen und Musik (Workflow, Ausgabe nach out/)."""
-import asyncio
+"""Ton fuer den Grillbibel-Trailer: Erzaehler (Abschnitte), Mitschrift mit Wortzeiten, Musik (Workflow, Ausgabe out/)."""
+import json
 import os
 import subprocess
 
 import requests
 
 KEY = os.environ["POLLI_TOKEN"]
-API = "https://gen.pollinations.ai/v1/audio/speech"
-TEXT = ("Schluss mit Grillen nach Gefühl. Das ist die Grillbibel! Über sechzig Rezepte, mit exakten Zeiten und Temperaturen. "
-        "Und das Beste kommt von dir: Schick uns dein bestes Rezept!")
+API = "https://gen.pollinations.ai/v1/audio/"
+KOPF = {"Authorization": f"Bearer {KEY}"}
 ART = ("Deutscher Trailer-Sprecher, tiefe, rauchige, warme Maennerstimme, kraftvoll und mitreissend, mit einem Grinsen in der Stimme, "
        "zuegiges Tempo, akzentfreies Hochdeutsch.")
-MUSIK = {
-    "rock": "Gritty southern blues rock trailer music, stomping kick and handclaps, dirty slide guitar riff, big drop, 110 BPM",
-    "hybrid": "Epic cinematic trailer with heavy stomps, distorted guitars, braams and risers, building to a huge energetic climax, 120 BPM",
+TEXTE = {
+    "01": "Schluss mit Grillen nach Gefühl!",
+    "02": "Das hier ist: die Grillbibel.",
+    "03": "Fleisch, Fisch, Beilagen, Saucen. Alles an einem Ort. Kostenlos und ohne Anmeldung.",
+    "04": "Such dir dein Rezept aus und leg los: genaue Zutaten, genaue Zeiten, die perfekte Kerntemperatur. Schritt für Schritt.",
+    "05": "Egal ob Gasgrill, Holzkohle oder Dutch Oven.",
+    "06": "Ribs, die vom Knochen fallen. Steaks auf den Punkt. Saucen, die süchtig machen.",
+    "07": "Aber das Beste an der Grillbibel? Das bist du!",
+    "08": "Schick uns dein bestes Rezept und zeig allen, was du draufhast.",
+    "09": "Deine Rezepte. Dein Feuer. Deine Grillcommunity.",
+    "10": "Die Grillbibel Punkt D E. Link in der Bio. Und jetzt: Feuer an!",
 }
-
-
-def polli(name, daten):
-    r = requests.post(API, json=daten, headers={"Authorization": f"Bearer {KEY}"}, timeout=400)
-    print(name, r.status_code, len(r.content), "" if r.ok else r.text[:300], flush=True)
-    if r.ok and len(r.content) > 2000:
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "pipe:0", "-af", "loudnorm=I=-16:TP=-1.5", "-b:a", "192k",
-                        f"out/{name}.mp3"], input=r.content, check=False)
-
-
-async def edge(name, stimme, **kw):
-    import edge_tts
-    try:
-        await edge_tts.Communicate(TEXT, stimme, **kw).save(f"out/{name}.mp3")
-        print(name, "ok", flush=True)
-    except Exception as exc:  # einzelne Stimme darf fehlen
-        print(name, type(exc).__name__, exc, flush=True)
-
+MUSIK = ("Gritty southern blues rock trailer music, stomping kick and handclaps, dirty slide guitar riff, 110 BPM. Structure: 4 seconds "
+         "sparse tense intro, then big drop with full band, driving verse, short breakdown with only stomps and claps at 36 seconds, "
+         "then the biggest final chorus and one hard final hit as ending. Instrumental, no vocals, punchy modern mix.")
 
 os.makedirs("out", exist_ok=True)
-asyncio.run(edge("edge-killian", "de-DE-KillianNeural", rate="+6%", pitch="-6Hz"))
-asyncio.run(edge("edge-florian", "de-DE-FlorianMultilingualNeural", rate="+6%"))
-for v in ("Algenib", "Fenrir", "Charon"):
-    polli(f"gemini-{v.lower()}", {"model": "google/gemini-3.8-flash-tts", "input": TEXT, "voice": v, "instructions": ART,
-                                  "response_format": "wav"})
-for n, p in MUSIK.items():
-    polli(f"musik-{n}", {"model": "elevenlabs/music-v2", "input": p + ". Instrumental, no vocals, punchy modern mix.", "duration": 30,
-                         "instrumental": True, "response_format": "mp3"})
+for n, text in TEXTE.items():
+    for versuch in range(3):
+        r = requests.post(API + "speech", headers=KOPF, timeout=300, json={
+            "model": "google/gemini-3.8-flash-tts", "input": text, "voice": "Algenib", "instructions": ART, "response_format": "wav"})
+        print(n, r.status_code, len(r.content), "" if r.ok else r.text[:200], flush=True)
+        if r.ok and len(r.content) > 5000:
+            break
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "pipe:0", "-ar", "48000", "-ac", "1", f"out/v{n}.wav"], input=r.content,
+                   check=True)
+    with open(f"out/v{n}.wav", "rb") as f:
+        t = requests.post(API + "transcriptions", headers=KOPF, timeout=300, files={"file": (f"v{n}.wav", f, "audio/wav")},
+                          data={"model": "openai/whisper-large-v3-turbo", "language": "de", "response_format": "verbose_json",
+                                "timestamp_granularities[]": "word"})
+    print("  ", t.status_code, t.text[:200].replace("\n", " "), flush=True)
+    if t.ok:
+        with open(f"out/v{n}.json", "w", encoding="utf-8") as f:
+            json.dump(t.json(), f, ensure_ascii=False)
+for i in (1, 2):
+    r = requests.post(API + "speech", headers=KOPF, timeout=500, json={
+        "model": "elevenlabs/music-v2", "input": MUSIK, "duration": 62, "instrumental": True, "response_format": "mp3"})
+    print("musik", i, r.status_code, len(r.content), "" if r.ok else r.text[:300], flush=True)
+    if r.ok:
+        with open(f"out/song{i}.mp3", "wb") as f:
+            f.write(r.content)
