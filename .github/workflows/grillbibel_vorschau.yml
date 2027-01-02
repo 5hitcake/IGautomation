@@ -3,6 +3,8 @@ name: Grillbibel Vorschau
 # Schickt das naechste Reel einen Tag vorher per Telegram zur Pruefung (Bot der Grillbibel).
 # Startet nach jedem Lauf von "Grillbibel Post". Das verschickte Rezept steht in grillbibel_vorschau.json,
 # grillbibel_post.py postet am naechsten Tag genau dieses. Schon verschickt = der Lauf endet sofort.
+# Danach liegt die Web-Fassung auf dem Branch grillbibel-morgen: Die Website zeigt das Rezept ab Mitternacht deutscher
+# Zeit als "Rezept des Tages". Nach einer Korrektur am Reel von Hand starten, dann wird sie neu gebaut.
 on:
   workflow_run:
     workflows: ["Grillbibel Post"]
@@ -49,3 +51,18 @@ jobs:
           git commit -m "Grillbibel: Vorschau verschickt"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 6; done
           exit 1
+      - name: Web-Fassung fuer das Rezept des Tages bauen
+        id: morgen
+        if: steps.vorschau.outputs.verschickt == 'true' || github.event_name == 'workflow_dispatch'
+        run: python scripts/grillbibel_post.py morgen
+      - name: Auf den Branch grillbibel-morgen legen
+        if: steps.morgen.outputs.bereit == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out_grillbibel/morgen
+          git init -q -b grillbibel-morgen
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Grillbibel: Rezept des Tages"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" grillbibel-morgen

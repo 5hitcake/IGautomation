@@ -304,3 +304,21 @@ def test_reel_mit_fuenf_zutaten():
     reel = gr.Reel(rezept("lachs-vom-grill"), np.full((300, 300, 3), 120, np.uint8), texte)
     for t in (3, 5, reel.t1 - .1, reel.t1 + 1, reel.t2 - .1):
         assert reel.bild(t).shape == (1920, 1080, 3)
+
+
+def test_rezept_des_tages_kommt_am_tag_nach_dem_letzten_reel(monkeypatch):
+    import grillbibel_post as gp
+
+    monkeypatch.setattr(gp, "heute", lambda: "2026-12-31")
+    assert gp.naechster_tag({"reels": [{"url": "a", "datum": "2026-12-31"}]}) == "2027-01-01"
+    monkeypatch.setattr(gp, "heute", lambda: "2027-01-03")  # ein Tag ausgefallen
+    assert gp.naechster_tag({"reels": [{"url": "a", "datum": "2026-12-31"}]}) == "2027-01-03"
+
+
+def test_stand_bleibt_gleich_wenn_die_website_das_reel_eintraegt(monkeypatch):
+    import grillbibel_post as gp
+
+    monkeypatch.setattr(gp.gd, "texte_fuer", lambda r: {"hook": ["x"]})
+    r = {"url": "steak", "name": "Steak", "reel_datum": "", "datum": "2026-12-01"}
+    assert gp.stand(r) == gp.stand({**r, "reel_datum": "2027-01-02"})
+    assert gp.stand(r) != gp.stand({**r, "name": "Rib Eye"})

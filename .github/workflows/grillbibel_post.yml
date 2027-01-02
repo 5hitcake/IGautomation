@@ -116,7 +116,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd out_grillbibel/medien
-          # Die Website holt web/ erst nachts ab: beim Wischbeitrag die Fassung vom Reel behalten
+          # Die Website holt web/ spaeter ab: beim Wischbeitrag die Fassung vom Reel behalten
           if [ ! -d web ] && git clone -q --depth 1 -b grillbibel-media "https://github.com/${GITHUB_REPOSITORY}.git" /tmp/alt; then
             cp -r /tmp/alt/web . 2>/dev/null || true
           fi
