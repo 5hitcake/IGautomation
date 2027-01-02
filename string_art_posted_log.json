@@ -463,6 +463,12 @@
    "kind": "illusion",
    "date": "2027-01-01T20:52:59+00:00",
    "title": "New Year Mandala"
+  },
+  {
+   "id": "jason_voorhees",
+   "kind": "superhero",
+   "date": "2027-01-02T09:53:05+00:00",
+   "title": "Jason Voorhees"
   }
  ],
  "skipped": [
