@@ -63,9 +63,9 @@ export function drawBomb(ctx, st, slots, seat, t, fx) {
     disc(ctx, cx, cy - bob, 6, INK); disc(ctx, cx, cy - bob, 5, col);
     rect(ctx, cx - 3, cy - 3 - bob, cx - 2, cy - 3 - bob, lighten(col, 0.6));
     const [ex, ey] = DIRS[p.d] || [0, 1];
-    const [eye, hi] = unpackLook(slots[i]?.face);
+    const [eye, hi, tint] = unpackLook(slots[i]?.face);
     eyes(ctx, eye, [-1, 1].map((s) => [cx + ex * 2 + (ey || !ex ? s * 2 : 0), cy - 1 - bob + ey]), ex, col);
-    hat(ctx, hi, cx, cy - 6 - bob, col);
+    hat(ctx, hi, cx, cy - 6 - bob, col, 1, tint);
     text(ctx, Math.min(Math.max(cx, 10), W - 10), cy - 14 - bob - hatLift(slots[i]?.face), i === seat ? "YOU" : String(i + 1), i === seat ? GOLD : col, { center: true, shadow: INK });
   });
   for (const pop of fx.pops) {

@@ -58,9 +58,9 @@ export function drawMaze(ctx, st, slots, seat, t, fx) {
     disc(ctx, cx, cy, 4, col);
     rect(ctx, cx - 2, cy - 3, cx - 1, cy - 3, lighten(col, 0.6));
     const [ex, ey] = p.d >= 0 ? DIRS[p.d] : [0, 1];
-    const [eye, hi] = unpackLook(slots[i]?.face);
+    const [eye, hi, tint] = unpackLook(slots[i]?.face);
     eyes(ctx, eye, [-1, 1].map((s) => [cx + ex * 2 + (ey ? s * 2 : 0), cy + ey * 2 + (ex ? s * 2 : 0) - 1]), ex, col);
-    hat(ctx, hi, cx, cy - 5, hex(slots[i]?.color ?? i));
+    hat(ctx, hi, cx, cy - 5, hex(slots[i]?.color ?? i), 1, tint);
     if (i === seat && fx.want >= 0 && fx.want !== p.d) {   // naechste Kurve: Pfeil vor der eigenen Figur
       const [ax, ay] = DIRS[fx.want], bx = cx + ax * 9, by = cy + ay * 9;
       for (let k = 0; k < 3; k++) {

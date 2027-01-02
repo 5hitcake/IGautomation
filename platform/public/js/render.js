@@ -1,7 +1,7 @@
 // Pixelgenaues Zeichnen auf einem 180x320-Canvas (wie die Reels, nur live im Browser)
 import { GLYPHS } from "./font.js";
 import { W, H, CX, CY, PR, R0, FIELD_Y0, FIELD_H, STRIP_Y, DASH_CD, FPS } from "./sumo.js";
-import { COLORS, HAT_LIST, unpackLook } from "./looks.js";
+import { COLORS, HAT_LIST, HAT_COLORS, unpackLook } from "./looks.js";
 
 GLYPHS["~"] = [14, 21, 31, 17, 31, 10, 0];   // kleiner Roboterkopf = Bot
 export const INK = "#180f22", WHITE = "#ffffff", GOLD = "#ffd640", GREY = "#78748c", BG = "#16122c";
@@ -127,11 +127,18 @@ export function eyes(ctx, eye, pts, fx = 0, col = "#888888") {
 }
 
 // Hut/Frisur als Pixelbild; top = oberste Zeile des Pucks (Umriss), k = Vergroesserung
-export function hat(ctx, hatIdx, x, top, col, k = 1) {
+export function hat(ctx, hatIdx, x, top, col, k = 1, tint = 0) {
   const h = HAT_LIST[hatIdx];
   if (!h || !h.map.length) return;
   const pal = { K: INK, C: col, L: lighten(col, 0.45), D: darken(col, 0.5), G: GOLD, g: "#b08a20", W: WHITE,
     P: "#ff69b4", p: "#ffc0de", R: "#e82c2c", B: "#2a2438", V: "#7a3fc0", v: "#b48cff", Y: "#ffe070" };
+  const tc = HAT_COLORS[tint];
+  if (tc && h.main) {   // eigene Hut-/Haarfarbe: Hauptfarbe und ihre Schattierungen ersetzen
+    pal[h.main] = tc;
+    if (h.main === "C") { pal.L = lighten(tc, 0.45); pal.D = darken(tc, 0.45); }
+    if (h.main === "V") pal.v = lighten(tc, 0.45);
+    if (h.main === "G") pal.g = darken(tc, 0.35);
+  }
   const rows = h.map, n = rows.length, base = top + (h.drop ?? 2) * k;
   rows.forEach((row, j) => {
     const x0 = Math.round(x + (h.dx || 0) * k - (row.length * k) / 2), y = base - (n - 1 - j) * k - k;
@@ -151,7 +158,7 @@ export function hatLift(face) {
 // Ein Spieler-Puck mit Augen-Stil und Hut (face = packLook(eye, hat))
 export function puck(ctx, x, y, color, face, dir = [0, 1], { gold = false, r = PR } = {}) {
   const col = gold ? GOLD : hex(color);
-  const [eye, hatIdx] = unpackLook(face);
+  const [eye, hatIdx, tint] = unpackLook(face);
   ellipse(ctx, x - r - 1, y - r - 1, x + r + 1, y + r + 1, INK);
   ellipse(ctx, x - r, y - r, x + r, y + r, darken(col, 0.3));
   ellipse(ctx, x - r + 1, y - r, x + r - 1, y + r - 3, col);
@@ -161,7 +168,7 @@ export function puck(ctx, x, y, color, face, dir = [0, 1], { gold = false, r = P
   const pts = [-1, 1].map((s) => [x + (fx * 3 + -fy * s * 3) * k, y + (-2 + fy * 2 + fx * s) * k]);
   if (k === 1) eyes(ctx, eye, pts, fx, col);
   else { ctx.save(); ctx.translate(x, y); ctx.scale(2, 2); eyes(ctx, eye, pts.map(([a, b]) => [(a - x) / 2, (b - y) / 2]), fx, col); ctx.restore(); }
-  hat(ctx, hatIdx, x, Math.round(y - r - 1), hex(color), k);
+  hat(ctx, hatIdx, x, Math.round(y - r - 1), hex(color), k, tint);
 }
 
 export function stars(ctx, t, n = 40) {
