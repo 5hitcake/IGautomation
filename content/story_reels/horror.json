@@ -4770,6 +4770,87 @@
       "kicker": "WAHRE GESCHICHTE",
       "source": "https://de.wikipedia.org/wiki/Lebendig_Begraben",
       "generated": "2027-01-01"
+    },
+    {
+      "id": "frauke_liebs",
+      "hook": {
+        "text": "Eine junge Frau verschwindet nach einem Fußballspiel.",
+        "image": "a young woman in her 20s, 2000s Germany, watching a football match in a pub"
+      },
+      "scenes": [
+        {
+          "text": "Frauke Liebs trifft sich mit Freunden in einem Irish Pub in Paderborn.",
+          "image": "a group of friends in a pub, 2000s Germany, watching a football match"
+        },
+        {
+          "text": "Gegen 23 Uhr verlässt sie den Pub und macht sich auf den Heimweg.",
+          "image": "a young woman walking alone at night, 2000s Germany, streetlights"
+        },
+        {
+          "text": "Um 00:49 Uhr erhält ihr Mitbewohner eine SMS von ihrem Handy.",
+          "image": "a mobile phone receiving a text message, 2000s Germany, night"
+        },
+        {
+          "text": "In den folgenden Tagen gibt es weitere Anrufe von Frauke Liebs.",
+          "image": "a young woman making a phone call, 2000s Germany, anxious expression"
+        },
+        {
+          "text": "Am 4. Oktober 2006 wird ihre Leiche in einem Waldstück gefunden.",
+          "image": "a forest in Germany, 2000s, police tape and investigators"
+        },
+        {
+          "text": "Die Ermittlungen ergaben keine Hinweise auf den Täter.",
+          "image": "a police investigator looking at a map, 2000s Germany, frustrated expression"
+        }
+      ],
+      "question": "Mord oder Unfall?",
+      "tags": [
+        "#MordfallFraukeLiebs",
+        "#ungeloesterMordfall"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Mordfall_Frauke_Liebs",
+      "generated": "2027-01-02"
+    },
+    {
+      "id": "mordfall_tristan",
+      "hook": {
+        "text": "Ein 13-jähriger Junge wird in Frankfurt-Höchst ermordet.",
+        "image": "police crime scene at night in a german city with blue lights and rain"
+      },
+      "scenes": [
+        {
+          "text": "Tristan Brübach wird am 26. März 1998 zuletzt lebend gesehen.",
+          "image": "boy sitting on a park bench in a german city, 1990s"
+        },
+        {
+          "text": "Seine Leiche wird später in einer Unterführung gefunden.",
+          "image": "police investigating a crime scene in a tunnel, 1990s"
+        },
+        {
+          "text": "Der Täter entfernt *Hoden* und *Muskelfleisch* von der Leiche.",
+          "image": "forensic investigator collecting evidence, 1990s"
+        },
+        {
+          "text": "Ein *Phantombild* des Täters wird erstellt, aber niemand ermittelt.",
+          "image": "police sketch of a suspect, 1990s"
+        },
+        {
+          "text": "Ein anonymer Anrufer behauptet, der Mörder zu sein.",
+          "image": "police phone operator, 1990s"
+        },
+        {
+          "text": "Der Fall bleibt ungeklärt, eine Belohnung von 20.000 Euro ausgesetzt.",
+          "image": "police wanted poster, 1990s"
+        }
+      ],
+      "question": "Wer hat Tristan getötet?",
+      "tags": [
+        "#mordfalltristan",
+        "#ungelöst"
+      ],
+      "kicker": "Bis heute ungelöst",
+      "source": "https://de.wikipedia.org/wiki/Mordfall_Tristan",
+      "generated": "2027-01-02"
     }
   ]
 }
