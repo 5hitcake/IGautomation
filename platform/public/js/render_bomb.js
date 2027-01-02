@@ -1,7 +1,8 @@
 // BOMB GRID zeichnen: Feld mit Saeulen und Kisten, Extras, Bomben mit Zuendschnur, Flammen, Spieler
 import { GC, GR, CELL, GX0, GY0, DIRS, FUSE, FLAME, SUDDEN, MAX_SECONDS, FPS, PILLAR, CRATE, CLOSED } from "./bombgrid.js";
 import { W, H } from "./sumo.js";
-import { rect, frame, text, topBar, strip, lighten, hex, BG, INK, GOLD, WHITE } from "./render.js";
+import { rect, frame, text, topBar, strip, lighten, hex, eyes, hat, hatLift, BG, INK, GOLD, WHITE } from "./render.js";
+import { unpackLook } from "./looks.js";
 
 function disc(ctx, cx, cy, r, col) {
   for (let y = -r; y <= r; y++) { const w = Math.floor(Math.sqrt(r * r - y * y + r * 0.8)); rect(ctx, cx - w, cy + y, cx + w, cy + y, col); }
@@ -62,12 +63,10 @@ export function drawBomb(ctx, st, slots, seat, t, fx) {
     disc(ctx, cx, cy - bob, 6, INK); disc(ctx, cx, cy - bob, 5, col);
     rect(ctx, cx - 3, cy - 3 - bob, cx - 2, cy - 3 - bob, lighten(col, 0.6));
     const [ex, ey] = DIRS[p.d] || [0, 1];
-    for (const s of [-1, 1]) {
-      const ox = cx + ex * 2 + (ey || !ex ? s * 2 : 0), oy = cy - 1 - bob + ey;
-      rect(ctx, ox - 1, oy - 1, ox, oy + 1, WHITE);
-      rect(ctx, ox - (ex < 0 ? 1 : 0), oy, ox - (ex < 0 ? 1 : 0), oy, INK);
-    }
-    text(ctx, Math.min(Math.max(cx, 10), W - 10), cy - 16 - bob, i === seat ? "YOU" : String(i + 1), i === seat ? GOLD : col, { center: true, shadow: INK });
+    const [eye, hi] = unpackLook(slots[i]?.face);
+    eyes(ctx, eye, [-1, 1].map((s) => [cx + ex * 2 + (ey || !ex ? s * 2 : 0), cy - 1 - bob + ey]), ex, col);
+    hat(ctx, hi, cx, cy - 6 - bob, col);
+    text(ctx, Math.min(Math.max(cx, 10), W - 10), cy - 14 - bob - hatLift(slots[i]?.face), i === seat ? "YOU" : String(i + 1), i === seat ? GOLD : col, { center: true, shadow: INK });
   });
   for (const pop of fx.pops) {
     const k = st.f - pop.f;
