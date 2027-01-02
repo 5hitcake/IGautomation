@@ -62,9 +62,9 @@ export function drawLava(ctx, st, slots, seat, t, fx, world) {
     rect(ctx, x - w - 1, y0 - 1, x + w + 1, y1, INK);
     rect(ctx, x - w, y0, x + w, y1 - 1, col);
     rect(ctx, x - w, y0, x + w, y0, lighten(col, 0.5));
-    const [eye, hi] = unpackLook(slots[i]?.face);
+    const [eye, hi, tint] = unpackLook(slots[i]?.face);
     eyes(ctx, eye, [[x - 2, y0 + 4], [x + 2, y0 + 4]], 0, col);
-    hat(ctx, hi, x, y0 - 1, col);
+    hat(ctx, hi, x, y0 - 1, col, 1, tint);
     const ht = hatLift(slots[i]?.face);
     text(ctx, Math.min(Math.max(x, 12), W - 12), y0 - 10 - ht, label, lc, { center: true, shadow: INK });
   });

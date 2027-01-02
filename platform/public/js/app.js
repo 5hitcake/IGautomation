@@ -1,6 +1,6 @@
 // ARCADE RIVALS – Browser-Client: Profil, Lobby, Live-Spiel, Ergebnis, Rangliste
 import { W, H, FPS } from "./sumo.js";
-import { COLORS, EYES, HATS, HAT_LIST, packLook, unpackLook } from "./looks.js";
+import { COLORS, EYES, HATS, HAT_LIST, HAT_COLORS, packLook, unpackLook } from "./looks.js";
 import * as R from "./render.js";
 import { sfx, setMuted, isMuted, music, stopMusic } from "./sound.js";
 import { GAMES, DAILY_PLAN, WEEKDAYS, berlinWeekday } from "./games.js";
@@ -29,7 +29,8 @@ let me = store.get();
 // Linkshaender-Einstellung (nur auf diesem Geraet): Knopf links, Joystick/Kreuz rechts
 const applyLefty = () => document.body.classList.toggle("lefty", localStorage.getItem("ar_lefty") === "1");
 applyLefty();
-const newDraft = (p) => { const [eye, hat] = unpackLook(p?.face ?? 0); return { color: p?.color ?? Math.floor(Math.random() * COLORS.length), eye, hat }; };
+const newDraft = (p) => { const [eye, hat, tint] = unpackLook(p?.face ?? 0); return { color: p?.color ?? Math.floor(Math.random() * COLORS.length), eye, hat, tint }; };
+const draftFace = (eye = draft.eye, hat = draft.hat) => packLook(eye, hat, draft.tint);
 let draft = newDraft(me);
 
 function preview(canvas, color, face, scale = 4) {
@@ -64,20 +65,31 @@ function buildSetup() {
   };
   pick($("#faces"), EYES, "eye", (i) => `Eyes ${i + 1}`);
   pick($("#hats"), HATS, "hat", (i) => HAT_LIST[i].name.toLowerCase());
+  const tc = $("#hatcolors");
+  tc.innerHTML = "";
+  HAT_COLORS.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "swatch" + (c ? "" : " auto"); b.ariaLabel = c ? `Hat color ${i}` : "Standard hat color";
+    if (c) b.style.background = c; else b.textContent = "A";
+    b.onclick = () => { draft.tint = i; refreshSetup(); };
+    tc.append(b);
+  });
   refreshSetup();
 }
 
 function refreshSetup() {
   [...$("#colors").children].forEach((b, i) => b.classList.toggle("on", i === draft.color));
   [...$("#faces").children].forEach((b, i) => { b.classList.toggle("on", i === draft.eye); preview(b.firstChild, draft.color, packLook(i, 0), 2); });
-  [...$("#hats").children].forEach((b, i) => { b.classList.toggle("on", i === draft.hat); preview(b.firstChild, draft.color, packLook(draft.eye, i), 2); });
-  preview($("#preview"), draft.color, packLook(draft.eye, draft.hat), 5);
+  [...$("#hats").children].forEach((b, i) => { b.classList.toggle("on", i === draft.hat); preview(b.firstChild, draft.color, draftFace(draft.eye, i), 2); });
+  [...$("#hatcolors").children].forEach((b, i) => b.classList.toggle("on", i === draft.tint));
+  $("#hatcolor-box").hidden = !draft.hat;
+  preview($("#preview"), draft.color, draftFace(), 5);
 }
 
 $("#setup-form").onsubmit = async (e) => {
   e.preventDefault();
   $("#setup-error").textContent = "";
-  const body = { id: me?.id, token: me?.token, name: $("#name").value, color: draft.color, face: packLook(draft.eye, draft.hat), public_ok: $("#public_ok").checked,
+  const body = { id: me?.id, token: me?.token, name: $("#name").value, color: draft.color, face: draftFace(), public_ok: $("#public_ok").checked,
     source: localStorage.getItem("ar_src") || "" };
   const r = await fetch("/api/profile", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const data = await r.json();

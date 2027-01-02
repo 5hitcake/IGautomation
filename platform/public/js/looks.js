@@ -12,47 +12,47 @@ export const EYES = 9;
 /* HATS-JSON */
 export const HAT_LIST = [
   { "name": "NONE", "map": [] },
-  { "name": "SPIKES", "drop": 3, "map": [
+  { "name": "SPIKES", "main": "D", "drop": 3, "map": [
     ".K..K..K.",
     "KDK.KDK.KDK",
     "KDDKDDDKDDK",
     ".KDDDDDDDK." ] },
-  { "name": "FRINGE", "drop": 4, "map": [
+  { "name": "FRINGE", "main": "D", "drop": 4, "map": [
     "..KKKKKKK..",
     ".KDDDDDDDK.",
     "KDDDDDDDDDK",
     "KDDKDDKDDDK",
     "KDK.K.KDK.K" ] },
-  { "name": "CAP", "drop": 2, "map": [
+  { "name": "CAP", "main": "C", "drop": 2, "map": [
     "..KKKKK....",
     ".KLCCCCK...",
     "KCCCCCCCK..",
     "KDDDDDDDDDK",
     ".KKKKKKKKK." ] },
-  { "name": "CROWN", "drop": 2, "map": [
+  { "name": "CROWN", "main": "G", "drop": 2, "map": [
     "K...K...K",
     "KGK.KGK.KGK",
     "KGGKGGGKGGK",
     "KGRGGWGGRGK",
     "KKKKKKKKKKK" ] },
-  { "name": "BOW", "drop": 2, "dx": 4, "map": [
+  { "name": "BOW", "main": "P", "drop": 2, "dx": 4, "map": [
     "KK...KK",
     "KPK.KPK",
     "KPPKPPK",
     "KPKpKPK",
     "KK.K.KK" ] },
-  { "name": "EARS", "drop": 2, "map": [
+  { "name": "EARS", "main": "C", "drop": 2, "map": [
     "K.........K",
     "KK.......KK",
     "KpK.....KpK",
     "KpCK...KCpK",
     "KCCK...KCCK" ] },
-  { "name": "HORNS", "drop": 2, "map": [
+  { "name": "HORNS", "main": "R", "drop": 2, "map": [
     "K.........K",
     "KRK.....KRK",
     "KRRK...KRRK",
     ".KRK...KRK." ] },
-  { "name": "TOP HAT", "drop": 2, "map": [
+  { "name": "TOP HAT", "main": "B", "drop": 2, "map": [
     "..KKKKKKK..",
     "..KBBBBBK..",
     "..KBWBBBK..",
@@ -60,7 +60,7 @@ export const HAT_LIST = [
     "..KRRRRRK..",
     "KKBBBBBBBKK",
     "KKKKKKKKKKK" ] },
-  { "name": "WIZARD", "drop": 2, "map": [
+  { "name": "WIZARD", "main": "V", "drop": 2, "map": [
     ".....KK....",
     "....KVVK...",
     "....KVVK...",
@@ -69,11 +69,11 @@ export const HAT_LIST = [
     "..KVVVvVK..",
     "KKVVVVVVVKK",
     "KKKKKKKKKKK" ] },
-  { "name": "HALO", "drop": -2, "map": [
+  { "name": "HALO", "main": "Y", "drop": -2, "map": [
     ".YYYYY.",
     "Y.....Y",
     ".YYYYY." ] },
-  { "name": "BEANIE", "drop": 3, "map": [
+  { "name": "BEANIE", "main": "C", "drop": 3, "map": [
     "....KK....",
     "...KWWK...",
     "..KKKKKK..",
@@ -85,7 +85,15 @@ export const HAT_LIST = [
 /* END-HATS-JSON */
 export const HATS = HAT_LIST.length;
 
-// Augen und Hut stecken zusammen in einer Zahl (alte Profile 0..3 = Augen ohne Hut)
-export const FACES = EYES * HATS;
-export const packLook = (eye, hat) => (hat % HATS) * EYES + (eye % EYES);
-export const unpackLook = (face) => { const f = Math.max(0, face | 0) % FACES; return [f % EYES, Math.floor(f / EYES)]; };
+// Hut-/Haarfarbe: 0 = Standard (Spielerfarbe bzw. Originalfarbe des Huts), danach feste Farben
+export const HAT_COLORS = [null, "#2a2438", "#6b3e1e", "#c0803a", "#f0d070", "#f0f0f0", "#ff69b4", "#9c4ee6", "#2882ff",
+  "#20c8d8", "#2ec46a", "#e82c2c", "#ffb020"];
+export const TINTS = HAT_COLORS.length;
+
+// Augen, Hut und Hutfarbe stecken zusammen in einer Zahl (alte Profile 0..3 = Augen ohne Hut)
+export const FACES = EYES * HATS * TINTS;
+export const packLook = (eye, hat, tint = 0) => ((tint % TINTS) * HATS + (hat % HATS)) * EYES + (eye % EYES);
+export const unpackLook = (face) => {
+  const f = Math.max(0, face | 0) % FACES;
+  return [f % EYES, Math.floor(f / EYES) % HATS, Math.floor(f / (EYES * HATS))];
+};
