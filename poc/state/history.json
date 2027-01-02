@@ -79,9 +79,10 @@
   "Lukas 23,26-49",
   "Henoch 6-7",
   "1. Mose 41",
-  "Lukas 1,26-38"
+  "Lukas 1,26-38",
+  "Jesaja 6"
  ],
- "story_count": 37,
+ "story_count": 38,
  "posts": [
   {
    "time": "2026-11-23T06:55+01:00",
@@ -472,6 +473,11 @@
    "time": "2027-01-02T06:55+01:00",
    "kind": "verse",
    "id": "Sacharja 4,6"
+  },
+  {
+   "time": "2027-01-02T16:31+01:00",
+   "kind": "story",
+   "id": "Jesaja 6"
   }
  ]
 }
