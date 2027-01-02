@@ -345,6 +345,8 @@ def pick_motif(cfg, log, rng, kind=None, motif_id=None, exclude=(), slot=None):
     if slot == "evening":  # Raetsel nur bei Personen (Wunsch 25.12.): Tiere/Bauwerke/Dinge mittags
         weights = {k: w for k, w in weights.items() if k in RIDDLE_KINDS} or weights
     for _ in range(6):
+        if not kind and sum(weights.values()) <= 0:
+            break  # nur noch Kategorien mit Gewicht 0 uebrig -> Notloesung statt Absturz (31.12.)
         k = kind or rng.choices(list(weights), weights=list(weights.values()))[0]
         if k == "trending":
             cands = trending_motifs(avoid)

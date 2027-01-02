@@ -530,3 +530,17 @@ def test_catalog_exhausted_takes_least_recent_not_random(monkeypatch):
     picks = {sp.pick_motif(cfg, log, random.Random(s), slot="evening")["id"] for s in range(20)}
     assert persons[0]["id"] in picks and not picks & {p["id"] for p in posts[1:6]}
     assert all(m["kind"] in sp.RIDDLE_KINDS for m in cfg["motifs"] if m["id"] in picks)
+
+
+def test_pick_motif_no_crash_when_only_zero_weight_kinds_left():
+    # 31.12.: alle Kategorien mit Gewicht > 0 verbraucht, uebrig nur Gewicht 0 -> Absturz statt Notloesung
+    cfg = {
+        "weights": {"animal": 1, "building": 0},
+        "motifs": [
+            {"id": "owl", "kind": "animal", "title": "Owl", "subject": "owl", "tags": []},
+            {"id": "tower", "kind": "building", "title": "Tower", "subject": "tower", "tags": []},
+        ],
+    }
+    log = {"posts": [{"id": "owl", "date": "2026-12-01"}]}
+    m = sp.pick_motif(cfg, log, random.Random(1), slot="noon")
+    assert m["id"] in {"owl", "tower"}
