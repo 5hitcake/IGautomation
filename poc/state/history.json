@@ -39,7 +39,8 @@
   "1. Johannes 4,18",
   "Matthäus 19,26",
   "Psalm 86,5",
-  "1. Thessalonicher 5,16-18"
+  "1. Thessalonicher 5,16-18",
+  "Sacharja 4,6"
  ],
  "stories": [
   "Daniel 6",
@@ -466,6 +467,11 @@
    "time": "2027-01-01T16:25+01:00",
    "kind": "story",
    "id": "Lukas 1,26-38"
+  },
+  {
+   "time": "2027-01-02T06:55+01:00",
+   "kind": "verse",
+   "id": "Sacharja 4,6"
   }
  ]
 }
