@@ -4908,6 +4908,47 @@
       },
       "source": "https://de.wikipedia.org/wiki/Linearschrift_A",
       "generated": "2027-01-01"
+    },
+    {
+      "id": "rendlesham",
+      "hook": {
+        "text": "Ein helles Licht über dem Rendlesham Forest.",
+        "image": "aerial view of Rendlesham Forest at night, 1980s England, misty atmosphere"
+      },
+      "scenes": [
+        {
+          "text": "Im Dezember 1980 sahen Soldaten Lichter über dem Wald.",
+          "image": "US Air Force personnel looking up at the sky, 1980s England, night, flashlights"
+        },
+        {
+          "text": "Sie fanden ein *dreieckiges Objekt* mit blauen und gelben Lichtern.",
+          "image": "aerial view of a triangular object in the woods, 1980s England, night, flashing lights"
+        },
+        {
+          "text": "Das Objekt war warm und glatt, mit *Symbolen* auf der Oberfläche.",
+          "image": "close-up of the triangular object, 1980s England, night, symbols etched into the surface"
+        },
+        {
+          "text": "Es hob ab und flog mit hoher Geschwindigkeit davon.",
+          "image": "the triangular object taking off, 1980s England, night, trees in the background"
+        },
+        {
+          "text": "Zwei Tage später sahen Soldaten wieder Lichter über dem Wald.",
+          "image": "US Air Force personnel looking up at the sky, 1980s England, night, searchlights"
+        },
+        {
+          "text": "Ein *diskusförmiges Objekt* mit roten, blauen und grünen Lichtern erschien.",
+          "image": "aerial view of a disc-shaped object in the sky, 1980s England, night, colored lights"
+        }
+      ],
+      "question": "Ufo oder natürliche Erscheinung?",
+      "tags": [
+        "#RendleshamForest",
+        "#Ufo",
+        "#Ungeklaert"
+      ],
+      "source": "https://de.wikipedia.org/wiki/Rendlesham-Forest-Zwischenfall",
+      "generated": "2027-01-02"
     }
   ]
 }
