@@ -96,5 +96,19 @@
     ],
     "seed": 159934,
     "file": "reel_20270101_1122_bombgrid_0.mp4"
+  },
+  {
+    "episode": 8,
+    "date": "2027-01-02",
+    "game": "sumoice",
+    "winner": "TAY",
+    "ranking": [
+      "TAY",
+      "NYX",
+      "REX",
+      "LUMI"
+    ],
+    "seed": 990861,
+    "file": "reel_20270102_1123_sumoice_0.mp4"
   }
 ]
