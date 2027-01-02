@@ -1,0 +1,30 @@
+name: Grillbibel Trailer Ton
+
+# Erzeugt Stimmen und Musik fuer den Trailer. Nur auf dem Trailer-Branch.
+on:
+  push:
+    branches: ["claude/grillbibel-trailer"]
+    paths: ["scripts/trailer/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  ton:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q requests edge-tts
+          which ffmpeg || sudo apt-get install -y -qq ffmpeg
+          python scripts/trailer/hoerproben.py
+        env:
+          POLLI_TOKEN: ${{ secrets.POLLI_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ton
+          path: out/
