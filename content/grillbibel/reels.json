@@ -1282,9 +1282,9 @@
     "ein Schuss"
    ],
    [
-    "oel",
-    "Öl",
-    "tröpfchenweise"
+    "croutons",
+    "1 Handvoll Croutons",
+    "geröstete Toastwürfel"
    ]
   ],
   "vorgang": [
@@ -1347,6 +1347,20 @@
     ],
     {
      "zeit": "Schnittfläche nach unten"
+    }
+   ],
+   [
+    "belegen",
+    "Mit Croutons bestreuen",
+    [
+     "salatherz_gar",
+     "croutons"
+    ],
+    {
+     "teile": 30,
+     "groesse": 58,
+     "breit": 0.36,
+     "hoch": 0.34
     }
    ],
    [
