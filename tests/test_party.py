@@ -111,3 +111,11 @@ def test_cover_for_every_game():
         assert game.NAME in THEME
         img = cover_frame(game, find_result(game, 0, 3, log=False), episode=12)
         assert img.size == (180, 320)
+
+
+def test_daily_stats_zeigt_werbelinks():
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts", "party"))
+    import daily_stats
+    msg = daily_stats.message({"day": "2027-01-02", "title": "SUMO ICE", "players": 3, "fresh": 3,
+                               "sources": {"ig-ad": 2, "tt-ad": 1}})
+    assert "Instagram-Werbung 2" in msg and "TikTok-Werbung 1" in msg

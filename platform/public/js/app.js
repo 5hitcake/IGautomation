@@ -657,7 +657,9 @@ window.addEventListener("keyup", (e) => {
 function detectSource() {
   const q = new URLSearchParams(location.search), ua = navigator.userAgent;
   let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch { /* leer */ }
-  if (q.get("src") === "itch" || /itch\.(io|zone)$/.test(ref)) return "itch";
+  const src = (q.get("src") || "").toLowerCase();
+  if (src === "itch" || /itch\.(io|zone)$/.test(ref)) return "itch";
+  if (/^[a-z0-9_-]{1,30}$/.test(src)) return src.replace(/_/g, "-");   // eigene Links, z. B. ?src=ig_ad (Werbung)
   if (q.has("party")) return "party";
   if (q.has("g")) return "challenge";
   if (/Instagram/.test(ua) || /instagram\.com$/.test(ref)) return "instagram";

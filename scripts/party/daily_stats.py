@@ -13,7 +13,7 @@ import requests
 BASE = "https://arcade-rivals.5hitcake92.workers.dev"
 LABELS = {"instagram": "Instagram", "tiktok": "TikTok", "reddit": "Reddit", "itch": "itch.io",
           "party": "Party-Link", "challenge": "Challenge-Link", "whatsapp": "WhatsApp",
-          "facebook": "Facebook",
+          "facebook": "Facebook", "ig-ad": "Instagram-Werbung", "tt-ad": "TikTok-Werbung",
           "search": "Suche", "direct": "direkt/Kurzlink", "unknown": "unbekannt (vor dem Zählen)"}
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 ITCH_STATE = os.path.join(ROOT, "arcade_itch_stats.json")  # Summen vom Vortag (itch.io liefert nur Summen)
