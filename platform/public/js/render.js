@@ -1,7 +1,7 @@
 // Pixelgenaues Zeichnen auf einem 180x320-Canvas (wie die Reels, nur live im Browser)
 import { GLYPHS } from "./font.js";
 import { W, H, CX, CY, PR, R0, FIELD_Y0, FIELD_H, STRIP_Y, DASH_CD, FPS } from "./sumo.js";
-import { COLORS } from "./looks.js";
+import { COLORS, HAT_LIST, unpackLook } from "./looks.js";
 
 GLYPHS["~"] = [14, 21, 31, 17, 31, 10, 0];   // kleiner Roboterkopf = Bot
 export const INK = "#180f22", WHITE = "#ffffff", GOLD = "#ffd640", GREY = "#78748c", BG = "#16122c";
@@ -73,32 +73,95 @@ export function text(ctx, x, y, str, color, { scale = 1, shadow = null, center =
   return x;
 }
 
-// Ein Spieler-Puck mit Augen-Stil (face 0..3)
+// Zwei Augen im Stil eye an den Punkten pts (Blick nach links: fx < 0). Ohne Mund und Nase.
+export function eyes(ctx, eye, pts, fx = 0, col = "#888888") {
+  pts = pts.map(([x, y]) => [Math.round(x), Math.round(y)]);
+  const back = fx < 0 ? 1 : 0;
+  if (eye === 6) {   // Zyklop: ein grosses Auge in der Mitte
+    const x = Math.round((pts[0][0] + pts[1][0]) / 2), y = Math.round((pts[0][1] + pts[1][1]) / 2);
+    rect(ctx, x - 2, y - 2, x + 1, y + 1, WHITE);
+    rect(ctx, x - 1 + Math.sign(fx), y - 1, x + Math.sign(fx), y, INK);
+    return;
+  }
+  if (eye === 7) {   // Roboter-Visier: Band ueber beide Augen mit Leuchtpunkt
+    const [[x0, y0], [x1, y1]] = [...pts].sort((a, b) => a[0] - b[0]);
+    const y = Math.min(y0, y1);
+    rect(ctx, x0 - 2, y - 1, x1 + 1, y + 1, INK);
+    const gx = Math.round((x0 + x1) / 2) + Math.sign(fx) * 2;
+    rect(ctx, gx - 1, y, gx, y, "#5cf0ff");
+    return;
+  }
+  pts.forEach(([ex, ey], k) => {
+    const s = k ? 1 : -1;
+    if (eye === 1) {            // grosse Kulleraugen
+      rect(ctx, ex - 1, ey - 2, ex + 1, ey + 1, WHITE);
+      rect(ctx, ex - back, ey - 1, ex - back, ey, INK);
+    } else if (eye === 2) {     // grimmig: Braue schraeg nach innen
+      rect(ctx, ex - 1, ey - 1, ex, ey + 1, WHITE);
+      rect(ctx, ex - back, ey, ex - back, ey, INK);
+      rect(ctx, ex - 1, ey - 2, ex + 1, ey - 2, INK);
+      rect(ctx, s < 0 ? ex + 1 : ex - 1, ey - 1, s < 0 ? ex + 1 : ex - 1, ey - 1, INK);
+    } else if (eye === 3) {     // Sonnenbrille
+      rect(ctx, ex - 2, ey - 1, ex + 1, ey + 1, INK);
+      rect(ctx, ex - 1, ey - 1, ex - 1, ey - 1, "#8a84a8");
+    } else if (eye === 4) {     // verschlafen: Lid halb zu
+      rect(ctx, ex - 1, ey - 1, ex, ey - 1, darken(col, 0.45));
+      rect(ctx, ex - 1, ey, ex, ey + 1, WHITE);
+      rect(ctx, ex - back, ey + 1, ex - back, ey + 1, INK);
+    } else if (eye === 5) {     // froehlich ^^
+      rect(ctx, ex - 1, ey, ex - 1, ey + 1, INK);
+      rect(ctx, ex, ey - 1, ex, ey - 1, INK);
+      rect(ctx, ex + 1, ey, ex + 1, ey + 1, INK);
+    } else if (eye === 8) {     // Knopfaugen
+      rect(ctx, ex - back, ey - 1, ex - back + 1, ey + 1, INK);
+      rect(ctx, ex - back, ey - 1, ex - back, ey - 1, "#ffffff");
+    } else {                    // klassisch
+      rect(ctx, ex - 1, ey - 1, ex, ey + 1, WHITE);
+      rect(ctx, ex - back, ey, ex - back, ey, INK);
+    }
+  });
+  if (eye === 3) {
+    const [[x0, y0], [x1, y1]] = [...pts].sort((a, b) => a[0] - b[0]);
+    rect(ctx, x0, Math.min(y0, y1) - 1, x1, Math.min(y0, y1) - 1, INK);
+  }
+}
+
+// Hut/Frisur als Pixelbild; top = oberste Zeile des Pucks (Umriss), k = Vergroesserung
+export function hat(ctx, hatIdx, x, top, col, k = 1) {
+  const h = HAT_LIST[hatIdx];
+  if (!h || !h.map.length) return;
+  const pal = { K: INK, C: col, L: lighten(col, 0.45), D: darken(col, 0.5), G: GOLD, g: "#b08a20", W: WHITE,
+    P: "#ff69b4", p: "#ffc0de", R: "#e82c2c", B: "#2a2438", V: "#7a3fc0", v: "#b48cff", Y: "#ffe070" };
+  const rows = h.map, n = rows.length, base = top + (h.drop ?? 2) * k;
+  rows.forEach((row, j) => {
+    const x0 = Math.round(x + (h.dx || 0) * k - (row.length * k) / 2), y = base - (n - 1 - j) * k - k;
+    for (let i = 0; i < row.length; i++) {
+      const c = pal[row[i]];
+      if (c) rect(ctx, x0 + i * k, y, x0 + i * k + k - 1, y + k - 1, c);
+    }
+  });
+}
+
+// Wie weit ein Hut ueber den Puck hinausragt (fuer Namen/Markierungen darueber)
+export function hatLift(face) {
+  const h = HAT_LIST[unpackLook(face)[1]];
+  return h && h.map.length ? Math.max(0, h.map.length - (h.drop ?? 2) - 1) : 0;
+}
+
+// Ein Spieler-Puck mit Augen-Stil und Hut (face = packLook(eye, hat))
 export function puck(ctx, x, y, color, face, dir = [0, 1], { gold = false, r = PR } = {}) {
   const col = gold ? GOLD : hex(color);
+  const [eye, hatIdx] = unpackLook(face);
   ellipse(ctx, x - r - 1, y - r - 1, x + r + 1, y + r + 1, INK);
   ellipse(ctx, x - r, y - r, x + r, y + r, darken(col, 0.3));
   ellipse(ctx, x - r + 1, y - r, x + r - 1, y + r - 3, col);
   ellipse(ctx, x - r / 2, y - r * 0.75, x - r / 8, y - r / 2, lighten(col, 0.6));
   const [fx, fy] = dir;
-  for (const s of [-1, 1]) {
-    const ex = Math.round(x + fx * 3 + -fy * s * 3), ey = Math.round(y - 2 + fy * 2 + fx * s);
-    if (face === 1) {            // grosse Kulleraugen
-      rect(ctx, ex - 1, ey - 2, ex + 1, ey + 1, WHITE);
-      rect(ctx, ex - (fx < 0 ? 1 : 0), ey - 1, ex - (fx < 0 ? 1 : 0), ey, INK);
-    } else if (face === 2) {     // grimmig
-      rect(ctx, ex - 1, ey - 1, ex, ey + 1, WHITE);
-      rect(ctx, ex - (fx < 0 ? 1 : 0), ey, ex - (fx < 0 ? 1 : 0), ey, INK);
-      rect(ctx, ex - 1, ey - 2 + (s > 0 ? 0 : 0), ex + 1, ey - 2, INK);
-    } else if (face === 3) {     // Sonnenbrille
-      rect(ctx, ex - 2, ey - 1, ex + 1, ey + 1, INK);
-      rect(ctx, ex - 1, ey - 1, ex - 1, ey - 1, "#8a84a8");
-    } else {                     // klassisch
-      rect(ctx, ex - 1, ey - 1, ex, ey + 1, WHITE);
-      rect(ctx, ex - (fx < 0 ? 1 : 0), ey, ex - (fx < 0 ? 1 : 0), ey, INK);
-    }
-  }
-  if (face === 3) rect(ctx, x - 3, y - 2, x + 3, y - 2, INK);
+  const k = r >= 12 ? 2 : 1;
+  const pts = [-1, 1].map((s) => [x + (fx * 3 + -fy * s * 3) * k, y + (-2 + fy * 2 + fx * s) * k]);
+  if (k === 1) eyes(ctx, eye, pts, fx, col);
+  else { ctx.save(); ctx.translate(x, y); ctx.scale(2, 2); eyes(ctx, eye, pts.map(([a, b]) => [(a - x) / 2, (b - y) / 2]), fx, col); ctx.restore(); }
+  hat(ctx, hatIdx, x, Math.round(y - r - 1), hex(color), k);
 }
 
 export function stars(ctx, t, n = 40) {
@@ -220,7 +283,7 @@ export function drawGame(ctx, st, slots, seat, t, fx, aim = null) {
       }
     }
     if (i === seat) {
-      const by = p.y - PR - 12 + (Math.floor(t * 4) % 2);
+      const by = p.y - PR - 12 - hatLift(s.face) + (Math.floor(t * 4) % 2);
       text(ctx, p.x, by, "YOU", GOLD, { center: true, shadow: INK });
       rect(ctx, p.x - 1, by + 8, p.x + 1, by + 8, GOLD);
       rect(ctx, p.x, by + 9, p.x, by + 9, GOLD);
@@ -229,7 +292,7 @@ export function drawGame(ctx, st, slots, seat, t, fx, aim = null) {
       rect(ctx, p.x - 8, p.y + PR + 5, p.x + 8, p.y + PR + 6, INK);
       rect(ctx, p.x - 8, p.y + PR + 5, p.x - 8 + Math.round(16 * k), p.y + PR + 6, k >= 1 ? "#7cf29a" : GREY);
     } else {
-      text(ctx, p.x, p.y - PR - 10, s.name.slice(0, 6), hex(s.color), { center: true, shadow: INK });
+      text(ctx, p.x, p.y - PR - 10 - hatLift(s.face), s.name.slice(0, 6), hex(s.color), { center: true, shadow: INK });
     }
   }
   topBar(ctx, "SUMO ICE", `ICE ${Math.round(st.r / R0 * 100)}%`);

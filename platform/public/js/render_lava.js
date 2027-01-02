@@ -1,7 +1,8 @@
 // LAVA CLIMB zeichnen: Kamera folgt dem eigenen Spieler, Plattformen aus dem Seed, steigende Lava
 import { WALL_L, platX, FPS, MAX_SECONDS } from "./lavaclimb.js";
 import { W, FIELD_Y0, FIELD_H } from "./sumo.js";
-import { rect, frame, text, topBar, strip, lighten, darken, hex, INK, GOLD, WHITE } from "./render.js";
+import { rect, frame, text, topBar, strip, lighten, darken, hex, eyes, hat, hatLift, INK, GOLD, WHITE } from "./render.js";
+import { unpackLook } from "./looks.js";
 
 const PLAT_COL = { ground: "#5a5064", stone: "#827896", crumble: "#96643c", spring: "#827896", move: "#508cc8" };
 const Y_TOP = FIELD_Y0, Y_BOT = FIELD_Y0 + FIELD_H;
@@ -61,9 +62,11 @@ export function drawLava(ctx, st, slots, seat, t, fx, world) {
     rect(ctx, x - w - 1, y0 - 1, x + w + 1, y1, INK);
     rect(ctx, x - w, y0, x + w, y1 - 1, col);
     rect(ctx, x - w, y0, x + w, y0, lighten(col, 0.5));
-    rect(ctx, x - 3, y0 + 3, x - 2, y0 + 4, WHITE); rect(ctx, x + 1, y0 + 3, x + 2, y0 + 4, WHITE);
-    rect(ctx, x - 2, y0 + 4, x - 2, y0 + 4, INK); rect(ctx, x + 2, y0 + 4, x + 2, y0 + 4, INK);
-    text(ctx, Math.min(Math.max(x, 12), W - 12), y0 - 10, label, lc, { center: true, shadow: INK });
+    const [eye, hi] = unpackLook(slots[i]?.face);
+    eyes(ctx, eye, [[x - 2, y0 + 4], [x + 2, y0 + 4]], 0, col);
+    hat(ctx, hi, x, y0 - 1, col);
+    const ht = hatLift(slots[i]?.face);
+    text(ctx, Math.min(Math.max(x, 12), W - 12), y0 - 10 - ht, label, lc, { center: true, shadow: INK });
   });
   const ly = Math.round(sy(st.lava));   // Lava
   const glow = Math.max(Y_TOP, ly - 26);
