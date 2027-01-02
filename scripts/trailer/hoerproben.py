@@ -1,4 +1,4 @@
-"""Hoerproben fuer den Grillbibel-Trailer: Erzaehlerstimmen und Musik (laeuft im Workflow, Ausgabe nach out/)."""
+"""Hoerproben fuer den Grillbibel-Trailer: Erzaehlerstimmen und Musik (Workflow, Ausgabe nach out/)."""
 import asyncio
 import os
 import subprocess
@@ -35,12 +35,6 @@ async def edge(name, stimme, **kw):
 
 
 os.makedirs("out", exist_ok=True)
-try:
-    for m in requests.get("https://gen.pollinations.ai/v1/models", headers={"Authorization": f"Bearer {KEY}"}, timeout=60).json()["data"]:
-        if any(w in str(m).lower() for w in ("tts", "speech", "music", "audio")):
-            print("MODELL", str(m)[:400])
-except Exception as exc:
-    print("Modelle:", type(exc).__name__)
 asyncio.run(edge("edge-killian", "de-DE-KillianNeural", rate="+6%", pitch="-6Hz"))
 asyncio.run(edge("edge-florian", "de-DE-FlorianMultilingualNeural", rate="+6%"))
 for v in ("Algenib", "Fenrir", "Charon"):
