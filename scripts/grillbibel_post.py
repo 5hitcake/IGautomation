@@ -5,17 +5,19 @@
   python grillbibel_post.py bauen --art beitrag          Wischbeitrag zum Reel von vor zwei Tagen bauen
   python grillbibel_post.py bauen --art reel --rezept steak
   python grillbibel_post.py vorschau                     Reel fuer morgen bauen, per Telegram schicken und festlegen
+  python grillbibel_post.py morgen                       dessen Web-Fassung fuer das Rezept des Tages bauen
   python grillbibel_post.py merken                       nach dem Veroeffentlichen ins Log schreiben
 
 'bauen' legt alles unter out_grillbibel/ ab: medien/ (kommt auf den Branch grillbibel-media) und next_post.json.
 """
 import argparse
+import hashlib
 import json
 import os
 import random
 import shutil
 import subprocess
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import cv2
@@ -29,6 +31,7 @@ NAECHSTER = os.path.join(gd.AUSGABE, "next_post.json")
 STORY = os.path.join(gd.AUSGABE, "next_story.json")
 PLAN = os.path.join(gd.ROOT, "grillbibel_vorschau.json")  # das schon zur Pruefung verschickte Reel
 MEDIEN = os.path.join(gd.AUSGABE, "medien")
+MORGEN = os.path.join(gd.AUSGABE, "morgen")  # kommt auf den Branch grillbibel-morgen
 AUFGABEN = {
     "reel": ["Schick das dem, der am Wochenende am Grill steht.", "Wen lädst du dazu ein? Markier ihn. 👇",
              "Schon mal so gemacht? Schreib’s in die Kommentare. 👇", "Würdest du das essen? Ja oder nein? 👇"],
@@ -102,9 +105,20 @@ def baue_reel(rezept, ziel):
     return False
 
 
-def web_fassung(rezept, quelle, handgebaut):
-    """Kleine Fassung fuers 'Rezept des Tages' auf der Website (holt sich deren eigener Workflow)."""
-    ordner = os.path.join(MEDIEN, "web")
+def stand(rezept):
+    """Kennung des Reels: aendert sich nur, wenn Rezept, Reel-Texte oder Bauplan sich aendern. Die Website laedt
+    das Video nach dem Posten nur dann noch einmal, wenn es seit der Vorschau verbessert wurde."""
+    fest = {k: v for k, v in rezept.items() if k not in ("datum", "reel_datum", "pin")}
+    h = hashlib.sha1(json.dumps([fest, gd.texte_fuer(rezept)], sort_keys=True, ensure_ascii=False).encode())
+    for name in ("grillbibel_reel.py", "grillbibel_vorgang.py"):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), name), "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()[:12]
+
+
+def web_fassung(rezept, quelle, handgebaut, tag, ordner=None):
+    """Kleine Fassung fuers 'Rezept des Tages' am Tag `tag` auf der Website (holt sich deren eigener Workflow)."""
+    ordner = ordner or os.path.join(MEDIEN, "web")
     os.makedirs(ordner, exist_ok=True)
     basis = os.path.join(ordner, rezept["url"])
     if not handgebaut:  # auf der Website ergibt "Link in der Bio" keinen Sinn
@@ -114,8 +128,8 @@ def web_fassung(rezept, quelle, handgebaut):
                     "aac", "-b:a", "112k", "-movflags", "+faststart", basis + ".mp4"], check=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{laenge(quelle) - 1.2:.2f}", "-i", basis + ".mp4",
                     "-frames:v", "1", "-q:v", "4", basis + ".jpg"], check=True)
-    with open(os.path.join(ordner, "aktuell.txt"), "w", encoding="utf-8") as f:
-        f.write(rezept["url"] + "\n")
+    with open(os.path.join(ordner, "tag.json"), "w", encoding="utf-8") as f:
+        json.dump({"url": rezept["url"], "tag": tag, "stand": stand(rezept)}, f)
 
 
 def ausgabe(**werte):
@@ -157,6 +171,27 @@ def vorschau():
     return ausgabe(verschickt="true")
 
 
+def naechster_tag(log):
+    """Tag, an dem das naechste Reel kommt: der Tag nach dem letzten, aber nie in der Vergangenheit."""
+    if not log["reels"]:
+        return heute()
+    return max(heute(), (date.fromisoformat(log["reels"][-1]["datum"]) + timedelta(days=1)).isoformat())
+
+
+def morgen():
+    """Web-Fassung des geplanten Reels, damit die Website schon um Mitternacht darauf wechseln kann."""
+    rezepte, log = gd.lade_rezepte(), gd.lade_log()
+    rezept = geplant(rezepte, log)
+    if rezept is None:
+        print("Noch kein Reel festgelegt.")
+        return ausgabe(bereit="false")
+    shutil.rmtree(MORGEN, ignore_errors=True)
+    os.makedirs(MORGEN)
+    roh = os.path.join(gd.AUSGABE, "morgen_roh.mp4")
+    web_fassung(rezept, roh, bool(spezial_reel(rezept["url"], roh)), naechster_tag(log), MORGEN)
+    return ausgabe(bereit="true")
+
+
 def bauen(art, url=None):
     rezepte, log = gd.lade_rezepte(), gd.lade_log()
     if url:
@@ -176,7 +211,7 @@ def bauen(art, url=None):
     if art == "reel":
         roh = os.path.join(MEDIEN, f"reel_{stempel}_{rezept['url']}.mp4")
         handgebaut = baue_reel(rezept, roh)
-        web_fassung(rezept, roh, handgebaut)
+        web_fassung(rezept, roh, handgebaut, heute())
         post.update(type="reel", file=os.path.basename(roh), thumb_offset=int((laenge(roh) - 1.0) * 1000),
                     tiktok_caption=tiktok_caption(rezept, gd.texte_fuer(rezept)))
         story = os.path.basename(roh)  # dasselbe Video, passt schon in 9:16
@@ -233,6 +268,7 @@ def main():
     sub.add_parser("merken")
     sub.add_parser("pruefen")
     sub.add_parser("vorschau")
+    sub.add_parser("morgen")
     args = parser.parse_args()
     if args.befehl == "bauen":
         bauen(args.art, args.rezept.strip() or None)
@@ -240,6 +276,8 @@ def main():
         merken()
     elif args.befehl == "vorschau":
         vorschau()
+    elif args.befehl == "morgen":
+        morgen()
     else:
         pruefen()
 
