@@ -1,22 +1,23 @@
 {
   "type": "reel",
-  "file": "reel_colosseum_20270101_1556.mp4",
+  "file": "reel_xenomorph_20270102_1554.mp4",
   "branch": "string-art-media",
   "thumb_offset": 28600,
-  "caption": "Hard to believe this is just thread. Colosseum 🔨🧵\n\n360 nails · 4366 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #colosseum #rome #satisfying",
-  "motif": "colosseum",
-  "kind": "building",
-  "title": "Colosseum",
+  "caption": "Xenomorph – made from nails and a single thread 🧵\n\n360 nails · 7322 lines of thread · calculated line by line.\n\nWho or what should I make next? Tell me in the comments 👇\n\n🎁 Want YOUR portrait made of nails & thread? Upload a selfie for a free preview – link in bio\n\n#stringart #threadart #alien #xenomorph #satisfying",
+  "motif": "xenomorph",
+  "kind": "superhero",
+  "title": "Xenomorph",
   "template_source": "pollinations:flux",
   "nails": 360,
-  "threads": 4366,
+  "threads": 7322,
   "quality": {
-    "seen": "Oval string-art silhouette of a tall historic building with arched openings and a dark upper band",
-    "score": 6.5,
-    "match": 6.0,
-    "problem": "Quality is limited because the details are somewhat blended with no sharply defined eye-like features; match to the Colosseum is only partial, with the arches p",
+    "seen": "monstrous alien face with long head and dark eye areas",
+    "score": 6.8,
+    "match": 7.4,
+    "problem": "",
     "ok": true,
     "by": "pollinations"
   },
-  "created_at": "2027-01-01T15:58:40+00:00"
+  "created_at": "2027-01-02T15:57:27+00:00",
+  "teased": true
 }

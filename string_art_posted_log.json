@@ -469,6 +469,12 @@
    "kind": "superhero",
    "date": "2027-01-02T09:53:05+00:00",
    "title": "Jason Voorhees"
+  },
+  {
+   "id": "xenomorph",
+   "kind": "superhero",
+   "date": "2027-01-02T15:53:06+00:00",
+   "title": "Xenomorph"
   }
  ],
  "skipped": [
