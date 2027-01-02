@@ -135,8 +135,8 @@ class Reel:
         self.roh_foto = foto
         self._buehne(foto)
         self._texte(texte, ohne_bio)
-        self.szenen = [(text([(wort.upper(), BEBAS, 200, CREME, 34), (self.gar_info if i == len(schritte) - 1 else
-                              vorgang.opt(schritte[i]).get("zeit") or f"Schritt {i + 1} von {len(schritte)}", MONO, 50, ORANGE, 0)]), szene)
+        self.szenen = [(text([(wort.upper(), BEBAS, 200, CREME, 34), (vorgang.opt(schritte[i]).get("zeit") or (
+                              self.gar_info if i == len(schritte) - 1 else f"Schritt {i + 1} von {len(schritte)}"), MONO, 50, ORANGE, 0)]), szene)
                        for i, (wort, szene) in enumerate(vorgang.baue(self, schritte, zutat_bild))]
         r = self.rng
         self.funken = [(r.uniform(0, W), r.uniform(0, H), r.uniform(250, 620), r.uniform(0, 6), r.uniform(1.6, 4))
